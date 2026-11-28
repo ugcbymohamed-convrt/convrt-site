@@ -85,6 +85,12 @@ test('rotary stage: a stream that becomes playable after a quick scroll past it 
   const s = read('src/components/home/RotaryStage.jsx')
   assert.match(s, /const inViewRef = useRef\(inView\)/)
   assert.match(s, /inViewRef\.current = inView/)
+  // the mobile arrows and dots must not lie over the front video's own controls (the first version put them on the control bar)
+  const rotary = s
+  assert.ok(!/bottom-\[calc\(27vw/.test(rotary), 'arrows/dots are no longer anchored to the foot of the scene')
+  assert.match(rotary, /-top-6 z-\[120\] flex items-center justify-center sm:hidden/, 'dots above the front video')
+  assert.match(rotary, /w-\[calc\(100vw-1rem\)\] -translate-x-1\/2 -translate-y-1\/2 items-center justify-between sm:hidden/, 'arrows on the screen edges')
+  assert.match(rotary, /pointer-events-none absolute left-1\/2 z-\[120\]/, 'the arrow rail never blocks swipes on the stage')
   assert.match(s, /const play = \(\) => \{[\s\S]*?if \(!inViewRef\.current\) return/, 'play() is refused while the stage is off screen')
   assert.match(s, /const on = \(\) => \{ if \(!inViewRef\.current\) \{ v\.pause\(\); return \}/, 'a play() that resolved late is stopped at once')
 })
