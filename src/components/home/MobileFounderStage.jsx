@@ -131,7 +131,7 @@ function MobilePlayer({ item, landscape, inView, autoStart, soundOn, enterDx }) 
         <div className={`relative h-full w-full overflow-hidden ${landscape ? 'rounded-[2%/3.6%]' : 'rounded-[10%/5.6%]'} bg-black`}>
           <img src={stagePoster(item)} alt={captionOf(item)} width={landscape ? 720 : 405} height={landscape ? 405 : 720} loading="eager" decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
           {mounted && <video ref={ref} playsInline preload="none" disableRemotePlayback poster={stagePoster(item)} aria-label={captionOf(item)} className={`absolute inset-0 h-full w-full bg-black object-cover transition-opacity duration-300 motion-reduce:transition-none ${health.ready ? 'opacity-100' : 'opacity-0'}`} />}
-          {item.views && <ViewsBadge item={item} className="absolute inset-x-0 top-[5%] z-10 mx-auto w-fit scale-[0.8]" />}
+          {item.views && <ViewsBadge item={item} className="absolute inset-x-0 top-[13%] z-10 mx-auto w-fit scale-[0.72]" />}
           <HeroPlayerControls item={item} playing={playing && !blocked} status={blocked ? 'blocked' : health.status} fullscreen={fullscreen} fsAlways muted={muted} progress={progress} barClass={armed ? '' : 'pointer-events-none opacity-0'} onTogglePlay={toggle} onToggleMute={() => setMuted((m) => { soundOn.current = m; return !m })} onSeek={seek} />
           <span aria-hidden="true" className={`pointer-events-none absolute inset-0 z-10 ${landscape ? 'rounded-[2%/3.6%]' : 'rounded-[10%/5.6%]'} ring-1 ring-inset ring-white/10`} />
         </div>

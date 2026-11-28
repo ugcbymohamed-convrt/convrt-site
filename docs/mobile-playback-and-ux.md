@@ -41,3 +41,15 @@ The scene is centered with flex (`justify-center`, `shrink-0`), not `left-50% + 
 ## Tests
 
 `tests/mobile-pass.test.mjs` (fullscreen mode detection on fake elements, every `<video>` covered, labels, the off-screen playback guard, menu structure, language selector, rotary geometry, headline slot, reviews selector, centered-text coverage, Arabic preload, logo size) and `tests/playback.test.mjs` (the freeze detector).
+
+## Founder Experience on phones (Nov 2026, after the owner's iPhone review)
+
+Below 640 px the three-video rotary is replaced by `MobileFounderStage.jsx`: one video at a time on the lit platform, arrows in the gutters outside the frame, dots and a real "n / total" counter, horizontal swipe (vertical scroll and the seek bar are never taken over), RTL-aware (left arrow = next in Arabic), vertical frames 9:16 (50 vw), landscape (French) 16:9 (66 vw). Only the active video exists: it is keyed by the item, so moving on destroys the stream and removes the element; its `<video>` is created in the browser without a source. Desktop (640 px and up) renders the unchanged `RotaryStage`; `IndustryShowcase` renders both in the server HTML (CSS hides one) and removes the unused one after hydration.
+
+## Fullscreen on a real iPhone: what was wrong
+
+`fullscreenMode` required `video.webkitSupportsFullscreen !== false`. On a real iPhone that property is false until the stream's metadata has loaded, and `useFullscreen` asks once, right after mount, before any source is attached, so the answer was "none" and no button was drawn on any player. Detection now looks for the `webkitEnterFullscreen` method; the tap waits for metadata (attaching the stream first when needed) and falls back from the element API to the video-only API when a browser refuses the first. The hero and phone-stage button is visible before the video starts (`fsAlways`), the `/scale` and `/roadmap` button is permanent, small buttons have 44 px targets.
+
+## Rolling headline word
+
+All locales use the Arabic-approved roll (`.ugc-reel`: clip-path, open horizontally) so a word is never cut to "S" while the slot eases to its width, and the slot is baseline-aligned with clip-path instead of an overflow clip (Safari/WebKit lifted the word above the line: measured 9 px on a phone, 15.7 px on desktop in English, 19 px in Arabic; 0 now in all four languages).
