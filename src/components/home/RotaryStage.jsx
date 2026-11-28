@@ -234,7 +234,7 @@ export default function RotaryStage({ items, label, autoPlayOnView = false, auto
       className="absolute inset-0 touch-pan-y select-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-lime/60"
     >
       {/* the three videos: the holder is the CENTRE video's box as a share of the scene (24.22 % = 320 of the 1280 px grid); everything else is measured in its own width. Every frame is exactly 9:16 */}
-      <div className={`absolute ${landscape ? (n !== 2 ? 'aspect-video top-[45%] w-[53%] sm:top-[47.5%] sm:w-[60%]' : 'aspect-video') : 'aspect-[9/16]'} -translate-x-1/2 -translate-y-1/2 [perspective:1500px]`} style={landscape ? (n === 2 ? { left: '50%', top: '56.5%', width: '47%' } : { left: '50%' }) : { left: '50%', top: '41.2%', width: '25%' }}>
+      <div className={`absolute ${landscape ? (n !== 2 ? 'aspect-video top-[45%] w-[40%] sm:top-[47.5%] sm:w-[60%]' : 'aspect-video') : 'aspect-[9/16]'} -translate-x-1/2 -translate-y-1/2 [perspective:1500px]`} style={landscape ? (n === 2 ? { left: '50%', top: '56.5%', width: '47%' } : { left: '50%' }) : { left: '50%', top: '41.2%', width: '25%' }}>
         {/* THE ACTIVE-VIDEO HALO. Two layers behind the featured card, both in the holder (which is NOT clipped: no overflow-hidden ancestor between here and the scene's own edges):
             1 a wide, soft lime aura (z 55); 2 a lime LED ring hugging the card's edges (z 60), blurred, so a bright halo is visible around the top, sides and corners and falls off outward.
             Both sit BETWEEN the supporting cards (z <= 25... they are lit from behind) and the featured card (z 100): the halo never covers the featured video. They stay put; the videos rotate through them. */}
@@ -267,6 +267,19 @@ export default function RotaryStage({ items, label, autoPlayOnView = false, auto
         <>
           <button type="button" onClick={() => select(activeRef.current - 1)} className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:bottom-2 focus-visible:left-2 focus-visible:z-30 focus-visible:rounded-full focus-visible:bg-black focus-visible:px-3 focus-visible:py-2 focus-visible:text-sm focus-visible:text-lime">{tr('Previous video')}</button>
           <button type="button" onClick={() => select(activeRef.current + 1)} className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:bottom-2 focus-visible:right-2 focus-visible:z-30 focus-visible:rounded-full focus-visible:bg-black focus-visible:px-3 focus-visible:py-2 focus-visible:text-sm focus-visible:text-lime">{tr('Next video')}</button>
+          {/* PHONES ONLY (below 640 px, where the side videos are only partly on screen): visible previous / next arrows and one dot per video, so a visitor sees that more videos exist and can reach them with a tap.
+              They are decoration for touch (aria-hidden, out of the tab order): the two buttons above and the arrow keys remain the accessible controls. Placed above the client selector that overlaps the scene's foot. */}
+          <div dir="ltr" onPointerDown={(e) => e.stopPropagation()} aria-hidden="true" className="absolute inset-x-0 bottom-[calc(27vw+0.35rem)] z-[120] flex items-center justify-center gap-2.5 sm:hidden">
+            <button type="button" tabIndex={-1} onClick={() => select(activeRef.current + stepOfArrow('ArrowLeft'))} className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline-strong bg-black/60 text-ink active:bg-black/80">
+              <svg viewBox="0 0 12 12" className="h-4 w-4" fill="none"><path d="M8 2L4 6l4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+            <span className="flex items-center gap-1.5">
+              {items.map((it, i) => <button key={it.id} type="button" tabIndex={-1} onClick={() => select(i)} className="flex h-9 w-4 items-center justify-center"><span className={`block h-1.5 rounded-full transition-all duration-300 motion-reduce:transition-none ${i === active ? 'w-5 bg-lime' : 'w-1.5 bg-white/40'}`} /></button>)}
+            </span>
+            <button type="button" tabIndex={-1} onClick={() => select(activeRef.current + stepOfArrow('ArrowRight'))} className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline-strong bg-black/60 text-ink active:bg-black/80">
+              <svg viewBox="0 0 12 12" className="h-4 w-4" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+          </div>
         </>
       )}
     </div>

@@ -3,4 +3,5 @@ export default {
   "Full screen": "ملء الشاشة",
   "Exit full screen": "الخروج من ملء الشاشة",
   "Loading video": "جارٍ تحميل الفيديو",
+  "Choose language": "اختر اللغة",
 }

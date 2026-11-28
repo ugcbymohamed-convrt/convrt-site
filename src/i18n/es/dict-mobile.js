@@ -3,4 +3,5 @@ export default {
   "Full screen": "Pantalla completa",
   "Exit full screen": "Salir de pantalla completa",
   "Loading video": "Cargando vídeo",
+  "Choose language": "Elegir idioma",
 }

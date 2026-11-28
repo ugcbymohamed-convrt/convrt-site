@@ -612,6 +612,14 @@ body {
 .reveal-enter-early { animation-duration: 300ms; }
 @media (prefers-reduced-motion: reduce) { .reveal-enter { animation: none; } }
 
+/* Lightweight collapsible regions (the mobile menu, the language selector): the row height animates through grid-template-rows (no JavaScript measuring), the content is hidden from the accessibility tree
+   and the tab order while closed (visibility + inert), and reduced motion removes the animation. */
+.cv-collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 240ms ease; }
+.cv-collapse[data-open="true"] { grid-template-rows: 1fr; }
+.cv-collapse > div { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s linear 240ms; }
+.cv-collapse[data-open="true"] > div { visibility: visible; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .cv-collapse, .cv-collapse > div { transition: none; } }
+
 /* ── Right-to-left and Arabic (the Arabic site, /ar/; docs/multilingual-arabic.md) ──────────────────────────────────────────────────────────────────────────────
    Every rule below is scoped to :lang(ar) / dir="rtl", so English and Spanish pages are untouched (tests/arabic.test.mjs).
    • Layout: <html lang="ar" dir="rtl"> is written into the static HTML. The physical left/right utilities of the shared components are mirrored at build time by scripts/postcss-rtl-flip.js

@@ -63,7 +63,7 @@ const presentedFrames = (v) => {
 
 /* Debug and measurement: `?videodebug=1` records every event and the final metrics on window.__convrtVideo, so a real device or a WebKit run can be inspected. */
 const debugOn = () => { try { return typeof window !== 'undefined' && /[?&]videodebug=1/.test(window.location.search) } catch { return false } } // a URL flag only: nothing is stored in the browser
-const EVENTS = ['loadstart', 'loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough', 'playing', 'pause', 'waiting', 'stalled', 'seeking', 'seeked', 'error', 'ended', 'emptied']
+const EVENTS = ['play', 'loadstart', 'loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough', 'playing', 'pause', 'waiting', 'stalled', 'seeking', 'seeked', 'error', 'ended', 'emptied']
 
 /* Starts following `video`. Returns { destroy, state, metrics, markStart }. `onState(state, metrics)` is called only when the state changes. */
 export function watchPlayback(video, { onState, id = '' } = {}) {
@@ -90,7 +90,8 @@ export function watchPlayback(video, { onState, id = '' } = {}) {
       log(e)
       if (e === 'waiting') { m.waiting += 1; if (state === 'playing') set('buffering') }
       if (e === 'stalled') { m.stalled += 1 }
-      if (e === 'pause' || e === 'emptied') { if (video.paused && state !== 'idle') set(video.currentTime > 0 ? 'paused' : 'idle') }
+      if (e === 'play' && !wantPlay) api.markStart() // any player that calls play() is followed, without each one having to say so
+      if (e === 'pause' || e === 'emptied') { if (video.paused && state !== 'idle') { wantPlay = false; set(video.currentTime > 0 ? 'paused' : 'idle') } }
       if (e === 'error') set('failed')
       if (e === 'playing' && !m.rvfc && state !== 'playing') set('playing') // browsers without frame callbacks: the event is the best signal there is
     }

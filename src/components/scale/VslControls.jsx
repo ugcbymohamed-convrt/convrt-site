@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useVideoHealth } from '../ugc/creatorVideo.jsx'
 
 /* ─────────────────────────────────────────────
    Custom VSL controls — replaces the browser's native controls so the
@@ -22,6 +23,8 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
   const [volume, setVolume] = useState(1)
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [pipSupported, setPipSupported] = useState(false)
+  const health = useVideoHealth(videoRef, 'vsl', playing) // frames, not the audio clock, decide "playing" (src/lib/playback.js)
+  const busy = playing && !paused && (health.status === 'loading' || health.status === 'buffering' || health.status === 'frozen')
 
   useEffect(() => {
     setPipSupported(typeof document !== 'undefined' && !!document.pictureInPictureEnabled)
@@ -117,6 +120,12 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
 
   return (
     <>
+      {busy && (
+        <span role="status" className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+          <span aria-hidden="true" className="h-12 w-12 animate-spin rounded-full border-2 border-white/25 border-t-lime motion-reduce:animate-none" />
+          <span className="sr-only">Loading video</span>
+        </span>
+      )}
       {/* Top icons — fade with pointer activity */}
       <div
         className="absolute inset-x-0 top-0 z-20 flex items-start justify-between p-3 md:p-4"
@@ -126,7 +135,7 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
           pointerEvents: visible ? 'auto' : 'none',
         }}
       >
-        <div className="flex items-center gap-1 rounded-full bg-black/45 backdrop-blur-md p-1" style={{ color: LIME }}>
+        <div className="flex items-center gap-1 rounded-full bg-black/60 p-1" style={{ color: LIME }}>
           <IconButton label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'} onClick={toggleFullscreen}>
             {isFullscreen ? (
               <path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" />
@@ -142,7 +151,7 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
           )}
         </div>
 
-        <div className="flex items-center gap-1 rounded-full bg-black/45 backdrop-blur-md p-1 pr-1.5" style={{ color: LIME }}>
+        <div className="flex items-center gap-1 rounded-full bg-black/60 p-1 pr-1.5" style={{ color: LIME }}>
           <input
             type="range"
             min="0"

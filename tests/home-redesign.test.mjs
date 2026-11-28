@@ -112,7 +112,7 @@ test('studio scene: drawn on the reference grid with CSS only; compact; the thre
   assert.ok(stage.includes("width: '25%'") && stage.includes("left: '50%'"), 'the featured video: 320 of the 1280 px grid, on the centre axis')
   assert.ok((stage.match(/aspect-\[9\/16\]/g) || []).length >= 2 && !/9\/15/.test(stage), 'every frame is exactly 9:16')
   // below 640 px the scene is shown larger than the screen and centred on the stage (never shrunk to fit)
-  assert.ok(show.includes('w-[230vw]') && show.includes('sm:w-[max(100%,900px)]') && show.includes('-translate-x-1/2'))
+  assert.ok(show.includes('w-[180vw]') && show.includes('sm:w-[max(100%,900px)]') && show.includes('justify-center') && show.includes('shrink-0') && !/relative left-1\/2 aspect-\[1280\/740\]/.test(show), 'the scene is centred with flex (direction-independent), not left-1/2 + translate: Phase 5 mobile, the Arabic composition was displaced')
   // the podium and background are a separate layer from the rotating videos
   assert.ok(!/StudioEnvironment/.test(read('src/components/home/RotaryStage.jsx')))
 })

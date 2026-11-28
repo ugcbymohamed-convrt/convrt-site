@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { useInView } from '../caseStudies/shared/useInView.js'
 import { trackEvent } from '../../lib/analytics.js'
 import { streamMp4 } from '../../lib/streamHost.js'
+import { useFullscreen, FullscreenGlyph } from '../ugc/creatorVideo.jsx'
 
 /* ─────────────────────────────────────────────
    Real creative, not a portfolio grid. The four web-sized clips are played from Cloudflare
@@ -95,6 +96,7 @@ function CreativeCard({ item }) {
   const [playing, setPlaying] = useState(false)
   const [muted, setMuted] = useState(true)
   const videoRef = useRef(null)
+  const fullscreen = useFullscreen(videoRef, { ensureStarted: () => { if (!playing) setPlaying(true) } })
 
   const handlePlay = () => {
     trackEvent('creative_preview_play', { page: 'scale', client: item.client, id: item.id })
@@ -128,11 +130,22 @@ function CreativeCard({ item }) {
           aria-label={`Play ${item.client} creative preview`}
           className="absolute inset-0 flex items-center justify-center"
         >
-          <span className="relative flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-white/10 backdrop-blur-md transition-transform duration-300 group-hover:scale-110">
+          <span className="relative flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-black/40 transition-transform duration-300 group-hover:scale-110">
             <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 translate-x-0.5 fill-white">
               <path d="M7 4l14 8-14 8V4z" />
             </svg>
           </span>
+        </button>
+      )}
+
+      {fullscreen.supported && (
+        <button
+          type="button"
+          onClick={fullscreen.toggle}
+          aria-label={fullscreen.active ? 'Exit full screen' : 'Full screen'}
+          className={`absolute right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/65 text-white ${playing ? 'top-14' : 'top-3'}`}
+        >
+          <FullscreenGlyph exit={fullscreen.active} className="h-3.5 w-3.5" />
         </button>
       )}
 
@@ -141,7 +154,7 @@ function CreativeCard({ item }) {
           type="button"
           onClick={() => setMuted((m) => !m)}
           aria-label={muted ? 'Unmute preview' : 'Mute preview'}
-          className="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 backdrop-blur-md text-white"
+          className="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/65 text-white"
         >
           {muted ? (
             <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none"><path d="M4 7v6h3l5 4V3L7 7H4z" fill="currentColor" /><path d="M14.5 7.5l4 4M18.5 7.5l-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>

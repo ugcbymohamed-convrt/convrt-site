@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { titleOf, posterUrl, industryLabel, typeLabel, languageLabel, creatorLabel, brandLabel, creditLabel, productionLabel } from '../../content/portfolio.js'
-import { useAttachSource, PlayGlyph, PauseGlyph, SoundGlyph } from '../ugc/creatorVideo.jsx'
+import { useAttachSource, useVideoHealth, useFullscreen, FullscreenGlyph, PlayGlyph, PauseGlyph, SoundGlyph } from '../ugc/creatorVideo.jsx'
 import { CloseGlyph, Chevron } from './icons.jsx'
 import { stepOfArrow } from '../../lib/rtl.js'
 import { tr } from '../../i18n/tr.js'
@@ -28,6 +28,9 @@ function Player({ item, color }) {
   const [failed, setFailed] = useState(false)
 
   useAttachSource(ref, item)
+  const health = useVideoHealth(ref, item.id) // the picture, not the audio clock: a frozen frame shows a spinner instead of a false "playing" (src/lib/playback.js)
+  const fullscreen = useFullscreen(ref)
+  const busy = playing && (health.status === 'loading' || health.status === 'buffering' || health.status === 'frozen')
 
   useEffect(() => {
     const v = ref.current
@@ -84,6 +87,12 @@ function Player({ item, color }) {
         onClick={toggle}
         className="absolute inset-0 h-full w-full cursor-pointer bg-black object-contain"
       />
+      {busy && (
+        <span role="status" className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <span aria-hidden="true" className="h-12 w-12 animate-spin rounded-full border-2 border-white/25 border-t-lime motion-reduce:animate-none" />
+          <span className="sr-only">{tr('Loading video')}</span>
+        </span>
+      )}
       {failed && <p role="alert" className="absolute inset-x-6 top-1/2 -translate-y-1/2 rounded-xl bg-black/70 p-4 text-center text-sm text-ink">{tr('This video could not be loaded. Please try again.')}</p>}
       {!playing && !failed && (
         <button type="button" onClick={toggle} aria-label={tr('Play')} className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/50 text-ink backdrop-blur transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime motion-reduce:transition-none">
@@ -92,7 +101,7 @@ function Player({ item, color }) {
       )}
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 pb-3 pt-10">
         {/* Player controls keep their normal left-to-right layout on every page, Arabic included. */}
-        <div dir="ltr" className="flex items-center gap-2.5 rounded-full bg-black/55 py-1 pl-1.5 pr-3 backdrop-blur-md">
+        <div dir="ltr" className="flex items-center gap-2.5 rounded-full bg-black/65 py-1 pl-1.5 pr-1.5">
           <button type="button" onClick={toggle} aria-label={playing ? tr('Pause') : tr('Play')} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-ink transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime">
             {playing ? <PauseGlyph /> : <PlayGlyph className="h-3.5 w-3.5" />}
           </button>
@@ -123,6 +132,11 @@ function Player({ item, color }) {
             className="volume-slider hidden w-16 shrink-0 cursor-pointer [@media(hover:hover)]:block"
             style={{ background: `linear-gradient(to right, #fafafa ${(muted ? 0 : volume) * 100}%, rgba(255,255,255,0.25) ${(muted ? 0 : volume) * 100}%)`, accentColor: color }}
           />
+          {fullscreen.supported && (
+            <button type="button" onClick={fullscreen.toggle} aria-label={fullscreen.active ? tr('Exit full screen') : tr('Full screen')} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-ink transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime">
+              <FullscreenGlyph exit={fullscreen.active} />
+            </button>
+          )}
         </div>
       </div>
     </>

@@ -129,9 +129,13 @@ export default function IndustryShowcase() {
           </p>
         </div>
 
-        {/* 4: the scene (environment + the rotary videos). Below 640 px it is wider than the screen and centred on the featured video. The wrapper's top padding is headroom so the featured card's halo is never cut off at the top. */}
-        <div className="relative -mt-3 overflow-hidden pt-10">
-          <div className={`relative left-1/2 aspect-[1280/740] ${landscape ? 'w-[165vw]' : 'w-[230vw]'} -translate-x-1/2 transition-opacity duration-[190ms] motion-reduce:transition-none sm:w-[max(100%,900px)] ${fading ? 'opacity-0' : 'opacity-100'}`}>
+        {/* 4: the scene (environment + the rotary videos). Below 640 px it is wider than the screen and centred on the featured video. The wrapper's top padding is headroom so the featured card's halo is never cut off at the top.
+            CENTRING (Phase 5 mobile): the wrapper is a flex row with justify-content: center and the scene is `shrink-0`, so a scene wider than the screen overflows EQUALLY on both sides in both reading directions.
+            The old `relative left-1/2 -translate-x-1/2` centring of an over-wide block is direction-dependent: in right-to-left a block wider than its container is anchored to the RIGHT edge, so `left: 50%`
+            pushed the whole composition off the left of the screen (the empty black area on /ar). Size: the featured video is 25 % of the scene, so 180vw puts it at 45 % of the screen (it was 57 %), which leaves
+            the side videos about two thirds visible. */}
+        <div className="relative -mt-3 flex justify-center overflow-hidden pt-10">
+          <div className={`relative aspect-[1280/740] shrink-0 ${landscape ? 'w-[165vw]' : 'w-[180vw]'} transition-opacity duration-[190ms] motion-reduce:transition-none sm:w-[max(100%,900px)] ${fading ? 'opacity-0' : 'opacity-100'}`}>
             <StudioEnvironment />
             <div id="showcase-panel" role="tabpanel" aria-labelledby={`showcase-tab-${pickedId}`} className="absolute inset-0">
               <RotaryStage key={shown.id} autoPlayOnView={es || !visitorChose} autoAll={es} landscape={landscape} items={shown.items} label={fr ? fr.stageLabel : es ? shown.stageLabel : en ? `${shown.client} videos. Choose a side video to bring it to the front.` : `${tr('Videos of')} ${shown.client}. ${tr('Choose a side video to bring it to the front.')}`} />

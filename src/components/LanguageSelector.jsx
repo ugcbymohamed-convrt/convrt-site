@@ -102,6 +102,32 @@ export default function LanguageSelector({ variant = 'dropdown', className = '',
     )
   }
 
+  if (variant === 'collapsible') {
+    // the mobile menu: one compact row (globe + "Choose language" + the current language) that opens the four options; every option stays a plain link
+    const current = options.find((o) => o.current)
+    return (
+      <nav aria-label={label} className={className}>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="mobile-language-options"
+          className="flex min-h-[48px] w-full items-center gap-3 rounded-xl px-3 py-2 text-start text-base text-ink-muted transition-colors hover:bg-surface-1 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime"
+        >
+          <GlobeIcon className="h-5 w-5 shrink-0" />
+          <span className="min-w-0 flex-1">{translate(locale, 'Choose language')}</span>
+          {current && <span dir={current.dir} className="text-sm text-ink">{current.label}</span>}
+          <svg viewBox="0 0 10 10" className={`h-3 w-3 shrink-0 transition-transform duration-200 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} fill="none" aria-hidden="true"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+        <div id="mobile-language-options" className="cv-collapse" data-open={open}>
+          <div {...(open ? {} : { inert: '' })}>
+            <ul className="grid grid-cols-2 gap-1 px-1 pb-1 pt-1">{links('flex min-h-[48px] items-center justify-between gap-2 rounded-xl border border-hairline px-3 py-2 text-base hover:bg-surface-1')}</ul>
+          </div>
+        </div>
+      </nav>
+    )
+  }
+
   if (variant === 'list') {
     return (
       <nav aria-label={label} className={className}>

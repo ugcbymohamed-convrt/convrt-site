@@ -10,6 +10,7 @@ import { frCaseCopy } from '../i18n/fr/cases.js'
 import { selectShowcase } from '../content/portfolio.js'
 import { streamPoster } from '../content/posterFrames.js'
 import { streamHls } from '../lib/streamHost.js'
+import { useVideoHealth, useFullscreen, FullscreenGlyph } from './ugc/creatorVideo.jsx'
 
 /* ─────────────────────────────────────────────
    SECTION 3 — CASE STUDIES / CREATIVE SHOWCASE
@@ -347,6 +348,9 @@ function PhoneUnit({ video, pos, phoneOffset, isHovered, onClick, onHover, onHov
   const isCenterRef = useRef(isCenter)
   isCenterRef.current = isCenter
   const [near, setNear] = useState(false)
+  const health = useVideoHealth(internalRef, videoId || mp4, isCenter) // frames, not the audio clock, decide "playing" (src/lib/playback.js)
+  const fullscreen = useFullscreen(internalRef, { enabled: isCenter })
+  const busy = isCenter && playing && (health.status === 'loading' || health.status === 'buffering' || health.status === 'frozen')
 
   /* Start nothing until the carousel is within ~one screen of the viewport. */
   useEffect(() => {
@@ -444,21 +448,33 @@ function PhoneUnit({ video, pos, phoneOffset, isHovered, onClick, onHover, onHov
             {isCenter && (
               <>
                 <button onClick={toggleMute} aria-label={muted ? tr('Unmute') : tr('Mute')}
-                  className="absolute top-14 right-3 z-30 h-9 w-9 rounded-full flex items-center justify-center bg-black/55 backdrop-blur-md text-white transition-colors hover:bg-black/75 active:scale-95">
+                  className="absolute top-14 right-3 z-30 h-9 w-9 rounded-full flex items-center justify-center bg-black/65 text-white transition-colors hover:bg-black/80 active:scale-95">
                   {muted
                     ? <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none"><path d="M4 7v6h3l5 4V3L7 7H4z" fill="currentColor" /><path d="M14.5 7.5l4 4M18.5 7.5l-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
                     : <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none"><path d="M4 7v6h3l5 4V3L7 7H4z" fill="currentColor" /><path d="M14 8c.8.6 1.3 1.3 1.3 2s-.5 1.4-1.3 2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /><path d="M16.6 5.6c1.7 1.2 2.6 2.7 2.6 4.4s-.9 3.2-2.6 4.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>}
                 </button>
+                {fullscreen.supported && (
+                  <button type="button" onClick={(e) => { e.stopPropagation(); fullscreen.toggle() }} aria-label={fullscreen.active ? tr('Exit full screen') : tr('Full screen')}
+                    className="absolute top-[6.25rem] right-3 z-30 h-9 w-9 rounded-full flex items-center justify-center bg-black/65 text-white transition-colors hover:bg-black/80 active:scale-95">
+                    <FullscreenGlyph exit={fullscreen.active} />
+                  </button>
+                )}
+                {busy && (
+                  <span role="status" className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+                    <span aria-hidden="true" className="h-10 w-10 animate-spin rounded-full border-2 border-white/25 border-t-lime motion-reduce:animate-none" />
+                    <span className="sr-only">{tr('Loading video')}</span>
+                  </span>
+                )}
                 <button onClick={togglePlay} aria-label={playing ? tr('Pause') : tr('Play')}
                   className={`absolute inset-0 z-10 flex items-center justify-center transition-opacity duration-200 ${playing ? 'opacity-0 hover:opacity-100' : 'opacity-100'}`}>
-                  <span className="h-14 w-14 rounded-full bg-black/55 backdrop-blur-md text-white flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.5)] transition-transform duration-150 hover:scale-110">
+                  <span className="h-14 w-14 rounded-full bg-black/60 text-white flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.5)] transition-transform duration-150 hover:scale-110">
                     {playing
                       ? <svg viewBox="0 0 16 16" className="h-5 w-5" fill="currentColor"><rect x="4" y="3" width="3" height="10" rx="1" /><rect x="9" y="3" width="3" height="10" rx="1" /></svg>
                       : <svg viewBox="0 0 16 16" className="h-5 w-5 ml-0.5" fill="currentColor"><path d="M4 3l9 5-9 5V3z" /></svg>}
                   </span>
                 </button>
                 <div className="absolute inset-x-3 bottom-5 z-30">
-                  <div className="flex items-center gap-2.5 rounded-full bg-black/55 backdrop-blur-md pl-1.5 pr-3 py-1.5">
+                  <div className="flex items-center gap-2.5 rounded-full bg-black/65 pl-1.5 pr-3 py-1.5">
                     <button type="button" onClick={togglePlay} className="h-8 w-8 shrink-0 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors active:scale-95">
                       {playing ? <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor"><rect x="4" y="3" width="3" height="10" rx="1" /><rect x="9" y="3" width="3" height="10" rx="1" /></svg> : <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 ml-0.5" fill="currentColor"><path d="M4 3l9 5-9 5V3z" /></svg>}
                     </button>

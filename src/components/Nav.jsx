@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import Logo from './Logo.jsx'
 import { OFFER_PATHS, REFERRALS_PATH, CREATOR_SHOWCASE_PATH } from '../config.js'
 import { trackEvent } from '../lib/analytics.js'
@@ -71,6 +72,10 @@ function ReferralNavLink({ onClick, className = '', underline = false, locale = 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [svcOpen, setSvcOpen] = useState(false) // Services is collapsed by default
+  const [paidOpen, setPaidOpen] = useState(false) // and so is Paid Social inside it
+  const [mounted, setMounted] = useState(false)
+  const toggleRef = useRef(null)
   const pressDesktop = usePressFeedback()
   const pressMobile = usePressFeedback()
   const { locale, basePath } = parsePath(typeof window !== 'undefined' ? window.location.pathname : '/')
@@ -102,6 +107,22 @@ export default function Nav() {
     : onRoadmapPage
       ? (e) => { e.preventDefault(); setOpen(false); trackEvent('roadmap_apply_click', { location: 'nav' }); scrollToApply() }
       : () => { setOpen(false); trackEvent('hero_creative_roadmap_click', { location: 'nav' }) }
+
+  useEffect(() => setMounted(true), [])
+  // While the mobile menu is open: the page behind does not scroll, Escape closes it (focus returns to its button) and growing the window to the desktop layout closes it.
+  useEffect(() => {
+    if (!open) return undefined
+    const html = document.documentElement
+    const prev = { html: html.style.overflow, body: document.body.style.overflow }
+    html.style.overflow = 'hidden'
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); toggleRef.current?.focus() } }
+    const mq = window.matchMedia?.('(min-width: 1024px)')
+    const onMq = () => { if (mq?.matches) setOpen(false) }
+    document.addEventListener('keydown', onKey)
+    mq?.addEventListener?.('change', onMq)
+    return () => { html.style.overflow = prev.html; document.body.style.overflow = prev.body; document.removeEventListener('keydown', onKey); mq?.removeEventListener?.('change', onMq) }
+  }, [open])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -194,9 +215,11 @@ export default function Nav() {
           </a>
           <button
             type="button"
+            ref={toggleRef}
             onClick={() => setOpen((v) => !v)}
             aria-label={tr('Toggle menu')}
             aria-expanded={open}
+            aria-controls="mobile-menu"
             className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline text-ink"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -213,55 +236,83 @@ export default function Nav() {
         </div>
       </div>
 
-      {/* Mobile menu */}
-      {open && (
-        <div className="lg:hidden border-t border-hairline bg-canvas">
-          <div className="mx-auto max-w-7xl px-5 py-4 flex flex-col gap-1">
-            {visibleLinks.map((l) => (
-              <div key={l.href} className="flex flex-col">
-                <a
-                  href={hrefOf(l)}
-                  onClick={() => setOpen(false)}
-                  className="rounded-lg px-3 py-3 text-base text-ink-muted hover:text-ink hover:bg-surface-1"
-                >
-                  {tr(l.label)}
-                </a>
-                {l.href === '#services' && (
-                  <ul className="mb-1 ml-5 border-l border-hairline pl-2">
-                    <li>
-                      <span className="block px-3 pb-1 pt-2.5 text-[15px] font-medium text-ink">{groupLabels.paid}</span>
-                      <ul className="ml-3 border-l border-hairline pl-2">
-                        {paidItems.map((m) => (
-                          <li key={m.href}>
-                            <a href={localHref(m.href, locale)} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 text-[15px] text-ink-muted hover:text-ink hover:bg-surface-1">{serviceLabel(m)}</a>
-                          </li>
-                        ))}
-                      </ul>
-                    </li>
-                    {organicItem && (
+      {/* Mobile menu: a full-height panel under the header (a portal to <body>, because the header's backdrop blur would otherwise become the containing block of a fixed panel), independently scrollable with the
+          dynamic viewport height and the bottom safe area, opaque so no video or page content shows through, and a collapsed hierarchy: Services (Paid Social › UGC, Spokesperson, SaaS & App; Organic Social),
+          then the direct links, a compact language selector and the primary action. */}
+      {open && mounted && createPortal(
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[72px] z-[55] md:top-[96px] overflow-y-auto overscroll-contain bg-canvas lg:hidden" style={{ WebkitOverflowScrolling: 'touch' }}>
+          <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 pt-3" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 7rem)' }}>
+            {visibleLinks.map((l) => (l.href === '#services' ? (
+              <div key={l.href}>
+                <MenuToggle open={svcOpen} onClick={() => setSvcOpen((v) => !v)} controls="mobile-services" className="text-base">{tr(l.label)}</MenuToggle>
+                <div id="mobile-services" className="cv-collapse" data-open={svcOpen}>
+                  <div {...(svcOpen ? {} : { inert: '' })}>
+                    <ul className="ms-4 mb-1 border-s border-hairline ps-2">
                       <li>
-                        <a href={localHref(organicItem.href, locale)} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 text-[15px] font-medium text-ink hover:bg-surface-1">{groupLabels.organic}</a>
+                        <MenuToggle open={paidOpen} onClick={() => setPaidOpen((v) => !v)} controls="mobile-paid" className="text-[15px] font-medium !text-ink">{groupLabels.paid}</MenuToggle>
+                        <div id="mobile-paid" className="cv-collapse" data-open={paidOpen}>
+                          <div {...(paidOpen ? {} : { inert: '' })}>
+                            <ul className="ms-3 border-s border-hairline ps-2">
+                              {paidItems.map((m) => (
+                                <li key={m.href}>
+                                  <a href={localHref(m.href, locale)} onClick={() => setOpen(false)} className="flex min-h-[48px] items-center rounded-xl px-3 text-[15px] text-ink-muted hover:bg-surface-1 hover:text-ink">{serviceLabel(m)}</a>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
                       </li>
-                    )}
-                  </ul>
-                )}
+                      {organicItem && (
+                        <li>
+                          <a href={localHref(organicItem.href, locale)} onClick={() => setOpen(false)} className="flex min-h-[48px] items-center rounded-xl px-3 text-[15px] font-medium text-ink hover:bg-surface-1">{groupLabels.organic}</a>
+                        </li>
+                      )}
+                    </ul>
+                  </div>
+                </div>
               </div>
-            ))}
-            {(locale === 'ar' || showReferralLink(locale)) && <ReferralNavLink locale={locale} onClick={() => setOpen(false)} className="block px-3 py-3 text-base hover:bg-surface-1" />}
-            <LanguageSelector variant="list" onNavigate={() => setOpen(false)} className="mt-1 border-t border-hairline pt-1" />
+            ) : (
+              <a
+                key={l.href}
+                href={hrefOf(l)}
+                onClick={() => setOpen(false)}
+                className="flex min-h-[48px] items-center rounded-xl px-3 text-base text-ink-muted hover:bg-surface-1 hover:text-ink"
+              >
+                {tr(l.label)}
+              </a>
+            )))}
+            {(locale === 'ar' || showReferralLink(locale)) && <ReferralNavLink locale={locale} onClick={() => setOpen(false)} className="flex min-h-[48px] items-center px-3 text-base hover:bg-surface-1" />}
+            <LanguageSelector variant="collapsible" onNavigate={() => setOpen(false)} className="mt-1 border-t border-hairline pt-2" />
             <a
               href={ctaHref}
               onClick={handleCtaClick}
               {...pressMobile}
-              className="nav-cta mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-lime px-4 py-3 text-sm font-medium text-canvas"
+              className="nav-cta mt-3 inline-flex min-h-[52px] items-center justify-center gap-1.5 rounded-full bg-lime px-4 py-3 text-sm font-medium text-canvas"
             >
               {ctaLabel}
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </header>
+  )
+}
+
+/* A row of the mobile menu that opens or closes a group: a button with aria-expanded and a chevron that turns. */
+function MenuToggle({ open, onClick, controls, className = '', children }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-expanded={open}
+      aria-controls={controls}
+      className={`flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl px-3 text-start text-ink-muted transition-colors hover:bg-surface-1 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime ${className}`}
+    >
+      <span>{children}</span>
+      <svg viewBox="0 0 10 10" className={`h-3 w-3 shrink-0 text-lime transition-transform duration-200 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} fill="none" aria-hidden="true"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+    </button>
   )
 }
 

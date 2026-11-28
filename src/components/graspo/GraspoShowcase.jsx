@@ -3,6 +3,7 @@ import Hls from 'hls.js'
 import { streamPoster } from '../../content/posterFrames.js'
 import { streamHls } from '../../lib/streamHost.js'
 import { useTr } from '../../i18n/tr.js'
+import { useVideoHealth, useFullscreen, FullscreenGlyph } from '../ugc/creatorVideo.jsx'
 import { GRASPO_VIDEOS as VIDEOS } from '../../caseStudies/data.js'
 import { stat } from '../caseStudies/format.js'
 
@@ -56,6 +57,9 @@ function ShowcasePhone({ video }) {
   const [inView, setInView] = useState(false)
   const [shouldLoad, setShouldLoad] = useState(false)
   const [muted, setMuted] = useState(true)
+  const health = useVideoHealth(videoRef, video.id, shouldLoad) // the picture, not the audio clock, decides "playing" (src/lib/playback.js)
+  const fullscreen = useFullscreen(videoRef, { enabled: shouldLoad })
+  const busy = inView && shouldLoad && (health.status === 'loading' || health.status === 'buffering' || health.status === 'frozen')
 
   // Lazy-attach the HLS source only once the card nears the viewport.
   useEffect(() => {
@@ -145,11 +149,27 @@ function ShowcasePhone({ video }) {
             style={{ position: 'absolute', top: '7px', left: '50%', transform: 'translateX(-50%)', zIndex: 20, height: '20px', width: '76px', borderRadius: '9999px', background: '#000' }}
           />
 
+          {busy && (
+            <span role="status" className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+              <span aria-hidden="true" className="h-9 w-9 animate-spin rounded-full border-2 border-white/25 border-t-lime motion-reduce:animate-none" />
+              <span className="sr-only">{tr('Loading video')}</span>
+            </span>
+          )}
+          {fullscreen.supported && (
+            <button
+              type="button"
+              onClick={fullscreen.toggle}
+              aria-label={fullscreen.active ? tr('Exit full screen') : tr('Full screen')}
+              className="absolute bottom-3 right-14 z-30 h-8 w-8 rounded-full flex items-center justify-center bg-black/65 text-white transition-colors hover:bg-black/80 active:scale-95"
+            >
+              <FullscreenGlyph exit={fullscreen.active} className="h-3.5 w-3.5" />
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setMuted((m) => !m)}
             aria-label={muted ? tr('Unmute') : tr('Mute')}
-            className="absolute bottom-3 right-3 z-30 h-8 w-8 rounded-full flex items-center justify-center bg-black/55 backdrop-blur-md text-white transition-colors hover:bg-black/75 active:scale-95"
+            className="absolute bottom-3 right-3 z-30 h-8 w-8 rounded-full flex items-center justify-center bg-black/65 text-white transition-colors hover:bg-black/80 active:scale-95"
           >
             {muted
               ? <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none"><path d="M4 7v6h3l5 4V3L7 7H4z" fill="currentColor" /><path d="M14.5 7.5l4 4M18.5 7.5l-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>

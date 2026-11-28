@@ -76,15 +76,15 @@ export default function ClientReviews() {
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         {/* the heading is visually hidden (the design carries only the eyebrow); French shows its own visible heading below the eyebrow */}
         {!ed?.reviewsHeading && <h2 id="reviews-heading" className="sr-only">{es ? ES_REVIEWS_COPY.heading : tr('Great work. Strong relationships. Repeat collaborations.')}</h2>}
-        <div className="inline-flex items-center gap-3">
+        <div className="inline-flex items-center gap-3 max-lg:flex max-lg:justify-center">
           <span className="h-px w-12 bg-lime md:w-24" aria-hidden="true" />
           <span className="text-sm font-semibold uppercase tracking-[0.22em] text-lime md:text-base">{es ? ES_REVIEWS_COPY.eyebrow : ed?.reviewsEyebrow ?? tr('Client Reviews')}</span>
         </div>
-        {ed?.reviewsHeading && <h2 id="reviews-heading" className="mt-5 font-display text-[2rem] font-bold leading-[1.08] tracking-display-xl text-ink md:mt-6 md:text-[2.75rem]">{ed.reviewsHeading}</h2>}
+        {ed?.reviewsHeading && <h2 id="reviews-heading" className="mt-5 font-display text-[2rem] font-bold leading-[1.08] tracking-display-xl text-ink max-lg:text-center md:mt-6 md:text-[2.75rem]">{ed.reviewsHeading}</h2>}
 
         <div className="mt-8 grid grid-cols-1 gap-x-10 gap-y-10 md:mt-12 lg:grid-cols-[minmax(0,0.3fr)_minmax(0,1fr)_minmax(290px,0.36fr)] lg:gap-x-12">
           {/* oversized opening mark */}
-          <Mark className="-mb-4 h-[4.2rem] w-auto text-ink md:h-[6.5rem] lg:mb-0 lg:h-auto lg:w-full lg:max-w-[13rem]" />
+          <Mark className="h-[2.6rem] w-auto text-ink max-lg:mx-auto md:h-[4.5rem] lg:mb-0 lg:h-auto lg:w-full lg:max-w-[13rem]" />
 
           {/* the featured review: all three stacked in one cell */}
           <div className="grid lg:border-l lg:border-lime lg:pl-10 xl:pl-12">
@@ -104,17 +104,17 @@ export default function ClientReviews() {
                   inert={on ? undefined : ''}
                   className={`[grid-area:1/1] flex flex-col transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${on ? 'translate-y-0 opacity-100' : 'invisible translate-y-3 opacity-0'}`}
                 >
-                  <blockquote lang={locale === 'en' || es || ar || fx ? undefined : 'en'} className={`${SERIF} ${quoteSize(excerpt)} font-normal leading-[1.1] tracking-[-0.01em] text-ink [text-wrap:balance]`}>
+                  <blockquote lang={locale === 'en' || es || ar || fx ? undefined : 'en'} className={`${SERIF} ${quoteSize(excerpt)} max-lg:text-center font-normal leading-[1.1] tracking-[-0.01em] text-ink [text-wrap:balance]`}>
                     <p>{ar || es ? '«' : '“'}<Excerpt excerpt={excerpt} highlight={highlight} />{ar || es ? '»' : '”'}</p>
                   </blockquote>
-                  <figcaption className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 md:mt-10">
+                  <figcaption className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 max-lg:flex-col max-lg:justify-center max-lg:text-center md:mt-10">
                     <img
                       src={r.logo}
                       alt={locale === 'en' ? `${r.brand} logo` : es ? ES_REVIEWS_COPY.logoAlt(r.brand) : ar ? `${tr('Logo of')} ${r.brand}` : `${r.brand} ${tr('logo')}`}
                       loading="lazy"
                       decoding="async"
                       draggable="false"
-                      className="object-contain object-left"
+                      className="object-contain object-left max-lg:object-center"
                       style={r.logoRounded ? { height: '44px', width: '44px', borderRadius: '12px' } : { height: '40px', width: 'auto', maxWidth: '180px', filter: r.logoFilter }}
                     />
                     <span aria-hidden="true" className="hidden h-10 w-px bg-white/25 sm:block" />
@@ -123,8 +123,8 @@ export default function ClientReviews() {
                       {r.repeat && <span className="sm:before:mx-2 sm:before:content-['·'] block text-lime sm:inline">{es ? ES_REVIEWS_COPY.repeat : tr('Repeat client')}</span>}
                     </span>
                   </figcaption>
-                  <details className="group mt-5">
-                    <summary className="inline-flex min-h-[44px] cursor-pointer list-none items-center gap-2 text-[13.5px] font-semibold text-ink-muted transition-colors hover:text-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime [&::-webkit-details-marker]:hidden">
+                  <details className="group mt-3 max-lg:text-center md:mt-5">
+                    <summary className="inline-flex min-h-[48px] cursor-pointer max-lg:justify-center max-lg:rounded-full max-lg:border max-lg:border-hairline-strong max-lg:px-5 list-none items-center gap-2 text-[13.5px] font-semibold text-ink-muted transition-colors hover:text-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime [&::-webkit-details-marker]:hidden">
                       <span aria-hidden="true" className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-current text-[13px] leading-none transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none">+</span>
                       {es ? ES_REVIEWS_COPY.readFull : tr('Read full review')}
                     </summary>
@@ -140,7 +140,10 @@ export default function ClientReviews() {
           </div>
 
           {/* the client list */}
-          <div role="tablist" aria-label={es ? ES_REVIEWS_COPY.chooseLabel : tr('Choose a client review')} className="grid grid-cols-3 gap-2 lg:block lg:self-start lg:pt-3">
+          <div className="lg:self-start lg:pt-3">
+            {/* phones: say what the three brand buttons are, so nobody has to guess they are interactive */}
+            <p className="mb-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted lg:hidden">{es ? ES_REVIEWS_COPY.chooseLabel : tr('Choose a client review')}</p>
+          <div role="tablist" aria-label={es ? ES_REVIEWS_COPY.chooseLabel : tr('Choose a client review')} className="grid grid-cols-3 gap-2 lg:block">
             {LIST.map((r, i) => {
               const on = r.id === activeId
               return (
@@ -155,14 +158,15 @@ export default function ClientReviews() {
                   tabIndex={on ? 0 : -1}
                   onClick={() => select(r.id)}
                   onKeyDown={(e) => onKeyDown(e, i)}
-                  className={`group relative block w-full py-3 pl-3 text-left transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime motion-reduce:transition-none lg:py-7 lg:pl-8 ${i > 0 ? 'lg:border-t lg:border-white/25' : ''}`}
+                  className={`group relative block w-full py-3 pl-3 text-left transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime motion-reduce:transition-none lg:py-7 lg:pl-8 ${i > 0 ? 'lg:border-t lg:border-white/25' : ''} max-lg:flex max-lg:min-h-[64px] max-lg:flex-col max-lg:items-center max-lg:justify-center max-lg:rounded-2xl max-lg:border max-lg:px-2 max-lg:py-3 max-lg:text-center ${on ? 'max-lg:border-lime max-lg:bg-lime/[0.10]' : 'max-lg:border-hairline-strong max-lg:bg-surface-1/60'}`}
                 >
-                  <span aria-hidden="true" className={`absolute left-0 top-3 h-[calc(100%-1.5rem)] w-[3px] rounded-full bg-lime transition-opacity duration-300 motion-reduce:transition-none lg:top-1/2 lg:h-12 lg:-translate-y-1/2 ${on ? 'opacity-100' : 'opacity-0'}`} />
-                  <span className={`block text-[12px] font-bold uppercase tracking-[0.16em] transition-colors duration-300 motion-reduce:transition-none lg:text-[1.35rem] lg:tracking-[0.12em] ${on ? 'text-ink' : 'text-ink-muted group-hover:text-ink'}`}>{r.brand}</span>
+                  <span aria-hidden="true" className={`absolute left-0 top-3 h-[calc(100%-1.5rem)] w-[3px] rounded-full bg-lime transition-opacity duration-300 motion-reduce:transition-none max-lg:hidden lg:top-1/2 lg:h-12 lg:-translate-y-1/2 ${on ? 'opacity-100' : 'opacity-0'}`} />
+                  <span className={`block text-[12px] font-bold uppercase leading-tight tracking-[0.12em] transition-colors duration-300 motion-reduce:transition-none lg:text-[1.35rem] lg:tracking-[0.12em] ${on ? 'text-ink' : 'text-ink-muted group-hover:text-ink'}`}>{r.brand}</span>
                   <span className={`mt-1.5 hidden text-[12px] font-medium uppercase tracking-[0.16em] transition-colors duration-300 sm:block lg:whitespace-nowrap lg:text-[11px] lg:tracking-[0.12em] motion-reduce:transition-none ${on ? 'text-ink-muted' : 'text-ink-subtle'}`}>{es || ar ? r.category : tr(r.category)}</span>
                 </button>
               )
             })}
+          </div>
           </div>
         </div>
 
