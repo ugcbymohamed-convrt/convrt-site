@@ -9,6 +9,16 @@
    • 'none'     no fullscreen available (the button is not drawn).
    Fullscreen is always started by the visitor's tap, never automatically. */
 
+/* FULL SCREEN IS A PHONE AND TABLET FEATURE (owner, Nov 2026): a touch screen, where a video is small and held in the hand, offers it; a desktop browser does not draw the button (the video is already large, and a
+   mouse user has the browser's own controls or the keyboard). Decided by the input device, never by the window width: a narrow desktop window is still a desktop. */
+export const isTouchDevice = () => typeof window !== 'undefined' && !!window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(hover: none)').matches)
+
+/* A native-controls <video> on a desktop browser: take full screen out of its control bar (Chromium and Edge honour `controlsList`; touch devices keep the native button). */
+export function trimDesktopNativeControls(video) {
+  if (!video || isTouchDevice()) return
+  video.setAttribute('controlsList', 'nofullscreen')
+}
+
 export function fullscreenMode(video, doc = typeof document !== 'undefined' ? document : null) {
   if (!video || !doc) return 'none'
   if (doc.fullscreenEnabled && typeof video.requestFullscreen === 'function') return 'element'

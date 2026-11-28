@@ -66,7 +66,7 @@ const HOLD_MS = 2300
 const HOLD_BRAND_MS = 3400
 
 /* The last word of the H1. Until it first rolls, it is plain text. */
-function ReelWord({ words: ROTATING, sizer, center = false }) {
+export function ReelWord({ words: ROTATING, sizer, center = false, suffix = '.' }) {
   const allowed = useAutoplayAllowed()
   const [cur, setCur] = useState(0)
   const [rolling, setRolling] = useState(false)
@@ -93,16 +93,16 @@ function ReelWord({ words: ROTATING, sizer, center = false }) {
 
   const slot = useWordSlot(ROTATING.length, rolling ? next : cur, ROTATING.join('|'))
   return (
-    <span className={`ugc-reel text-lime${center ? ' ugc-reel-center' : ''}`} data-sizer={sizer} data-first={`${ROTATING[0]}.`} style={slot.width ? { '--rw': `${slot.width}px` } : undefined}>
+    <span className={`ugc-reel text-lime${center ? ' ugc-reel-center' : ''}`} data-sizer={sizer} data-first={`${ROTATING[0]}${suffix}`} style={slot.width ? { '--rw': `${slot.width}px` } : undefined}>
       {/* below the desktop breakpoint the slot is as wide as the current (or incoming) word, measured from this invisible, CSS-drawn list (src/lib/useWordSlot.js; page text is unchanged) */}
       {slot.mount && (
         <span aria-hidden="true" ref={slot.ref} className="ugc-reel-measure">
-          {ROTATING.map((w) => <span key={w} data-w={`${w}.`} />)}
+          {ROTATING.map((w) => <span key={w} data-w={`${w}${suffix}`} />)}
         </span>
       )}
       <span className={`ugc-reel-track ${rolling ? 'is-rolling' : ''}`}>
-        <span>{`${ROTATING[cur]}.`}</span>
-        {rolling && <span aria-hidden="true">{`${ROTATING[next]}.`}</span>}
+        <span>{`${ROTATING[cur]}${suffix}`}</span>
+        {rolling && <span aria-hidden="true">{`${ROTATING[next]}${suffix}`}</span>}
       </span>
     </span>
   )

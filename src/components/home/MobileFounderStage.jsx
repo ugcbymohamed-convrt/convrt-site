@@ -52,88 +52,26 @@ const Chevron = ({ dir }) => (
   <svg viewBox="0 0 12 12" className="h-[18px] w-[18px]" fill="none" aria-hidden="true"><path d={dir === 'left' ? 'M8 2L4 6l4 4' : 'M4 2l4 4-4 4'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
 )
 
-/* ONE video. Keyed by the item, so moving on unmounts it: the stream is destroyed and the element removed. */
-function MobilePlayer({ item, landscape, inView, autoStart, soundOn, enterDx }) {
-  const ref = useRef(null)
-  const [armed, setArmed] = useState(autoStart) // the stream is attached from the moment this is true
-  const [playing, setPlaying] = useState(false)
-  const [muted, setMuted] = useState(!soundOn.current) // an automatic start is always muted (browsers only allow muted autoplay)
-  const [progress, setProgress] = useState(0)
-  const [blocked, setBlocked] = useState(false)
-  const userPaused = useRef(false)
-  const inViewRef = useRef(inView)
-  inViewRef.current = inView
-  useEffect(() => { if (autoStart) setArmed(true) }, [autoStart]) // the stage was reached after this player mounted
-  // the <video> element exists only in the browser (the server HTML is posters only, like the desktop stage), and from the first moment there, with NO source: it costs nothing, and it is what lets the full-screen
-  // button be drawn before the visitor has started anything (the button needs an element to ask which fullscreen API it supports)
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => { setMounted(true) }, [])
-  const health = useVideoHealth(ref, item.id, mounted)
-  const fullscreen = useFullscreen(ref, { ensureStarted: () => setArmed(true), enabled: mounted })
-
+/* The outgoing frame, left behind while the next one enters: a still of what was on screen (a snapshot of the playing video when the browser allows drawing it, otherwise its poster), same size and position as
+   the live frame, moved out and faded by the Web Animations API, then removed. It holds no video, so it can never play, sound or decode anything. */
+function GhostFrame({ ghost, landscape, onDone }) {
+  const box = useRef(null)
+  const holder = useRef(null)
   useEffect(() => {
-    if (!armed) return undefined
-    const v = ref.current
-    if (!v) return undefined
-    v.muted = muted
-    let hls = null
-    if (item.source.cloudflareId) hls = attachHls(v, hlsUrl(item), { fastStart: true })
-    else v.src = item.source.mp4
-    const play = () => {
-      if (!inViewRef.current) return // never start off screen (a quick scroll past the stage): the in-view effect starts it when it returns
-      if (v.paused) health.markStart()
-      v.play().then(() => setBlocked(false)).catch((err) => {
-        if (err && err.name === 'NotAllowedError') {
-          if (!v.muted) { v.muted = true; setMuted(true); v.play().then(() => setBlocked(false)).catch((e2) => { if (e2 && e2.name === 'NotAllowedError') setBlocked(true) }) }
-          else setBlocked(true)
-        }
-      })
-    }
-    play()
-    v.addEventListener('canplay', play, { once: true })
-    const on = () => { if (!inViewRef.current) { v.pause(); return } setPlaying(true) }
-    const off = () => setPlaying(false)
-    const time = () => setProgress(v.duration ? v.currentTime / v.duration : 0)
-    v.addEventListener('playing', on); v.addEventListener('pause', off); v.addEventListener('timeupdate', time)
-    return () => { v.removeEventListener('canplay', play); v.removeEventListener('playing', on); v.removeEventListener('pause', off); v.removeEventListener('timeupdate', time); hls?.destroy(); setPlaying(false); if (!hls) { v.removeAttribute('src'); v.load() } }
-  }, [armed, item]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => { if (ref.current) ref.current.muted = muted }, [muted, armed])
-  // off screen: pause; back on screen: resume unless the visitor paused it
-  useEffect(() => {
-    const v = ref.current
-    if (!armed || !v) return
-    if (!inView) v.pause()
-    else if (!userPaused.current && v.paused && v.readyState >= 2) v.play().catch(() => {})
-  }, [inView, armed])
-
-  const toggle = () => {
-    if (!armed) { userPaused.current = false; setArmed(true); return }
-    const v = ref.current
-    if (!v) return
-    if (v.paused) { userPaused.current = false; v.play().catch(() => {}) } else { userPaused.current = true; v.pause() }
-  }
-  const seek = (fraction) => {
-    const v = ref.current
-    if (!v || !Number.isFinite(v.duration) || v.duration <= 0) return
-    v.currentTime = fraction * v.duration
-    setProgress(fraction)
-  }
-
+    const el = box.current
+    if (!el) return undefined
+    if (ghost.canvas && holder.current) { ghost.canvas.className = 'absolute inset-0 h-full w-full object-cover'; holder.current.appendChild(ghost.canvas) }
+    const anim = el.animate?.([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translate3d(${-ghost.dx * 1.7}px,0,0) scale(0.97)` }], { duration: 300, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' })
+    const done = () => onDone(ghost.id)
+    if (anim) anim.onfinish = done
+    const t = window.setTimeout(done, 420)
+    return () => { window.clearTimeout(t); anim?.cancel?.() }
+  }, [ghost, onDone])
   return (
-    <div className="founder-slide group relative mx-auto" style={{ '--dx': `${enterDx}px`, width: landscape ? 'min(66vw, 320px)' : 'min(50vw, 220px)' }}>
-      {/* a soft lime glow behind the frame: present, never overpowering */}
-      <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[118%] w-[150%] -translate-x-1/2 -translate-y-1/2 rounded-[46%]" style={{ background: 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(213,255,64,0.22) 0%, rgba(213,255,64,0.1) 58%, rgba(213,255,64,0) 100%)', filter: 'blur(22px)' }} />
-      <div
-        className={`relative ${landscape ? 'aspect-video rounded-[2.6%/4.6%] p-[1.4%]' : 'aspect-[9/16] rounded-[12%/6.7%] p-[2.5%]'} ring-1 ring-lime/60`}
-        style={{ background: 'linear-gradient(150deg, #a9ac9a 0%, #3a3c33 28%, #17181a 55%, #4a4d40 100%)', boxShadow: '0 0 0 1px rgba(213,255,64,0.7), 0 0 22px 2px rgba(213,255,64,0.3), 0 26px 34px -18px rgba(0,0,0,1), inset 0 1px 0 rgba(255,255,255,0.45), inset 0 0 0 1px rgba(255,255,255,0.1)' }}
-      >
-        <div className={`relative h-full w-full overflow-hidden ${landscape ? 'rounded-[2%/3.6%]' : 'rounded-[10%/5.6%]'} bg-black`}>
-          <img src={stagePoster(item)} alt={captionOf(item)} width={landscape ? 720 : 405} height={landscape ? 405 : 720} loading="eager" decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
-          {mounted && <video ref={ref} playsInline preload="none" disableRemotePlayback poster={stagePoster(item)} aria-label={captionOf(item)} className={`absolute inset-0 h-full w-full bg-black object-cover transition-opacity duration-300 motion-reduce:transition-none ${health.ready ? 'opacity-100' : 'opacity-0'}`} />}
-          {item.views && <ViewsBadge item={item} className="absolute inset-x-0 top-[13%] z-10 mx-auto w-fit scale-[0.72]" />}
-          <HeroPlayerControls item={item} playing={playing && !blocked} status={blocked ? 'blocked' : health.status} fullscreen={fullscreen} fsAlways muted={muted} progress={progress} barClass={armed ? '' : 'pointer-events-none opacity-0'} onTogglePlay={toggle} onToggleMute={() => setMuted((m) => { soundOn.current = m; return !m })} onSeek={seek} />
-          <span aria-hidden="true" className={`pointer-events-none absolute inset-0 z-10 ${landscape ? 'rounded-[2%/3.6%]' : 'rounded-[10%/5.6%]'} ring-1 ring-inset ring-white/10`} />
+    <div ref={box} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0" style={{ transformOrigin: 'center' }}>
+      <div className={`relative h-full w-full ${landscape ? 'rounded-[2.6%/4.6%] p-[1.4%]' : 'rounded-[12%/6.7%] p-[2.5%]'}`} style={{ background: 'linear-gradient(150deg, #a9ac9a 0%, #3a3c33 28%, #17181a 55%, #4a4d40 100%)', boxShadow: '0 0 0 1px rgba(213,255,64,0.7), 0 0 22px 2px rgba(213,255,64,0.3), 0 26px 34px -18px rgba(0,0,0,1)' }}>
+        <div ref={holder} className={`relative h-full w-full overflow-hidden bg-black ${landscape ? 'rounded-[2%/3.6%]' : 'rounded-[10%/5.6%]'}`}>
+          {!ghost.canvas && <img src={stagePoster(ghost.item)} alt="" className="absolute inset-0 h-full w-full object-cover" draggable="false" />}
         </div>
       </div>
     </div>
@@ -145,24 +83,70 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
   const rtl = isRtlPage()
   const n = items.length
   const [index, setIndex] = useState(0)
-  const [navigated, setNavigated] = useState(false) // the visitor moved on at least once: the selected video starts by itself
-  const [dx, setDx] = useState(0)
   const [inView, setInView] = useState(false)
-  const [autoStarted, setAutoStarted] = useState(false)
+  const [armed, setArmed] = useState(false) // a stream has been attached at least once
+  const [playing, setPlaying] = useState(false)
+  const [muted, setMuted] = useState(true)
+  const [progress, setProgress] = useState(0)
+  const [blocked, setBlocked] = useState(false)
+  const [ghost, setGhost] = useState(null)
+  const [mounted, setMounted] = useState(false)
   const autoAllowed = useAutoplayAllowed()
-  const soundOn = useRef(false)
   const root = useRef(null)
+  const frame = useRef(null)
+  const ref = useRef(null) // THE one <video>: it stays for the life of the stage and changes source, so a tap can start it inside the gesture
+  const stream = useRef(null)
+  const indexRef = useRef(0)
+  const mutedRef = useRef(true)
+  mutedRef.current = muted
+  const inViewRef = useRef(false)
+  inViewRef.current = inView
+  const userPaused = useRef(false)
   const drag = useRef(null)
+  const ghostSeq = useRef(0)
+  const health = useVideoHealth(ref, 'founder', mounted)
+  const itemAt = (i) => items[((i % n) + n) % n]
 
-  const go = useCallback((target, step) => {
-    const t = ((target % n) + n) % n
-    if (t === index) return
-    setDx((step ?? (t > index ? 1 : -1)) * (rtl ? -22 : 22)) // the new frame enters from the side it is reached from
-    setNavigated(true)
-    setIndex(t)
-  }, [n, index, rtl])
+  useEffect(() => { setMounted(true) }, [])
 
-  // on screen? (pauses the video when the stage leaves the screen; starts the first one once, when it is reached)
+  /* Point the one <video> at an item and start it. Called inside the visitor's tap (arrows, dots, swipe, play) and, for the very first video, by the stage being reached. The outgoing stream is destroyed and the
+     element paused first, in the same call, so nothing of the previous video can keep playing or sounding. */
+  const startItem = useCallback((it, { auto = false } = {}) => {
+    const v = ref.current
+    if (!v) return
+    stream.current?.destroy(); stream.current = null
+    v.pause(); v.removeAttribute('src'); try { v.load() } catch { /* nothing to reset */ }
+    if (it.source.cloudflareId) { const h = attachHls(v, hlsUrl(it), { fastStart: true }); stream.current = { destroy: () => h.destroy() } } else v.src = it.source.mp4
+    v.muted = mutedRef.current // the visitor's sound choice; a refusal falls back to muted
+    v.poster = stagePoster(it)
+    setArmed(true); setBlocked(false); userPaused.current = false
+    const play = () => {
+      if (auto && !inViewRef.current) return // an automatic start never begins off screen (a quick scroll past the stage); the in-view effect starts it when it returns
+      health.markStart()
+      v.play().then(() => setBlocked(false)).catch((err) => {
+        if (err && err.name === 'NotAllowedError') {
+          if (!v.muted) { v.muted = true; setMuted(true); v.play().then(() => setBlocked(false)).catch((e2) => { if (e2 && e2.name === 'NotAllowedError') setBlocked(true) }) }
+          else setBlocked(true) // refused even muted (Low Power Mode): the big play button is drawn
+        }
+      })
+    }
+    play()
+    v.addEventListener('canplay', play, { once: true })
+  }, [health])
+
+  // the one element's events (set once)
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return undefined
+    const on = () => { if (!inViewRef.current) { v.pause(); return } setPlaying(true) }
+    const off = () => setPlaying(false)
+    const time = () => setProgress(v.duration ? v.currentTime / v.duration : 0)
+    v.addEventListener('playing', on); v.addEventListener('pause', off); v.addEventListener('timeupdate', time)
+    return () => { v.removeEventListener('playing', on); v.removeEventListener('pause', off); v.removeEventListener('timeupdate', time); stream.current?.destroy(); stream.current = null }
+  }, [mounted])
+  useEffect(() => { if (ref.current) ref.current.muted = muted }, [muted, armed])
+
+  // on screen? pauses the video when the stage leaves the screen, starts the first video once when it is reached, resumes it when it returns
   useEffect(() => {
     const el = root.current
     if (!el || typeof IntersectionObserver === 'undefined') return undefined
@@ -170,11 +154,53 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
     io.observe(el)
     return () => io.disconnect()
   }, [])
-  useEffect(() => { if (inView && autoPlayOnView && autoAllowed && !autoStarted && index === 0) setAutoStarted(true) }, [inView, autoPlayOnView, autoAllowed, autoStarted, index])
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return
+    if (!inView) { if (armed) v.pause(); return }
+    if (!armed) { if (autoPlayOnView && autoAllowed && indexRef.current === 0 && mounted) startItem(itemAt(0), { auto: true }); return }
+    if (!userPaused.current && v.paused && v.readyState >= 2) v.play().catch(() => {})
+  }, [inView, armed, autoPlayOnView, autoAllowed, mounted]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const fullscreen = useFullscreen(ref, { ensureStarted: () => startItem(itemAt(indexRef.current)), enabled: mounted })
+
+  /* Move to another video. `step` is +1 (next) or -1 (previous) in the reading direction; the frame that leaves goes the opposite way to the one that enters (mirrored in Arabic), then the new video starts. */
+  const go = useCallback((target, step) => {
+    const t = ((target % n) + n) % n
+    if (t === indexRef.current) return
+    const from = indexRef.current
+    const dir = (step ?? (t > from ? 1 : -1)) * (rtl ? -1 : 1) // +1: the next frame comes in from the right
+    const dx = 40 * dir
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const v = ref.current
+    if (!reduced && frame.current) {
+      let canvas = null
+      try { if (v && v.videoWidth > 0 && v.readyState >= 2) { canvas = document.createElement('canvas'); canvas.width = v.videoWidth; canvas.height = v.videoHeight; canvas.getContext('2d').drawImage(v, 0, 0) } } catch { canvas = null }
+      ghostSeq.current += 1
+      setGhost({ id: ghostSeq.current, item: itemAt(from), canvas, dx })
+    } else setGhost(null)
+    indexRef.current = t
+    setIndex(t); setPlaying(false); setProgress(0)
+    startItem(itemAt(t))
+    if (!reduced) frame.current?.animate?.([{ opacity: 0, transform: `translate3d(${dx}px,0,0) scale(0.97)` }, { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' })
+  }, [n, rtl, startItem]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const toggle = () => {
+    if (!armed) { startItem(itemAt(indexRef.current)); return }
+    const v = ref.current
+    if (!v) return
+    if (v.paused) { userPaused.current = false; v.play().catch(() => {}) } else { userPaused.current = true; v.pause() }
+  }
+  const seek = (fraction) => {
+    const v = ref.current
+    if (!v || !Number.isFinite(v.duration) || v.duration <= 0) return
+    v.currentTime = fraction * v.duration
+    setProgress(fraction)
+  }
 
   const onKeyDown = (e) => {
     const step = stepOfArrow(e.key)
-    if (step) { e.preventDefault(); go(index + step, step) }
+    if (step) { e.preventDefault(); go(indexRef.current + step, step) }
   }
   // the player's own bar and full-screen button stop their pointer events (HeroPlayerControls), so a drag on the seek bar can never become a swipe; the big play overlay does not, so a swipe may start on it
   const onPointerDown = (e) => { drag.current = e.target.closest('input') ? null : { x: e.clientX, y: e.clientY } }
@@ -182,14 +208,13 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
     const d = drag.current; drag.current = null
     if (!d) return
     const mx = e.clientX - d.x; const my = e.clientY - d.y
-    if (Math.abs(mx) > 45 && Math.abs(mx) > 1.5 * Math.abs(my)) { const s = stepOfSwipe(mx); go(index + s, s) }
+    if (Math.abs(mx) > 45 && Math.abs(mx) > 1.5 * Math.abs(my)) { const s = stepOfSwipe(mx); go(indexRef.current + s, s) }
   }
 
   const item = items[index]
-  // an automatic start: the first video once the stage is reached; any video the visitor moved on to (autoplay is allowed, muted)
-  const autoStart = autoAllowed && (navigated || (index === 0 && autoStarted))
   const prevStep = stepOfArrow('ArrowLeft'); const nextStep = stepOfArrow('ArrowRight')
   const showLabel = (a, b) => `${tr('Show video')} ${a} ${tr('of')} ${b}`
+  const wrapW = landscape ? 'min(66vw, 320px)' : 'min(50vw, 220px)'
 
   return (
     <div
@@ -206,13 +231,32 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
       <div className="relative z-10">
         {/* the frame, with the arrows OUTSIDE it, in the gutters on either side */}
         <div className="relative z-10 touch-pan-y select-none" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => { drag.current = null }}>
-          <MobilePlayer key={item.id} item={item} landscape={landscape} inView={inView} autoStart={autoStart} soundOn={soundOn} enterDx={dx} />
+          <div className="relative mx-auto" style={{ width: wrapW }}>
+            {ghost && <GhostFrame key={ghost.id} ghost={ghost} landscape={landscape} onDone={(id) => setGhost((g) => (g && g.id === id ? null : g))} />}
+            <div ref={frame} className="group relative z-10">
+              {/* a soft lime glow behind the frame: present, never overpowering */}
+              <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[118%] w-[150%] -translate-x-1/2 -translate-y-1/2 rounded-[46%]" style={{ background: 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(213,255,64,0.22) 0%, rgba(213,255,64,0.1) 58%, rgba(213,255,64,0) 100%)', filter: 'blur(22px)' }} />
+              <div
+                className={`relative ${landscape ? 'aspect-video rounded-[2.6%/4.6%] p-[1.4%]' : 'aspect-[9/16] rounded-[12%/6.7%] p-[2.5%]'} ring-1 ring-lime/60`}
+                style={{ background: 'linear-gradient(150deg, #a9ac9a 0%, #3a3c33 28%, #17181a 55%, #4a4d40 100%)', boxShadow: '0 0 0 1px rgba(213,255,64,0.7), 0 0 22px 2px rgba(213,255,64,0.3), 0 26px 34px -18px rgba(0,0,0,1), inset 0 1px 0 rgba(255,255,255,0.45), inset 0 0 0 1px rgba(255,255,255,0.1)' }}
+              >
+                <div className={`relative h-full w-full overflow-hidden ${landscape ? 'rounded-[2%/3.6%]' : 'rounded-[10%/5.6%]'} bg-black`}>
+                  <img src={stagePoster(item)} alt={captionOf(item)} width={landscape ? 720 : 405} height={landscape ? 405 : 720} loading="eager" decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
+                  {/* always opaque (never opacity 0): WebKit on iPhone does not present frames of a fully transparent video, which looked like a frozen picture with sound; the poster attribute shows until the first frame */}
+                  {mounted && <video ref={ref} playsInline preload="none" disableRemotePlayback poster={stagePoster(item)} aria-label={captionOf(item)} className="absolute inset-0 h-full w-full bg-black object-cover" />}
+                  {item.views && <ViewsBadge item={item} className="absolute inset-x-0 top-[13%] z-10 mx-auto w-fit scale-[0.72]" />}
+                  <HeroPlayerControls item={item} playing={playing && !blocked} status={blocked ? 'blocked' : health.status} fullscreen={fullscreen} fsAlways muted={muted} progress={progress} barClass={armed ? '' : 'pointer-events-none opacity-0'} onTogglePlay={toggle} onToggleMute={() => setMuted((m) => !m)} onSeek={seek} />
+                  <span aria-hidden="true" className={`pointer-events-none absolute inset-0 z-10 ${landscape ? 'rounded-[2%/3.6%]' : 'rounded-[10%/5.6%]'} ring-1 ring-inset ring-white/10`} />
+                </div>
+              </div>
+            </div>
+          </div>
           {n > 1 && (
             <div dir="ltr" className="pointer-events-none absolute inset-x-0 top-1/2 z-20 flex -translate-y-1/2 items-center justify-between px-2">
-              <button type="button" onClick={() => go(index + prevStep, prevStep)} aria-label={rtl ? tr('Next video') : tr('Previous video')} className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-lime/35 bg-black/55 text-ink shadow-[0_0_16px_rgba(213,255,64,0.12)] transition-colors active:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime">
+              <button type="button" onClick={() => go(indexRef.current + prevStep, prevStep)} aria-label={rtl ? tr('Next video') : tr('Previous video')} className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-lime/35 bg-black/55 text-ink shadow-[0_0_16px_rgba(213,255,64,0.12)] transition-colors active:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime">
                 <Chevron dir="left" />
               </button>
-              <button type="button" onClick={() => go(index + nextStep, nextStep)} aria-label={rtl ? tr('Previous video') : tr('Next video')} className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-lime/35 bg-black/55 text-ink shadow-[0_0_16px_rgba(213,255,64,0.12)] transition-colors active:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime">
+              <button type="button" onClick={() => go(indexRef.current + nextStep, nextStep)} aria-label={rtl ? tr('Previous video') : tr('Next video')} className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-lime/35 bg-black/55 text-ink shadow-[0_0_16px_rgba(213,255,64,0.12)] transition-colors active:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime">
                 <Chevron dir="right" />
               </button>
             </div>

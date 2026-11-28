@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { attachHls } from '../../lib/hls.js'
+import { trimDesktopNativeControls } from '../../lib/fullscreen.js'
 import { XIcon } from './icons.jsx'
 
 /* Plays a private (signed-URL) HLS video in an overlay. Esc / backdrop / close button dismiss it. */
@@ -7,6 +8,7 @@ export default function PlayerModal({ src, title, onClose }) {
   const video = useRef(null)
   const closeBtn = useRef(null)
   useEffect(() => {
+    trimDesktopNativeControls(video.current)
     const h = attachHls(video.current, src, { autoStartLoad: true })
     closeBtn.current?.focus()
     const onKey = (e) => { if (e.key === 'Escape') onClose() }

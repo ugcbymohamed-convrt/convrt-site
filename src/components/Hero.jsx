@@ -4,6 +4,7 @@ import { useWordSlot } from '../lib/useWordSlot.js'
 import { OFFER_PATHS, CREATOR_SHOWCASE_PATH } from '../config.js'
 import { trackEvent } from '../lib/analytics.js'
 import CreatorVideoStage from './ugc/CreatorVideoStage.jsx'
+import { ReelWord } from './ugc/UgcHero.jsx'
 import { HOME_HERO, HOME_HERO_ES, HOME_HERO_FR, HOME_HERO_AR } from '../content/homeHero.js'
 import { useTr, useHref } from '../i18n/tr.js'
 import { currentLocale } from '../i18n/locale.js'
@@ -272,6 +273,19 @@ function RotatingWord({ words, padX = false }) {
   const widest = words.reduce((a, b) => (a.length >= b.length ? a : b), '')
   const pad = padX ? ' px-[0.06em]' : ''
   const ar = currentLocale() === 'ar'
+
+  // PHONES AND TABLETS (below 1024 px; owner, Nov 2026): the highlighted word rolls exactly like the headline word of the service pages (the approved Arabic reference, `.ugc-reel` in UgcHero.jsx): the word rolls up and
+  // out while the next rises in, with that component's timing and easing, and there is no decorative underline. Desktop keeps the original spring slot-in and its underline, untouched. The first render (server and
+  // client) is always the original markup, so hydration matches; the roll takes over after mount on a narrow screen.
+  const [phone, setPhone] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1023.98px)')
+    const apply = () => setPhone(mq.matches)
+    apply()
+    mq.addEventListener?.('change', apply)
+    return () => mq.removeEventListener?.('change', apply)
+  }, [])
+  if (phone) return <ReelWord words={words} sizer={widest} suffix="" center />
 
   return (
     <span

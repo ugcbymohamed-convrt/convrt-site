@@ -278,22 +278,43 @@ export function HeroPlayerControls({ item, playing, muted, progress, nudge = fal
 
 /* One phone. The <video> element exists from the start (so a paused phone keeps its last frame and never flashes back to the poster),
    but its source is attached only when `load` is true. */
-function StagePhone({ item, slot, n, index, active, load, wantPlay, muted, playing, nudge, onSelect, onPlaying, onProgress, onTogglePlay, onToggleMute, onSoundBlocked, progress }) {
+function StagePhone({ item, slot, n, index, active, load, wantPlay, muted, playing, nudge, onSelect, onPlaying, onProgress, onTogglePlay, onToggleMute, onSoundBlocked, progress, starters }) {
   const ref = useRef(null)
+  const mutedRef = useRef(muted)
+  mutedRef.current = muted
   const health = useVideoHealth(ref, item.id) // follows the real PICTURE (presented frames), not the audio-driven `playing` event: src/lib/playback.js
   const fullscreen = useFullscreen(ref, { ensureStarted: onTogglePlay })
   const [blocked, setBlocked] = useState(false) // the browser refused autoplay even muted: show the play button instead of pretending
 
-  useEffect(() => {
+  /* The source is attached by ONE function, called from two places: the effect below (the usual, idle or visitor-pressed start) and the gesture starter (a tap on a side video, an arrow, a dot or a swipe). iPhone
+     Safari only lets a video start with sound, or start at all in Low Power Mode, when play() is called inside the tap; React's effects run after it. So the tap itself attaches the stream and calls play()
+     on this exact element, synchronously, and the effect then finds everything already running. */
+  const srcRef = useRef(null)
+  const ensureSource = useCallback(() => {
     const v = ref.current
-    if (!v || !load) return undefined
-    if (item.source.cloudflareId) {
-      const hls = attachHls(v, hlsUrl(item), { fastStart: true })
-      return () => hls.destroy()
+    if (!v || srcRef.current) return v
+    if (item.source.cloudflareId) { const hls = attachHls(v, hlsUrl(item), { fastStart: true }); srcRef.current = { destroy: () => hls.destroy() } }
+    else { v.src = item.source.mp4; srcRef.current = { destroy: () => { v.removeAttribute('src'); v.load() } } }
+    return v
+  }, [item])
+  useEffect(() => {
+    if (!load) return undefined
+    ensureSource()
+    return () => { srcRef.current?.destroy(); srcRef.current = null }
+  }, [load, item, ensureSource])
+  useEffect(() => {
+    if (!starters) return undefined
+    starters.current[item.id] = () => {
+      const v = ensureSource()
+      if (!v) return
+      v.muted = mutedRef.current // the visitor's sound choice; a refusal falls back to muted below (and in the effect)
+      health.markStart()
+      v.play().then(() => setBlocked(false)).catch((err) => {
+        if (err && err.name === 'NotAllowedError') { v.muted = true; onSoundBlocked(); v.play().then(() => setBlocked(false)).catch((e2) => { if (e2 && e2.name === 'NotAllowedError') setBlocked(true) }) }
+      })
     }
-    v.src = item.source.mp4
-    return () => { v.removeAttribute('src'); v.load() }
-  }, [load, item])
+    return () => { delete starters.current[item.id] }
+  }, [starters, item, ensureSource, health, onSoundBlocked])
 
   useEffect(() => { if (ref.current) ref.current.muted = muted }, [muted])
   /* Jump to any point: the seek bar sets the position as a fraction of the duration (ignored until the video's length is known). */
@@ -359,7 +380,7 @@ function StagePhone({ item, slot, n, index, active, load, wantPlay, muted, playi
           poster={posterUrl(item)}
           aria-hidden="true"
           disableRemotePlayback
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 motion-reduce:transition-none ${health.ready ? 'opacity-100' : 'opacity-0'}`}
+          className="absolute inset-0 h-full w-full object-cover"
         />
         <ViewsBadge item={item} className="absolute inset-x-0 top-9 z-10 mx-auto w-fit md:top-11" />
         {/* the inactive phones are dimmed with an overlay (cheaper to animate than a filter) */}
@@ -437,15 +458,21 @@ export default function CreatorVideoStage({ items, label = 'Creator UGC videos',
     return () => { window.removeEventListener('scroll', onScroll); window.clearTimeout(t) }
   }, [autoplay, playing])
 
+  /* Choosing a video (a tap on a side video, an arrow, a dot, a swipe, an arrow key) is the visitor's own gesture: the chosen video starts at once, without a second tap, whatever the autoplay default is
+     (reduced motion / data saver only stop the AUTOMATIC start). The stream is attached and play() is called here, inside the gesture (see StagePhone), using the visitor's sound choice. */
+  const starters = useRef({})
+  const activeRef = useRef(0)
+  activeRef.current = active
+  const idsRef = useRef([])
+  idsRef.current = shown.map((s) => s.id)
   const select = useCallback((i, how) => {
-    setActive((cur) => {
-      const next = (i + n) % n
-      if (next !== cur) {
-        setPlaying(false); setProgress(0); setUserIntent(null)
-        trackEvent(`${trackPrefix}_hero_video_switch`, { how })
-      }
-      return next
-    })
+    const next = ((i % n) + n) % n
+    if (next === activeRef.current) return
+    const id = idsRef.current[next]
+    starters.current[id]?.()
+    setLoaded((s) => (s.has(id) ? s : new Set(s).add(id)))
+    setActive(next); setPlaying(false); setProgress(0); setUserIntent(true)
+    trackEvent(`${trackPrefix}_hero_video_switch`, { how })
   }, [n, trackPrefix])
 
   const soundBlocked = useCallback(() => setMuted(true), [])
@@ -502,6 +529,7 @@ export default function CreatorVideoStage({ items, label = 'Creator UGC videos',
                 onTogglePlay={togglePlay}
                 onToggleMute={() => setMuted((m) => !m)}
                 onSoundBlocked={soundBlocked}
+                starters={starters}
               />
             )
           })}

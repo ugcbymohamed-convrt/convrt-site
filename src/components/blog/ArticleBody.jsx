@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import { trimDesktopNativeControls } from '../../lib/fullscreen.js'
 
 /* Renders the AST from lib/blog/markdown.js as semantic React elements with the blog's
    reading typography. Article text can't inject markup: everything is an element or text node,
@@ -92,6 +93,7 @@ function Block({ b }) {
       return (
         <figure className="my-9">
           <video
+            ref={trimDesktopNativeControls}
             controls
             playsInline
             preload="metadata"

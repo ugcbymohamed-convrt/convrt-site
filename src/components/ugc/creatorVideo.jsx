@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { attachHls } from '../../lib/hls.js'
 import { watchPlayback } from '../../lib/playback.js'
-import { fullscreenMode, isFullscreen, enterFullscreen, exitFullscreen, FULLSCREEN_EVENTS } from '../../lib/fullscreen.js'
+import { isTouchDevice, fullscreenMode, isFullscreen, enterFullscreen, exitFullscreen, FULLSCREEN_EVENTS } from '../../lib/fullscreen.js'
 import { hlsUrl } from '../../content/portfolio.js'
 
 /* Shared video plumbing for the approved creator videos (hero stage and portfolio). Nothing here renders until an approved video
@@ -82,7 +82,7 @@ export function useFullscreen(ref, { ensureStarted, enabled = true } = {}) {
   useEffect(() => {
     const v = ref.current
     if (!v || !enabled) return undefined
-    setSupported(fullscreenMode(v) !== 'none')
+    setSupported(isTouchDevice() && fullscreenMode(v) !== 'none') // phones and tablets only
     const sync = () => {
       const on = isFullscreen(v)
       setActive(on)

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useVideoHealth } from '../ugc/creatorVideo.jsx'
+import { isTouchDevice } from '../../lib/fullscreen.js'
 
 /* ─────────────────────────────────────────────
    Custom VSL controls — replaces the browser's native controls so the
@@ -24,6 +25,8 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
   const [volume, setVolume] = useState(1)
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [pipSupported, setPipSupported] = useState(false)
+  const [touch, setTouch] = useState(false) // full screen is offered on touch devices only (after mount: the server HTML is identical)
+  useEffect(() => { setTouch(isTouchDevice()) }, [])
   const health = useVideoHealth(videoRef, 'vsl', playing) // frames, not the audio clock, decide "playing" (src/lib/playback.js)
   const busy = playing && !paused && (health.status === 'loading' || health.status === 'buffering' || health.status === 'frozen')
 
@@ -138,7 +141,7 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
         </span>
       )}
       {/* Fullscreen: always visible while the video runs, 44 px target, never part of a fade or a hover state */}
-      <div className="absolute left-3 top-3 z-20 flex items-center rounded-full bg-black/60 p-1 md:left-4 md:top-4" style={{ color: LIME }}>
+      {touch && <div className="absolute left-3 top-3 z-20 flex items-center rounded-full bg-black/60 p-1 md:left-4 md:top-4" style={{ color: LIME }}>
         <IconButton label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'} onClick={toggleFullscreen} size="lg">
           {isFullscreen ? (
             <path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" />
@@ -146,7 +149,7 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
             <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" />
           )}
         </IconButton>
-      </div>
+      </div>}
       {/* Top icons — fade with pointer activity */}
       <div
         className="absolute inset-x-0 top-0 z-20 flex items-start justify-between p-3 md:p-4"
@@ -157,7 +160,7 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
         }}
       >
         {/* left slot: PiP only (fades with the other controls); the FULLSCREEN button is outside this fading group so it is always visible while the video runs (touch visitors never see hover or idle states) */}
-        <div className="flex items-center gap-1 rounded-full bg-black/60 p-1 ps-[3.25rem] md:ps-[3.5rem]" style={{ color: LIME, visibility: pipSupported ? 'visible' : 'hidden' }}>
+        <div className={`flex items-center gap-1 rounded-full bg-black/60 p-1 ${touch ? 'ps-[3.25rem] md:ps-[3.5rem]' : ''}`} style={{ color: LIME, visibility: pipSupported ? 'visible' : 'hidden' }}>
           {pipSupported && (
             <IconButton label="Picture in picture" onClick={togglePip}>
               <rect x="1.5" y="3" width="13" height="10" rx="1.5" />

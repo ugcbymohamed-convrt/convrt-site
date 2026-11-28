@@ -76,6 +76,8 @@ export default function Nav() {
   const [paidOpen, setPaidOpen] = useState(false) // and so is Paid Social inside it
   const [mounted, setMounted] = useState(false)
   const toggleRef = useRef(null)
+  const navigatingRef = useRef(false)
+  const leave = () => { navigatingRef.current = true; setOpen(false) } // a link or the primary action in the menu: the next page (or the scroll it asks for) is in charge, the old position is not restored
   const pressDesktop = usePressFeedback()
   const pressMobile = usePressFeedback()
   const { locale, basePath } = parsePath(typeof window !== 'undefined' ? window.location.pathname : '/')
@@ -103,27 +105,50 @@ export default function Nav() {
   const ctaLabel = tr(action.label)
   const ctaHref = onRoadmapPage ? '#apply' : action.href
   const handleCtaClick = localizedContact
-    ? () => { setOpen(false); trackEvent(action.event, { page: locale, location: 'nav' }) }
+    ? () => { leave(); trackEvent(action.event, { page: locale, location: 'nav' }) }
     : onRoadmapPage
-      ? (e) => { e.preventDefault(); setOpen(false); trackEvent('roadmap_apply_click', { location: 'nav' }); scrollToApply() }
-      : () => { setOpen(false); trackEvent('hero_creative_roadmap_click', { location: 'nav' }) }
+      ? (e) => { e.preventDefault(); leave(); trackEvent('roadmap_apply_click', { location: 'nav' }); scrollToApply() }
+      : () => { leave(); trackEvent('hero_creative_roadmap_click', { location: 'nav' }) }
 
   useEffect(() => setMounted(true), [])
   // While the mobile menu is open: the page behind does not scroll, Escape closes it (focus returns to its button) and growing the window to the desktop layout closes it.
+  // THE SCROLL LOCK DOES NOT TOUCH html / body. The earlier lock (overflow:hidden on both) made WebKit change its scrolling box: after the page had been scrolled, the sticky header, with the menu button,
+  // jumped to the top of the document and out of view, so the menu opened under a missing header with no way to close it (reproduced in WebKit with an iPhone profile). The menu is now a full-screen dialog
+  // with its OWN top bar (logo and close button, always on screen), laid over the page, and the page behind is kept still by blocking touch / wheel scrolling outside the menu's own scroller. The scroll
+  // position is recorded when it opens and put back when it closes (without navigation), so the visitor is exactly where they were.
+  const panelScroll = useRef(null)
+  const closeRef = useRef(null)
   useEffect(() => {
     if (!open) return undefined
-    const html = document.documentElement
-    const prev = { html: html.style.overflow, body: document.body.style.overflow }
-    html.style.overflow = 'hidden'
-    document.body.style.overflow = 'hidden'
+    const y0 = window.scrollY
+    const scroller = () => panelScroll.current
+    let startY = 0
+    const onStart = (e) => { startY = e.touches?.[0]?.clientY ?? 0 }
+    const onMove = (e) => {
+      const el = scroller()
+      if (!el || !el.contains(e.target)) { e.preventDefault(); return } // the top bar and anything outside the menu never scroll the page
+      const dy = (e.touches?.[0]?.clientY ?? 0) - startY
+      const atTop = el.scrollTop <= 0; const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1
+      if (el.scrollHeight <= el.clientHeight || (dy > 0 && atTop) || (dy < 0 && atBottom)) e.preventDefault() // nothing left to scroll in that direction: do not chain to the page
+    }
+    const onWheel = (e) => { const el = scroller(); if (!el || !el.contains(e.target)) e.preventDefault() }
     const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); toggleRef.current?.focus() } }
     const mq = window.matchMedia?.('(min-width: 1024px)')
     const onMq = () => { if (mq?.matches) setOpen(false) }
+    document.addEventListener('touchstart', onStart, { passive: true })
+    document.addEventListener('touchmove', onMove, { passive: false })
+    document.addEventListener('wheel', onWheel, { passive: false })
     document.addEventListener('keydown', onKey)
     mq?.addEventListener?.('change', onMq)
-    return () => { html.style.overflow = prev.html; document.body.style.overflow = prev.body; document.removeEventListener('keydown', onKey); mq?.removeEventListener?.('change', onMq) }
+    closeRef.current?.focus({ preventScroll: true })
+    return () => {
+      document.removeEventListener('touchstart', onStart); document.removeEventListener('touchmove', onMove); document.removeEventListener('wheel', onWheel)
+      document.removeEventListener('keydown', onKey); mq?.removeEventListener?.('change', onMq)
+      if (Math.abs(window.scrollY - y0) > 1 && !navigatingRef.current) { const root = document.documentElement; const b = root.style.scrollBehavior; root.style.scrollBehavior = 'auto'; window.scrollTo(0, y0); root.style.scrollBehavior = b }
+      navigatingRef.current = false
+    }
   }, [open])
-
+  // a link in the menu navigates: the scroll position is then the next page's business, not restored
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
@@ -240,7 +265,17 @@ export default function Nav() {
           dynamic viewport height and the bottom safe area, opaque so no video or page content shows through, and a collapsed hierarchy: Services (Paid Social › UGC, Spokesperson, SaaS & App; Organic Social),
           then the direct links, a compact language selector and the primary action. */}
       {open && mounted && createPortal(
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[72px] z-[55] md:top-[96px] overflow-y-auto overscroll-contain bg-canvas lg:hidden" style={{ WebkitOverflowScrolling: 'touch' }}>
+        <div id="mobile-menu" role="dialog" aria-modal="true" aria-label={tr('Primary')} className="fixed inset-0 z-[60] flex flex-col bg-canvas lg:hidden" style={{ height: '100dvh', maxHeight: '100%' }}>
+          {/* the menu's own top bar: the same logo and button position as the header, always on screen whatever the page's scroll position */}
+          <div className="shrink-0 border-b border-hairline/70" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
+            <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 md:h-[96px] md:px-8">
+              <Logo />
+              <button type="button" ref={closeRef} onClick={() => { setOpen(false); toggleRef.current?.focus({ preventScroll: true }) }} aria-label={tr('Toggle menu')} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline-strong text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3L13 13M13 3L3 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+              </button>
+            </div>
+          </div>
+          <div ref={panelScroll} className="min-h-0 flex-1 overflow-y-auto overscroll-contain" style={{ WebkitOverflowScrolling: 'touch' }}>
           <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 pt-3" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 7rem)' }}>
             {visibleLinks.map((l) => (l.href === '#services' ? (
               <div key={l.href}>
@@ -255,7 +290,7 @@ export default function Nav() {
                             <ul className="ms-3 border-s border-hairline ps-2">
                               {paidItems.map((m) => (
                                 <li key={m.href}>
-                                  <a href={localHref(m.href, locale)} onClick={() => setOpen(false)} className="flex min-h-[48px] items-center rounded-xl px-3 text-[15px] text-ink-muted hover:bg-surface-1 hover:text-ink">{serviceLabel(m)}</a>
+                                  <a href={localHref(m.href, locale)} onClick={leave} className="flex min-h-[48px] items-center rounded-xl px-3 text-[15px] text-ink-muted hover:bg-surface-1 hover:text-ink">{serviceLabel(m)}</a>
                                 </li>
                               ))}
                             </ul>
@@ -264,7 +299,7 @@ export default function Nav() {
                       </li>
                       {organicItem && (
                         <li>
-                          <a href={localHref(organicItem.href, locale)} onClick={() => setOpen(false)} className="flex min-h-[48px] items-center rounded-xl px-3 text-[15px] font-medium text-ink hover:bg-surface-1">{groupLabels.organic}</a>
+                          <a href={localHref(organicItem.href, locale)} onClick={leave} className="flex min-h-[48px] items-center rounded-xl px-3 text-[15px] font-medium text-ink hover:bg-surface-1">{groupLabels.organic}</a>
                         </li>
                       )}
                     </ul>
@@ -275,14 +310,14 @@ export default function Nav() {
               <a
                 key={l.href}
                 href={hrefOf(l)}
-                onClick={() => setOpen(false)}
+                onClick={leave}
                 className="flex min-h-[48px] items-center rounded-xl px-3 text-base text-ink-muted hover:bg-surface-1 hover:text-ink"
               >
                 {tr(l.label)}
               </a>
             )))}
-            {(locale === 'ar' || showReferralLink(locale)) && <ReferralNavLink locale={locale} onClick={() => setOpen(false)} className="flex min-h-[48px] items-center px-3 text-base hover:bg-surface-1" />}
-            <LanguageSelector variant="collapsible" onNavigate={() => setOpen(false)} className="mt-1 border-t border-hairline pt-2" />
+            {(locale === 'ar' || showReferralLink(locale)) && <ReferralNavLink locale={locale} onClick={leave} className="flex min-h-[48px] items-center px-3 text-base hover:bg-surface-1" />}
+            <LanguageSelector variant="collapsible" onNavigate={leave} className="mt-1 border-t border-hairline pt-2" />
             <a
               href={ctaHref}
               onClick={handleCtaClick}
@@ -292,6 +327,7 @@ export default function Nav() {
               {ctaLabel}
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
+          </div>
           </div>
         </div>,
         document.body,

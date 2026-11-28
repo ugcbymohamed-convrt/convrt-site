@@ -7,6 +7,7 @@ import {
 import { Section, Head, Reveal, RoadmapCta, TextLink } from './shared.jsx'
 import { useAttachSource, PlayGlyph } from './creatorVideo.jsx'
 import { tr } from '../../i18n/tr.js'
+import { trimDesktopNativeControls } from '../../lib/fullscreen.js'
 
 /* SECTION 2: our best UGC work. A data-driven portfolio of approved vertical creator videos (src/content/portfolio.js).
 
@@ -23,6 +24,7 @@ const TONES = ['rgba(213,255,64,0.35)', 'rgba(139,92,246,0.38)', 'rgba(255,106,7
 export function Player({ item }) {
   const ref = useRef(null)
   useAttachSource(ref, item)
+  useEffect(() => { trimDesktopNativeControls(ref.current) }, [])
   useEffect(() => {
     const v = ref.current
     if (!v) return undefined

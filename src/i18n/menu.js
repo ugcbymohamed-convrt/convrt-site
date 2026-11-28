@@ -37,7 +37,7 @@ export const SERVICE_GROUP_LABELS = {
   en: { paid: 'Paid Social', organic: 'Organic Social' },
   es: { paid: 'Redes sociales de pago', organic: 'Redes sociales orgánicas' },
   fr: { paid: 'Réseaux sociaux payants', organic: 'Réseaux sociaux organiques' },
-  ar: { paid: 'سوشيال ميديا مدفوعة', organic: 'سوشيال ميديا عضوية' },
+  ar: { paid: 'إعلانات سوشل ميديا مدفوعة', organic: 'محتوى سوشل ميديا عضوي' }, // owner, 2026-11-28: exactly these two strings, in the mobile and the desktop menu
 }
 export const PAID_SOCIAL_HREFS = ['/ugc-video-agency', '/spokesperson-video-production', '/saas-video-production']
 export const ORGANIC_SOCIAL_HREF = '/social-media-video-production'
