@@ -165,7 +165,7 @@ export default function Services() {
 
         {/* ── CTA strip ── */}
         <div
-          className="mt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 rounded-3xl border border-hairline bg-surface-1/40 backdrop-blur-md px-8 py-7"
+          className="mt-5 flex flex-col sm:flex-row items-center sm:items-center max-sm:text-center justify-between gap-5 rounded-3xl border border-hairline bg-surface-1/40 backdrop-blur-md px-8 py-7"
           style={{
             opacity: sectionVisible ? 1 : 0,
             transform: sectionVisible ? 'none' : 'translateY(20px)',

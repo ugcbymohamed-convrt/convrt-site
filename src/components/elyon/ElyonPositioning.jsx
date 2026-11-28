@@ -27,7 +27,7 @@ export default function ElyonPositioning() {
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
           {/* LEFT — headline + framing */}
-          <div className="lg:col-span-5">
+          <div className="max-lg:text-center lg:col-span-5">
             <Eyebrow label={tr('The Approach')} accent={ACCENT} className="mb-6" />
             <h2 className="font-display font-bold text-ink tracking-display leading-[1.08] text-3xl md:text-[40px]">
               {tr('Built as a performance system, not a one-off production.')}

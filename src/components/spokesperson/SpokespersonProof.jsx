@@ -72,23 +72,23 @@ function Results({ config }) {
         {results.map((r) => (
           <Reveal key={r.id} className={testimonials.length ? 'lg:col-span-7' : 'lg:col-span-12'}>
             <div className={`relative h-full overflow-hidden rounded-[28px] border border-lime/25 bg-surface-1 p-6 md:p-8 ${wide ? 'lg:grid lg:grid-cols-[auto_1fr] lg:items-center lg:gap-x-14' : ''}`}>
-              <div>
+              <div className="max-lg:text-center">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-lime">{r.brand} · {r.category}</p>
-                <p className="mt-3 flex flex-wrap items-baseline gap-x-3">
+                <p className="mt-3 flex flex-wrap items-baseline gap-x-3 max-lg:justify-center">
                   <span className="font-display text-[4rem] font-bold leading-none tracking-display-xl text-lime sm:text-[5rem]">{r.metric}</span>
                   <span className="font-display text-xl font-semibold text-ink md:text-2xl">{r.metricLabel}</span>
                 </p>
                 {r.secondary?.length > 0 && (
-                  <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+                  <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3 max-lg:justify-center">
                     {r.secondary.map((x) => (
                       <li key={x.label}><span className="font-display text-3xl font-bold leading-none tracking-display text-ink">{x.value}</span> <span className="text-[15px] text-ink-muted">{x.label}</span></li>
                     ))}
                   </ul>
                 )}
               </div>
-              <div className={wide ? 'mt-4 lg:mt-0' : ''}>
-                {r.context && <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink-muted lg:mt-0">{r.context}</p>}
-                {r.disclaimer && <p className="mt-3 max-w-xl text-[13px] leading-relaxed text-ink-muted">{r.disclaimer}</p>}
+              <div className={`max-lg:text-center ${wide ? 'mt-4 lg:mt-0' : ''}`}>
+                {r.context && <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink-muted max-lg:mx-auto lg:mt-0">{r.context}</p>}
+                {r.disclaimer && <p className="mt-3 max-w-xl text-[13px] leading-relaxed text-ink-muted max-lg:mx-auto">{r.disclaimer}</p>}
                 {r.href && <p className="mt-2.5 text-[15px]"><TextLink href={r.href}>{tr('Read the case study')}{' '}<span aria-hidden="true">→</span></TextLink></p>}
               </div>
             </div>
@@ -97,10 +97,10 @@ function Results({ config }) {
         {testimonials.length > 0 && <div className={`grid gap-5 ${results.length ? 'lg:col-span-5' : 'lg:col-span-12 lg:grid-cols-2'}`}>
           {testimonials.map((t, i) => (
             <Reveal key={t.id} delay={120 + i * 120} className="h-full">
-              <figure className="relative flex h-full flex-col rounded-[28px] border border-hairline bg-surface-1/70 p-6 backdrop-blur-md md:p-7">
+              <figure className="relative flex h-full flex-col rounded-[28px] border border-hairline bg-surface-1/70 p-6 backdrop-blur-md max-lg:text-center md:p-7">
                 <span aria-hidden="true" className="absolute right-6 top-3 font-display text-6xl leading-none text-lime/25">&ldquo;</span>
                 {t.logo && (
-                  <img src={t.logo.src} alt={t.logo.alt} width={t.logo.w} height={t.logo.h} loading="lazy" decoding="async" draggable="false" className="h-7 w-auto max-w-[140px] object-contain object-left" style={{ filter: 'brightness(0) invert(1)' }} />
+                  <img src={t.logo.src} alt={t.logo.alt} width={t.logo.w} height={t.logo.h} loading="lazy" decoding="async" draggable="false" className="h-7 w-auto max-w-[140px] object-contain object-left max-lg:mx-auto max-lg:object-center" style={{ filter: 'brightness(0) invert(1)' }} />
                 )}
                 <blockquote lang={currentLocale() === 'en' ? undefined : 'en'} className="mt-4 flex-1 text-[15px] leading-relaxed text-ink">&ldquo;{t.quote}&rdquo;</blockquote>
                 <figcaption className="mt-4 text-sm text-ink-muted"><span className="font-semibold text-ink">{t.brand}</span> · {t.category}</figcaption>

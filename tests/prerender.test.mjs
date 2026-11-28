@@ -520,7 +520,7 @@ test('/pricing HTML: Section 2 holds the philosophy (both variants), the new Roa
   assert.ok(!/Problem|Offer<|roadmap-float/.test(sec.replace(/Problem-led/g, '')), 'old five-card moodboard is gone')
   for (const n of ['Concept 1', 'Concept 5']) assert.ok(t.includes(n), n)
   assert.ok(!/<img/.test(sec), 'no external imagery')
-  assert.match(sec, /<div hidden=""><div><h2[^>]*>Consistency\./, 'the organic variant is in the HTML, hidden by default')
+  assert.match(sec, /<div hidden=""><div[^>]*><h2[^>]*>Consistency\./, 'the organic variant is in the HTML, hidden by default')
   assert.ok(!/Standard Sprint shown\. Your concepts are tailored/i.test(t) && (t.match(/illustrative/gi) || []).length === 0, 'repetitive qualifications and the old caption are gone')
 })
 

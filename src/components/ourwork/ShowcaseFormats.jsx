@@ -31,8 +31,8 @@ function LocalizedGuide({ guide }) {
   return (
     <Section id="showcase-guide" label="showcase-guide-heading" className="!py-8 md:!py-10">
       <div className="mx-auto max-w-4xl">
-        <h2 id="showcase-guide-heading" className="font-display text-2xl font-bold leading-tight tracking-display text-ink md:text-3xl">{guide.heading}</h2>
-        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-ink-muted">{guide.intro}</p>
+        <h2 id="showcase-guide-heading" className="font-display text-2xl font-bold leading-tight tracking-display text-ink max-lg:text-center md:text-3xl">{guide.heading}</h2>
+        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-ink-muted max-lg:mx-auto max-lg:text-center">{guide.intro}</p>
         <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {FORMATS.map((f) => (
             <li key={f.type} className="list-none rounded-3xl border border-hairline bg-surface-1/60 p-5 backdrop-blur-md">
@@ -66,8 +66,8 @@ export default function ShowcaseFormats({ items }) {
   return (
     <Section id="showcase-guide" label="showcase-guide-heading" className="!py-8 md:!py-10">
       <div className="mx-auto max-w-4xl">
-        <h2 id="showcase-guide-heading" className="font-display text-2xl font-bold leading-tight tracking-display text-ink md:text-3xl">{tr('What you’ll find in the Creator Showcase')}</h2>
-        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-ink-muted">
+        <h2 id="showcase-guide-heading" className="font-display text-2xl font-bold leading-tight tracking-display text-ink max-lg:text-center md:text-3xl">{tr('What you’ll find in the Creator Showcase')}</h2>
+        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-ink-muted max-lg:mx-auto max-lg:text-center">
           {/* A reader comparing agencies uses this page to compare styles before briefing a project. */}
           {tr('The library brings together examples from independent creators in different formats, so you can compare styles and creative approaches before you brief a project.')}
           {!es && industries.length > 0 && <> {tr('Use the tabs above to browse by industry:')} {list(industries)}.</>}

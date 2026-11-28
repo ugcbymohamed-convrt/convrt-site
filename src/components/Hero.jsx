@@ -150,7 +150,7 @@ export default function Hero() {
             {/* The two free offers: English shows both. Other languages show both cards too, but a card whose flow is not translated yet (src/i18n/cta.js) is drawn as a quiet, non-clickable "Próximamente" card, never a link into an English form. */}
             {(offersShown(locale) || locale === 'ar') && (
             <div className="mt-8 md:mt-10 max-w-xl mx-auto lg:mx-0">
-              <p className="text-left text-[13px] text-ink-muted">{tr("Not ready yet? We've got two more FREE ways to start.")}</p>
+              <p className="text-center lg:text-left text-[13px] text-ink-muted">{tr("Not ready yet? We've got two more FREE ways to start.")}</p>
               <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left">
                 {SECONDARY_OFFERS.map((offer) => (
                   <SecondaryOffer key={offer.id} offer={offer} />

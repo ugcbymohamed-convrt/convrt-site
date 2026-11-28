@@ -145,7 +145,7 @@ export default function ReferralRewards({ onSelect }) {
         <Reveal delay={140}>
           <aside
             aria-labelledby="upgrade-heading"
-            className="relative mt-6 overflow-hidden rounded-3xl border border-lime/30 bg-gradient-to-r from-lime/[0.09] via-surface-1 to-magenta/[0.09] p-6 sm:p-8 lg:mt-8"
+            className="relative mt-6 overflow-hidden rounded-3xl border border-lime/30 bg-gradient-to-r from-lime/[0.09] via-surface-1 to-magenta/[0.09] p-6 max-lg:text-center sm:p-8 lg:mt-8"
           >
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center lg:gap-10">
               <div className="lg:col-span-6">

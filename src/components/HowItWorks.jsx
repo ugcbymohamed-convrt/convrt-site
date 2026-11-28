@@ -384,7 +384,7 @@ export default function HowItWorks() {
 
         {/* ── Bottom CTA ── */}
         <div
-          className="mt-16 md:mt-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 rounded-3xl border border-hairline bg-surface-1/40 backdrop-blur-md px-8 py-7"
+          className="mt-16 md:mt-20 flex flex-col sm:flex-row items-center sm:items-center max-sm:text-center justify-between gap-6 rounded-3xl border border-hairline bg-surface-1/40 backdrop-blur-md px-8 py-7"
           style={{
             opacity: activeStep >= STEPS.length - 1 ? 1 : 0,
             transform: activeStep >= STEPS.length - 1 ? 'none' : 'translateY(16px)',

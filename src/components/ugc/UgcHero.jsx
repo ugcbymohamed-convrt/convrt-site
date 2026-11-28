@@ -237,7 +237,7 @@ export default function UgcHero({ items, config: configProp = UGC_HERO }) {
 
               {offersAvailable && (
               <div className={`cs-fade-up mx-auto mt-8 max-w-xl md:mt-10 ${textLed ? '' : 'lg:mx-0'}`} style={{ animationDelay: '680ms' }}>
-                <p className="text-left text-[13px] text-ink-muted">{locale === 'fr' ? FR_HOME_HERO.offersLabel : tr("Not ready yet? We've got two more FREE ways to start.")}</p>
+                <p className="text-center lg:text-left text-[13px] text-ink-muted">{locale === 'fr' ? FR_HOME_HERO.offersLabel : tr("Not ready yet? We've got two more FREE ways to start.")}</p>
                 <div className="mt-3 grid grid-cols-1 gap-2.5 text-left sm:grid-cols-2">
                   {SECONDARY_OFFERS.map((offer) => <SecondaryOffer key={offer.id} offer={offer} />)}
                 </div>

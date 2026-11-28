@@ -49,10 +49,10 @@ const SEQ_ICONS = {
 
 function PaidPhilosophy() {
   return (
-    <div>
+    <div className="max-lg:text-center">
       <h2 className="font-display text-2xl font-bold leading-[1.1] tracking-display text-ink md:text-[26px] lg:text-[28px]">{tr('Different concepts.')}{' '}<span className="text-lime">{tr('Not just different hooks.')}</span>
       </h2>
-      <p className="mt-2.5 max-w-xl text-[14.5px] leading-relaxed text-ink-muted">{tr('We develop distinct creative angles, then create variations for structured testing.')}</p>
+      <p className="mt-2.5 max-w-xl text-[14.5px] leading-relaxed text-ink-muted max-lg:mx-auto">{tr('We develop distinct creative angles, then create variations for structured testing.')}</p>
       <div className="mt-6 rounded-2xl border border-white/[0.08] px-2 py-4 md:px-4 md:py-5" style={GRID_BG}>
         <ol className="grid grid-cols-5 gap-1 md:gap-3" aria-label={tr('Creative Testing Sprint structure (illustrative)')}>
           {[0, 1, 2, 3, 4].map((i) => <ConceptColumn key={i} index={i} />)}
@@ -73,10 +73,10 @@ function PaidPhilosophy() {
 
 function OrganicPhilosophy() {
   return (
-    <div>
+    <div className="max-lg:text-center">
       <h2 className="font-display text-2xl font-bold leading-[1.1] tracking-display text-ink md:text-[26px] lg:text-[28px]">{tr('Consistency. Content.')}{' '}<span className="text-lime">{tr('Real connections.')}</span>
       </h2>
-      <p className="mt-2.5 max-w-xl text-[14.5px] leading-relaxed text-ink-muted">{tr('A video-first approach to building your organic presence.')}</p>
+      <p className="mt-2.5 max-w-xl text-[14.5px] leading-relaxed text-ink-muted max-lg:mx-auto">{tr('A video-first approach to building your organic presence.')}</p>
       <ol className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label={tr('Our organic approach')}>
         {ORGANIC_STAGES.map((st, i) => (
           <li key={st.id} className="relative rounded-2xl border border-hairline bg-black/25 px-3.5 py-3.5">
@@ -177,13 +177,13 @@ function PitchBoard() {
 function RoadmapCard() {
   const rcta = resolveCta(currentLocale(), { href: OFFER_PATHS.roadmap, label: 'Get 5 Free Ad Concepts' })
   return (
-    <div className="rounded-[24px] border border-lime/25 bg-gradient-to-br from-lime/[0.09] via-surface-1/60 to-surface-1/40 p-5 md:p-6">
+    <div className="rounded-[24px] border border-lime/25 bg-gradient-to-br from-lime/[0.09] via-surface-1/60 to-surface-1/40 p-5 max-lg:text-center md:p-6">
       <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-lime">{tr('Your free Creative Growth Roadmap')}</p>
       <h3 className="mt-2 font-display text-[22px] font-bold leading-tight tracking-display text-ink md:text-[26px]">{currentLocale() === 'es' ? <>{tr('5 ad concepts for your brand.')}{' '}<span className="text-lime">{tr('Free.')}</span></> : <>{tr('Your next')}{' '}<span className="text-lime">{tr('5 winning ad concepts.')}</span></>}
       </h3>
       <div className="mt-4"><PitchBoard /></div>
       <p className="mt-4 text-[14.5px] leading-relaxed text-ink-muted">{tr('Five personalized creative ideas for your brand, built around your product and audience.')}</p>
-      <p className="mt-2.5 flex items-center gap-2 text-[13px] text-ink-muted">
+      <p className="mt-2.5 flex items-center gap-2 text-[13px] text-ink-muted max-lg:justify-center">
         <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-lime" fill="none" aria-hidden="true">
           <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.4" /><path d="M5 8.2l2 2L11 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>{tr('Completely free. No obligation.')}</p>
@@ -205,10 +205,10 @@ function RoadmapCard() {
 function OrganicOfferCard() {
   const o = ORGANIC_CTA.promo
   return (
-    <div className="rounded-[24px] border border-lime/25 bg-gradient-to-br from-lime/[0.09] via-surface-1/60 to-surface-1/40 p-5 md:p-6">
+    <div className="rounded-[24px] border border-lime/25 bg-gradient-to-br from-lime/[0.09] via-surface-1/60 to-surface-1/40 p-5 max-lg:text-center md:p-6">
       <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-lime">{tr(o.eyebrow)}</p>
       <h3 className="mt-2 font-display text-[22px] font-bold leading-tight tracking-display text-ink md:text-[26px]">{tr(o.headline)}</h3>
-      <ul className="mt-4 flex flex-wrap gap-2">
+      <ul className="mt-4 flex flex-wrap gap-2 max-lg:justify-center">
         {ORGANIC.platforms.map((p) => (
           <li key={p} className="rounded-full border border-hairline-strong bg-surface-2 px-3 py-1 text-[12.5px] font-medium text-ink">{p}</li>
         ))}

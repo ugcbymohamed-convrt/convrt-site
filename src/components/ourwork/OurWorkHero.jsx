@@ -15,10 +15,10 @@ export default function OurWorkHero({ empty = false }) {
     <section aria-labelledby="our-work-heading" className="relative overflow-x-clip">
       <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-[320px] w-[820px] -translate-x-1/2 rounded-full bg-lime/[0.06] blur-[140px]" />
       <div className="relative mx-auto max-w-7xl px-5 pb-6 pt-5 md:px-8 md:pb-8 md:pt-8">
-        <h1 id="our-work-heading" className="max-w-4xl font-display text-[2.4rem] font-bold leading-[1.03] tracking-display-xl text-ink sm:text-5xl md:text-6xl">
+        <h1 id="our-work-heading" className="max-w-4xl font-display text-[2.4rem] font-bold max-lg:text-center leading-[1.03] tracking-display-xl text-ink sm:text-5xl md:text-6xl">
           {tr("See what's")} <span className={editorial()?.headingBreak ? 'text-lime sm:block' : 'text-lime'}>{tr('possible.')}</span>
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted md:mt-5 md:text-lg">{empty ? tr('Examples from independent creators in your language, coming soon.') : editorial()?.showcaseIntro ?? (currentLocale() === 'en' ? <>{tr('Explore real creator videos across')}{' '}<span className="whitespace-nowrap">{tr('e-commerce')}</span>{tr(', SaaS, services and more.')}</> : currentLocale() === 'ar' ? tr(AR_SUBTITLE) : tr('Discover different styles of UGC and Spokesperson with real creators.'))}</p>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted max-lg:mx-auto max-lg:text-center md:mt-5 md:text-lg">{empty ? tr('Examples from independent creators in your language, coming soon.') : editorial()?.showcaseIntro ?? (currentLocale() === 'en' ? <>{tr('Explore real creator videos across')}{' '}<span className="whitespace-nowrap">{tr('e-commerce')}</span>{tr(', SaaS, services and more.')}</> : currentLocale() === 'ar' ? tr(AR_SUBTITLE) : tr('Discover different styles of UGC and Spokesperson with real creators.'))}</p>
       </div>
     </section>
   )

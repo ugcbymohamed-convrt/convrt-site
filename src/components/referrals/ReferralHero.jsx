@@ -66,7 +66,7 @@ export default function ReferralHero() {
       <div className="relative mx-auto max-w-7xl px-5 pt-8 pb-16 md:px-8 md:pt-12 md:pb-24">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Copy */}
-          <div className="min-w-0 lg:col-span-7">
+          <div className="min-w-0 max-lg:text-center lg:col-span-7">
             <div className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-hairline bg-surface-1/60 px-3.5 py-1.5 backdrop-blur sm:rounded-full">
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-lime" aria-hidden="true" />
               <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-ink-muted min-[400px]:text-[11px] min-[400px]:tracking-[0.16em] sm:text-xs sm:tracking-[0.18em]">
@@ -81,7 +81,7 @@ export default function ReferralHero() {
               {tr('Know a Brand That Needs')} <span className="text-lime">{tr('Better Video Ads?')}</span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-muted md:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-muted max-lg:mx-auto md:text-lg">
               {tr('Introduce SaaS and e-commerce brands to CONVRT. Get rewarded when they become clients.')}
             </p>
 
@@ -110,7 +110,7 @@ export default function ReferralHero() {
               </ScrollCta>
             </div>
 
-            <p className="mt-6 flex max-w-xl items-start gap-2.5 text-sm leading-relaxed text-ink-muted">
+            <p className="mt-6 flex max-w-xl items-start gap-2.5 text-sm leading-relaxed text-ink-muted max-lg:mx-auto max-lg:justify-center">
               <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-magenta" aria-hidden="true" />
               <span>{tr('Simple introductions. No selling required.')}</span>
             </p>

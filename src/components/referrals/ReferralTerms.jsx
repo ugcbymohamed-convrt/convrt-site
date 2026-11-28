@@ -57,12 +57,12 @@ export default function ReferralTerms() {
         <Reveal>
           <div className="rounded-3xl border border-hairline-strong bg-surface-1 p-6 sm:p-8">
             <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-8">
-              <div className="min-w-0">
+              <div className="min-w-0 max-md:text-center">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-lime">{tr('Program terms')}</p>
                 <h2 id="terms-heading" className="mt-2 font-display text-2xl font-bold leading-tight tracking-display text-ink sm:text-3xl">
                   {tr('Simple, Transparent Rewards.')}
                 </h2>
-                <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-muted">
+                <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-muted max-md:mx-auto">
                   {tr('Rewards apply to eligible new clients once their first qualifying payment clears. All referrals are reviewed and confirmed by CONVRT.')}
                 </p>
               </div>

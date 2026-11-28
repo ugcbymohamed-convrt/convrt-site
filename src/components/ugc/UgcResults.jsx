@@ -72,14 +72,14 @@ export default function UgcResults() {
         <Reveal className="lg:col-span-7">
           <div className="relative h-full overflow-hidden rounded-[28px] border border-lime/25 bg-surface-1 p-6 md:p-8">
             <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-24 h-72 w-72 rounded-full bg-lime/[0.12] blur-[90px]" />
-            <div className="relative">
+            <div className="relative max-lg:text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-lime">{e.brand} · {tr(e.category)}</p>
-              <p className="mt-3 flex flex-wrap items-baseline gap-x-3">
+              <p className="mt-3 flex flex-wrap items-baseline gap-x-3 max-lg:justify-center">
                 <span className="font-display text-[4.25rem] font-bold leading-none tracking-display-xl text-lime sm:text-[5.5rem]"><RoasNumber value={e.roas} locale={locale} /></span>
                 <span className="font-display text-xl font-semibold text-ink md:text-2xl">{tr('ROAS, one UGC video')}</span>
               </p>
               {/* supporting metrics */}
-              <dl className="mt-5 flex flex-wrap gap-x-10 gap-y-3 border-t border-hairline pt-5">
+              <dl className="mt-5 flex flex-wrap gap-x-10 gap-y-3 border-t border-hairline pt-5 max-lg:justify-center">
                 {[[String(e.purchases), tr('Purchases')], [revenue, tr('Reported revenue')]].map(([v, l]) => (
                   <div key={l} className="flex flex-col">
                     <dd className="order-1 font-display text-2xl font-bold tabular-nums text-ink">{v}</dd>
@@ -90,7 +90,7 @@ export default function UgcResults() {
 
               {/* the client's own messages: ONE evidence container, messages stacked and aligned together */}
               {/* The client's two raw English messages are shown on the English page only (not on the Spanish or Arabic pages); the figures above and the qualification line below carry the result there. */}
-              {locale === 'en' && <figure className="mt-5 rounded-2xl border border-lime/25 bg-canvas/60 p-4">
+              {locale === 'en' && <figure className="mt-5 rounded-2xl border border-lime/25 bg-canvas/60 p-4 max-lg:text-start">
                 <figcaption className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-lime">
                   <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-lime" />{tr('Client-reported results')}</figcaption>
                 <ul className="space-y-2">
@@ -102,7 +102,7 @@ export default function UgcResults() {
                 </ul>
               </figure>}
 
-              <p className="mt-4 max-w-xl text-[13px] leading-relaxed text-ink-muted">{tr('One individual creative, client-reported during an early learning phase. Not typical, not a guarantee. Results depend on brand, offer, audience and budget.')}</p>
+              <p className="mt-4 max-w-xl text-[13px] leading-relaxed text-ink-muted max-lg:mx-auto">{tr('One individual creative, client-reported during an early learning phase. Not typical, not a guarantee. Results depend on brand, offer, audience and budget.')}</p>
               <p className="mt-2.5 text-[15px]">
                 <TextLink href={e.caseStudyHref} onClick={() => trackEvent('ugc_case_study_click', { location: 'results' })}>{tr('Read the full Elyon case study')}{' '}<span aria-hidden="true">{forward()}</span>
                 </TextLink>
@@ -116,7 +116,7 @@ export default function UgcResults() {
             const logo = LOGOS[t.id]
             return (
               <Reveal key={t.id} delay={120 + i * 120} className="h-full">
-                <figure className="relative flex h-full flex-col rounded-[28px] border border-hairline bg-surface-1/70 p-6 backdrop-blur-md md:p-7">
+                <figure className="relative flex h-full flex-col rounded-[28px] border border-hairline bg-surface-1/70 p-6 backdrop-blur-md max-lg:text-center md:p-7">
                   <span aria-hidden="true" className="absolute right-6 top-3 font-display text-6xl leading-none text-lime/25">&ldquo;</span>
                   <img
                     src={logo.src}
@@ -126,7 +126,7 @@ export default function UgcResults() {
                     loading="lazy"
                     decoding="async"
                     draggable="false"
-                    className="h-7 w-auto max-w-[140px] object-contain object-left"
+                    className="h-7 w-auto max-w-[140px] object-contain object-left max-lg:mx-auto max-lg:object-center"
                     style={{ filter: 'brightness(0) invert(1)' }}
                   />
                   {/* Arabic (owner, 2026-11-25): the approved Arabic version of the same review, in Arabic text with no "translated" label; Spanish: the approved Spanish rendering; others: the client's own words. */}
