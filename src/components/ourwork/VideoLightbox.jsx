@@ -19,11 +19,13 @@ import { tr } from '../../i18n/tr.js'
 const fmt = (s) => (Number.isFinite(s) && s > 0 ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00')
 const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
 
+/* The visitor's own sound choice (muted / volume), kept in memory only while the page is open: the next video in the lightbox starts with the same sound, and stays muted if they muted it. */
+let soundPref = { muted: false, volume: 1 }
 function Player({ item, color }) {
   const ref = useRef(null)
   const [playing, setPlaying] = useState(false)
-  const [muted, setMuted] = useState(false)
-  const [volume, setVolume] = useState(1)
+  const [muted, setMuted] = useState(soundPref.muted)
+  const [volume, setVolume] = useState(soundPref.volume)
   const [time, setTime] = useState({ cur: 0, dur: 0 })
   const [failed, setFailed] = useState(false)
 
@@ -36,6 +38,7 @@ function Player({ item, color }) {
     const v = ref.current
     if (!v) return undefined
     let started = false
+    v.muted = soundPref.muted; v.volume = soundPref.volume
     const tryPlay = () => {
       v.play().catch((err) => {
         // Only a sound refusal (Safari without a fresh gesture) falls back to muted playback; any other failure (such as the request being
@@ -71,8 +74,8 @@ function Player({ item, color }) {
   }, [item])
 
   const toggle = () => { const v = ref.current; if (!v) return; if (v.paused) v.play().catch(() => {}); else v.pause() }
-  const toggleMute = () => { const v = ref.current; if (v) v.muted = !v.muted }
-  const setVol = (x) => { const v = ref.current; if (!v) return; v.volume = x; v.muted = x === 0 }
+  const toggleMute = () => { const v = ref.current; if (v) { v.muted = !v.muted; soundPref = { ...soundPref, muted: v.muted } } }
+  const setVol = (x) => { const v = ref.current; if (!v) return; v.volume = x; v.muted = x === 0; soundPref = { muted: v.muted, volume: x > 0 ? x : soundPref.volume } }
   const seek = (x) => { const v = ref.current; if (v && Number.isFinite(v.duration)) v.currentTime = x }
   const pct = time.dur ? (time.cur / time.dur) * 100 : 0
 

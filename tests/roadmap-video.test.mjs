@@ -34,8 +34,8 @@ test('reuses the /scale controls (non-linear decorative bar) and never touches p
 
 test('loading: nothing is fetched before Play (no src, preload none), hls.js only on demand, poster is prioritised', () => {
   assert.match(player, /preload="none"/)
-  assert.ok(!/^import .*hls\.js/m.test(player), 'hls.js is imported dynamically')
-  assert.match(player, /import\('hls\.js'\)/)
+  assert.ok(!/^import .*from 'hls\.js'/m.test(player), 'hls.js is imported dynamically')
+  assert.match(player, /import\('hls\.js'\)|attachHls/, 'hls.js is loaded on demand (the shared loader, src/lib/hls.js, imports it dynamically)')
   assert.match(player, /fetchpriority="high"/)
   assert.match(player, /width=\{ROADMAP_VIDEO_POSTER_SIZE\.width\}/)
   assert.match(player, /aspect-video/)

@@ -20,7 +20,7 @@ import { currentLocale } from '../../i18n/locale.js'
    ROTATION RULES  • a click, tap, swipe, arrow key or the small arrows selects a video; the shortest way round is always used (with three videos that is one step)
                    • a selection made mid-rotation retargets from the CURRENT position, so repeated clicks can never leave a broken in-between state; the latest selection wins
                    • the active video stays upright (only the side videos are tilted) and keeps its aspect ratio; the same three <video> elements exist throughout, so nothing is remounted or duplicated
-   PLAYBACK        • poster first: no stream is attached until the visitor presses play on the CENTRE video; side videos can only be selected, never played
+   PLAYBACK        • poster first: no stream is attached until the stage is reached (front video, muted) or the visitor presses play; once the visitor has chosen a video (arrow, swipe, click) the video that comes to the front STARTS BY ITSELF and keeps their sound choice
                    • rotating away pauses the video (it keeps its last frame). The active video carries the SAME player UI as the homepage hero (HeroPlayerControls in components/ugc/CreatorVideoStage.jsx: play button, play/pause, seek bar, sound), shown once it has arrived
                    • everything is paused when the stage leaves the viewport; unmounting (switching client) destroys the stream
    MOTION          • prefers-reduced-motion: the selection changes at once (no orbit)
@@ -33,7 +33,7 @@ const BAR_UNTIL_STARTED = 'pointer-events-none opacity-0 transition-opacity dura
 /* The English stage's poster: an owner-supplied frame (`homeStagePoster`) where there is one, otherwise the video's usual poster. */
 const stagePoster = (item) => item.homeStagePoster ?? posterUrl(item)
 
-function Phone({ item, i, n, active, moving, inView, autoMode, autoAll, soundOn, landscape, onSelect, setEl, setShade, mirror, showLabel }) {
+function Phone({ item, i, n, active, moving, inView, autoMode, autoAll, soundOn, engaged, landscape, onSelect, setEl, setShade, mirror, showLabel }) {
   const ref = useRef(null)
   const [armed, setArmed] = useState(false) // the visitor pressed play once: the stream is attached from then on
   const [playing, setPlaying] = useState(false)
@@ -80,14 +80,16 @@ function Phone({ item, i, n, active, moving, inView, autoMode, autoAll, soundOn,
 
   useEffect(() => { if (ref.current) ref.current.muted = muted }, [muted, armed])
   // rotating away pauses it. English: it never restarts by itself. Autoplay-all (Spanish homepage): only a pause the VISITOR made sticks; a video that is brought to the front plays again.
-  useEffect(() => { if (!active) { ref.current?.pause?.(); if (!autoAll) userPaused.current = true } }, [active, autoAll])
+  // rotating away pauses it; once the visitor has used the stage, the video brought to the front plays by itself (a pause the visitor made on it earlier is forgotten: they chose a new video)
+  useEffect(() => { if (!active) ref.current?.pause?.(); else if (engaged.current) userPaused.current = false }, [active, engaged])
 
   /* PLAY WHEN REACHED. The first time the stage scrolls into view, the FRONT video starts by itself, muted (the hero's sound button is there to turn sound on). Only that one video, only once the
      visitor reaches it (nothing loads before), never for prefers-reduced-motion / data-saver visitors, and never again after they pause it. It pauses when the stage leaves the screen and resumes when it comes
      back (unless the visitor paused it). Rotating to another video never starts that one: a side video is only selected. */
   useEffect(() => {
-    if (!active || moving) return
-    if (inView && autoMode && !armed && (autoAll || !autoStarted.current)) {
+    if (!active) return
+    const wanted = engaged.current || (autoMode && autoStarted.current) // the visitor chose this video (or it was already started): it plays by itself, with their sound choice
+    if (inView && (autoMode || engaged.current) && !armed && (autoAll || engaged.current || !autoStarted.current)) {
       autoStarted.current = true
       setMuted(!soundOn.current) // the first automatic start is muted; after the visitor has turned sound on, the next videos follow that choice (a click or swipe has already happened)
       setArmed(true)
@@ -95,9 +97,9 @@ function Phone({ item, i, n, active, moving, inView, autoMode, autoAll, soundOn,
       const v = ref.current
       if (!v) return
       if (!inView) v.pause()
-      else if (autoMode && autoStarted.current && !userPaused.current && v.paused) v.play().catch(() => {})
+      else if (wanted && !userPaused.current && v.paused) v.play().catch(() => {})
     }
-  }, [inView, autoMode, autoAll, active, moving, armed, soundOn])
+  }, [inView, autoMode, autoAll, active, armed, soundOn, engaged])
 
   const toggle = () => {
     if (!armed) { autoStarted.current = true; userPaused.current = false; setArmed(true); return }
@@ -122,7 +124,7 @@ function Phone({ item, i, n, active, moving, inView, autoMode, autoAll, soundOn,
         <div className={`relative h-full w-full overflow-hidden ${landscape ? 'rounded-[2%/3.6%]' : 'rounded-[10%/5.6%]'} bg-black`}>
           <img src={stagePoster(item)} alt={captionOf(item)} width={landscape ? 720 : 405} height={landscape ? 405 : 720} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
           {armed && (
-            <video ref={ref} playsInline preload="none" disableRemotePlayback poster={stagePoster(item)} aria-label={captionOf(item)} className={`absolute inset-0 h-full w-full bg-black object-cover transition-opacity duration-300 motion-reduce:transition-none ${health.ready ? 'opacity-100' : 'opacity-0'}`} />
+            <video ref={ref} playsInline preload="none" disableRemotePlayback poster={stagePoster(item)} aria-label={captionOf(item)} className="absolute inset-0 h-full w-full object-cover" />
           )}
           {item.views && <ViewsBadge item={item} className="absolute inset-x-0 top-[5%] z-10 mx-auto w-fit scale-[0.8]" />}
           <span ref={setShade} aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: f(poseFor(i, 0, n, landscape, mirror).shade) }} />
@@ -146,6 +148,7 @@ function Phone({ item, i, n, active, moving, inView, autoMode, autoAll, soundOn,
 
 export default function RotaryStage({ items, label, autoPlayOnView = false, autoAll = false, landscape = false }) {
   const soundOn = useRef(false) // the visitor turned sound on for a video: later videos follow it
+  const engaged = useRef(false) // the visitor has chosen a video (arrow, swipe, click, dot): the video that comes to the front starts by itself
   const tr = useTr()
   const mirror = isRtlPage()
   const ar = currentLocale() === 'ar'
@@ -180,6 +183,7 @@ export default function RotaryStage({ items, label, autoPlayOnView = false, auto
     const d = shortestDelta(from, t, n)
     cancelAnimationFrame(raf.current)
     activeRef.current = t
+    engaged.current = true
     setActive(t)
     if (Math.abs(d) < 1e-3) { posRef.current = t; apply(t); setMoving(false); return }
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { posRef.current = t; apply(t); setMoving(false); return }
@@ -257,6 +261,7 @@ export default function RotaryStage({ items, label, autoPlayOnView = false, auto
             autoMode={autoPlayOnView && autoAllowed && (autoAll || i === 0)}
             autoAll={autoAll}
             soundOn={soundOn}
+            engaged={engaged}
             landscape={landscape}
             mirror={mirror}
             showLabel={showLabel}

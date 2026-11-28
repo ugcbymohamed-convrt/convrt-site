@@ -11,7 +11,11 @@
      `startLoad()` — used for phones that only show their poster.
 ───────────────────────────────────────────── */
 
+import { alternateStreamUrl, preferredStreamUrl, markAliasWorking, STREAM_ALIAS_HOST } from './streamHost.js'
+
 const NATIVE_HLS = 'application/vnd.apple.mpegurl'
+/* How long a stream may stay without any data before the other host is tried (a blackholed connection never errors by itself). */
+const NO_DATA_MS = 9000
 
 let libPromise
 const loadHls = () => (libPromise ||= import('hls.js').then((m) => m.default))
@@ -37,13 +41,31 @@ export function startEstimate(conn = typeof navigator !== 'undefined' ? navigato
   return 5_000_000
 }
 
-export function attachHls(video, src, { autoStartLoad = true, onReady, fastStart = false } = {}) {
+export function attachHls(video, srcIn, { autoStartLoad = true, onReady, fastStart = false } = {}) {
   let hls = null
   let cancelled = false
   let wantLoad = autoStartLoad
+  let src = preferredStreamUrl(srcIn)
+  let switched = false // the other host has been tried
+  let watchdog = 0
 
   const iOS = typeof navigator !== 'undefined' && (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
   const useNative = video.canPlayType(NATIVE_HLS) && !(fastStart && !iOS)
+
+  // Host fallback: when the first host cannot deliver (certificate/DNS/connection error, or no data at all for NO_DATA_MS), start the same stream from the other host, once.
+  const noData = () => !cancelled && video.readyState === 0
+  const failover = () => {
+    if (switched || cancelled) return false
+    const alt = alternateStreamUrl(src)
+    if (!alt) return false
+    switched = true; src = alt
+    if (alt.startsWith(STREAM_ALIAS_HOST)) video.addEventListener('loadedmetadata', markAliasWorking, { once: true })
+    restart()
+    return true
+  }
+  const armWatchdog = () => { clearTimeout(watchdog); if (!switched) watchdog = setTimeout(() => { if (noData()) failover() }, NO_DATA_MS) }
+
+  let restart = () => {}
 
   if (useNative) {
     // Safari / iOS: native HLS. Setting src is what starts the download, so defer it.
@@ -52,12 +74,44 @@ export function attachHls(video, src, { autoStartLoad = true, onReady, fastStart
       video.preload = 'auto' // the stream is wanted now (a tap or the idle start): let the browser buffer ahead instead of waiting for play
       if (onReady) video.addEventListener('loadedmetadata', onReady, { once: true })
       video.src = src
+      armWatchdog()
     }
+    const onError = () => { if (video.readyState === 0 && video.src && !cancelled) failover() }
+    video.addEventListener('error', onError)
+    restart = () => { video.src = src; video.load(); armWatchdog() }
     if (wantLoad) begin()
     return {
       startLoad: () => { wantLoad = true; begin() },
-      destroy: () => { cancelled = true },
+      destroy: () => { cancelled = true; clearTimeout(watchdog); video.removeEventListener('error', onError) },
+      native: true, // the browser's own player: setting the source is synchronous, so a play() right after still runs inside the visitor's tap
     }
+  }
+
+  const createHls = (Hls) => {
+    hls = new Hls({
+      capLevelToPlayerSize: true,
+      maxBufferLength: 10,
+      maxMaxBufferLength: 20,
+      autoStartLoad: wantLoad,
+      // the first host gets one attempt and a short time: the other host is the retry
+      ...(!switched && alternateStreamUrl(src) ? { manifestLoadPolicy: { default: { maxTimeToFirstByteMs: 6000, maxLoadTimeMs: 9000, timeoutRetry: null, errorRetry: null } } } : {}),
+      ...(fastStart ? { abrEwmaDefaultEstimate: startEstimate(), startFragPrefetch: true } : {}),
+    })
+    // A fatal error used to leave the player silent for good. Bounded recovery (twice, then give up and let the UI show the play button): network errors restart loading, media errors re-attach the decoder.
+    let recoveries = 0
+    hls.on(Hls.Events.ERROR, (_e, data) => {
+      if (!data?.fatal || !hls) return
+      if (data.type === Hls.ErrorTypes.NETWORK_ERROR && noData() && failover()) return
+      if (recoveries >= 2) return
+      recoveries += 1
+      if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad(-1)
+      else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError()
+      else { hls.destroy(); hls = null }
+    })
+    hls.loadSource(src)
+    hls.attachMedia(video)
+    if (onReady) hls.on(Hls.Events.MANIFEST_PARSED, onReady)
+    if (wantLoad) armWatchdog()
   }
 
   loadHls().then((Hls) => {
@@ -67,29 +121,13 @@ export function attachHls(video, src, { autoStartLoad = true, onReady, fastStart
       if (video.canPlayType(NATIVE_HLS) && wantLoad) { if (onReady) video.addEventListener('loadedmetadata', onReady, { once: true }); video.src = src }
       return
     }
-    hls = new Hls({
-      capLevelToPlayerSize: true,
-      maxBufferLength: 10,
-      maxMaxBufferLength: 20,
-      autoStartLoad: wantLoad,
-      ...(fastStart ? { abrEwmaDefaultEstimate: startEstimate(), startFragPrefetch: true } : {}),
-    })
-    // A fatal error used to leave the player silent for good. Bounded recovery (twice, then give up and let the UI show the play button): network errors restart loading, media errors re-attach the decoder.
-    let recoveries = 0
-    hls.on(Hls.Events.ERROR, (_e, data) => {
-      if (!data?.fatal || !hls || recoveries >= 2) return
-      recoveries += 1
-      if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad(-1)
-      else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError()
-      else { hls.destroy(); hls = null }
-    })
-    hls.loadSource(src)
-    hls.attachMedia(video)
-    if (onReady) hls.on(Hls.Events.MANIFEST_PARSED, onReady)
+    restart = () => { const old = hls; hls = null; old?.destroy(); createHls(Hls); if (wantLoad) hls?.startLoad(-1) }
+    createHls(Hls)
   })
 
   return {
-    startLoad: () => { wantLoad = true; hls?.startLoad(-1) },
-    destroy: () => { cancelled = true; hls?.destroy(); hls = null },
+    startLoad: () => { wantLoad = true; hls?.startLoad(-1); armWatchdog() },
+    destroy: () => { cancelled = true; clearTimeout(watchdog); hls?.destroy(); hls = null },
+    native: false, // hls.js: the source is attached a moment later (onReady says when the stream can be played)
   }
 }

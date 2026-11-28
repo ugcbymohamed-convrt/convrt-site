@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import Hls from 'hls.js'
+import { attachHls } from '../../lib/hls.js'
 import { usePrefersReducedMotion } from '../caseStudies/shared/usePrefersReducedMotion.js'
 import { trackEvent } from '../../lib/analytics.js'
 import ScaleCtaButton from './ScaleCtaButton.jsx'
 import VslControls from './VslControls.jsx'
 import { streamPoster } from '../../content/posterFrames.js'
-import { streamHls } from '../../lib/streamHost.js'
+import { streamHls, alternateStreamUrl, retryOtherHost } from '../../lib/streamHost.js'
 
 /* ─────────────────────────────────────────────
    VSL is hosted on Cloudflare Stream — same pattern as the homepage
@@ -160,24 +160,25 @@ export default function ScaleHero() {
     else v.pause()
   }
 
-  // Attach the HLS source lazily, on first play only.
-  const attachSource = (video) => {
-    if (attachedRef.current) return
+  // Attach the HLS source lazily, on first play only. One shared loader (src/lib/hls.js): hls.js, or the browser's own HLS on iPhone, with the other Stream host as a fallback.
+  const attachSource = async (video) => {
+    if (attachedRef.current) return true
     attachedRef.current = true
-    if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      video.src = VSL_HLS
-    } else if (Hls.isSupported()) {
-      const hls = new Hls()
-      hlsRef.current = hls
-      hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) setLoadError(true) })
-      hls.loadSource(VSL_HLS)
-      hls.attachMedia(video)
-    } else {
+    let ready
+    const whenReady = new Promise((res) => { ready = res })
+    const stream = attachHls(video, VSL_HLS, { onReady: ready })
+    hlsRef.current = stream
+    if (stream.native) return true // video.play() still runs inside the tap
+    try {
+      await Promise.race([whenReady, new Promise((_, rej) => setTimeout(() => rej(new Error('stream timeout')), 20000))])
+      return true
+    } catch {
       setLoadError(true)
+      return false
     }
   }
 
-  const handlePlay = () => {
+  const handlePlay = async () => {
     const firstPlay = !milestonesRef.current.has('played')
     if (firstPlay) {
       milestonesRef.current.add('played')
@@ -190,7 +191,7 @@ export default function ScaleHero() {
     const video = videoRef.current
     if (!video) return
     setLoadError(false)
-    attachSource(video)
+    if (!(await attachSource(video))) return
     video.play().then(() => setPlaying(true)).catch(() => {})
   }
 
@@ -300,7 +301,7 @@ export default function ScaleHero() {
                         alt=""
                         className="absolute inset-0 h-full w-full object-cover"
                         draggable="false"
-                        onError={() => setPosterOk(false)}
+                        onError={(e) => { if (!e.currentTarget.dataset.hostSwap && alternateStreamUrl(e.currentTarget.getAttribute('src') || '')) retryOtherHost(e); else setPosterOk(false) }}
                       />
                       <div
                         aria-hidden="true"

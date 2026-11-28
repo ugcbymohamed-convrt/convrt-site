@@ -52,27 +52,28 @@ const Chevron = ({ dir }) => (
   <svg viewBox="0 0 12 12" className="h-[18px] w-[18px]" fill="none" aria-hidden="true"><path d={dir === 'left' ? 'M8 2L4 6l4 4' : 'M4 2l4 4-4 4'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
 )
 
-/* The outgoing frame, left behind while the next one enters: a still of what was on screen (a snapshot of the playing video when the browser allows drawing it, otherwise its poster), same size and position as
-   the live frame, moved out and faded by the Web Animations API, then removed. It holds no video, so it can never play, sound or decode anything. */
-function GhostFrame({ ghost, landscape, onDone }) {
+/* Moving on is a change of SCREEN, not of device: the bezel, the glow and the platform stay where they are (a physical stand), and only what is on the screen changes: the outgoing picture (a still of the
+   playing video when the browser allows drawing it, otherwise its poster) drifts slightly and dims while the next video is revealed over it by a soft wipe from the arrow's side (an empty gap of screen never shows). Both are
+   clipped by the screen's own rounded edge. It holds no video, so it can never play, sound or decode anything. Web Animations API: transform and opacity only, compositor-driven. */
+export const SCREEN_MS = 560
+export const SCREEN_EASE = 'cubic-bezier(0.32, 0.72, 0, 1)'
+function GhostScreen({ ghost, onDone }) {
   const box = useRef(null)
   const holder = useRef(null)
   useEffect(() => {
     const el = box.current
     if (!el) return undefined
     if (ghost.canvas && holder.current) { ghost.canvas.className = 'absolute inset-0 h-full w-full object-cover'; holder.current.appendChild(ghost.canvas) }
-    const anim = el.animate?.([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translate3d(${-ghost.dx * 1.7}px,0,0) scale(0.97)` }], { duration: 300, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' })
+    const anim = el.animate?.([{ opacity: 1, transform: 'translate3d(0,0,0) scale(1)' }, { opacity: 0.45, transform: `translate3d(${-ghost.dir * 5}%,0,0) scale(1.08)` }], { duration: SCREEN_MS, easing: SCREEN_EASE, fill: 'forwards' })
     const done = () => onDone(ghost.id)
     if (anim) anim.onfinish = done
-    const t = window.setTimeout(done, 420)
+    const t = window.setTimeout(done, SCREEN_MS + 160)
     return () => { window.clearTimeout(t); anim?.cancel?.() }
   }, [ghost, onDone])
   return (
-    <div ref={box} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0" style={{ transformOrigin: 'center' }}>
-      <div className={`relative h-full w-full ${landscape ? 'rounded-[2.6%/4.6%] p-[1.4%]' : 'rounded-[12%/6.7%] p-[2.5%]'}`} style={{ background: 'linear-gradient(150deg, #a9ac9a 0%, #3a3c33 28%, #17181a 55%, #4a4d40 100%)', boxShadow: '0 0 0 1px rgba(213,255,64,0.7), 0 0 22px 2px rgba(213,255,64,0.3), 0 26px 34px -18px rgba(0,0,0,1)' }}>
-        <div ref={holder} className={`relative h-full w-full overflow-hidden bg-black ${landscape ? 'rounded-[2%/3.6%]' : 'rounded-[10%/5.6%]'}`}>
-          {!ghost.canvas && <img src={stagePoster(ghost.item)} alt="" className="absolute inset-0 h-full w-full object-cover" draggable="false" />}
-        </div>
+    <div ref={box} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5] bg-black will-change-transform" style={{ transformOrigin: 'center' }}>
+      <div ref={holder} className="absolute inset-0">
+        {!ghost.canvas && <img src={stagePoster(ghost.item)} alt="" className="absolute inset-0 h-full w-full object-cover" draggable="false" />}
       </div>
     </div>
   )
@@ -93,7 +94,7 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
   const [mounted, setMounted] = useState(false)
   const autoAllowed = useAutoplayAllowed()
   const root = useRef(null)
-  const frame = useRef(null)
+  const content = useRef(null) // what is on the screen: poster, video and views badge (the bezel and controls stay still)
   const ref = useRef(null) // THE one <video>: it stays for the life of the stage and changes source, so a tap can start it inside the gesture
   const stream = useRef(null)
   const indexRef = useRef(0)
@@ -102,12 +103,15 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
   const inViewRef = useRef(false)
   inViewRef.current = inView
   const userPaused = useRef(false)
+  const switching = useRef(false) // a video change is in progress: the pause of the outgoing stream is not the visitor's
   const drag = useRef(null)
   const ghostSeq = useRef(0)
   const health = useVideoHealth(ref, 'founder', mounted)
   const itemAt = (i) => items[((i % n) + n) % n]
 
   useEffect(() => { setMounted(true) }, [])
+  // every poster is decoded before it is needed, so a screen never slides in blank
+  useEffect(() => { if (mounted) items.forEach((it) => { const im = new Image(); im.src = stagePoster(it) }) }, [mounted]) // eslint-disable-line react-hooks/exhaustive-deps
 
   /* Point the one <video> at an item and start it. Called inside the visitor's tap (arrows, dots, swipe, play) and, for the very first video, by the stage being reached. The outgoing stream is destroyed and the
      element paused first, in the same call, so nothing of the previous video can keep playing or sounding. */
@@ -115,6 +119,7 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
     const v = ref.current
     if (!v) return
     stream.current?.destroy(); stream.current = null
+    switching.current = !auto; if (!auto) window.setTimeout(() => { switching.current = false }, 3000)
     v.pause(); v.removeAttribute('src'); try { v.load() } catch { /* nothing to reset */ }
     if (it.source.cloudflareId) { const h = attachHls(v, hlsUrl(it), { fastStart: true }); stream.current = { destroy: () => h.destroy() } } else v.src = it.source.mp4
     v.muted = mutedRef.current // the visitor's sound choice; a refusal falls back to muted
@@ -125,6 +130,7 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
       health.markStart()
       v.play().then(() => setBlocked(false)).catch((err) => {
         if (err && err.name === 'NotAllowedError') {
+          switching.current = false
           if (!v.muted) { v.muted = true; setMuted(true); v.play().then(() => setBlocked(false)).catch((e2) => { if (e2 && e2.name === 'NotAllowedError') setBlocked(true) }) }
           else setBlocked(true) // refused even muted (Low Power Mode): the big play button is drawn
         }
@@ -138,8 +144,8 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
   useEffect(() => {
     const v = ref.current
     if (!v) return undefined
-    const on = () => { if (!inViewRef.current) { v.pause(); return } setPlaying(true) }
-    const off = () => setPlaying(false)
+    const on = () => { switching.current = false; if (!inViewRef.current) { v.pause(); return } setPlaying(true) }
+    const off = () => { if (!switching.current) setPlaying(false) }
     const time = () => setProgress(v.duration ? v.currentTime / v.duration : 0)
     v.addEventListener('playing', on); v.addEventListener('pause', off); v.addEventListener('timeupdate', time)
     return () => { v.removeEventListener('playing', on); v.removeEventListener('pause', off); v.removeEventListener('timeupdate', time); stream.current?.destroy(); stream.current = null }
@@ -169,20 +175,19 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
     const t = ((target % n) + n) % n
     if (t === indexRef.current) return
     const from = indexRef.current
-    const dir = (step ?? (t > from ? 1 : -1)) * (rtl ? -1 : 1) // +1: the next frame comes in from the right
-    const dx = 40 * dir
+    const dir = (step ?? (t > from ? 1 : -1)) * (rtl ? -1 : 1) // +1: the next screen comes in from the right (mirrored in Arabic)
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     const v = ref.current
-    if (!reduced && frame.current) {
+    if (!reduced && content.current) {
       let canvas = null
       try { if (v && v.videoWidth > 0 && v.readyState >= 2) { canvas = document.createElement('canvas'); canvas.width = v.videoWidth; canvas.height = v.videoHeight; canvas.getContext('2d').drawImage(v, 0, 0) } } catch { canvas = null }
       ghostSeq.current += 1
-      setGhost({ id: ghostSeq.current, item: itemAt(from), canvas, dx })
+      setGhost({ id: ghostSeq.current, item: itemAt(from), canvas, dir })
     } else setGhost(null)
     indexRef.current = t
-    setIndex(t); setPlaying(false); setProgress(0)
+    setIndex(t); setProgress(0) // `playing` is kept: the next video starts by itself, so no play button flashes between two videos
     startItem(itemAt(t))
-    if (!reduced) frame.current?.animate?.([{ opacity: 0, transform: `translate3d(${dx}px,0,0) scale(0.97)` }, { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' })
+    if (!reduced) content.current?.animate?.([{ clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', transform: `translate3d(${dir * 12}%,0,0)` }, { clipPath: 'inset(0 0 0 0)', transform: 'translate3d(0,0,0)' }], { duration: SCREEN_MS, easing: SCREEN_EASE })
   }, [n, rtl, startItem]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const toggle = () => {
@@ -232,8 +237,7 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
         {/* the frame, with the arrows OUTSIDE it, in the gutters on either side */}
         <div className="relative z-10 touch-pan-y select-none" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => { drag.current = null }}>
           <div className="relative mx-auto" style={{ width: wrapW }}>
-            {ghost && <GhostFrame key={ghost.id} ghost={ghost} landscape={landscape} onDone={(id) => setGhost((g) => (g && g.id === id ? null : g))} />}
-            <div ref={frame} className="group relative z-10">
+            <div className="group relative z-10">
               {/* a soft lime glow behind the frame: present, never overpowering */}
               <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[118%] w-[150%] -translate-x-1/2 -translate-y-1/2 rounded-[46%]" style={{ background: 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(213,255,64,0.22) 0%, rgba(213,255,64,0.1) 58%, rgba(213,255,64,0) 100%)', filter: 'blur(22px)' }} />
               <div
@@ -241,10 +245,13 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
                 style={{ background: 'linear-gradient(150deg, #a9ac9a 0%, #3a3c33 28%, #17181a 55%, #4a4d40 100%)', boxShadow: '0 0 0 1px rgba(213,255,64,0.7), 0 0 22px 2px rgba(213,255,64,0.3), 0 26px 34px -18px rgba(0,0,0,1), inset 0 1px 0 rgba(255,255,255,0.45), inset 0 0 0 1px rgba(255,255,255,0.1)' }}
               >
                 <div className={`relative h-full w-full overflow-hidden ${landscape ? 'rounded-[2%/3.6%]' : 'rounded-[10%/5.6%]'} bg-black`}>
-                  <img src={stagePoster(item)} alt={captionOf(item)} width={landscape ? 720 : 405} height={landscape ? 405 : 720} loading="eager" decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
-                  {/* always opaque (never opacity 0): WebKit on iPhone does not present frames of a fully transparent video, which looked like a frozen picture with sound; the poster attribute shows until the first frame */}
-                  {mounted && <video ref={ref} playsInline preload="none" disableRemotePlayback poster={stagePoster(item)} aria-label={captionOf(item)} className="absolute inset-0 h-full w-full bg-black object-cover" />}
-                  {item.views && <ViewsBadge item={item} className="absolute inset-x-0 top-[13%] z-10 mx-auto w-fit scale-[0.72]" />}
+                  <div ref={content} className="absolute inset-0 z-[6] bg-black will-change-transform">
+                    <img src={stagePoster(item)} alt={captionOf(item)} width={landscape ? 720 : 405} height={landscape ? 405 : 720} loading="eager" decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
+                    {/* always opaque (never opacity 0): WebKit on iPhone does not present frames of a fully transparent video, which looked like a frozen picture with sound; the poster image under it shows until the first frame (no black background on the video: WebKit paints it over the poster) */}
+                    {mounted && <video ref={ref} playsInline preload="none" disableRemotePlayback poster={stagePoster(item)} aria-label={captionOf(item)} className="absolute inset-0 h-full w-full object-cover" />}
+                    {item.views && <ViewsBadge item={item} className="absolute inset-x-0 top-[13%] z-10 mx-auto w-fit scale-[0.72]" />}
+                  </div>
+                  {ghost && <GhostScreen key={ghost.id} ghost={ghost} onDone={(id) => setGhost((g) => (g && g.id === id ? null : g))} />}
                   <HeroPlayerControls item={item} playing={playing && !blocked} status={blocked ? 'blocked' : health.status} fullscreen={fullscreen} fsAlways muted={muted} progress={progress} barClass={armed ? '' : 'pointer-events-none opacity-0'} onTogglePlay={toggle} onToggleMute={() => setMuted((m) => !m)} onSeek={seek} />
                   <span aria-hidden="true" className={`pointer-events-none absolute inset-0 z-10 ${landscape ? 'rounded-[2%/3.6%]' : 'rounded-[10%/5.6%]'} ring-1 ring-inset ring-white/10`} />
                 </div>

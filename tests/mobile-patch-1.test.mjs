@@ -41,18 +41,22 @@ test('hero side videos: a selection starts the chosen video inside the gesture, 
   assert.ok(!/health\.ready \? 'opacity-100' : 'opacity-0'/.test(s), 'the video is never opacity 0: WebKit on iPhone presents no frames for it (frozen picture, running audio)')
   assert.match(s, /const ensureSource = useCallback/, 'one attach function for the effect and the gesture')
   const rot = code('src/components/home/RotaryStage.jsx')
-  assert.match(rot, /className=\{`absolute inset-0 h-full w-full bg-black object-cover transition-opacity/, 'the desktop rotary video is not hidden either')
+  assert.match(rot, /className="absolute inset-0 h-full w-full object-cover" \/>/, 'the desktop rotary video is not hidden either')
+  assert.ok(!/health\.ready \? 'opacity-100' : 'opacity-0'/.test(rot))
 })
 
 test('Founder phone stage: one persistent <video>; a tap attaches and plays synchronously; the outgoing stream is destroyed in the same call; transitions guided by the arrow, RTL-aware, reduced-motion aware', () => {
   const s = code('src/components/home/MobileFounderStage.jsx')
   assert.match(s, /const go = useCallback\(\(target, step\) => \{/); assert.match(s, /indexRef\.current = t\s+setIndex\(t\)[\s\S]*?startItem\(itemAt\(t\)\)/, 'state and playback change in the same call')
   assert.match(s, /\(step \?\? \(t > from \? 1 : -1\)\) \* \(rtl \? -1 : 1\)/, 'the direction follows the arrow and mirrors in Arabic')
-  assert.match(s, /GhostFrame/); assert.match(s, /drawImage\(v, 0, 0\)/, 'the outgoing frame is a still of what was playing (no second video, no audio)')
+  assert.match(s, /GhostScreen/); assert.match(s, /drawImage\(v, 0, 0\)/, 'the outgoing frame is a still of what was playing (no second video, no audio)')
   assert.match(s, /prefers-reduced-motion: reduce/)
-  assert.match(s, /const dx = 40 \* dir/)
+  assert.match(s, /SCREEN_EASE = 'cubic-bezier\(0\.32, 0\.72, 0, 1\)'/, 'one premium ease (fast start, long soft landing) for both layers')
+  assert.match(s, /clipPath: dir > 0 \? 'inset\(0 0 0 100%\)' : 'inset\(0 100% 0 0\)'/, 'the next screen is revealed by a wipe from the arrow\'s side (mirrored in Arabic): no empty gap of screen ever shows')
+  assert.match(s, /content\.current\?\.animate/, 'only the screen content animates: the bezel, glow and platform stay still')
+  assert.ok(!/setPlaying\(false\); setProgress\(0\)/.test(s), 'the play state is kept across a switch: no play button flashes between two videos')
   assert.ok(!/disabled=/.test(s), 'the arrows are never disabled during a transition')
-  assert.match(s, /frame\.current\?\.animate\?\./, 'WAAPI: transform and opacity only; the frame\'s box never changes')
+  assert.match(s, /new Image\(\); im\.src = stagePoster\(it\)/, 'every poster is decoded before it is needed: a screen never slides in blank')
 })
 
 test('full screen is a touch-device feature: hook, VSL controls and native controls', async () => {

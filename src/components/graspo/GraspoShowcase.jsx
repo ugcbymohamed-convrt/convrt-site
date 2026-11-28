@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import Hls from 'hls.js'
+import { attachHls } from '../../lib/hls.js'
 import { streamPoster } from '../../content/posterFrames.js'
-import { streamHls } from '../../lib/streamHost.js'
+import { streamHls, retryOtherHost } from '../../lib/streamHost.js'
 import { useTr } from '../../i18n/tr.js'
 import { useVideoHealth, useFullscreen, FullscreenGlyph } from '../ugc/creatorVideo.jsx'
 import { GRASPO_VIDEOS as VIDEOS } from '../../caseStudies/data.js'
@@ -55,6 +55,8 @@ function ShowcasePhone({ video }) {
   const wrapperRef = useRef(null)
   const videoRef = useRef(null)
   const [inView, setInView] = useState(false)
+  const inViewRef = useRef(false)
+  inViewRef.current = inView
   const [shouldLoad, setShouldLoad] = useState(false)
   const [muted, setMuted] = useState(true)
   const health = useVideoHealth(videoRef, video.id, shouldLoad) // the picture, not the audio clock, decides "playing" (src/lib/playback.js)
@@ -80,28 +82,9 @@ function ShowcasePhone({ video }) {
     if (!shouldLoad) return
     const el = videoRef.current
     if (!el) return
-    const src = streamHls(video.id)
-    let hls
-    // Prefer hls.js's JS demuxer whenever MSE is available — it's what actually
-    // gets exercised and error-tested across Chrome/Firefox/Edge. Some Chromium
-    // builds report canPlayType('application/vnd.apple.mpegurl') as truthy but
-    // then fail to demux the stream natively (DEMUXER_ERROR_COULD_NOT_PARSE),
-    // which is what caused the frozen-video bug. Native <video src> is now only
-    // used as the last-resort fallback for browsers hls.js can't run on at all.
-    if (Hls.isSupported()) {
-      hls = new Hls()
-      hls.loadSource(src)
-      hls.attachMedia(el)
-      hls.on(Hls.Events.ERROR, (_event, data) => {
-        if (!data.fatal) return
-        if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad()
-        else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError()
-        else hls.destroy()
-      })
-    } else if (el.canPlayType('application/vnd.apple.mpegurl')) {
-      el.src = src
-    }
-    return () => hls && hls.destroy()
+    // one shared loader (src/lib/hls.js): hls.js where it can run, the browser's own HLS on iPhone, and the other Stream host when the first cannot deliver
+    const stream = attachHls(el, streamHls(video.id), { onReady: () => { if (inViewRef.current) el.play().catch(() => {}) } })
+    return () => stream.destroy()
   }, [shouldLoad, video.id])
 
   // Play only while visible; pause the moment it scrolls offscreen.
@@ -138,6 +121,7 @@ function ShowcasePhone({ video }) {
           ) : (
             <img
               src={streamPoster(video.id, { height: 600 })}
+              onError={retryOtherHost}
               alt={tr('Graspo organic content still')}
               loading="lazy"
               className="absolute inset-0 w-full h-full object-cover"

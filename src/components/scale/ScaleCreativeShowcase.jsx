@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { useInView } from '../caseStudies/shared/useInView.js'
 import { trackEvent } from '../../lib/analytics.js'
-import { streamMp4 } from '../../lib/streamHost.js'
+import { streamMp4, retryOtherHost } from '../../lib/streamHost.js'
 import { useFullscreen, FullscreenGlyph } from '../ugc/creatorVideo.jsx'
 
 /* ─────────────────────────────────────────────
@@ -109,6 +109,7 @@ function CreativeCard({ item }) {
       <video
         ref={videoRef}
         src={item.src}
+        onError={retryOtherHost}
         preload="metadata"
         playsInline
         loop

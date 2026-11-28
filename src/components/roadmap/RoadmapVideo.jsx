@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { trackEvent } from '../../lib/analytics.js'
+import { attachHls } from '../../lib/hls.js'
 import VslControls from '../scale/VslControls.jsx'
 import { ApplyButton } from './shared.jsx'
 import {
@@ -93,18 +94,13 @@ export default function RoadmapVideo() {
   const attachSource = async (video) => {
     if (attachedRef.current) return true
     attachedRef.current = true
-    if (video.canPlayType(NATIVE_HLS)) {
-      video.src = ROADMAP_VIDEO_HLS
-      return true
-    }
+    let ready
+    const whenReady = new Promise((res) => { ready = res })
+    const stream = attachHls(video, ROADMAP_VIDEO_HLS, { onReady: ready }) // hls.js or native HLS, with the other Stream host as a fallback (src/lib/hls.js)
+    hlsRef.current = stream
+    if (stream.native) return true // nothing to wait for: video.play() still runs inside the tap
     try {
-      const Hls = await loadHlsLib()
-      if (!Hls.isSupported()) throw new Error('hls unsupported')
-      const hls = new Hls({ capLevelToPlayerSize: true })
-      hlsRef.current = hls
-      hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) fail() })
-      hls.loadSource(ROADMAP_VIDEO_HLS)
-      hls.attachMedia(video)
+      await Promise.race([whenReady, new Promise((_, rej) => setTimeout(() => rej(new Error('stream timeout')), 20000))])
       return true
     } catch {
       fail()

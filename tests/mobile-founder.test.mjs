@@ -18,7 +18,7 @@ const show = read('src/components/home/IndustryShowcase.jsx')
 test('phone stage: one video frame, no neighbours, no 3D, the frame keeps the video aspect ratio', () => {
   assert.equal((stage.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '').match(/<video[\s>]/g) || []).length, 1, 'exactly one <video> element exists in the stage')
   assert.match(stage, /const ref = useRef\(null\) \/\/ THE one <video>/, 'it persists and changes source, so a tap can start it inside the gesture')
-  assert.match(stage, /stream\.current\?\.destroy\(\); stream\.current = null\s+v\.pause\(\); v\.removeAttribute\('src'\)/, 'moving on destroys the outgoing stream and pauses the element in the same call: no stale audio')
+  assert.match(stage, /stream\.current\?\.destroy\(\); stream\.current = null\s+switching\.current = [^\n]*\n\s+v\.pause\(\); v\.removeAttribute\('src'\)/, 'moving on destroys the outgoing stream and pauses the element in the same call: no stale audio')
   assert.ok(!/perspective|rotateY|preserve-3d|poseFor|requestAnimationFrame/.test(stage.replace(/\/\*[\s\S]*?\*\//g, '')), 'no 3D scene, no orbit maths, no per-frame JavaScript')
   assert.match(stage, /aspect-video/, 'landscape videos (French FIXD) get a horizontal 16:9 frame'); assert.match(stage, /aspect-\[9\/16\]/, 'vertical videos keep 9:16')
   assert.match(stage, /landscape \? 'min\(66vw, 320px\)' : 'min\(50vw, 220px\)'/, 'sizes leave generous space around the frame')
@@ -52,9 +52,9 @@ test('phone stage: performance rules: the video element exists only in the brows
   assert.match(stage, /const \[armed, setArmed\] = useState\(false\)/, 'nothing is attached until the stage is reached or the visitor starts it')
   assert.match(stage, /if \(auto && !inViewRef\.current\) return/, 'an automatic start never begins off screen'); assert.match(stage, /if \(!inView\) \{ if \(armed\) v\.pause\(\); return \}/, 'pauses when the stage leaves the screen')
   assert.match(stage, /h\.destroy\(\)/, 'the stream is destroyed when the source changes'); assert.match(stage, /stream\.current\?\.destroy\(\); stream\.current = null \}/, 'and when the stage unmounts')
-  assert.match(stage, /className="absolute inset-0 h-full w-full bg-black object-cover" \/>/, 'the video is never opacity 0 (WebKit on iPhone presents no frames for a fully transparent video: a frozen picture with sound)')
+  assert.match(stage, /className="absolute inset-0 h-full w-full object-cover" \/>/, 'the video is never opacity 0 (WebKit on iPhone presents no frames for a fully transparent video: a frozen picture with sound)')
   assert.match(stage, /autoPlayOnView && autoAllowed/, 'reduced motion and data saver never autoplay')
-  assert.match(stage, /frame\.current\?\.animate\?\.\(\[\{ opacity: 0, transform: `translate3d\(\$\{dx\}px,0,0\) scale\(0\.97\)` \}, \{ opacity: 1, transform: 'none' \}\]/, 'the incoming frame: one transform + opacity animation, no layout'); assert.match(stage, /prefers-reduced-motion: reduce/, 'reduced motion: no animation')
+  assert.match(stage, /content\.current\?\.animate\?\.\(\[\{ clipPath:/, 'the incoming screen: one clip + transform animation on the screen content, no layout'); assert.match(stage, /prefers-reduced-motion: reduce/, 'reduced motion: no animation')
 })
 
 test('founder section: the desktop rotary is unchanged and not rendered on a phone; both forms are in the server HTML; the selector follows the phone stage with real spacing', () => {

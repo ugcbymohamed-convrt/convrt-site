@@ -53,3 +53,12 @@ Below 640 px the three-video rotary is replaced by `MobileFounderStage.jsx`: one
 ## Rolling headline word
 
 All locales use the Arabic-approved roll (`.ugc-reel`: clip-path, open horizontally) so a word is never cut to "S" while the slot eases to its width, and the slot is baseline-aligned with clip-path instead of an overflow clip (Safari/WebKit lifted the word above the line: measured 9 px on a phone, 15.7 px on desktop in English, 19 px in Arabic; 0 now in all four languages).
+
+## Stream host fallback (28 Nov 2026, patch 2)
+
+On one network the Stream customer hostname (`customer-…cloudflarestream.com`) answered over IPv4 with a self-signed certificate (`core1.netops.test`; the IPv6 route and other Cloudflare addresses were fine), so every HLS video stayed on its poster; on 27 Nov a resolver had failed on `videodelivery.net` instead. Neither host is reachable on every network, so the shared loader (`src/lib/hls.js`) now tries the customer host and, when it cannot deliver (a media/network error before any data, a manifest load error, or no data for 9 s), the same path on the other host (`src/lib/streamHost.js`: `alternateStreamUrl`, `preferredStreamUrl`). The host that worked is remembered in memory for the visit (never in storage). Plain `<img>` / `<video src>` Stream URLs use `retryOtherHost`. Every player now goes through `attachHls` (Graspo, Elyon, the Scale and Roadmap videos were using hls.js directly); `tests/stream-fallback.test.mjs` fails if a component constructs hls.js itself or names a Stream host. No asset or Cloudflare setting changed.
+
+## Switching videos
+
+* Desktop rotary and hero stages: once the visitor has chosen a video (arrow, swipe, click, dot) the video that comes to the front starts by itself and keeps their sound choice (the sound state is the visitor's, a refused unmuted start falls back to muted). The lightbox keeps muted/volume in memory between videos.
+* Phone Founder stage: the device (bezel, glow, platform) never moves; only the screen changes. The outgoing picture (a still of the playing video, or its poster) drifts and dims while the next screen is revealed by a wipe from the arrow's side (mirrored in Arabic): 560 ms, `cubic-bezier(0.32, 0.72, 0, 1)`, transform/clip-path/opacity only. The video element has no black background (WebKit painted it over the poster) and every poster is decoded in advance. The play state is kept across a switch, so no play button flashes.
