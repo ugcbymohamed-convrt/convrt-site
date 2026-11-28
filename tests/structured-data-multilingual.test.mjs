@@ -7,6 +7,8 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
+import { parseAst } from 'rollup/parseAst'
+import { findWithheld } from '../vite-plugin-withheld-videos.js'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SITE = 'https://www.convrt.studio'
@@ -16,6 +18,8 @@ const OG = { en: 'en_US', es: 'es_ES', fr: 'fr_FR', ar: 'ar_AR' }
 const LOCALES = ['en', 'es', 'fr', 'ar']
 const SERVICE_PAGES = ['/ugc-video-agency', '/spokesperson-video-production', '/social-media-video-production', '/saas-video-production']
 
+// entries that are on hold, unlisted or review-held RIGHT NOW (none since 2026-11-28, when creator-05 and ar-ugc-10 were published by the owner); the filter itself is proven in tests/withheld-videos.test.mjs
+const WITHHELD = findWithheld(fs.readFileSync(path.join(ROOT, 'src/content/portfolio.js'), 'utf8'), (c) => parseAst(c))
 let tmp, dist, pages
 const localeOf = (p) => LOCALES.find((l) => l !== 'en' && (p === `/${l}` || p === `/${l}/` || p.startsWith(`/${l}/`))) ?? 'en'
 const baseOf = (p, l) => (l === 'en' ? p : p.slice(l.length + 1) || '/')
@@ -150,7 +154,7 @@ test('nothing invented: no ratings, reviews, locations, extra business types or 
     }
     assert.ok(!flat.some((n) => 'areaServed' in n || 'telephone' in n || 'geo' in n || 'aggregateRating' in n || 'review' in n || 'foundingDate' in n || 'numberOfEmployees' in n), `${x.p}: no invented property`)
     for (const n of flat.filter((n) => n['@type'] === 'PostalAddress')) assert.deepEqual(n, { '@type': 'PostalAddress', addressCountry: 'ES' }, 'country only')
-    assert.ok(!/3058e60f87200babb0b6c60606923e1b|0cf5d2139e0769332c053ac71984ca14|creator-05|ar-ugc-10/.test(x.html), `${x.p}: withheld creator data absent`)
+    for (const w of WITHHELD) assert.ok(![w.id, w.streamId, w.poster && path.basename(w.poster)].filter(Boolean).some((n) => x.html.includes(n)), `${x.p}: withheld creator data absent (${w.id})`)
   }
 })
 

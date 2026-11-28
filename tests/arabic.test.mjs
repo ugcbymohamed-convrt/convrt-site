@@ -158,13 +158,16 @@ const AR_ONLY = () => PORTFOLIO.filter((v) => v.onlyIn?.includes('ar'))
 
 test('Arabic creator videos: valid entries, real Stream ids, Arabic-only, approved, no names/brands/credits/dates, the English-captioned clip is labelled English, none leak into English or Spanish', () => {
   const ar = AR_ONLY().filter((v) => /^ar-(ugc|mohamed-(clothing-2|bottle))/.test(v.id))
-  assert.equal(ar.length, 14, '12 ar-ugc entries (hero-1, hero-2, 1 to 10) + the two Mohamed videos added 2026-11-25 (UGC carousel positions 2 and 4)')
-  assert.equal(new Set(ar.map((v) => v.id)).size, 14); assert.equal(new Set(ar.map((v) => v.source.cloudflareId)).size, 14)
+  assert.equal(ar.length, 13, '11 ar-ugc entries (hero-1, hero-2, 1 to 9) + the two Mohamed videos added 2026-11-25 (UGC carousel positions 2 and 4); ar-ugc-10 moved to the English Creator Showcase on 2026-11-28')
+  assert.equal(new Set(ar.map((v) => v.id)).size, 13); assert.equal(new Set(ar.map((v) => v.source.cloudflareId)).size, 13)
+  const moved = PORTFOLIO.find((v) => v.id === 'ar-ugc-10')
+  assert.deepEqual(moved.languages, ['en'], 'English on-screen captions: never labelled Arabic'); assert.deepEqual(moved.onlyIn, ['en']); assert.equal(moved.approval.status, 'approved'); assert.ok(moved.showcaseOnly && !moved.unlisted); assert.equal(moved.industry, 'ecommerce')
+  assert.ok(displayableFor('en').some((v) => v.id === 'ar-ugc-10') && !displayableFor('ar').some((v) => v.id === 'ar-ugc-10'), 'in the English library, not in the Arabic one')
   for (const v of ar) {
     assert.deepEqual(portfolioProblems(v), [], v.id)
     assert.match(v.source.cloudflareId, /^[0-9a-f]{32}$/, v.id)
     assert.deepEqual(v.onlyIn, ['ar'])
-    if (v.id === 'ar-ugc-10') { assert.deepEqual(v.languages, ['en'], 'English on-screen captions: never labelled Arabic'); assert.ok(v.crossLanguageNote) } else assert.deepEqual(v.languages, ['ar'], v.id)
+    assert.deepEqual(v.languages, ['ar'], v.id)
     assert.ok(['ugc', 'spokesperson', 'saas'].includes(v.type), v.id); assert.equal(v.industry, 'unclassified')
     assert.ok(/[؀-ۿ]/.test(v.caption), 'caption is Arabic')
     assert.ok(v.creator === undefined && v.brand === undefined && v.productionCredit === undefined && v.uploadDate === undefined && v.production === undefined, `${v.id}: nothing invented (no name, brand, credit, date, production claim)`)
@@ -175,7 +178,7 @@ test('Arabic creator videos: valid entries, real Stream ids, Arabic-only, approv
   // removed on the owner's instruction (2026-11-25): the left hero phone everywhere, and the two English-captioned clips that went to the English site
   for (const id of ['ar-ugc-hero-3', 'ar-ugc-11', 'ar-ugc-12']) assert.ok(!PORTFOLIO.some((v) => v.id === id), `${id} is gone`)
   assert.ok(!AR_ONLY().some((v) => ['7359123313ee51b95976e3ae6adc331e', '60c9247e04b35d3dde12aa6c918aa1d6', '7f68e3f6c92e70395cad4876fcb389a8'].includes(v.source.cloudflareId)), 'IMG_4545, IMG_7827 and the old hero-3 video are not on the Arabic site')
-  assert.equal(displayableFor('ar').length, 13 + 9, 'the 13 listed creator videos (ar-ugc-10 is unlisted) + the 9 revision videos (Mohamed, One Royal, Graspo)')
+  assert.equal(displayableFor('ar').length, 13 + 9, 'the 13 listed creator videos (ar-ugc-10 is in the English library since 2026-11-28) + the 9 revision videos (Mohamed, One Royal, Graspo)')
   // English and Spanish never see them
   const enIds = new Set(displayableFor('en').map((v) => v.id)); const esIds = new Set(displayableFor('es').map((v) => v.id))
   for (const v of AR_ONLY()) assert.ok(!enIds.has(v.id) && !esIds.has(v.id), v.id)
@@ -222,7 +225,7 @@ test('Arabic placement (owner folder "Videos Placement/Arabic", 2026-11-25): fou
   assert.ok(gallery.every((v) => v.type === 'ugc'), 'the Spokesperson, SaaS and Organic pages have no carousel: every one of their videos is in the hero')
   assert.deepEqual(gallery.filter((v) => !v.showcaseOnly && !v.unlisted).map((v) => v.id), ['ar-ugc-5', 'ar-mohamed-clothing-2', 'ar-ugc-2', 'ar-mohamed-bottle'], 'UGC carousel: only positions 1 to 4 (chocolate, clothing, tea, bottle)')
   assert.deepEqual(gallery.filter((v) => v.showcaseOnly).map((v) => v.id).sort(), ['ar-oneroyal-1', 'ar-oneroyal-3', 'ar-ugc-3', 'ar-ugc-4', 'ar-ugc-7', 'ar-ugc-9'], 'in the Creator Showcase, on no page')
-  assert.deepEqual(gallery.filter((v) => v.unlisted).map((v) => v.id), ['ar-ugc-10'], 'the one video dropped so that no creator has two videos side by side')
+  assert.deepEqual(gallery.filter((v) => v.unlisted).map((v) => v.id), [], 'nothing is unlisted any more: ar-ugc-10 was published in the ENGLISH Creator Showcase on 2026-11-28 (it is an English-captioned clip) and stays out of the Arabic library so that no Milad video sits next to another')
   // the page selectors (run as the Arabic page) show exactly the carousel videos and the heroes
   const pages = asArabic(() => { const f = (l) => forPageLanguage(l).map((v) => v.id); return { ugcHero: f(selectHero()), ugcGallery: f(selectGallery()), spokeGallery: f(selectSpokespersonGallery()), saasGallery: f(selectSaasGallery()), organicGallery: f(selectOrganicGallery()) } })
   assert.deepEqual(pages.ugcHero, ['ar-ugc-8', 'ar-mohamed-clothing', 'ar-mohamed-bag'])

@@ -24,6 +24,19 @@ const loadHls = () => (libPromise ||= import('hls.js').then((m) => m.default))
    wherever hls.js can run, except on iPhone / iPad where native HLS is the dependable path, and (2) tells hls.js to assume a fast
    connection, so it begins at a high quality (capped to the player size) and steps down at once if the connection is slow.
    @returns {{ startLoad: () => void, destroy: () => void }} */
+/* The bandwidth hls.js assumes before it has measured anything (bits per second). A fast connection starts high (the 8 Mb/s that has always been used here, capped to the player's size), but a phone on a slow or
+   metered link starts lower and steps UP as soon as the first segments prove the link is faster: the quality is never capped, only the first guess is humbler, so the first picture arrives sooner. */
+export function startEstimate(conn = typeof navigator !== 'undefined' ? navigator.connection : undefined) {
+  if (!conn) return 8_000_000
+  if (conn.saveData) return 1_500_000
+  const type = conn.effectiveType
+  if (type === 'slow-2g' || type === '2g') return 700_000
+  if (type === '3g') return 1_800_000
+  const down = Number(conn.downlink)
+  if (Number.isFinite(down) && down > 0) return Math.round(Math.min(8, Math.max(1.5, down * 0.8)) * 1_000_000)
+  return 5_000_000
+}
+
 export function attachHls(video, src, { autoStartLoad = true, onReady, fastStart = false } = {}) {
   let hls = null
   let cancelled = false
@@ -36,6 +49,7 @@ export function attachHls(video, src, { autoStartLoad = true, onReady, fastStart
     // Safari / iOS: native HLS. Setting src is what starts the download, so defer it.
     const begin = () => {
       if (cancelled || video.src === src) return
+      video.preload = 'auto' // the stream is wanted now (a tap or the idle start): let the browser buffer ahead instead of waiting for play
       if (onReady) video.addEventListener('loadedmetadata', onReady, { once: true })
       video.src = src
     }
@@ -58,7 +72,16 @@ export function attachHls(video, src, { autoStartLoad = true, onReady, fastStart
       maxBufferLength: 10,
       maxMaxBufferLength: 20,
       autoStartLoad: wantLoad,
-      ...(fastStart ? { abrEwmaDefaultEstimate: 8_000_000, startFragPrefetch: true } : {}),
+      ...(fastStart ? { abrEwmaDefaultEstimate: startEstimate(), startFragPrefetch: true } : {}),
+    })
+    // A fatal error used to leave the player silent for good. Bounded recovery (twice, then give up and let the UI show the play button): network errors restart loading, media errors re-attach the decoder.
+    let recoveries = 0
+    hls.on(Hls.Events.ERROR, (_e, data) => {
+      if (!data?.fatal || !hls || recoveries >= 2) return
+      recoveries += 1
+      if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad(-1)
+      else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError()
+      else { hls.destroy(); hls = null }
     })
     hls.loadSource(src)
     hls.attachMedia(video)

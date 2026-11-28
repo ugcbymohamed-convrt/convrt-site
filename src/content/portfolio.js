@@ -323,19 +323,22 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'ar-ugc-10',
-    title: 'عرض قميص بقصّة واسعة وخامة القماش',
-    caption: 'عرض قميص بقصّة واسعة من الأمام والخلف مع لقطة قريبة للقماش.',
+    title: 'Apparel Product Demo — Loose-Fit Shirt and Fabric Close-Up',
+    caption: 'Apparel Product Demo — Loose-Fit Shirt and Fabric Close-Up.',
+    // the Arabic wording of the original record (owner-approved for the Arabic site, 2026-11-24), kept
+    i18n: { ar: { title: 'عرض قميص بقصّة واسعة وخامة القماش', caption: 'عرض قميص بقصّة واسعة من الأمام والخلف مع لقطة قريبة للقماش.' } },
     type: 'ugc',
-    industry: 'unclassified',
     languages: ['en'],
-    onlyIn: ['ar'],
+    // PUBLISHED in the (English) Creator Showcase on the owner's instruction of 2026-11-28. The clip is English-captioned, so its language category is English and it is listed in the English library, in
+    // the Creator Showcase only (`showcaseOnly`: not on the UGC page's carousel). It is NOT in the Arabic library: a ninth Milad video would put two videos of the same creator side by side in the Arabic
+    // UGC tab, which the owner's 2026-11-25 ordering rule forbids (tests/arabic.test.mjs). Industry: e-commerce (an apparel product shown front and back with a fabric close-up; the existing E-commerce tab).
+    onlyIn: ['en'],
+    industry: 'ecommerce',
     source: { cloudflareId: '0cf5d2139e0769332c053ac71984ca14' },
     poster: '/portfolio/ar-ugc-10.webp',
-    crossLanguageNote: 'Owner request 2026-11-24: an English-captioned clip shown on the Arabic site; its language is shown as English.',
     creatorId: 'ar-c05',
     category: 'UGC · إعلان بمشاركة صانع محتوى',
-    placement: 'gallery',
-    unlisted: true,
+    showcaseOnly: true,
     approval: AR_APPROVAL,
   },
   {
@@ -1593,15 +1596,16 @@ const PORTFOLIO_ENTRIES = [
     poster: '/portfolio/creator-05.webp',
     creatorId: 'cv-creator-05',
     category: 'UGC · Paid social',
-    // ON HOLD (owner instruction, 2026-11-21): the footage ends on a third-party health-screening test's regulatory risk-information slate. No record exists that the brand's content
-    // may be shown publicly, so the video is withheld from every page. Nothing is deleted: set `status` back to 'approved' once the owner confirms display authorization.
+    // RELEASED FROM HOLD (owner instruction in chat, 2026-11-28: "I want both videos published in the Creator Showcase"). It had been ON HOLD since 2026-11-21 because the footage ends on a third-party
+    // health-screening test's regulatory risk-information slate and no record exists that the brand's content may be shown publicly. The creator's consent and the portfolio use were recorded on
+    // 2026-11-19 and are unchanged. OPEN FLAG (not resolved by this change): the third-party BRAND's display authorization is still not on record; the owner has decided to publish regardless and accepts it.
     approval: {
-      status: 'on-hold',
-      holdReason: 'Third-party regulated brand content (health-screening test risk slate): public-display authorization not recorded.',
+      status: 'approved',
       portfolioUse: true,
       creatorConsent: true,
-      approvedBy: 'CONVRT owner (confirmed in chat)',
-      approvedOn: '2026-11-19',
+      approvedBy: 'CONVRT owner (confirmed in chat 2026-11-19; released from hold by the owner in chat 2026-11-28)',
+      approvedOn: '2026-11-28',
+      openFlag: 'Third-party regulated brand content (health-screening test risk slate): the brand\'s public-display authorization is not recorded; owner decision to publish, 2026-11-28.',
     },
   },
   /* Creator folder CREATORS > English > Mohamed > Spokesperson2.mp4 (supplied by the owner 2026-11-24; the file name is the service page it is for). Uploaded to Cloudflare Stream 2026-11-24. The creator is identified only by the opaque id cv-en-c01 (the name map is kept privately). No brand, creator name or credit is shown; the title describes only what the footage shows. Industry is not confirmed, so it stays unclassified (All Work only) unless it is a SaaS video. Spoken language: English (on-screen captions). */
@@ -2255,7 +2259,7 @@ export const PORTFOLIO = applyDisplayOrder(PORTFOLIO_ENTRIES)
 
 /* THE ARABIC CREATOR SHOWCASE ORDER (owner, 2026-11-25: "no creator has two videos side to side"). Twenty-two videos: the heroes of the four pages, the four UGC carousel videos and six showcase-only videos. Found by a search that forbids
    the same creator in two neighbouring cards in All Videos AND in every tab, and keeps the same creator as far apart as the counts allow. The UGC tab has seven Milad and six Mohamed videos, so it alternates exactly; an eighth Milad video
-   (ar-ugc-10) would force two side by side, so it is `unlisted`. tests/arabic.test.mjs checks the order. When a video is added or removed, re-check it. */
+   (ar-ugc-10) would have forced two side by side, so it is not in the Arabic library: since 2026-11-28 it is published in the ENGLISH Creator Showcase (it is an English-captioned clip). tests/arabic.test.mjs checks the order. When a video is added or removed, re-check it. */
 export const AR_SHOWCASE_ORDER = [
   'ar-oneroyal-2', 'ar-ugc-4', 'ar-ugc-hero-2', 'ar-oneroyal-3',
   'ar-ugc-5', 'ar-ugc-hero-1', 'ar-mohamed-bottle', 'ar-ugc-7',

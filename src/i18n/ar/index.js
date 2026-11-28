@@ -15,6 +15,7 @@ import graspo from './dict-graspo.js'
 import elyon from './dict-elyon.js'
 import referrals from './dict-referrals.js'
 import consent from './dict-consent.js'
+import mobile from './dict-mobile.js'
 
-export default { ...shell, ...home, ...services, ...pricing, ...showcase, ...roadmap, ...geo, ...riskfree, ...extras, ...pages, ...revision, ...graspo, ...elyon, ...referrals, ...consent }
-export const PARTS = { shell, home, services, pricing, showcase, roadmap, geo, riskfree, extras, pages, revision, graspo, elyon, referrals, consent }
+export default { ...shell, ...home, ...services, ...pricing, ...showcase, ...roadmap, ...geo, ...riskfree, ...extras, ...pages, ...revision, ...graspo, ...elyon, ...referrals, ...consent, ...mobile }
+export const PARTS = { shell, home, services, pricing, showcase, roadmap, geo, riskfree, extras, pages, revision, graspo, elyon, referrals, consent, mobile }

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { attachHls } from '../../lib/hls.js'
 import { posterUrl, hlsUrl, languageLabel, industryLabel, captionOf } from '../../content/portfolio.js'
 import { trackEvent } from '../../lib/analytics.js'
-import { useAutoplayAllowed, useIdleAfterLoad, PlayGlyph, PauseGlyph, SoundGlyph } from './creatorVideo.jsx'
+import { useAutoplayAllowed, useIdleAfterLoad, useVideoHealth, useFullscreen, FullscreenGlyph, PlayGlyph, PauseGlyph, SoundGlyph } from './creatorVideo.jsx'
 import { tr } from '../../i18n/tr.js'
 
 /* THE HERO PHONE STAGE (same visual language and the same rotate-on-click behaviour as the homepage's CaseStudies phone carousel).
@@ -198,31 +198,55 @@ export function PhoneShowcaseFallback({ portraits = false }) {
 
 /* THE HERO PLAYER UI: the centre play button, and the bottom pill with play / pause, the seek bar and the sound button. It is the one control design for every featured video (the homepage hero, the service-page
    heroes and the homepage client stage reuse it unchanged), so a video looks and behaves the same wherever it is played. `barClass` (default none: the hero is unchanged) lets a caller change when the bottom bar is shown. */
-export function HeroPlayerControls({ item, playing, muted, progress, nudge = false, barClass = '', onTogglePlay, onToggleMute, onSeek }) {
+export function HeroPlayerControls({ item, playing, muted, progress, nudge = false, barClass = '', status = 'playing', fullscreen = null, fsInBar = false, onTogglePlay, onToggleMute, onSeek }) {
+  // The pill never claims "playing" for a picture that is not moving: while the player is loading, buffering or recovering from a freeze a small spinner says so, and a failed or blocked start puts the big play
+  // button back (src/lib/playback.js). `status` is 'playing' by default so a caller that does not follow playback health behaves exactly as before.
+  const busy = playing && (status === 'loading' || status === 'buffering' || status === 'frozen')
+  const showPlay = !playing || status === 'failed' || status === 'blocked'
+  const fsButton = fullscreen?.supported && (
+    <button
+      type="button"
+      onClick={fullscreen.toggle}
+      aria-label={fullscreen.active ? tr('Exit full screen') : tr('Full screen')}
+      className={`flex shrink-0 items-center justify-center rounded-full text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime ${fsInBar ? 'h-11 w-11 bg-white/10 hover:bg-white/20 md:h-10 md:w-10' : 'h-9 w-9 bg-black/60 hover:bg-black/75'}`}
+    >
+      <FullscreenGlyph exit={fullscreen.active} />
+    </button>
+  )
   return (
     <>
-      {!playing && (
+      {showPlay && (
         <button
           type="button"
           onClick={onTogglePlay}
           aria-label={`${tr('Play video:')} ${captionOf(item)}`}
           className="group absolute inset-0 z-10 flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-lime"
         >
-          <span className={`flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-black/45 text-ink backdrop-blur transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none ${nudge ? 'ugc-nudge' : ''}`}>
+          <span className={`flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-black/55 text-ink transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none ${nudge ? 'ugc-nudge' : ''}`}>
             <PlayGlyph />
           </span>
         </button>
       )}
+      {busy && (
+        <span role="status" className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+          <span aria-hidden="true" className="h-11 w-11 animate-spin rounded-full border-2 border-white/25 border-t-lime motion-reduce:animate-none" />
+          <span className="sr-only">{tr('Loading video')}</span>
+        </span>
+      )}
+      {!fsInBar && fsButton && (
+        <div dir="ltr" className={`absolute right-2.5 top-2.5 z-30 md:right-3 md:top-3 ${barClass}`.trim()} onPointerDown={(e) => e.stopPropagation()}>{fsButton}</div>
+      )}
       <div className={`absolute inset-x-3 bottom-3.5 z-20 md:inset-x-4 md:bottom-5 ${barClass}`.trim()} onPointerDown={(e) => e.stopPropagation()}>
-        {/* Player controls keep their normal left-to-right layout on every page, Arabic included (the seek bar fills from the left, play on the left, sound on the right). */}
-        <div dir="ltr" className="flex items-center gap-2 rounded-full bg-black/55 py-1.5 pl-1.5 pr-1.5 backdrop-blur-md">
+        {/* Player controls keep their normal left-to-right layout on every page, Arabic included (the seek bar fills from the left, play on the left, sound on the right). No backdrop blur: a blur over a playing
+            video is re-rendered on every frame, which is expensive on phones; a slightly more opaque plain fill looks the same. */}
+        <div dir="ltr" className="flex items-center gap-2 rounded-full bg-black/65 py-1.5 pl-1.5 pr-1.5">
           <button
             type="button"
             onClick={onTogglePlay}
             aria-label={playing ? tr('Pause video') : tr('Play video')}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime md:h-10 md:w-10"
           >
-            {playing ? <PauseGlyph /> : <PlayGlyph className="h-4 w-4" />}
+            {playing && !showPlay ? <PauseGlyph /> : <PlayGlyph className="h-4 w-4" />}
           </button>
           <input
             type="range"
@@ -245,6 +269,7 @@ export function HeroPlayerControls({ item, playing, muted, progress, nudge = fal
           >
             <SoundGlyph muted={muted} />
           </button>
+          {fsInBar && fsButton}
         </div>
       </div>
     </>
@@ -255,6 +280,9 @@ export function HeroPlayerControls({ item, playing, muted, progress, nudge = fal
    but its source is attached only when `load` is true. */
 function StagePhone({ item, slot, n, index, active, load, wantPlay, muted, playing, nudge, onSelect, onPlaying, onProgress, onTogglePlay, onToggleMute, onSoundBlocked, progress }) {
   const ref = useRef(null)
+  const health = useVideoHealth(ref, item.id) // follows the real PICTURE (presented frames), not the audio-driven `playing` event: src/lib/playback.js
+  const fullscreen = useFullscreen(ref, { ensureStarted: onTogglePlay })
+  const [blocked, setBlocked] = useState(false) // the browser refused autoplay even muted: show the play button instead of pretending
 
   useEffect(() => {
     const v = ref.current
@@ -279,17 +307,21 @@ function StagePhone({ item, slot, n, index, active, load, wantPlay, muted, playi
     const v = ref.current
     if (!v) return undefined
     const sync = () => {
-      if (!(active && wantPlay)) { v.pause(); return }
-      v.play().catch((err) => {
+      if (!(active && wantPlay)) { health.markStop(); v.pause(); return }
+      if (v.paused) health.markStart()
+      v.play().then(() => setBlocked(false)).catch((err) => {
         // Only when the browser refuses sound (e.g. Safari without a fresh tap): play this video muted and let the button show that.
         // Any other failure (such as the play request being interrupted while the stream attaches) must not touch the sound setting.
-        if (err && err.name === 'NotAllowedError' && !v.muted) { v.muted = true; onSoundBlocked(); v.play().catch(() => {}) }
+        if (err && err.name === 'NotAllowedError') {
+          if (!v.muted) { v.muted = true; onSoundBlocked(); v.play().then(() => setBlocked(false)).catch((e2) => { if (e2 && e2.name === 'NotAllowedError') setBlocked(true) }) }
+          else setBlocked(true) // autoplay refused even muted (Low Power Mode, data saver): the visitor presses play
+        }
       })
     }
     sync()
     v.addEventListener('canplay', sync)
     return () => v.removeEventListener('canplay', sync)
-  }, [active, wantPlay, load, item, onSoundBlocked])
+  }, [active, wantPlay, load, item, onSoundBlocked, health])
   useEffect(() => {
     const v = ref.current
     if (!v || !active) return undefined
@@ -326,14 +358,15 @@ function StagePhone({ item, slot, n, index, active, load, wantPlay, muted, playi
           preload="none"
           poster={posterUrl(item)}
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover"
+          disableRemotePlayback
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 motion-reduce:transition-none ${health.ready ? 'opacity-100' : 'opacity-0'}`}
         />
         <ViewsBadge item={item} className="absolute inset-x-0 top-9 z-10 mx-auto w-fit md:top-11" />
         {/* the inactive phones are dimmed with an overlay (cheaper to animate than a filter) */}
         <div aria-hidden="true" className={`pointer-events-none absolute inset-0 bg-black transition-opacity motion-reduce:transition-none ${active ? 'opacity-0' : 'opacity-40'}`} style={{ transitionDuration: `${MS}ms` }} />
 
         {active ? (
-          <HeroPlayerControls item={item} playing={playing} muted={muted} progress={progress} nudge={nudge} onTogglePlay={onTogglePlay} onToggleMute={onToggleMute} onSeek={seek} />
+          <HeroPlayerControls item={item} playing={playing && !blocked} status={blocked ? 'blocked' : health.status} fullscreen={fullscreen} muted={muted} progress={progress} nudge={nudge} onTogglePlay={onTogglePlay} onToggleMute={onToggleMute} onSeek={seek} />
         ) : (
           <button
             type="button"

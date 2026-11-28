@@ -43,33 +43,41 @@ test('removeRanges: the remaining source is still valid and keeps every other en
   assert.equal(findWithheld(out, parser).length, 0)
 })
 
-test('the real source keeps its private records: the on-hold and unlisted entries are still in portfolio.js and posterFrames.js', () => {
+test('the real source: the two videos withheld until 2026-11-28 are released and published; nothing is withheld at the moment; the mechanism is unchanged', () => {
   const src = read('src/content/portfolio.js')
-  assert.ok(src.includes("id: 'creator-05'") && src.includes("status: 'on-hold'"))
-  assert.ok(src.includes("id: 'ar-ugc-10'") && src.includes('unlisted: true'))
-  assert.ok(read('src/content/posterFrames.js').includes('3058e60f87200babb0b6c60606923e1b'))
-  const found = findWithheld(src, parser).map((f) => f.id)
-  assert.deepEqual(found.sort(), ['ar-ugc-10', 'creator-05'])
+  assert.ok(src.includes("id: 'creator-05'") && src.includes("id: 'ar-ugc-10'"))
+  assert.ok(!src.includes("status: 'on-hold'") && !/unlisted: true,\n/.test(src.split('export const PORTFOLIO')[0].replace(/`unlisted: true`/g, '')), 'no on-hold or unlisted entry is left in the data')
+  assert.deepEqual(findWithheld(src, parser), [], 'findWithheld sees nothing to strip from the real source today')
+  assert.ok(read('src/content/posterFrames.js').includes('3058e60f87200babb0b6c60606923e1b') && read('src/content/posterFrames.js').includes('0cf5d2139e0769332c053ac71984ca14'), 'their poster frames are kept')
 })
 
-let tmp, dist, withheld
+const FIXTURE_ID = 'fixture-held-video'
+const FIXTURE_STREAM = 'f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1'
+let tmp, dist
 before(async () => {
-  withheld = findWithheld(read('src/content/portfolio.js'), parser)
-  tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'convrt-withheld-'))
-  dist = path.join(tmp, 'dist')
-  const pub = path.join(tmp, 'public')
+  // a temporary copy of the project with ONE fixture entry on hold (the real source has none right now), so the build-time filter is proven on a real build
+  tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'convrt-withheld-')))
+  for (const f of ['src', 'index.html', 'vite.config.js', 'vite-plugin-blog.js', 'vite-plugin-sitemap.js', 'vite-plugin-static-routes.js', 'vite-plugin-withheld-videos.js', 'tailwind.config.js', 'postcss.config.js', 'package.json']) fs.cpSync(path.join(ROOT, f), path.join(tmp, f), { recursive: true })
+  fs.mkdirSync(path.join(tmp, 'scripts')); fs.copyFileSync(path.join(ROOT, 'scripts/postcss-rtl-flip.js'), path.join(tmp, 'scripts/postcss-rtl-flip.js'))
+  fs.symlinkSync(path.join(ROOT, 'node_modules'), path.join(tmp, 'node_modules'), 'dir')
+  const pf = path.join(tmp, 'src/content/portfolio.js')
+  const code = fs.readFileSync(pf, 'utf8')
+  const entry = `\n  { id: '${FIXTURE_ID}', title: 'Fixture', caption: 'Fixture.', type: 'ugc', source: { cloudflareId: '${FIXTURE_STREAM}' }, poster: '/portfolio/${FIXTURE_ID}.webp', creatorId: 'cv-fixture-creator', approval: { status: 'on-hold', portfolioUse: true, creatorConsent: true, approvedBy: 'test', approvedOn: '2026-01-01' } },`
+  fs.writeFileSync(pf, code.replace('const PORTFOLIO_ENTRIES = [', `const PORTFOLIO_ENTRIES = [${entry}`))
+  const frames = path.join(tmp, 'src/content/posterFrames.js')
+  fs.writeFileSync(frames, fs.readFileSync(frames, 'utf8').replace('export const POSTER_FRAMES = {', `export const POSTER_FRAMES = {\n  '${FIXTURE_STREAM}': 1.5, // portfolio:${FIXTURE_ID}`))
+  const pub = path.join(tmp, 'pub')
   fs.mkdirSync(path.join(pub, 'portfolio'), { recursive: true })
   fs.cpSync(path.join(ROOT, 'public', 'fonts'), path.join(pub, 'fonts'), { recursive: true })
-  for (const w of withheld) if (w.poster) fs.copyFileSync(path.join(ROOT, 'public', w.poster), path.join(pub, w.poster)) // the real poster files, so their removal is observable
+  fs.copyFileSync(path.join(ROOT, 'public/portfolio/home-hero.webp'), path.join(pub, `portfolio/${FIXTURE_ID}.webp`))
   fs.copyFileSync(path.join(ROOT, 'public/portfolio/home-hero.webp'), path.join(pub, 'portfolio/home-hero.webp'))
-  await build({ root: ROOT, logLevel: 'silent', publicDir: pub, build: { outDir: dist, emptyOutDir: true } })
+  dist = path.join(tmp, 'dist')
+  await build({ root: tmp, logLevel: 'silent', publicDir: pub, build: { outDir: dist, emptyOutDir: true } })
 })
 after(() => { if (tmp) fs.rmSync(tmp, { recursive: true, force: true }) })
 
-test('public build: no withheld id, creator id, Stream id, video URL or poster file is shipped (JavaScript, HTML, XML, JSON, images)', () => {
-  assert.ok(withheld.length >= 2)
-  const needles = withheld.flatMap((w) => [w.id, w.streamId, w.poster && path.basename(w.poster)]).filter(Boolean)
-  needles.push('cv-creator-05') // (ar-c05 is shared with approved Arabic videos of the same creator, so it is not a withheld-only identifier)
+test('public build: a withheld (on-hold) entry is stripped everywhere: id, creator id, Stream id, poster frame line and poster file', () => {
+  const needles = [FIXTURE_ID, FIXTURE_STREAM, 'cv-fixture-creator']
   const hits = []
   const walk = (d) => {
     for (const f of fs.readdirSync(d, { withFileTypes: true })) {
@@ -77,7 +85,7 @@ test('public build: no withheld id, creator id, Stream id, video URL or poster f
       if (f.isDirectory()) walk(p)
       else {
         const text = fs.readFileSync(p, 'latin1')
-        for (const n of needles) if (text.includes(n) || f.name === n) hits.push(`${path.relative(dist, p)} ~ ${n}`)
+        for (const n of needles) if (text.includes(n) || f.name.includes(n)) hits.push(`${path.relative(dist, p)} ~ ${n}`)
       }
     }
   }
@@ -86,8 +94,8 @@ test('public build: no withheld id, creator id, Stream id, video URL or poster f
   assert.ok(fs.existsSync(path.join(dist, 'portfolio/home-hero.webp')), 'approved posters are untouched')
 })
 
-test('public build: approved videos are still shipped (the filter removes only the withheld ones)', () => {
+test('public build: approved videos are shipped, including the two released on 2026-11-28 (creator-05 and ar-ugc-10) with their original Stream ids', () => {
   const js = fs.readdirSync(path.join(dist, 'assets')).filter((f) => f.endsWith('.js')).map((f) => fs.readFileSync(path.join(dist, 'assets', f), 'utf8')).join('\n')
   assert.ok(js.includes('002d9dab913f13496e6513e4a7761ec9'), 'an approved Stream id is present')
-  assert.ok(js.includes("id:\"creator-04\"") || js.includes("id: \"creator-04\"") || js.includes('creator-04'), 'neighbouring approved entries remain')
+  assert.ok(js.includes('3058e60f87200babb0b6c60606923e1b') && js.includes('0cf5d2139e0769332c053ac71984ca14'), 'the two released videos are in the public build')
 })

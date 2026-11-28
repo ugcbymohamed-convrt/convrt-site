@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { usePressFeedback } from '../lib/usePressFeedback.js'
+import { useWordSlot } from '../lib/useWordSlot.js'
 import { OFFER_PATHS, CREATOR_SHOWCASE_PATH } from '../config.js'
 import { trackEvent } from '../lib/analytics.js'
 import CreatorVideoStage from './ugc/CreatorVideoStage.jsx'
@@ -256,6 +257,7 @@ function IconBolt() {
 
 function RotatingWord({ words, padX = false }) {
   const [index, setIndex] = useState(0)
+  const slot = useWordSlot(words.length, index, words.join('|'))
 
   useEffect(() => {
     // Reduced motion: keep the first word still instead of cycling.
@@ -266,22 +268,35 @@ function RotatingWord({ words, padX = false }) {
     return () => clearInterval(id)
   }, [words.length])
 
-  // Pick the longest word to set a stable container width — no layout shift.
+  // Pick the longest word to set a stable container width — no layout shift (desktop, where the headline is left-aligned).
   const widest = words.reduce((a, b) => (a.length >= b.length ? a : b), '')
+  const pad = padX ? ' px-[0.06em]' : ''
+  const ar = currentLocale() === 'ar'
 
   return (
-    <span className={`relative inline-block align-baseline overflow-clip pb-[0.12em]${padX ? ' px-[0.06em]' : ''}`}>
-      {/* Invisible sizing element — reserves space for the widest word + underline padding */}
+    <span
+      className={`relative inline-block align-baseline overflow-clip pb-[0.12em]${pad} max-lg:[width:var(--rw)] max-lg:transition-[width] max-lg:duration-[380ms] max-lg:ease-out motion-reduce:transition-none`}
+      style={slot.width ? { '--rw': `${slot.width}px` } : undefined}
+    >
+      {/* Invisible sizing element — reserves space for the widest word + underline padding (desktop). Below the desktop breakpoint the slot is as wide as the CURRENT word instead (src/lib/useWordSlot.js),
+          so the headline stays one centred unit; until the first measurement the slot is the FIRST word's width (the second sizer), identical on the server and in the first client render. */}
       {/* The widest word is drawn by CSS (::after reads data-word), not as text, so the heading's text is
           "Creatives designed to <current word>" for search engines and screen readers, and nothing else changes. */}
-      {currentLocale() === 'ar' ? (
+      {ar ? (
         /* Arabic: the slot is as wide as the widest word AS DRAWN. "Longest string" is the wrong measure for Arabic (marks and joins change the width), and a word wider than the slot was clipped. Every word is
            drawn (invisibly, by CSS, so the heading text is unchanged) in the same grid cell, so the cell takes the width of the widest one. */
-        <span aria-hidden="true" className="inline-grid">
+        <span aria-hidden="true" className="inline-grid max-lg:hidden">
           {words.map((w) => <span key={w} data-word={w} className="invisible col-start-1 row-start-1 whitespace-pre after:content-[attr(data-word)]" />)}
         </span>
       ) : (
-        <span aria-hidden="true" data-word={widest} className="invisible whitespace-pre after:content-[attr(data-word)]" />
+        <span aria-hidden="true" data-word={widest} className="invisible whitespace-pre after:content-[attr(data-word)] max-lg:hidden" />
+      )}
+      <span aria-hidden="true" data-word={words[0]} className="invisible whitespace-pre after:content-[attr(data-word)] lg:hidden" />
+      {/* the measuring list (below the desktop breakpoint only matters): one hidden, CSS-drawn entry per word, in the same padding as the slot */}
+      {slot.mount && (
+        <span aria-hidden="true" ref={slot.ref} className="pointer-events-none invisible absolute left-0 top-0 whitespace-pre">
+          {words.map((w) => <span key={w} data-word={w} className={`block w-max after:content-[attr(data-word)]${pad}`} />)}
+        </span>
       )}
 
       {/* Animated word + underline, both bound to the current word so the

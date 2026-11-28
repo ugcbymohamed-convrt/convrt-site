@@ -372,6 +372,16 @@ body {
 /* centred (text-led) heroes: the rolling word sits in the middle of its fixed-width slot, so the line never shifts */
 .ugc-reel-center .ugc-reel-track { right: 0; text-align: center; }
 .ugc-reel-track > span { display: block; height: 1.14em; white-space: nowrap; }
+/* Below the desktop breakpoint the slot is as wide as the CURRENT word (--rw, measured in src/lib/useWordSlot.js; before the first measurement the FIRST word's own width), so the static words and the rolling
+   word are one centred unit with a normal space between them, and the slot eases to the next word's width as the word changes. Desktop keeps the fixed widest-word slot. */
+.ugc-reel-measure { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; white-space: nowrap; }
+.ugc-reel-measure > span { display: block; width: max-content; }
+.ugc-reel-measure > span::after { content: attr(data-w); }
+@media (max-width: 1023px) {
+  .ugc-reel { width: var(--rw); transition: width 380ms ease-out; }
+  .ugc-reel::before { content: attr(data-first); }
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) { .ugc-reel { transition: none; } }
 .ugc-reel-track.is-rolling { transform: translate3d(0, -50%, 0); transition: transform 640ms cubic-bezier(0.62, 0, 0.2, 1.1); }
 .ugc-draw { animation: ugc-fade-in 0.7s ease-out both; }
 @keyframes ugc-fade-in { from { opacity: 0; } to { opacity: 1; } }

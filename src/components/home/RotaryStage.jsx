@@ -3,7 +3,7 @@ import { tr } from '../../i18n/tr.js'
 import { attachHls } from '../../lib/hls.js'
 import { posterUrl, hlsUrl, captionOf } from '../../content/portfolio.js'
 import { HeroPlayerControls } from '../ugc/CreatorVideoStage.jsx'
-import { useAutoplayAllowed } from '../ugc/creatorVideo.jsx'
+import { useAutoplayAllowed, useVideoHealth, useFullscreen } from '../ugc/creatorVideo.jsx'
 import { poseFor, poseStyle, shortestDelta, easeInOutCubic, ROTATION_MS, round4 as f } from '../../lib/rotary.js'
 import { isRtlPage, stepOfArrow, stepOfSwipe } from '../../lib/rtl.js'
 import { useTr } from '../../i18n/tr.js'
@@ -41,6 +41,9 @@ function Phone({ item, i, n, active, moving, inView, autoMode, autoAll, soundOn,
   const [progress, setProgress] = useState(0)
   const autoStarted = useRef(false) // the front video has already been started by reaching it
   const userPaused = useRef(false) // the visitor paused it: never resume it for them
+  const health = useVideoHealth(ref, item.id, armed) // follows the real picture (presented frames), not the audio-driven `playing` event: src/lib/playback.js
+  const fullscreen = useFullscreen(ref, { enabled: armed, ensureStarted: () => setArmed(true) })
+  const [blocked, setBlocked] = useState(false) // autoplay refused even muted: show the play button
 
   useEffect(() => {
     if (!armed) return undefined
@@ -50,7 +53,15 @@ function Phone({ item, i, n, active, moving, inView, autoMode, autoAll, soundOn,
     let hls = null
     if (item.source.cloudflareId) hls = attachHls(v, hlsUrl(item), { fastStart: true })
     else v.src = item.source.mp4
-    const play = () => { v.play().catch((err) => { if (err && err.name === 'NotAllowedError' && !v.muted) { v.muted = true; setMuted(true); v.play().catch(() => {}) } }) }
+    const play = () => {
+      if (v.paused) health.markStart()
+      v.play().then(() => setBlocked(false)).catch((err) => {
+        if (err && err.name === 'NotAllowedError') {
+          if (!v.muted) { v.muted = true; setMuted(true); v.play().then(() => setBlocked(false)).catch((e2) => { if (e2 && e2.name === 'NotAllowedError') setBlocked(true) }) }
+          else setBlocked(true)
+        }
+      })
+    }
     play()
     v.addEventListener('canplay', play, { once: true })
     const on = () => setPlaying(true)
@@ -106,12 +117,12 @@ function Phone({ item, i, n, active, moving, inView, autoMode, autoAll, soundOn,
         <div className={`relative h-full w-full overflow-hidden ${landscape ? 'rounded-[2%/3.6%]' : 'rounded-[10%/5.6%]'} bg-black`}>
           <img src={stagePoster(item)} alt={captionOf(item)} width={landscape ? 720 : 405} height={landscape ? 405 : 720} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
           {armed && (
-            <video ref={ref} playsInline preload="none" poster={stagePoster(item)} aria-label={captionOf(item)} className="absolute inset-0 h-full w-full bg-black object-cover" />
+            <video ref={ref} playsInline preload="none" disableRemotePlayback poster={stagePoster(item)} aria-label={captionOf(item)} className={`absolute inset-0 h-full w-full bg-black object-cover transition-opacity duration-300 motion-reduce:transition-none ${health.ready ? 'opacity-100' : 'opacity-0'}`} />
           )}
           {item.views && <ViewsBadge item={item} className="absolute inset-x-0 top-[5%] z-10 mx-auto w-fit scale-[0.8]" />}
           <span ref={setShade} aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: f(poseFor(i, 0, n, landscape, mirror).shade) }} />
           {active && !moving && (
-            <HeroPlayerControls item={item} playing={playing} muted={muted} progress={progress} barClass={armed ? '' : BAR_UNTIL_STARTED} onTogglePlay={toggle} onToggleMute={() => setMuted((m) => { soundOn.current = m; return !m })} onSeek={seek} />
+            <HeroPlayerControls item={item} playing={playing && !blocked} status={blocked ? 'blocked' : health.status} fullscreen={fullscreen} fsInBar={landscape} muted={muted} progress={progress} barClass={armed ? '' : BAR_UNTIL_STARTED} onTogglePlay={toggle} onToggleMute={() => setMuted((m) => { soundOn.current = m; return !m })} onSeek={seek} />
           )}
           {!active && (
             <button

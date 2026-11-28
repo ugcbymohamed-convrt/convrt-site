@@ -208,7 +208,7 @@ test('polish: equal-height side cards, a lime backlight behind the featured vide
   // the hero player UI is ONE component, used by the homepage hero's stage and by this stage
   const hero = read('src/components/ugc/CreatorVideoStage.jsx')
   assert.ok(hero.includes('export function HeroPlayerControls') && hero.includes('<HeroPlayerControls item={item}'), 'the hero stage renders its controls through the shared component')
-  assert.ok(/ugc-seek/.test(hero.slice(hero.indexOf('export function HeroPlayerControls'), hero.indexOf('/* One phone.'))) && /bg-black\/55 py-1\.5 pl-1\.5 pr-1\.5 backdrop-blur-md/.test(hero))
+  assert.ok(/ugc-seek/.test(hero.slice(hero.indexOf('export function HeroPlayerControls'), hero.indexOf('/* One phone.'))) && /bg-black\/65 py-1\.5 pl-1\.5 pr-1\.5/.test(hero) && !/backdrop-blur/.test(hero.slice(hero.indexOf('export function HeroPlayerControls'), hero.indexOf('/* One phone.'))), 'the control pill has no backdrop blur over the playing video (Phase 5 mobile playback)')
   const h = bodyOf(page('/'))
   const s = sectionOf(h, 'showcase')
   assert.match(s, /aria-label="Play video: [^"]*"/, 'the same play button (and label) as the hero')

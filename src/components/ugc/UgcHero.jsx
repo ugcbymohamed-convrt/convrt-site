@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useState } from 'react'
 import { trackEvent, withUtm } from '../../lib/analytics.js'
 import { usePressFeedback } from '../../lib/usePressFeedback.js'
+import { useWordSlot } from '../../lib/useWordSlot.js'
 import { usePreviewHost } from '../../lib/previewHost.js'
 import { OFFER_PATHS, CREATOR_SHOWCASE_PATH } from '../../config.js'
 import { SECONDARY_OFFERS, SecondaryOffer, offersShown } from '../Hero.jsx'
@@ -90,8 +91,15 @@ function ReelWord({ words: ROTATING, sizer, center = false }) {
     return () => { window.clearTimeout(t1); window.clearTimeout(t2) }
   }, [allowed])
 
+  const slot = useWordSlot(ROTATING.length, rolling ? next : cur, ROTATING.join('|'))
   return (
-    <span className={`ugc-reel text-lime${center ? ' ugc-reel-center' : ''}`} data-sizer={sizer}>
+    <span className={`ugc-reel text-lime${center ? ' ugc-reel-center' : ''}`} data-sizer={sizer} data-first={`${ROTATING[0]}.`} style={slot.width ? { '--rw': `${slot.width}px` } : undefined}>
+      {/* below the desktop breakpoint the slot is as wide as the current (or incoming) word, measured from this invisible, CSS-drawn list (src/lib/useWordSlot.js; page text is unchanged) */}
+      {slot.mount && (
+        <span aria-hidden="true" ref={slot.ref} className="ugc-reel-measure">
+          {ROTATING.map((w) => <span key={w} data-w={`${w}.`} />)}
+        </span>
+      )}
       <span className={`ugc-reel-track ${rolling ? 'is-rolling' : ''}`}>
         <span>{`${ROTATING[cur]}.`}</span>
         {rolling && <span aria-hidden="true">{`${ROTATING[next]}.`}</span>}

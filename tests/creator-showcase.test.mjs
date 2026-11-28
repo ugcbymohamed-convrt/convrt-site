@@ -478,8 +478,9 @@ test('Creator Showcase folder: 12 creator videos (6 of the original 18 are now s
   const media = PORTFOLIO.filter((v) => !v.id.startsWith('ar-graspo')).map((v) => v.source.cloudflareId ?? v.source.mp4)
   assert.equal(new Set(media).size, media.length, 'no duplicate upload')
   for (const v of added) {
-    // creator-05 is ON HOLD (third-party regulated-brand slate; display authorization not recorded): its data stays, but it is not displayable
-    if (v.id === 'creator-05') { assert.equal(v.approval.status, 'on-hold'); assert.ok(!isDisplayable(v)); assert.ok(v.approval.holdReason) } else assert.ok(isDisplayable(v))
+    // creator-05 was released from hold by the owner on 2026-11-28 (third-party brand display authorization remains an OPEN FLAG on its record, never silently dropped)
+    assert.ok(isDisplayable(v), v.id)
+    if (v.id === 'creator-05') assert.ok(v.approval.status === 'approved' && v.approval.openFlag && /not recorded/.test(v.approval.openFlag) && !('holdReason' in v.approval))
     assert.equal(v.type, 'ugc')
     assert.ok(/^[0-9a-f]{32}$/.test(v.source.cloudflareId), `${v.id}: Cloudflare id`)
     assert.equal(v.poster, `/portfolio/${v.id}.webp`)
@@ -490,9 +491,9 @@ test('Creator Showcase folder: 12 creator videos (6 of the original 18 are now s
     assert.ok(v.title && v.title.length <= 60 && !/example \d+/i.test(v.title), `${v.id}: a descriptive title (SEO showcase-titles pass), not a numbered placeholder`)
   }
   const ours = selectOurWork()
-  assert.equal(ours.length, 48, '38 videos + the owner\'s 2026-11-27 UGC page front video (ugc-hero-front) + the 7 creator videos added 2026-11-24 (CREATORS > English > Mohamed: 2 UGC + 2 Spokesperson; Josh: 2 UGC + 1 SaaS) + the 2 Milad clips sent from the Arabic site 2026-11-25 (1 SaaS, 1 Spokesperson); creator-05 is on hold pending display authorization')
+  assert.equal(ours.length, 50, '(48 + creator-05 and ar-ugc-10, published by the owner on 2026-11-28) 38 videos + the owner\'s 2026-11-27 UGC page front video (ugc-hero-front) + the 7 creator videos added 2026-11-24 (CREATORS > English > Mohamed: 2 UGC + 2 Spokesperson; Josh: 2 UGC + 1 SaaS) + the 2 Milad clips sent from the Arabic site 2026-11-25 (1 SaaS, 1 Spokesperson); creator-05 is on hold pending display authorization')
   assert.deepEqual(availableCategories(ours).map((c) => c.id), ['all', 'ecommerce', 'saas', 'services', 'other', 'spokesperson'], 'Other has the seven organic videos (industry "other", confirmed by the owner); Spokesperson has seven')
-  assert.deepEqual(['ecommerce', 'saas', 'services', 'other', 'spokesperson'].map((c) => countIn(ours, c)), [9, 10, 7, 7, 10])
+  assert.deepEqual(['ecommerce', 'saas', 'services', 'other', 'spokesperson'].map((c) => countIn(ours, c)), [10, 10, 8, 7, 10])
   assert.equal(ours.filter((v) => categoryOf(v) === null).length, 15, 'the unclassified videos (seven UGC, incl. the 2026-11-27 UGC page front video, one spokesperson, the six unclassified videos added 2026-11-24 from the Mohamed and Josh folders, and the Milad apartment walkthrough added 2026-11-25) are in no industry tab')
   assert.ok(selectGallery().length > 10 && selectGallery().slice(0, 10).length === 10, 'the UGC gallery still caps at 10')
 })
@@ -545,6 +546,7 @@ const SAME_CREATOR = [
   ['ugc-gal-5', 'spokesperson-gal-2'], // former creator-18
   ['ugc-gal-1', 'ugc-hero-3', 'creator-04'],
   ['ugc-gal-3', 'creator-05'],
+  ['ar-ugc-10'], // the English-captioned Milad clip published 2026-11-28
   ['ugc-hero-1', 'ugc-gal-7', 'spokesperson-hero-2', 'creator-11', 'saas-creator-2'], // hero-2 = former creator-03
   // The owner's own videos (CREATORS > English > Mohamed, plus the earlier UGC, spokesperson and organic videos he appears in): more than twenty, so the order spreads them out (DISPLAY_ORDER)
   ['en-mohamed-ugc-1', 'en-mohamed-ugc-2', 'en-mohamed-spokesperson-1', 'en-mohamed-spokesperson-2', 'ugc-gal-4', 'ugc-gal-6', 'creator-02', 'spokesperson-gal-1', 'creator-08', 'creator-09', 'creator-10', 'creator-12', 'spokesperson-hero-1', 'creator-17', 'organic-hero-1', 'organic-hero-2', 'organic-hero-3', 'organic-gal-1', 'organic-gal-2', 'organic-gal-3', 'organic-gal-4'], // gal-1 = former creator-07, hero-1 = former creator-13
@@ -603,7 +605,7 @@ test('Spokesperson filter: a type filter after the four industry filters; it hol
   // the shipped page: a Spokesperson pill with seven videos, after the industry pills
   const html = rootOf(page(PATH))
   const pills = [...html.matchAll(/aria-pressed="(?:true|false)"[^>]*>[\s\S]*?<\/svg>([A-Za-z -]+)<span[^>]*>(\d+)<\/span>/g)].map((m) => [m[1].trim(), Number(m[2])])
-  assert.deepEqual(pills, [['All Work', 48], ['E-commerce', 9], ['SaaS', 10], ['Services', 7], ['Organic Social', 7], ['Spokesperson', 10]])
+  assert.deepEqual(pills, [['All Work', 50], ['E-commerce', 10], ['SaaS', 10], ['Services', 8], ['Organic Social', 7], ['Spokesperson', 10]])
   assert.match(html, /aria-label="Filter videos by industry or type"/)
   const lib = renderToStaticMarkup(createElement(Library.default, { items: selectOurWork() }))
   assert.ok(lib.includes('Spokesperson'))
@@ -613,9 +615,9 @@ test('Spokesperson filter: a type filter after the four industry filters; it hol
 // ── descriptive titles (SEO/GEO showcase-titles pass, 2026-11-21): evidence-based, short, unique, no invented names ───────────────────────────
 test('showcase titles: every video has a short, unique, descriptive title and a matching caption; no placeholder, brand, creator name or testimonial wording', () => {
   const list = selectOurWork()
-  assert.equal(list.length, 48, '48 titled videos; creator-05 is on hold and not displayed')
-  const held = PORTFOLIO.find((v) => v.id === 'creator-05')
-  assert.ok(held && held.title && !isDisplayable(held) && held.approval.status === 'on-hold', 'the held video keeps its data and title but is not shown')
+  assert.equal(list.length, 50, '50 titled videos (creator-05 and ar-ugc-10 were published on 2026-11-28)')
+  const released = PORTFOLIO.find((v) => v.id === 'creator-05')
+  assert.ok(released && released.title && isDisplayable(released) && released.approval.status === 'approved', 'the released video is shown with its original title')
   assert.ok(/TO VERIFY/.test(fs.readFileSync(path.join(ROOT, 'src/content/portfolio.js'), 'utf8')) && PORTFOLIO.find((v) => v.id === 'ugc-gal-5').languages[0] === 'en', 'ugc-gal-5 spoken language is flagged for verification, data unchanged')
   const titles = list.map((v) => v.title)
   assert.equal(new Set(titles).size, titles.length, 'unique titles')
@@ -631,7 +633,7 @@ test('showcase titles: every video has a short, unique, descriptive title and a 
   // no creator first name taken from a file name (Aoife, Luis) and no unverified language in a title: the language badge is data-driven
   for (const v of list) assert.ok(!/\b(aoife|luis)\b/i.test(v.title) && !/\b(spanish|french|arabic|english)\b/i.test(v.title), `${v.id}: no creator name or language asserted in the title`)
   // the data fields that drive filters and badges are untouched by the titles pass
-  assert.deepEqual(['ecommerce', 'saas', 'services', 'other', 'spokesperson'].map((c) => countIn(list, c)), [9, 10, 7, 7, 10])
+  assert.deepEqual(['ecommerce', 'saas', 'services', 'other', 'spokesperson'].map((c) => countIn(list, c)), [10, 10, 8, 7, 10])
   assert.ok(list.every((v) => v.approval.status === 'approved' && v.approval.portfolioUse === true && v.approval.creatorConsent === true))
   assert.ok(list.every((v) => v.production === undefined && v.brand === undefined), 'no production credit or brand was added')
 })

@@ -12,6 +12,7 @@ import riskfree from './dict-riskfree.js'
 import casestudies from './dict-casestudies.js'
 import referrals from './dict-referrals.js'
 import consent from './dict-consent.js'
+import mobile from './dict-mobile.js'
 
-export default { ...shell, ...home, ...services, ...pricing, ...showcase, ...trust, ...scenes, ...roadmap, ...geo, ...riskfree, ...casestudies, ...referrals, ...consent }
-export const PARTS = { shell, home, services, pricing, showcase, trust, scenes, roadmap, geo, riskfree, casestudies, referrals, consent }
+export default { ...shell, ...home, ...services, ...pricing, ...showcase, ...trust, ...scenes, ...roadmap, ...geo, ...riskfree, ...casestudies, ...referrals, ...consent, ...mobile }
+export const PARTS = { shell, home, services, pricing, showcase, trust, scenes, roadmap, geo, riskfree, casestudies, referrals, consent, mobile }

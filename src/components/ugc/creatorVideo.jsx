@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { attachHls } from '../../lib/hls.js'
+import { watchPlayback } from '../../lib/playback.js'
+import { fullscreenMode, isFullscreen, enterFullscreen, exitFullscreen, FULLSCREEN_EVENTS } from '../../lib/fullscreen.js'
 import { hlsUrl } from '../../content/portfolio.js'
 
 /* Shared video plumbing for the approved creator videos (hero stage and portfolio). Nothing here renders until an approved video
@@ -61,3 +63,68 @@ export const SoundGlyph = ({ muted, className = 'h-4 w-4' }) => (
       : <path d="M14 8c.8.6 1.3 1.3 1.3 2s-.5 1.4-1.3 2M16.6 5.6c1.7 1.2 2.6 2.7 2.6 4.4s-.9 3.2-2.6 4.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />}
   </svg>
 )
+
+export const FullscreenGlyph = ({ exit = false, className = 'h-4 w-4' }) => (
+  <svg viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {exit
+      ? <path d="M7.5 3.5v4h-4M12.5 3.5v4h4M7.5 16.5v-4h-4M12.5 16.5v-4h4" />
+      : <path d="M3.5 7.5v-4h4M16.5 7.5v-4h-4M3.5 12.5v4h4M16.5 12.5v4h-4" />}
+  </svg>
+)
+
+/* FULL SCREEN for one <video>: { supported, active, toggle }. `ensureStarted()` (optional) is called when the visitor asks for fullscreen before the stream has been attached (nothing loads before a tap),
+   and the request is made as soon as metadata exists. After leaving fullscreen a video that was playing keeps playing (iPhone Safari pauses it on exit). Detection happens after mount, so the server
+   HTML and the first client render are identical (no button until the browser has been asked). */
+export function useFullscreen(ref, { ensureStarted, enabled = true } = {}) {
+  const [supported, setSupported] = useState(false)
+  const [active, setActive] = useState(false)
+  const wasPlaying = useRef(false)
+  useEffect(() => {
+    const v = ref.current
+    if (!v || !enabled) return undefined
+    setSupported(fullscreenMode(v) !== 'none')
+    const sync = () => {
+      const on = isFullscreen(v)
+      setActive(on)
+      if (!on) {
+        v.controls = false
+        if (wasPlaying.current && v.paused) v.play?.().catch(() => {})
+        wasPlaying.current = false
+      }
+    }
+    const offs = FULLSCREEN_EVENTS.map(([target, name]) => { const el = target === 'document' ? document : v; el.addEventListener(name, sync); return () => el.removeEventListener(name, sync) })
+    return () => offs.forEach((f) => f())
+  }, [ref, enabled])
+
+  const toggle = useCallback(async () => {
+    const v = ref.current
+    if (!v) return
+    if (isFullscreen(v)) { await exitFullscreen(v); return }
+    wasPlaying.current = !v.paused
+    if (fullscreenMode(v) === 'ios' && v.readyState < 1) {
+      ensureStarted?.()
+      await new Promise((resolve) => { const done = () => resolve(); v.addEventListener('loadedmetadata', done, { once: true }); window.setTimeout(done, 5000) })
+    }
+    await enterFullscreen(v)
+  }, [ref, ensureStarted])
+  return { supported, active, toggle }
+}
+
+/* The loading / buffering / frozen state of one <video> as followed by src/lib/playback.js: { status, markStart, markStop, ready }. `ready` becomes true when a first frame has really been presented
+   (the poster stays in front until then), `status` is what the UI should show ('loading', 'buffering', 'frozen', 'playing', 'paused', 'failed', 'idle'). */
+export function useVideoHealth(ref, id = '', enabled = true) {
+  const [status, setStatus] = useState('idle')
+  const [ready, setReady] = useState(false)
+  const watcher = useRef(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v || !enabled) return undefined
+    const w = watchPlayback(v, { id, onState: (s) => { setStatus(s); if (s === 'playing') setReady(true) } })
+    watcher.current = w
+    return () => { w.destroy(); watcher.current = null }
+  }, [ref, id, enabled])
+  const markStart = useCallback(() => watcher.current?.markStart(), [])
+  const markStop = useCallback(() => watcher.current?.markStop(), [])
+  const reset = useCallback(() => { setReady(false); setStatus('idle') }, [])
+  return { status, ready, markStart, markStop, reset }
+}
