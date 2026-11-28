@@ -10,7 +10,10 @@
    • The package, billing option, price, currency and commitment are RECOMPUTED here from the validated identifiers through the same pricing configuration the site uses
      (src/lib/projectApplication.js → src/i18n/pricing.js). A price, name or amount sent by the browser is ignored (it is never even read).
    • Duplicate protection: the browser sends a per-form `submissionId`; it is the Resend Idempotency-Key, so a double click, a retry or a replayed request sends ONE email.
-   • Spam: the same-origin check and body-size limit (api/project-apply.js), a honeypot field (a bot gets a convincing success and nothing is sent).
+   • Spam: the same-origin check and body-size limit (api/project-apply.js), a honeypot field (`hpCheck`; the legacy name `nickname` is still honoured). A honeypot hit sends nothing and answers
+     `{ ok: true, delivered: false }`: the page never treats it as an accepted application (no confirmation, no analytics event), because a real visitor whose browser or password manager filled the
+     hidden field would otherwise see a confirmation for an application that was silently dropped.
+   • The response says what happened: `delivered: true` only when Resend accepted the email (2xx). The analytics conversion `project_application_submit` is fired by the page on `delivered: true` and nothing else.
    • Logs carry error kinds only: never a name, email, URL or answer.
 
    Env (Vercel): RESEND_API_KEY (secret, required) · NOTIFY_EMAIL_TO / NOTIFY_EMAIL_FROM (optional, see ./notify.js).
@@ -107,7 +110,12 @@ async function deliver(alert, key, idempotencyKey, { env, fetchImpl }) {
       body: JSON.stringify(buildAlert(alert, env)),
       signal: controller.signal,
     })
-    if (res.status >= 200 && res.status < 300) return { ok: true }
+    if (res.status >= 200 && res.status < 300) {
+      // Resend answers { id } for an accepted email. The id is not personal data: it is logged so a delivery can be found in the Resend dashboard.
+      let id = ''
+      try { id = String((await res.json())?.id || '') } catch { /* body optional */ }
+      return { ok: true, id }
+    }
     logKind('resend_refused', { status: res.status })
     return { ok: false, status: res.status }
   } catch (err) {
@@ -121,8 +129,12 @@ async function deliver(alert, key, idempotencyKey, { env, fetchImpl }) {
 export async function processProjectApplication({ body, env = process.env, fetchImpl = globalThis.fetch, now = () => new Date() }) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return json(400, { ok: false, error: 'invalid_request' })
 
-  // Honeypot: real visitors never see it. A bot gets a convincing success and nothing is sent.
-  if (typeof body.nickname === 'string' && body.nickname.trim() !== '') return json(200, { ok: true })
+  // Honeypot: real visitors never see it. Nothing is sent. The answer is NOT a delivery confirmation (delivered:false), so the page cannot show "received" or fire the conversion for it.
+  const trap = typeof body.hpCheck === 'string' ? body.hpCheck : typeof body.nickname === 'string' ? body.nickname : ''
+  if (trap.trim() !== '') {
+    logKind('honeypot_hit', { field: typeof body.hpCheck === 'string' && body.hpCheck.trim() !== '' ? 'hpCheck' : 'nickname' })
+    return json(200, { ok: true, delivered: false })
+  }
 
   const req = normalizeRequest(body)
   if (!req.locale) return json(422, { ok: false, error: 'invalid_application', fields: ['locale'] })
@@ -137,7 +149,7 @@ export async function processProjectApplication({ body, env = process.env, fetch
   const alert = buildApplicationAlert(req, sel, { now: at })
 
   if (String(env.PROJECT_APPLICATION_DRY_RUN || '') === '1') {
-    return { ...json(200, { ok: true }), dryRun: true, alert }
+    return { ...json(200, { ok: true, delivered: false, dryRun: true }), dryRun: true, alert }
   }
   const key = String(env.RESEND_API_KEY || '').trim()
   if (!key) {
@@ -146,5 +158,7 @@ export async function processProjectApplication({ body, env = process.env, fetch
   }
   const sent = await deliver(alert, key, req.submissionId, { env, fetchImpl })
   if (!sent.ok) return json(502, { ok: false, error: sent.status === 429 ? 'rate_limited' : 'unavailable' })
-  return json(200, { ok: true })
+  // eslint-disable-next-line no-console
+  console.log('[project-application] delivered', { resendId: sent.id || null })
+  return json(200, { ok: true, delivered: true })
 }

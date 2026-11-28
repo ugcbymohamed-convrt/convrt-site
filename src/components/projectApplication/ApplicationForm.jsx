@@ -113,7 +113,7 @@ export default function ApplicationForm({ selection, eventParams, sourcePage, on
     setSubmitError(null)
     setStatus('submitting')
     try {
-      await submitProjectApplication({
+      const result = await submitProjectApplication({
         locale,
         packageId: selection.packageId,
         billing: selection.billing ?? '',
@@ -123,8 +123,8 @@ export default function ApplicationForm({ selection, eventParams, sourcePage, on
         attribution: utmAttribution(),
         fields: values,
       }, honeypot)
-      // The primary conversion: only here, after the server accepted the application, and only once.
-      if (!sentRef.current) {
+      // The primary conversion: only here, after the server CONFIRMED the email was delivered (`delivered: true`), and only once. A local dry run (development) shows the confirmation but never counts.
+      if (result?.delivered === true && !sentRef.current) {
         sentRef.current = true
         trackEvent('project_application_submit', eventParams)
       }
@@ -203,7 +203,8 @@ export default function ApplicationForm({ selection, eventParams, sourcePage, on
 
         {/* Honeypot: hidden from people and assistive technology; bots fill it in */}
         <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-          <label>Nickname<input type="text" name="nickname" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} /></label>
+          {/* Not named after a real field ("nickname" is an HTML autofill token that password managers fill): a neutral name, and the usual opt-outs for the managers that ignore autocomplete="off". */}
+          <label>Leave this field empty<input type="text" name="hp_check" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} /></label>
         </div>
 
         {/* The acknowledgement: a qualification step, never a purchase, a payment or a contract */}

@@ -117,7 +117,7 @@ const mockFetch = (status = 200) => { const calls = []; const f = async (url, in
 test('server: the price, currency and commitment come from the pricing configuration; a price sent by the browser is ignored', async () => {
   const f = mockFetch()
   const r = await processProjectApplication({ body: BODY({ price: 1, amount: 1, currency: 'JPY', fields: { ...PAID, price: 1 } }), env: { RESEND_API_KEY: 're_x' }, fetchImpl: f, now: () => NOW })
-  assert.equal(r.status, 200); assert.deepEqual(r.body, { ok: true })
+  assert.equal(r.status, 200); assert.deepEqual(r.body, { ok: true, delivered: true }, 'delivered:true only because Resend accepted the email')
   const mail = f.calls[0].body
   assert.match(mail.text, /Current package price: \$3,500 USD/)
   assert.match(mail.text, /Currency: USD/); assert.doesNotMatch(mail.text, /JPY/)
@@ -163,12 +163,13 @@ test('server: invalid applications are refused (422) and nothing is sent; honeyp
   assert.equal((await run(BODY({ fields: { ...PAID, acknowledged: false } }))).status, 422)
   assert.equal((await run(null)).status, 400); assert.equal((await run([])).status, 400)
   assert.equal(f.calls.length, 0, 'nothing was sent for any invalid request')
-  const bot = await run(BODY({ nickname: 'spam' })); assert.equal(bot.status, 200); assert.equal(f.calls.length, 0)
+  const bot = await run(BODY({ nickname: 'spam' })); assert.equal(bot.status, 200); assert.equal(f.calls.length, 0); assert.deepEqual(bot.body, { ok: true, delivered: false }, 'a honeypot hit is NOT a delivery')
+  const bot2 = await run(BODY({ hpCheck: 'autofilled' })); assert.deepEqual(bot2.body, { ok: true, delivered: false }); assert.equal(f.calls.length, 0)
   assert.equal((await run(BODY(), {})).status, 503, 'no Resend key = unavailable, never a fake success')
   assert.equal((await run(BODY(), { RESEND_API_KEY: 'k' }, mockFetch(500))).status, 502, 'Resend refuses = error')
   assert.equal((await run(BODY(), { RESEND_API_KEY: 'k' }, async () => { throw new Error('network') })).status, 502)
   assert.equal((await run(BODY(), { RESEND_API_KEY: 'k' }, mockFetch(429))).body.error, 'rate_limited')
-  const dry = await run(BODY(), { PROJECT_APPLICATION_DRY_RUN: '1' }); assert.equal(dry.status, 200); assert.equal(dry.dryRun, true)
+  const dry = await run(BODY(), { PROJECT_APPLICATION_DRY_RUN: '1' }); assert.equal(dry.status, 200); assert.equal(dry.dryRun, true); assert.deepEqual(dry.body, { ok: true, delivered: false, dryRun: true })
 })
 
 test('server: the template is the shared Resend alert (HTML-escaped), and the applicant receives no e-mail, calendar link or payment link', async () => {
@@ -249,4 +250,54 @@ test('tracking: funnel events fire where intended, carry identifiers only, and t
 test('no public calendar, booking link, payment or checkout anywhere in the application', () => {
   const files = ['src/ProjectApplicationPage.jsx', 'src/components/projectApplication/ApplicationForm.jsx', 'src/components/projectApplication/PackageSummary.jsx', 'src/i18n/projectApplicationCopy.js', 'src/lib/projectApply.js', 'api/_lib/projectApplication.js']
   for (const f of files) assert.doesNotMatch(read(f), /calendly|BOOKING_URL|openBookingModal|stripe|checkout|paypal/i, f)
+})
+
+/* ── delivery truthfulness (Nov 2026): the conversion event fires only when the email was delivered ── */
+import { submitProjectApplication } from '../src/lib/projectApply.js'
+
+const withFetch = async (reply, fn) => {
+  const real = globalThis.fetch
+  globalThis.fetch = async (url, init) => ({ ok: reply.status >= 200 && reply.status < 300, status: reply.status, json: async () => reply.body, _init: init })
+  try { return await fn() } finally { globalThis.fetch = real }
+}
+const settle = (p) => p.then((v) => ({ resolved: v }), (e) => ({ kind: e.kind, notDelivered: e.notDelivered }))
+
+test('client: only {ok:true, delivered:true} resolves as delivered; a honeypot answer, a failure or an unknown answer never does', async () => {
+  assert.deepEqual(await withFetch({ status: 200, body: { ok: true, delivered: true } }, () => settle(submitProjectApplication({}, ''))), { resolved: { delivered: true } })
+  assert.deepEqual(await withFetch({ status: 200, body: { ok: true, delivered: false } }, () => settle(submitProjectApplication({}, 'x'))), { kind: 'unavailable', notDelivered: true }, 'silently dropped (honeypot) is an error for the page')
+  assert.deepEqual(await withFetch({ status: 200, body: { ok: true } }, () => settle(submitProjectApplication({}, ''))), { kind: 'unavailable', notDelivered: true }, 'an answer that does not say delivered is not a delivery')
+  assert.deepEqual(await withFetch({ status: 200, body: { ok: true, delivered: false, dryRun: true } }, () => settle(submitProjectApplication({}, ''))), { resolved: { delivered: false, dryRun: true } }, 'local dry run: confirmation, never a conversion')
+  assert.equal((await withFetch({ status: 503, body: { ok: false, error: 'unavailable' } }, () => settle(submitProjectApplication({}, '')))).kind, 'unavailable')
+  assert.equal((await withFetch({ status: 502, body: { ok: false, error: 'rate_limited' } }, () => settle(submitProjectApplication({}, '')))).kind, 'rate_limited')
+  assert.equal((await withFetch({ status: 422, body: { ok: false, error: 'invalid_application', fields: ['email'] } }, () => settle(submitProjectApplication({}, '')))).kind, 'invalid')
+})
+
+test('form: project_application_submit is fired once, after the server confirms delivery, and nowhere else; the honeypot has a neutral name', () => {
+  const s = read('src/components/projectApplication/ApplicationForm.jsx')
+  assert.equal((s.match(/trackEvent\('project_application_submit'/g) || []).length, 1, 'one place fires the conversion')
+  const at = s.indexOf("trackEvent('project_application_submit'")
+  assert.ok(s.lastIndexOf('await submitProjectApplication', at) > 0 && s.lastIndexOf('await submitProjectApplication', at) < at, 'after the awaited request')
+  assert.match(s, /if \(result\?\.delivered === true && !sentRef\.current\)/, 'only on delivered:true, once')
+  assert.ok(!/name="nickname"/.test(s), 'no field named after an autofill token')
+  assert.match(s, /name="hp_check"[^>]*autoComplete="off"[^>]*data-1p-ignore/)
+  assert.match(read('src/lib/projectApply.js'), /hpCheck: honeypot/)
+  // the same four event names as before
+  for (const n of ['project_application_start', 'project_application_submit', 'project_application_error']) assert.ok(s.includes(`'${n}'`), n)
+})
+
+test('delivery is identical for all four locales: one Resend call, owner recipient, Reply-To the applicant, idempotent, one email per submission id', async () => {
+  for (const locale of ['en', 'es', 'fr', 'ar']) {
+    const f = mockFetch()
+    const run = () => processProjectApplication({ body: BODY({ locale, billing: 'monthly', hpCheck: '' }), env: { RESEND_API_KEY: 're_test' }, fetchImpl: f, now: () => NOW })
+    const r = await run()
+    assert.deepEqual(r.body, { ok: true, delivered: true }, locale)
+    assert.equal(f.calls.length, 1, `${locale}: exactly one email`)
+    const c = f.calls[0]
+    assert.equal(c.url, 'https://api.resend.com/emails')
+    assert.deepEqual(c.body.to, ['mohamed@convrt.studio'], `${locale}: owner recipient`)
+    assert.equal(c.body.reply_to, 'ana@example.com')
+    assert.match(c.body.subject, /^\[CONVRT\] New Project Application — /)
+    assert.match(c.body.text, new RegExp(`Website locale: ${locale} `), `${locale}: the owner can see the language`)
+    assert.equal(c.init.headers['Idempotency-Key'], 'convrt-project-application-abcd1234-abcd-4abc-8abc-abcdef123456', 'the same submission id is the same email')
+  }
 })
