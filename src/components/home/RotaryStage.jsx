@@ -44,6 +44,8 @@ function Phone({ item, i, n, active, moving, inView, autoMode, autoAll, soundOn,
   const health = useVideoHealth(ref, item.id, armed) // follows the real picture (presented frames), not the audio-driven `playing` event: src/lib/playback.js
   const fullscreen = useFullscreen(ref, { enabled: armed, ensureStarted: () => setArmed(true) })
   const [blocked, setBlocked] = useState(false) // autoplay refused even muted: show the play button
+  const inViewRef = useRef(inView)
+  inViewRef.current = inView // read inside the stream callbacks below, which outlive the render that created them
 
   useEffect(() => {
     if (!armed) return undefined
@@ -54,6 +56,9 @@ function Phone({ item, i, n, active, moving, inView, autoMode, autoAll, soundOn,
     if (item.source.cloudflareId) hls = attachHls(v, hlsUrl(item), { fastStart: true })
     else v.src = item.source.mp4
     const play = () => {
+      // The stream becomes playable some time after the tap or the scroll that armed it. If the stage has left the screen in the meantime (a quick scroll past it), starting now would leave a video
+      // decoding and downloading off screen (measured: it kept playing at the bottom of the page). The in-view effect below starts it again when the stage comes back.
+      if (!inViewRef.current) return
       if (v.paused) health.markStart()
       v.play().then(() => setBlocked(false)).catch((err) => {
         if (err && err.name === 'NotAllowedError') {
@@ -64,7 +69,7 @@ function Phone({ item, i, n, active, moving, inView, autoMode, autoAll, soundOn,
     }
     play()
     v.addEventListener('canplay', play, { once: true })
-    const on = () => setPlaying(true)
+    const on = () => { if (!inViewRef.current) { v.pause(); return } setPlaying(true) } // belt and braces: a play() that resolved after the stage left the screen is stopped at once
     const off = () => setPlaying(false)
     const time = () => setProgress(v.duration ? v.currentTime / v.duration : 0)
     v.addEventListener('playing', on)

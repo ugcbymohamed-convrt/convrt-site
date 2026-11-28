@@ -77,6 +77,10 @@ export default function staticRoutes() {
         return file ? `<link rel="modulepreload" crossorigin href="/assets/${file}">` : ''
       }
 
+      // Arabic pages draw their text in IBM Plex Sans Arabic, which the stylesheet only discovers after it has downloaded and parsed. Without a hint the first paint used the fallback face and the swap to Plex
+      // moved the hero (a measured layout shift of about 0.03 on a throttled mobile run). The two weights used above the fold (400 body, 700 headings) are preloaded on /ar only, so the other locales pay nothing.
+      const fontPreloads = (locale) => (locale === 'ar' ? [400, 700].map((w) => `<link rel="preload" href="/fonts/ibm-plex-sans-arabic-${w}.woff2" as="font" type="font/woff2" crossorigin>`).join('') : '')
+
       const ssr = await buildServerEntry(root)
       try {
         const { render } = await import(pathToFileURL(ssr.entry).href)
@@ -88,7 +92,7 @@ export default function staticRoutes() {
           // A translated page may never ship with an untranslated string: every tr(...) the body render AND the head/JSON-LD build touched must have a dictionary entry.
           for (const m of globalThis.__i18nMisses ?? []) allMisses.add(`${p}  ${m}`)
           const { locale } = parsePath(p)
-          const headHtml = headSpecToHtml(spec) + (locale === 'en' ? '' : dictionaryChunk(locale))
+          const headHtml = headSpecToHtml(spec) + (locale === 'en' ? '' : fontPreloads(locale) + dictionaryChunk(locale))
           const page = injectPage(shell, { headHtml, bodyHtml, ssrPath: p, lang: locale === 'en' ? undefined : LOCALES[locale].htmlLang, dir: locale === 'en' ? undefined : LOCALES[locale].dir })
           const file = path.join(outDir, routeFile(p))
           fs.mkdirSync(path.dirname(file), { recursive: true })

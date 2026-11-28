@@ -268,13 +268,13 @@ test('indexing: vercel.json X-Robots-Tag for /blog agrees with BLOG_INDEXABLE', 
 test('indexing: no other route is noindexed by the blog rule', () => {
   const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'))
   const sources = (vercel.headers ?? []).map((h) => h.source)
-  // The blog rule, plus the two header rules for the private creator pages (tests/creator-seo.test.mjs), plus the two long-cache rules for hashed
-  // build assets and fonts (SEO/GEO Batch 1). Nothing else, and only the first three may carry a robots directive. (Since 2026-11: the two project-application rules, a noindex utility page in every language.)
+  // The blog rule, plus the two header rules for the private creator pages (tests/creator-seo.test.mjs), plus the long-cache rules for hashed
+  // build assets and fonts (SEO/GEO Batch 1) and the one-day image cache for logos, posters and portfolio frames (mobile pass: repeat visits no longer revalidate every image over LTE; never HTML, translations or prices). Nothing else, and only the first three may carry a robots directive. (Since 2026-11: the two project-application rules, a noindex utility page in every language.)
   // The five trust pages (/about, /contact, /privacy, /terms, /legal-notice) carry a noindex header only while they are drafts: published, none remains (tests/trust-pages.test.mjs).
   // The first rule is the host-conditional noindex for *.vercel.app hostnames only (Phase 5; pinned in tests/technical-seo.test.mjs): it never matches the official domain.
   const trust = TRUST_PAGES_PUBLISHED ? [] : ['/about', '/contact', '/privacy', '/terms', '/legal-notice']
-  assert.deepEqual(sources, ['/(.*)', '/project-application', '/:lang(es|fr|ar)/project-application', '/blog', '/creator-onboarding/:path*', '/creator-admin/:path*', ...trust, '/assets/(.*)', '/fonts/(.*)'])
-  for (const h of vercel.headers.filter((x) => x.source.startsWith('/assets') || x.source.startsWith('/fonts'))) assert.deepEqual(h.headers.map((x) => x.key), ['Cache-Control'], `${h.source} sets caching only`)
+  assert.deepEqual(sources, ['/(.*)', '/project-application', '/:lang(es|fr|ar)/project-application', '/blog', '/creator-onboarding/:path*', '/creator-admin/:path*', ...trust, '/assets/(.*)', '/(clients|showcase|portfolio)/(.*)', '/fonts/(.*)'])
+  for (const h of vercel.headers.filter((x) => x.source.startsWith('/assets') || x.source.startsWith('/fonts') || x.source.startsWith('/(clients'))) assert.deepEqual(h.headers.map((x) => x.key), ['Cache-Control'], `${h.source} sets caching only`)
 })
 
 test('structured data: index CollectionPage lists nothing while there are no published articles', () => {
