@@ -272,22 +272,6 @@ export default function RotaryStage({ items, label, autoPlayOnView = false, auto
         <>
           <button type="button" onClick={() => select(activeRef.current - 1)} className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:bottom-2 focus-visible:left-2 focus-visible:z-30 focus-visible:rounded-full focus-visible:bg-black focus-visible:px-3 focus-visible:py-2 focus-visible:text-sm focus-visible:text-lime">{tr('Previous video')}</button>
           <button type="button" onClick={() => select(activeRef.current + 1)} className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:bottom-2 focus-visible:right-2 focus-visible:z-30 focus-visible:rounded-full focus-visible:bg-black focus-visible:px-3 focus-visible:py-2 focus-visible:text-sm focus-visible:text-lime">{tr('Next video')}</button>
-          {/* PHONES ONLY (below 640 px, where the side videos are only partly on screen): visible previous / next arrows and one dot per video, so a visitor sees that more videos exist and can reach them with a tap.
-              They are decoration for touch (aria-hidden, out of the tab order): the two buttons above and the arrow keys remain the accessible controls. The dots sit above the front video and the arrows on the screen edges, so nothing lies over the video's own controls (the first version did). */}
-          <div dir="ltr" aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-6 z-[120] flex items-center justify-center sm:hidden">
-            <span onPointerDown={(e) => e.stopPropagation()} className="pointer-events-auto flex items-center gap-1.5">
-              {items.map((it, i) => <button key={it.id} type="button" tabIndex={-1} onClick={() => select(i)} className="flex h-9 w-4 items-center justify-center"><span className={`block h-1.5 rounded-full transition-all duration-300 motion-reduce:transition-none ${i === active ? 'w-5 bg-lime' : 'w-1.5 bg-white/40'}`} /></button>)}
-            </span>
-          </div>
-          {/* the arrows sit on the screen edges at the height of the front video (over the side videos), never over its own controls */}
-          <div dir="ltr" aria-hidden="true" className={`pointer-events-none absolute left-1/2 z-[120] flex w-[calc(100vw-1rem)] -translate-x-1/2 -translate-y-1/2 items-center justify-between sm:hidden ${landscape ? 'top-[44%]' : 'top-[38%]'}`}>
-            <button type="button" tabIndex={-1} onPointerDown={(e) => e.stopPropagation()} onClick={() => select(activeRef.current + stepOfArrow('ArrowLeft'))} className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-hairline-strong bg-black/60 text-ink active:bg-black/80">
-              <svg viewBox="0 0 12 12" className="h-4 w-4" fill="none"><path d="M8 2L4 6l4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </button>
-            <button type="button" tabIndex={-1} onPointerDown={(e) => e.stopPropagation()} onClick={() => select(activeRef.current + stepOfArrow('ArrowRight'))} className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-hairline-strong bg-black/60 text-ink active:bg-black/80">
-              <svg viewBox="0 0 12 12" className="h-4 w-4" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </button>
-          </div>
         </>
       )}
     </div>

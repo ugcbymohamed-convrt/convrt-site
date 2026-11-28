@@ -363,8 +363,11 @@ body {
 @keyframes ugc-rise-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 .ugc-rise { transform-origin: bottom center; animation: ugc-rise-y 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-/* ── UGC page — rotating headline word (slot-reel), drawn connectors, fades, soft glow ── */
-.ugc-reel { position: relative; display: inline-block; overflow: hidden; vertical-align: bottom; line-height: 1.14; height: 1.14em;
+/* ── UGC page — rotating headline word (slot-reel), drawn connectors, fades, soft glow ──
+   Every language rolls the same way (the Arabic version the owner approved): the word rolls UP and out while the next rises from below, clipped to ONE line vertically (clip-path) but open
+   horizontally (-2em), so a word wider than the slot (the slot eases to each new word's width on phones) is never cut to "S" / "conv" mid-roll. clip-path, not overflow:hidden, because an overflow
+   clip makes the box's baseline its bottom edge and lifts the word above the line. */
+.ugc-reel { position: relative; display: inline-block; overflow: visible; clip-path: inset(0 -2em); vertical-align: baseline; margin-block: -0.045em; line-height: 1.14; height: 1.14em;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%); }
 /* the invisible sizer: reserves the width of the longest word (from a data attribute, so it is not page text) and the height of one line */
 .ugc-reel::before { content: attr(data-sizer); display: block; visibility: hidden; height: 1.14em; white-space: nowrap; }
@@ -617,6 +620,10 @@ body {
 .cv-collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 240ms ease; }
 .cv-collapse[data-open="true"] { grid-template-rows: 1fr; }
 .cv-collapse > div { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s linear 240ms; }
+/* Founder Experience on a phone: the new frame slides in a few pixels from the side it is reached from while it fades in (transform + opacity only, 320 ms). */
+@keyframes founder-slide { from { opacity: 0; transform: translate3d(var(--dx, 0px), 0, 0) scale(0.985); } to { opacity: 1; transform: none; } }
+.founder-slide { animation: founder-slide 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .founder-slide { animation: none; } }
 .cv-collapse[data-open="true"] > div { visibility: visible; transition-delay: 0s; }
 @media (prefers-reduced-motion: reduce) { .cv-collapse, .cv-collapse > div { transition: none; } }
 

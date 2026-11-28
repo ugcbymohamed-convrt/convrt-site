@@ -275,7 +275,7 @@ function RotatingWord({ words, padX = false }) {
 
   return (
     <span
-      className={`relative inline-block align-baseline overflow-clip pb-[0.12em]${pad} max-lg:[width:var(--rw)] max-lg:transition-[width] max-lg:duration-[380ms] max-lg:ease-out motion-reduce:transition-none`}
+      className={`relative inline-block align-baseline overflow-visible [clip-path:inset(-0.7em_-0.35em_0_-0.35em)] pb-[0.12em]${pad} max-lg:[width:var(--rw)] max-lg:transition-[width] max-lg:duration-[380ms] max-lg:ease-out motion-reduce:transition-none`}
       style={slot.width ? { '--rw': `${slot.width}px` } : undefined}
     >
       {/* Invisible sizing element — reserves space for the widest word + underline padding (desktop). Below the desktop breakpoint the slot is as wide as the CURRENT word instead (src/lib/useWordSlot.js),

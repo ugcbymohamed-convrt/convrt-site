@@ -448,14 +448,14 @@ function PhoneUnit({ video, pos, phoneOffset, isHovered, onClick, onHover, onHov
             {isCenter && (
               <>
                 <button onClick={toggleMute} aria-label={muted ? tr('Unmute') : tr('Mute')}
-                  className="absolute top-14 right-3 z-30 h-9 w-9 rounded-full flex items-center justify-center bg-black/65 text-white transition-colors hover:bg-black/80 active:scale-95">
+                  className="absolute top-14 right-3 z-30 h-9 w-9 before:absolute before:-inset-1 before:content-[''] rounded-full flex items-center justify-center bg-black/65 text-white transition-colors hover:bg-black/80 active:scale-95">
                   {muted
                     ? <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none"><path d="M4 7v6h3l5 4V3L7 7H4z" fill="currentColor" /><path d="M14.5 7.5l4 4M18.5 7.5l-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
                     : <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none"><path d="M4 7v6h3l5 4V3L7 7H4z" fill="currentColor" /><path d="M14 8c.8.6 1.3 1.3 1.3 2s-.5 1.4-1.3 2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /><path d="M16.6 5.6c1.7 1.2 2.6 2.7 2.6 4.4s-.9 3.2-2.6 4.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>}
                 </button>
                 {fullscreen.supported && (
                   <button type="button" onClick={(e) => { e.stopPropagation(); fullscreen.toggle() }} aria-label={fullscreen.active ? tr('Exit full screen') : tr('Full screen')}
-                    className="absolute top-[6.25rem] right-3 z-30 h-9 w-9 rounded-full flex items-center justify-center bg-black/65 text-white transition-colors hover:bg-black/80 active:scale-95">
+                    className="absolute top-[6.25rem] right-3 z-30 h-9 w-9 before:absolute before:-inset-1 before:content-[''] rounded-full flex items-center justify-center bg-black/65 text-white transition-colors hover:bg-black/80 active:scale-95">
                     <FullscreenGlyph exit={fullscreen.active} />
                   </button>
                 )}

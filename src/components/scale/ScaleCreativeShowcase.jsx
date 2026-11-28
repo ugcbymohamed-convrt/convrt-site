@@ -143,7 +143,7 @@ function CreativeCard({ item }) {
           type="button"
           onClick={fullscreen.toggle}
           aria-label={fullscreen.active ? 'Exit full screen' : 'Full screen'}
-          className={`absolute right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/65 text-white ${playing ? 'top-14' : 'top-3'}`}
+          className={`absolute right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/65 text-white before:absolute before:-inset-1.5 before:content-[''] ${playing ? 'top-14' : 'top-3'}`}
         >
           <FullscreenGlyph exit={fullscreen.active} className="h-3.5 w-3.5" />
         </button>
@@ -154,7 +154,7 @@ function CreativeCard({ item }) {
           type="button"
           onClick={() => setMuted((m) => !m)}
           aria-label={muted ? 'Unmute preview' : 'Mute preview'}
-          className="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/65 text-white"
+          className="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/65 text-white before:absolute before:-inset-1.5 before:content-['']"
         >
           {muted ? (
             <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none"><path d="M4 7v6h3l5 4V3L7 7H4z" fill="currentColor" /><path d="M14.5 7.5l4 4M18.5 7.5l-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>

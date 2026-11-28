@@ -198,7 +198,7 @@ export function PhoneShowcaseFallback({ portraits = false }) {
 
 /* THE HERO PLAYER UI: the centre play button, and the bottom pill with play / pause, the seek bar and the sound button. It is the one control design for every featured video (the homepage hero, the service-page
    heroes and the homepage client stage reuse it unchanged), so a video looks and behaves the same wherever it is played. `barClass` (default none: the hero is unchanged) lets a caller change when the bottom bar is shown. */
-export function HeroPlayerControls({ item, playing, muted, progress, nudge = false, barClass = '', status = 'playing', fullscreen = null, fsInBar = false, onTogglePlay, onToggleMute, onSeek }) {
+export function HeroPlayerControls({ item, playing, muted, progress, nudge = false, barClass = '', status = 'playing', fullscreen = null, fsInBar = false, fsAlways = false, onTogglePlay, onToggleMute, onSeek }) {
   // The pill never claims "playing" for a picture that is not moving: while the player is loading, buffering or recovering from a freeze a small spinner says so, and a failed or blocked start puts the big play
   // button back (src/lib/playback.js). `status` is 'playing' by default so a caller that does not follow playback health behaves exactly as before.
   const busy = playing && (status === 'loading' || status === 'buffering' || status === 'frozen')
@@ -234,7 +234,7 @@ export function HeroPlayerControls({ item, playing, muted, progress, nudge = fal
         </span>
       )}
       {!fsInBar && fsButton && (
-        <div dir="ltr" className={`absolute right-2.5 top-2.5 z-30 md:right-3 md:top-3 ${barClass}`.trim()} onPointerDown={(e) => e.stopPropagation()}>{fsButton}</div>
+        <div dir="ltr" className={`absolute right-2.5 top-2.5 z-30 md:right-3 md:top-3 ${fsAlways ? '' : barClass}`.trim()} onPointerDown={(e) => e.stopPropagation()}>{fsButton}</div>
       )}
       <div className={`absolute inset-x-3 bottom-3.5 z-20 md:inset-x-4 md:bottom-5 ${barClass}`.trim()} onPointerDown={(e) => e.stopPropagation()}>
         {/* Player controls keep their normal left-to-right layout on every page, Arabic included (the seek bar fills from the left, play on the left, sound on the right). No backdrop blur: a blur over a playing

@@ -154,7 +154,7 @@ function VideoPhone({ video, ordinal }) {
               type="button"
               onClick={fullscreen.toggle}
               aria-label={fullscreen.active ? tr('Exit full screen') : tr('Full screen')}
-              className="absolute bottom-3 right-14 z-30 h-8 w-8 rounded-full flex items-center justify-center bg-black/65 text-white transition-colors hover:bg-black/80 active:scale-95"
+              className="absolute bottom-3 right-14 z-30 h-8 w-8 before:absolute before:-inset-1.5 before:content-[''] rounded-full flex items-center justify-center bg-black/65 text-white transition-colors hover:bg-black/80 active:scale-95"
             >
               <FullscreenGlyph exit={fullscreen.active} className="h-3.5 w-3.5" />
             </button>
@@ -163,7 +163,7 @@ function VideoPhone({ video, ordinal }) {
             type="button"
             onClick={() => setMuted((m) => !m)}
             aria-label={muted ? tr('Unmute') : tr('Mute')}
-            className="absolute bottom-3 right-3 z-30 h-8 w-8 rounded-full flex items-center justify-center bg-black/65 text-white transition-colors hover:bg-black/80 active:scale-95"
+            className="absolute bottom-3 right-3 z-30 h-8 w-8 before:absolute before:-inset-1.5 before:content-[''] rounded-full flex items-center justify-center bg-black/65 text-white transition-colors hover:bg-black/80 active:scale-95"
           >
             {muted
               ? <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none"><path d="M4 7v6h3l5 4V3L7 7H4z" fill="currentColor" /><path d="M14.5 7.5l4 4M18.5 7.5l-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>

@@ -8,6 +8,7 @@ import { FR_SHOWCASE } from '../../i18n/fr/showcase.js'
 import { tr, hrefFor } from '../../i18n/tr.js'
 import { stepOfArrow, forward } from '../../lib/rtl.js'
 import RotaryStage from './RotaryStage.jsx'
+import MobileFounderStage from './MobileFounderStage.jsx'
 import StudioEnvironment from './StudioEnvironment.jsx'
 
 /* THE ENGLISH HOMEPAGE'S FOUNDER EXPERIENCE + CLIENT WORK: one centred, symmetrical composition on a single vertical axis.
@@ -74,6 +75,16 @@ export default function IndustryShowcase() {
   const [pickedId, setPickedId] = useState(industries[0]?.id) // the client the visitor just chose (the stage fades to it)
   const [fading, setFading] = useState(false)
   const [visitorChose, setVisitorChose] = useState(false) // the visitor picked a client themselves: nothing starts by itself any more
+  // PHONES (below 640 px) get their own composition: one video on the platform (MobileFounderStage). Both are in the server HTML and hidden by CSS, so there is no flash; once the browser has hydrated, the one
+  // this screen does not use is removed (so a phone never keeps the 3D scene, and a desktop never keeps the carousel). 'both' = until we know.
+  const [form, setForm] = useState('both')
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639.98px)')
+    const apply = () => setForm(mq.matches ? 'phone' : 'wide')
+    apply()
+    mq.addEventListener?.('change', apply)
+    return () => mq.removeEventListener?.('change', apply)
+  }, [])
   const timer = useRef(0)
   const tabRefs = useRef({})
   useEffect(() => () => window.clearTimeout(timer.current), [])
@@ -134,7 +145,8 @@ export default function IndustryShowcase() {
             The old `relative left-1/2 -translate-x-1/2` centring of an over-wide block is direction-dependent: in right-to-left a block wider than its container is anchored to the RIGHT edge, so `left: 50%`
             pushed the whole composition off the left of the screen (the empty black area on /ar). Size: the featured video is 25 % of the scene, so 180vw puts it at 45 % of the screen (it was 57 %), which leaves
             the side videos about two thirds visible. */}
-        <div className="relative -mt-3 flex justify-center overflow-hidden pt-10">
+        {form !== 'phone' && (
+        <div className="relative -mt-3 flex justify-center overflow-hidden pt-10 max-sm:hidden">
           <div className={`relative aspect-[1280/740] shrink-0 ${landscape ? 'w-[165vw]' : 'w-[180vw]'} transition-opacity duration-[190ms] motion-reduce:transition-none sm:w-[max(100%,900px)] ${fading ? 'opacity-0' : 'opacity-100'}`}>
             <StudioEnvironment />
             <div id="showcase-panel" role="tabpanel" aria-labelledby={`showcase-tab-${pickedId}`} className="absolute inset-0">
@@ -142,9 +154,18 @@ export default function IndustryShowcase() {
             </div>
           </div>
         </div>
+        )}
+        {/* PHONES ONLY: the single-video exhibition (see MobileFounderStage.jsx). Same client, same videos, same selector and buttons below. */}
+        {form !== 'wide' && (
+        <div className={`relative mt-4 sm:hidden transition-opacity duration-[190ms] motion-reduce:transition-none ${fading ? 'opacity-0' : 'opacity-100'}`}>
+          <div id="showcase-panel-mobile" role="tabpanel" aria-labelledby={`showcase-tab-${pickedId}`}>
+            <MobileFounderStage key={shown.id} autoPlayOnView={es || !visitorChose} landscape={landscape} items={shown.items} label={fr ? fr.stageLabel : es ? shown.stageLabel : en ? `${shown.client} videos. Use the arrows or swipe to change video.` : `${tr('Videos of')} ${shown.client}. ${tr('Use the arrows or swipe to change video.')}`} />
+          </div>
+        </div>
+        )}
 
         {/* 5: the client selector, overlapping the front of the podium and centred on the same axis */}
-        <div className={`relative z-20 mx-auto -mt-[27vw] w-full ${single ? 'max-w-[15rem]' : 'max-w-[42rem]'} px-5 sm:-mt-[min(max(11.7vw,105px),150px)] md:px-0`}>
+        <div className={`relative z-20 mx-auto mt-7 w-full ${single ? 'max-w-[15rem]' : 'max-w-[42rem]'} px-5 sm:-mt-[min(max(11.7vw,105px),150px)] md:px-0`}>
           <div role={single ? undefined : 'tablist'} aria-label={single ? undefined : es ? SHOWCASE_COPY_ES.tablistLabel : en ? 'Client work by industry' : tr('Client work by industry')} className={`grid ${single ? 'grid-cols-1' : 'grid-cols-2'} gap-[0.4rem] ${es || single ? '' : 'mx-auto max-w-[29rem]'} rounded-[26px] border border-white/[0.09] bg-[rgba(8,9,6,0.74)] p-[0.45rem] shadow-[0_24px_50px_-20px_rgba(0,0,0,0.95)] backdrop-blur-md`}>
             {industries.map((c, i) => {
               const on = c.id === pickedId
@@ -158,7 +179,7 @@ export default function IndustryShowcase() {
                     role: 'tab',
                     id: `showcase-tab-${c.id}`,
                     'aria-selected': on,
-                    'aria-controls': 'showcase-panel',
+                    'aria-controls': form === 'phone' ? 'showcase-panel-mobile' : 'showcase-panel',
                     'aria-label': c.client ? `${c.client}, ${c.label}` : c.label,
                     tabIndex: on ? 0 : -1,
                     onClick: () => select(c.id),

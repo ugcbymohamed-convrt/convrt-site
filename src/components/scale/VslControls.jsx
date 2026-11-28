@@ -19,6 +19,7 @@ const TRACK_HEIGHT = 7 // px — thick enough to read clearly on any video frame
 
 export default function VslControls({ videoRef, containerRef, visible, playing, paused }) {
   const barRef = useRef(null)
+  const resumeRef = useRef(false)
   const [muted, setMuted] = useState(false)
   const [volume, setVolume] = useState(1)
   const [isFullscreen, setIsFullscreen] = useState(false)
@@ -59,7 +60,14 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
     const onChange = () => setIsFullscreen(!!document.fullscreenElement || !!document.webkitFullscreenElement)
     document.addEventListener('fullscreenchange', onChange)
     document.addEventListener('webkitfullscreenchange', onChange)
+    const vid = videoRef.current
+    const onBegin = () => setIsFullscreen(true)
+    const onEnd = () => { setIsFullscreen(false); if (resumeRef.current && vid?.paused) vid.play?.().catch(() => {}); resumeRef.current = false } // iPhone Safari pauses on exit: keep playing
+    vid?.addEventListener('webkitbeginfullscreen', onBegin)
+    vid?.addEventListener('webkitendfullscreen', onEnd)
     return () => {
+      vid?.removeEventListener('webkitbeginfullscreen', onBegin)
+      vid?.removeEventListener('webkitendfullscreen', onEnd)
       document.removeEventListener('fullscreenchange', onChange)
       document.removeEventListener('webkitfullscreenchange', onChange)
     }
@@ -98,10 +106,13 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
   const toggleFullscreen = () => {
     const el = containerRef.current
     const v = videoRef.current
-    if (document.fullscreenElement || document.webkitFullscreenElement) {
+    resumeRef.current = !!v && !v.paused
+    if (v?.webkitDisplayingFullscreen) {
+      v.webkitExitFullscreen?.() // iPhone system player
+    } else if (document.fullscreenElement || document.webkitFullscreenElement) {
       (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)
     } else if (el?.requestFullscreen) {
-      el.requestFullscreen().catch(() => {})
+      el.requestFullscreen().catch(() => { try { v?.webkitEnterFullscreen?.() } catch { /* the video-only player is not available either */ } })
     } else if (el?.webkitRequestFullscreen) {
       el.webkitRequestFullscreen()
     } else if (v?.webkitEnterFullscreen) {
@@ -126,6 +137,16 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
           <span className="sr-only">Loading video</span>
         </span>
       )}
+      {/* Fullscreen: always visible while the video runs, 44 px target, never part of a fade or a hover state */}
+      <div className="absolute left-3 top-3 z-20 flex items-center rounded-full bg-black/60 p-1 md:left-4 md:top-4" style={{ color: LIME }}>
+        <IconButton label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'} onClick={toggleFullscreen} size="lg">
+          {isFullscreen ? (
+            <path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" />
+          ) : (
+            <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" />
+          )}
+        </IconButton>
+      </div>
       {/* Top icons — fade with pointer activity */}
       <div
         className="absolute inset-x-0 top-0 z-20 flex items-start justify-between p-3 md:p-4"
@@ -135,14 +156,8 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
           pointerEvents: visible ? 'auto' : 'none',
         }}
       >
-        <div className="flex items-center gap-1 rounded-full bg-black/60 p-1" style={{ color: LIME }}>
-          <IconButton label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'} onClick={toggleFullscreen}>
-            {isFullscreen ? (
-              <path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" />
-            ) : (
-              <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" />
-            )}
-          </IconButton>
+        {/* left slot: PiP only (fades with the other controls); the FULLSCREEN button is outside this fading group so it is always visible while the video runs (touch visitors never see hover or idle states) */}
+        <div className="flex items-center gap-1 rounded-full bg-black/60 p-1 ps-[3.25rem] md:ps-[3.5rem]" style={{ color: LIME, visibility: pipSupported ? 'visible' : 'hidden' }}>
           {pipSupported && (
             <IconButton label="Picture in picture" onClick={togglePip}>
               <rect x="1.5" y="3" width="13" height="10" rx="1.5" />

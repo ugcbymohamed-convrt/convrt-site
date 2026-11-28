@@ -76,14 +76,18 @@ test('client work: the studio scene with three posters, the client selector in o
   for (const href of ['/case-studies/elyon', PATHS.saasVideoProduction]) assert.ok(s.includes(`href="${href}"`), href)
   assert.ok(!/graspo/i.test(s), 'Graspo is no longer on the English homepage showcase (owner, 2026-11-24)')
   assert.match(s, /<nav aria-label="Client case studies and service page" class="sr-only">/, 'the destinations are a visually hidden client navigation (drawn only when a keyboard user focuses a link)')
-  assert.equal((s.match(/role="tabpanel"/g) || []).length, 1, 'the one stage the selector controls')
+  assert.equal((s.match(/role="tabpanel"/g) || []).length, 2, 'the selector controls the stage: the desktop scene and, on a phone, the single-video stage (only one of them exists once the page runs: IndustryShowcase removes the other)')
+  assert.equal((s.match(/role="tabpanel"[^>]*id="showcase-panel"|id="showcase-panel"[^>]*role="tabpanel"/g) || []).length, 1)
   // the stage: three videos of the first client, centre one playable, sides only selectable, nothing playing
-  assert.match(s, /role="group" aria-roledescription="carousel" aria-label="Adscale videos\./)
-  assert.equal((s.match(/aria-label="Play video: /g) || []).length, 1, 'one play button, on the featured video, the hero one')
-  assert.equal((s.match(/aria-label="Show video [23] of 3"/g) || []).length, 2)
+  // the desktop scene is everything before the phone-only block (src/components/home/MobileFounderStage.jsx, below 640 px: tested in tests/mobile-founder.test.mjs)
+  const desk = s.slice(0, s.indexOf('relative mt-4 sm:hidden'))
+  assert.ok(desk.length > 1000 && desk.length < s.length, 'the phone block follows the desktop scene')
+  assert.match(desk, /role="group" aria-roledescription="carousel" aria-label="Adscale videos\./)
+  assert.equal((desk.match(/aria-label="Play video: /g) || []).length, 1, 'one play button, on the featured video, the hero one')
+  assert.equal((desk.match(/aria-label="Show video [23] of 3"/g) || []).length, 2)
   assert.ok(!/<video/.test(s) && !/autoplay/i.test(s), 'posters only: no video element or stream on load')
-  assert.ok(/>Previous video<\/button>/.test(s) && />Next video<\/button>/.test(s), 'keyboard / screen-reader controls exist (not drawn)')
-  assert.equal((s.match(/<img[^>]*width="405"/g) || []).length, 3)
+  assert.ok(/>Previous video<\/button>/.test(desk) && />Next video<\/button>/.test(desk), 'keyboard / screen-reader controls exist (not drawn)')
+  assert.equal((desk.match(/<img[^>]*width="405"/g) || []).length, 3)
   assert.ok(!/<canvas|<svg[^>]*viewBox="0 0 1436/.test(s), 'the studio is CSS, not an image or canvas')
 })
 
@@ -195,7 +199,7 @@ test('centred composition: eyebrow, headline, disclosure, then the stage, the se
   const order = [at('Founder experience'), at('id="showcase-heading"'), at(FOUNDER_EXPERIENCE.captionShort), at('id="showcase-stage"'), at('role="tablist"'), at('Become our next client'), at("I'm a creator")]
   assert.deepEqual([...order].sort((a, b) => a - b), order)
   assert.match(s.slice(0, s.indexOf('id="showcase-stage"')), /text-center/, 'the text block is centred')
-  assert.ok(/mx-auto -mt-\[27vw\][^"]*max-w-\[42rem\]/.test(s) && /sm:-mt-\[min\(max\(11\.7vw,105px\),150px\)\]/.test(s), 'the selector is centred and tucked against the podium')
+  assert.ok(/mx-auto mt-7[^"]*max-w-\[42rem\]/.test(s) && /sm:-mt-\[min\(max\(11\.7vw,105px\),150px\)\]/.test(s), 'the selector is centred, tucked against the podium from 640 px up and below the single-video stage on a phone')
 })
 
 test('polish: equal-height side cards, a lime backlight behind the featured video, the hero player UI, a larger brand selector, more room above the buttons', () => {

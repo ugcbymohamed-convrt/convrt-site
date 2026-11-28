@@ -3,5 +3,6 @@ export default {
   "Full screen": "Plein écran",
   "Exit full screen": "Quitter le plein écran",
   "Loading video": "Chargement de la vidéo",
+  "Use the arrows or swipe to change video.": "Utilisez les flèches ou balayez pour changer de vidéo.",
   "Choose language": "Choisir la langue",
 }
