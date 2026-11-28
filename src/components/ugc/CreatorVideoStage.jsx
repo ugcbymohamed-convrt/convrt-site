@@ -208,7 +208,7 @@ export function HeroPlayerControls({ item, playing, muted, progress, nudge = fal
       type="button"
       onClick={fullscreen.toggle}
       aria-label={fullscreen.active ? tr('Exit full screen') : tr('Full screen')}
-      className={`flex shrink-0 items-center justify-center rounded-full text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime ${fsInBar ? 'h-11 w-11 bg-white/10 hover:bg-white/20 md:h-10 md:w-10' : 'h-9 w-9 bg-black/60 hover:bg-black/75'}`}
+      className={`flex shrink-0 items-center justify-center rounded-full text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime ${fsInBar ? 'h-11 w-11 bg-white/10 hover:bg-white/20 md:h-10 md:w-10' : "relative h-9 w-9 bg-black/60 hover:bg-black/75 before:absolute before:-inset-1 before:content-['']"}`}
     >
       <FullscreenGlyph exit={fullscreen.active} />
     </button>
