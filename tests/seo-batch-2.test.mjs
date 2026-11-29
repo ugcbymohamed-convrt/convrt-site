@@ -294,7 +294,7 @@ test('every internal link on every prerendered page resolves to a real page, sec
     const html = rootOf(fs.readFileSync(f, 'utf8'))
     for (const m of html.matchAll(/<a [^>]*href="(\/[^"#?]*)(#[^"]*)?"/g)) {
       const p = m[1] === '/' ? '/' : m[1].replace(/\/$/, '')
-      if (known.has(p) || /\.(?:png|svg|webp|jpg|pdf|xml|txt)$/.test(p) || p.startsWith('/blog/')) continue
+      if (known.has(p) || /\.(?:png|svg|webp|jpg|pdf|xml|txt)$/.test(p) || p.startsWith('/blog/') || (/^\/(es|fr|ar)\/blog(\/|$)/.test(p) && fs.existsSync(path.join(dist, p, 'index.html')))) continue
       if (['/creator-onboarding', '/creator-admin'].some((x) => p.startsWith(x))) continue
       bad.push(`${route} → ${m[1]}`)
     }

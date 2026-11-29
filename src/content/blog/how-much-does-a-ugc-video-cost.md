@@ -6,6 +6,7 @@ status: published
 author: CONVRT Studio
 authorType: organization
 publishedAt: 2026-11-29
+translationGroup: ugc-video-cost
 image: /blog/how-much-does-a-ugc-video-cost/ugc-ad-production-pricing.webp
 imageAlt: "Creator demonstrating a skincare product to a smartphone mounted on a tripod."
 seoTitle: "How Much Does a UGC Video Cost? Pricing for Brands"

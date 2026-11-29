@@ -469,7 +469,10 @@ test('selector in the built HTML: visible, crawlable, current language marked; S
     assert.match(en, /<a href="\/es\/[^"]*"[^>]*lang="es"/, `${bp}: EN→ES link`)
     assert.match(es, /aria-current="true"[^>]*>Español|aria-current="true"[^>]*><span>Español/, `${bp}: current language marked`)
   }
-  assert.match(page('/blog'), /<a href="\/es\/"[^>]*lang="es"/, 'English-only page falls back to the Spanish home')
+  // The blog is English-first: its index links to the Spanish blog index now that Spanish has a published article (the selector never links to a 404); the article pages link to their genuine translations.
+  assert.match(page('/blog'), /<a href="\/es\/blog"[^>]*lang="es"/, 'the English blog index links to the Spanish blog index')
+  assert.match(page('/blog/how-much-does-a-ugc-video-cost'), /<a href="\/es\/blog\/cuanto-cuesta-video-ugc"[^>]*lang="es"/, 'the English article links to its Spanish translation')
+  assert.match(page('/es/blog/cuanto-cuesta-video-ugc'), /<a href="\/blog\/how-much-does-a-ugc-video-cost"[^>]*lang="en"/, 'the Spanish article links back to the English one')
 })
 
 test('keyword map: the Spanish titles carry their one primary intent', () => {

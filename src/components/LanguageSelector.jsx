@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { currentLocale } from '../i18n/locale.js'
 import { parsePath } from '../i18n/paths.js'
 import { languageOptions } from '../i18n/switch.js'
+import { blogAwareOptions } from '../lib/blog/languageLinks.js'
 import { LOCALES } from '../i18n/locales.js'
 import { translate } from '../i18n/tr.js'
 import { rememberLanguage } from '../lib/languagePreference.js'
@@ -24,7 +25,7 @@ const GlobeIcon = ({ className = '' }) => (
 function useLanguageState() {
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '/'
   const { locale, basePath } = parsePath(pathname)
-  return { locale, basePath, options: languageOptions(locale, basePath) }
+  return { locale, basePath, options: blogAwareOptions(languageOptions(locale, basePath), locale, basePath) }
 }
 
 /* The project application keeps the selected package across a language switch: the link goes to the same page in the other language WITH its ?package=…&billing=… (identifiers only; never a

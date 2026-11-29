@@ -141,6 +141,9 @@ function Block({ b }) {
 
 /* A table that never breaks the page: on narrow screens it fits when it can and scrolls sideways inside its own box when it cannot,
    with a soft fade on the edge that still has columns to show (so hidden columns are discoverable). */
+/* Column alignment in logical terms, so an Arabic (right-to-left) table starts on the right and its number columns end on the left. */
+const ALIGN = { left: 'start', right: 'end', center: 'center' }
+
 function ScrollTable({ b }) {
   const box = useRef(null)
   const [more, setMore] = useState(false)
@@ -160,7 +163,7 @@ function ScrollTable({ b }) {
           <thead className="bg-surface-2 text-ink">
             <tr>
               {b.header.map((h, i) => (
-                <th key={i} scope="col" style={{ textAlign: b.aligns[i] }} className="px-1.5 py-3 font-semibold sm:px-4">
+                <th key={i} scope="col" style={{ textAlign: ALIGN[b.aligns[i]] }} className="px-1 py-3 font-semibold sm:px-4">
                   <Inline nodes={h} />
                 </th>
               ))}
@@ -170,7 +173,7 @@ function ScrollTable({ b }) {
             {b.rows.map((r, ri) => (
               <tr key={ri} className="border-t border-hairline">
                 {r.map((c, ci) => (
-                  <td key={ci} style={{ textAlign: b.aligns[ci] }} className="px-1.5 py-3 align-top sm:px-4">
+                  <td key={ci} style={{ textAlign: ALIGN[b.aligns[ci]] }} className="px-1 py-3 align-top sm:px-4">
                     <Inline nodes={c} />
                   </td>
                 ))}

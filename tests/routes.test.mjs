@@ -226,7 +226,7 @@ test('HTTP: translated pages answer 200 (with and without the trailing slash); u
     }
   }
   // French has only its listed pages and Arabic only its own (the blog index of an English-only article does not exist in Arabic; About, Contact and the held legal documents do): no other page exists, so the host answers 404 (never a fake English page under /fr or /ar).
-  for (const p of ['/fr/about/extra', '/fr/blog', '/fr/contact/extra', '/fr/case-studies/unknown', '/fr/pricing/extra', '/ar/about/extra', '/ar/contact/extra', '/ar/case-studies/unknown', '/ar/case-studies/other', '/ar/this-page-does-not-exist', '/de/', '/es/this-page-does-not-exist', '/es/blog', '/es/privacy/extra', '/es/case-studies/other', '/es/pricing/extra']) {
+  for (const p of ['/fr/about/extra', '/fr/blog/unknown-article', '/fr/contact/extra', '/fr/case-studies/unknown', '/fr/pricing/extra', '/ar/about/extra', '/ar/contact/extra', '/ar/case-studies/unknown', '/ar/case-studies/other', '/ar/this-page-does-not-exist', '/de/', '/es/this-page-does-not-exist', '/es/blog/unknown-article', '/es/privacy/extra', '/es/case-studies/other', '/es/pricing/extra']) {
     const r = await get(p)
     assert.equal(r.status, 404, p)
     assert.match(await r.text(), /name="robots" content="noindex, follow"/, p)

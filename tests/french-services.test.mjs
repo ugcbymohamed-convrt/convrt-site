@@ -213,7 +213,7 @@ test('sitemap: the three French URLs are listed once each, in the built sitemap 
 
 test('404: only the registered French routes exist as files; look-alike French URLs have no page, so the host answers its genuine 404', () => {
   for (const bp of SERVICES) assert.ok(exists(fr(bp)), fr(bp))
-  for (const p of ['/fr/spokesperson-video-production/extra', '/fr/saas', '/fr/seo-video-production', '/fr/about/extra', '/fr/case-studies/unknown', '/fr/blog']) assert.ok(!exists(p), `${p} must not be built`)
+  for (const p of ['/fr/spokesperson-video-production/extra', '/fr/saas', '/fr/seo-video-production', '/fr/about/extra', '/fr/case-studies/unknown', '/fr/blog/unknown-article']) assert.ok(!exists(p), `${p} must not be built`)
   assert.ok(fs.existsSync(path.join(dist, '404.html')))
 })
 
