@@ -13,7 +13,7 @@ seoTitle: "Combien coûte une vidéo UGC ? Guide des tarifs"
 metaDescription: "Découvrez le prix d’une vidéo UGC, les points à vérifier dans un devis et les tarifs de CONVRT Studio pour produire et tester vos publicités."
 ogTitle: "Combien coûte une vidéo UGC ?"
 ---
-Sur Fiverr, une créatrice UGC affiche trois formules pour une seule publicité, à environ 50, 100 et 200 dollars américains. Il s’agit des tarifs d’une seule prestataire. Pour comparer deux devis, vérifiez qui trouve l’idée et écrit le script, combien de vidéos montées vous recevrez et si vous pourrez les diffuser en publicité pendant toute la campagne. [Voir l’offre Fiverr](https://www.fiverr.com/zhasminsydykova/your-ugc-creator-for-high-converting-ads)
+Sur [Fiverr](https://www.fiverr.com/), vous pouvez consulter des offres pour la production d’une seule publicité UGC. Avant de comparer les tarifs, vérifiez qui définit l’angle et écrit le script, combien de versions montées vous recevrez et si les droits couvrent toute la durée de votre campagne publicitaire.
 
 Chez CONVRT Studio, la production d’un lot complet pour tester plusieurs angles publicitaires commence à **3 250 € HT en prestation ponctuelle ou 2 750 € HT par mois, avec un engagement initial de trois mois**. Les deux formules comprennent cinq concepts originaux et quinze versions finalisées. [Voir les tarifs de CONVRT Studio](/fr/pricing)
 

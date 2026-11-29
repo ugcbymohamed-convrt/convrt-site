@@ -13,7 +13,7 @@ seoTitle: "¿Cuánto cuesta un vídeo UGC? Precios para marcas"
 metaDescription: "Descubre cuánto cuesta un vídeo UGC, cómo comparar presupuestos y derechos de uso, y qué incluyen las tarifas de CONVRT Studio."
 ogTitle: "¿Cuánto cuesta un vídeo UGC?"
 ---
-En Fiverr, una creadora UGC ofrece tres paquetes para un solo anuncio por unos 50, 100 y 200 dólares estadounidenses. Son los precios de una sola profesional. Para comparar presupuestos, comprueba quién desarrolla la idea y escribe el guion, cuántas versiones editadas recibirás y si podrás utilizar el vídeo en anuncios de pago durante toda la campaña. [Ver la oferta en Fiverr](https://www.fiverr.com/zhasminsydykova/your-ugc-creator-for-high-converting-ads)
+En [Fiverr](https://www.fiverr.com/) puedes consultar ofertas para producir un solo anuncio UGC. Antes de comparar precios, comprueba quién desarrolla la idea y escribe el guion, cuántas versiones editadas recibirás y si los derechos de uso cubren toda la campaña de pago.
 
 En CONVRT Studio, un lote de anuncios con producción integral para probar distintos enfoques parte de **3.250 € por proyecto o 2.750 € al mes con un compromiso inicial de tres meses**. Los precios no incluyen IVA. Ambas opciones incluyen cinco conceptos originales y quince versiones listas para lanzar. [Consultar las tarifas de CONVRT Studio](/es/pricing)
 

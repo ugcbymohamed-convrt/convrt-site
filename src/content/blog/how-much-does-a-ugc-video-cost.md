@@ -14,7 +14,7 @@ metaDescription: "See what UGC videos cost, how paid usage and extra edits affec
 ogTitle: "How Much Does a UGC Video Cost?"
 ogDescription: "Learn what goes into a UGC quote, how to compare packages, and what a creative testing batch costs at CONVRT Studio."
 ---
-On Fiverr, one UGC creator lists three packages for a single ad at roughly $50, $100, and $200 USD. Those are tiers from one seller. To compare quotes, ask who develops the idea and writes the script, how many finished edits you’ll receive, and whether paid usage is included for the full length of your campaign. [See the Fiverr listing](https://www.fiverr.com/zhasminsydykova/your-ugc-creator-for-high-converting-ads)
+On [Fiverr](https://www.fiverr.com/), you can browse offers for a single UGC ad. Before you compare prices, check who develops the idea and writes the script, how many finished versions you’ll receive, and whether paid usage is included for the full length of your campaign.
 
 For a fully managed creative testing batch, **CONVRT Studio starts at $3,500 USD one-off or $3,000 USD per month with an initial three-month commitment**, excluding VAT. Both options include five original concepts and 15 finished ad versions. [CONVRT Studio pricing](/pricing)
 
