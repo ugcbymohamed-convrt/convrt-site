@@ -7,7 +7,7 @@
 What it makes (the ORIGINAL files are never modified or deleted; every other page keeps using them):
   • posters (portrait 540 x 960 WebP, or landscape 960 x 540: homepage hero phones of all four languages, homepage client-stage videos): <name>-w270.webp, -w405.webp, -w540.webp (landscape: -w480, -w720,
     -w960; re-encoded, lower quality for the dimmed side phones). The page picks one with srcset/sizes (src/lib/images.js).
-  • client logos: <name>-h<N>.webp, a lossless-alpha WebP at N px tall for the heights the logo is shown at x2 and x3 (density descriptors). SVG logos need no variant.
+  • client logos: <name>-h<N>.webp, a WebP (q86, alpha q96) at N px tall for the heights the logo is shown at x2 and x3 (density descriptors). SVG logos need no variant.
 Manifest: for every original AND variant, a short content hash (`v`). URLs on the page carry ?v=<hash>, so a changed file is a new URL and these URLs can be cached for a year (vercel.json).
 Needs Pillow."""
 import hashlib, json, os, subprocess, sys
@@ -49,7 +49,7 @@ for rel in inv['posters']:
         if w > im.width: continue
         h = round(im.height * w / im.width)
         dest = os.path.join(PUBLIC, f'{base.lstrip("/")}-w{w}.webp')
-        save(im.resize((w, h), Image.LANCZOS) if w != im.width else im, dest, quality=58 if side else 68)
+        save(im.resize((w, h), Image.LANCZOS) if w != im.width else im, dest, quality=55 if side else (62 if rel.startswith('/showcase/') else 68))
         entry['set'].append(w)
         if os.path.exists(dest): manifest[f'{base}-w{w}.webp'] = sha(dest)
     manifest[rel] = {**entry, 'v': sha(src)}
@@ -64,7 +64,7 @@ for fn, heights in LOGOS.items():
         if H >= im.height: continue
         W = round(im.width * H / im.height)
         dest = os.path.join(PUBLIC, 'clients', f'{base}-h{H}.webp')
-        save(im.resize((W, H), Image.LANCZOS), dest, lossless=True)
+        save(im.resize((W, H), Image.LANCZOS), dest, quality=86, alpha_quality=96)  # lossy colour, near-lossless edges: the logos are drawn as silhouettes / luminance masks
         entry['hs'].append(H)
         if os.path.exists(dest): manifest[f'/clients/{base}-h{H}.webp'] = sha(dest)
     manifest[f'/clients/{fn}'] = {**entry, 'v': sha(src)}

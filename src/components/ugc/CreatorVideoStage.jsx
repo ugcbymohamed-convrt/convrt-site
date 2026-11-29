@@ -384,7 +384,7 @@ function StagePhone({ item, slot, n, index, active, load, wantPlay, muted, playi
           loop
           playsInline
           preload="none"
-          poster={videoPoster}
+          poster={load ? videoPoster : undefined} /* only once the stream is attached: until then the <img> under the video shows the poster, and a poster attribute added after hydration would become a later LCP candidate */
           aria-hidden="true"
           disableRemotePlayback
           className="absolute inset-0 h-full w-full object-cover"
