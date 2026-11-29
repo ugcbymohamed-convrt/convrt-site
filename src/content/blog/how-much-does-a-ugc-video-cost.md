@@ -1,6 +1,6 @@
 ---
-title: "How Much Does a UGC Video Cost? Pricing, Deliverables, and Usage Rights"
-excerpt: "Compare marketplace, freelance, and managed UGC options. See what affects the total price and what CONVRT charges for a creative testing batch."
+title: "How Much Does a UGC Video Cost? A Pricing Guide for Brands"
+excerpt: "Compare UGC creator rates and managed production costs, then see how to budget for ads that test distinct selling points."
 category: UGC & Video Ads
 status: published
 author: CONVRT Studio
@@ -8,69 +8,81 @@ authorType: organization
 publishedAt: 2026-11-29
 image: /blog/how-much-does-a-ugc-video-cost/ugc-ad-production-pricing.webp
 imageAlt: "Creator demonstrating a skincare product to a smartphone mounted on a tripod."
-seoTitle: "How Much Does a UGC Video Cost? A Brand’s Pricing Guide"
-metaDescription: "See what UGC videos cost, compare creator and agency quotes, and learn how paid usage, extra hooks, and production scope affect your budget."
+seoTitle: "How Much Does a UGC Video Cost? Pricing for Brands"
+metaDescription: "See what UGC videos cost, how paid usage and extra edits affect quotes, and when to hire a creator or a creative partner. Includes CONVRT pricing."
+ogTitle: "How Much Does a UGC Video Cost?"
+ogDescription: "Learn what goes into a UGC quote, how to compare packages, and what a creative testing batch costs at CONVRT Studio."
 ---
-A basic UGC video can start at $50–$99 USD on a creator marketplace. JoinBrands lists a $50 minimum for standard UGC video jobs in the US, and Billo advertises videos from $99. Those are published entry prices. Your final budget depends on who writes the script, how many edits you need, and where and for how long you plan to run the video. [JoinBrands campaign pricing](https://help.joinbrands.com/en/articles/15254941-brands-campaign-pricing-defaults-and-minimums-per-type) · [Billo pricing](https://billo.app/blog/how-billo-pricing-works/)
+**On Fiverr, some creators advertise one UGC video from around $100 USD, while other listings ask $275–$355 for a single video.** Some $500 packages include multiple videos. These are advertised examples, and the briefs and deliverables vary. Before comparing prices, check who writes the script, how many finished edits you’ll receive, and whether you can run them as paid ads. [Fiverr package starting at $100](https://www.fiverr.com/zhasminsydykova/your-ugc-creator-for-high-converting-ads) · [Fiverr single-video and bundle example](https://www.fiverr.com/deanneatkinson/create-ugc-video-content-for-your-brand) · [Fiverr single-video packages](https://www.fiverr.com/agencysocial/be-your-tiktok-ugc-video-spokesperson)
 
-For a fully managed batch, you’re buying a different scope. At CONVRT Studio, one-off creative testing starts at $3,500 USD for five original concepts and 15 finished ad versions. Below, we’ll explain when a single creator video is enough, when a managed batch makes sense, and how to compare the total cost. [CONVRT Studio pricing](/pricing)
+For a fully managed creative testing batch, **CONVRT Studio starts at $3,500 USD one-off or $3,000 USD per month with an initial three-month commitment**, excluding VAT. Both options include five original concepts and 15 finished ad versions. [CONVRT Studio pricing](/pricing)
 
-## What does UGC cost through a marketplace, a freelancer, or an agency?
+A good budget starts with what you need to learn from the campaign. If you already have a proven message and need someone to film it, a creator may be exactly what you need. If you’re still working out which message will persuade buyers, set aside budget to develop and test the ideas as well as produce the videos.
 
-| Buying option | What you’re paying for | When it makes sense |
-|---|---|---|
-| Creator marketplace | A video ordered through a platform. Check the final price for your creator, format, extra versions, and usage needs. | You have a clear brief and can manage feedback and approvals in-house. |
-| Freelance creator | A direct quote based on the work you ask for. A creator might quote filming from your script, or include scripting, editing, and paid usage. | You want a particular creator or filming style and can oversee the project yourself. |
-| Managed production | A project or batch that can include creative strategy, scripts, casting, filming, editing, and multiple versions. Compare the original concepts and finished files separately. | You need a production partner to turn a campaign brief into a batch your media buyer can test. |
+## What’s included in the price of a UGC ad?
 
-If you already know which selling point works, a focused creator brief can be enough. If your team is still deciding what to say, budget for concept development as well as filming. Hiring more creators to deliver the same script gives you more faces to test. It still leaves you with one core message.
+Brands often use “UGC ad” to mean a creator-led video made for advertising. A quote might cover filming from a script you provide, or it might cover everything from researching the product to delivering the final edits. Ask the supplier to spell out the scope in writing.
 
-## What makes one UGC quote more expensive than another?
+| Cost factor | What to check |
+|---|---|
+| **Concepts and scripts** | Who decides what the ad should say? How many distinct ideas will you get to approve? |
+| **Casting and filming** | Can you approve the creator before filming? Who handles product shipping, production, and any reshoots? |
+| **Editing and variations** | How many finished files will you receive? Which hooks, calls to action, captions, and formats are included? |
+| **Revisions** | Are revision rounds counted per concept or per edit? When would a change require a new shoot? |
+| **Paid usage** | Which platforms and territories are covered, when does the term start, and what does an extension cost? |
+| **Optional extras** | Ask for separate prices for raw footage, extra languages, creator posting, or ads run through the creator’s account. |
 
-- **Script and creative direction.** Filming from a supplied script takes a different scope from researching the product, developing angles, and writing scripts for approval.
-- **Casting and production.** A specialist presenter, additional creators, extra locations, or product demonstrations can change the work involved. Confirm who handles product shipping and any reshoots.
-- **Finished edits.** Ask how many videos you’ll receive and what changes between them. A new opening, a different call to action, and a completely separate concept each serve a different purpose.
-- **Paid usage rights.** Confirm the channels, territories, start date, and licence period. Ask what renewal costs if you want to keep running a winning ad.
-- **Posting, creator-account ads, and raw footage.** Get these itemised if you need them. A finished video for your brand’s account, a post on the creator’s own account, and permission to run ads through the creator’s identity are separate requests.
+Media spend is a separate budget item. Ask who will launch the ads, monitor delivery, and share the results. Those responsibilities shape what your production partner can learn and use in the next batch.
 
-## How to compare two quotes with different usage terms
+## Should you hire a UGC creator or a creative partner?
 
-Imagine you need one finished vertical video and 90 days of paid usage. These are illustrative quotes to show how the maths works.
+**Hire a creator when the brief is clear.** Say one of your best ads shows a product solving a specific problem, and you want a fresh delivery for another audience. You can give a creator the message, the shots you need, and an example of what worked. Paying for another round of strategy may add work your team has already done.
+
+**Bring in a creative partner when the brief still needs answers.** You may know the product sells, yet be unsure which benefit to lead with, what objection to address, or what proof customers will believe. In that situation, the work starts with your product, audience, and past ads. Those inputs guide the concepts, casting, scripts, and edits.
+
+At CONVRT Studio, we want each batch to support a decision your team can make. If you have campaign data, share which messages attracted attention, which drove purchases or qualified leads, and which fell short. If you’re launching without that history, start with a few plausible customer motivations and build concepts around them. Either way, agree with your media buyer on what success looks like before filming.
+
+## How many concepts and versions should you pay for?
+
+A **concept** is a distinct advertising idea. A **version** changes something within that idea, such as the opening or call to action. The difference matters because each answers a different question.
+
+Imagine you sell a travel backpack. One concept shows how it opens flat for weekend packing. Another demonstrates quick laptop access at airport security. A third shows how the bag fits into a commuter’s day. Those ideas give buyers different reasons to care.
+
+Within the packing concept, you could test three openings: the bag opening flat, the creator laying out everything that fits, or a question about packing for two nights with one bag. Keep the rest of the ad similar where practical so your team can better interpret what changed.
+
+**If you’re unsure which selling point works, budget for several concepts. If you already have a promising concept, budget for variations that help you refine it.** When the ads go live, judge them against the campaign goal. A strong opening can earn attention, while purchases or qualified leads tell you more about whether the ad served its commercial purpose. Bring that evidence into the next brief.
+
+## How do paid usage rights affect the real cost?
+
+Compare what it will cost to run the ad for your intended campaign. Say you need one finished vertical video and 90 days of paid usage. These figures are illustrative.
 
 | Line item | Quote A | Quote B |
 |---|---:|---:|
 | Finished video | $150 | $250 |
 | 90 days of paid usage | $120 | Included |
-| Total before tax | $270 | $250 |
+| **Total before tax** | **$270** | **$250** |
 
-Quote A looks $100 cheaper when you compare the production line. Once you include the licence you need, Quote B costs $20 less. Before choosing, confirm that both quotes cover the same channels, territories, and deliverables. If one also includes a second hook or a revision round you’ll need, factor that in too.
+Quote A looks $100 cheaper on the production line. Once you add the rights you need, Quote B costs $20 less. Before choosing, confirm both cover the same platforms, territories, and deliverables.
 
-## How many UGC ads should you budget for?
-
-Start with the question you want the ads to answer. Say you sell a travel backpack:
-
-- If you’re testing the selling point, you might commission one concept about packing for a weekend and another about reaching your laptop quickly at airport security. Each concept gives the buyer a different reason to care.
-- If you’re testing the opening, you might take the packing concept and make three versions. One starts with the bag opening flat, another shows everything laid out on a bed, and a third starts with the creator asking what fits inside. Keep the rest of the ad consistent where practical so it’s easier to interpret the result.
-
-Six finished videos could mean six openings for one idea or three concepts with two versions each. Ask for both counts on the quote. The right mix depends on whether you need new angles or more ways to open an angle you already believe in.
+Also ask what happens if the ad is still working when the licence expires. If you want to run ads through the creator’s account or use raw footage to make future edits, get the relevant permissions and fees written into the quote.
 
 ## What does CONVRT Studio charge for UGC ad production?
 
-CONVRT’s Creative Testing packages include concept and script development, creator selection, filming, editing, and delivery. Choose a one-off batch or a monthly plan based on how often your team needs new ads.
+Our Creative Testing packages cover research, concept and script development, creator selection, filming, editing, and delivery. Choose a one-off batch for a defined campaign or a monthly package when you need a recurring supply of concepts and versions to test.
 
 | Package | Original concepts | Finished ad versions | One-off | Monthly |
 |---|---:|---:|---:|---:|
-| Sprint | 5 | 15 | $3,500 | $3,000/month |
-| Sprint Plus | 10 | 30 | $6,000 | $5,000/month |
+| **Sprint** | 5 | 15 | $3,500 | $3,000/month |
+| **Sprint Plus** | 10 | 30 | $6,000 | $5,000/month |
 
-Prices are in USD and exclude VAT. Monthly plans have an initial three-month commitment, then continue month to month with 30 days’ notice. At the monthly package prices, Sprint works out to $200 per finished version and Sprint Plus to about $167 per finished version. Those figures divide the package total by the number of edits delivered.
+Prices are in **USD and exclude VAT**. Monthly plans start with a **three-month commitment** and then continue month to month with 30 days’ notice. Both packages include two revision rounds per concept and six months of worldwide usage rights, subject to the published terms. [See CONVRT’s full package terms](/pricing)
 
-Both packages include two rounds of revisions per concept and six months of worldwide usage rights under the published terms. [See the full package terms](/pricing)
+At one-off pricing, Sprint works out to about **$233 per finished version** and Sprint Plus to **$200**. At monthly pricing, those figures are **$200** and **about $167**, respectively. These figures divide the package price by the number of finished edits. The quote also includes the work that produces those edits, from choosing what to test to developing scripts and casting creators.
 
-## A UGC brief you can send to compare quotes
+## A brief you can use to compare UGC quotes
 
-> We need six vertical paid-social videos for one product, based on two original concepts with three versions each. Please break down who handles concept development, scripts, casting, filming, captions, editing, and revisions. Include six months of paid usage in our target markets. Quote raw footage, creator-account advertising, and licence extensions separately.
+> We’re promoting [product] to [audience] and want to learn which benefit is most likely to drive [purchases, sign-ups, or qualified leads]. Here’s what we already know from past campaigns: [examples or results]. Please propose two distinct concepts and three versions of each. Break down scripting, casting, filming, editing, revisions, and six months of paid usage in [markets]. Quote raw footage, creator-account ads, and licence extensions separately. Tell us what you’d vary between concepts and what you’d keep consistent across versions.
 
-Send the same brief to each supplier. Compare the total cost to launch, the number of distinct ideas you can test, and the work your team still needs to do. That gives you a better basis for choosing a creator, platform, or production partner.
+Send the same brief to each supplier. Look for a proposal that explains **why those concepts fit your audience and what you’ll learn from running them**. Once you have results, use them to decide which ideas deserve more versions and which should give way to a new angle.
 
-If you’d like help planning the concepts and production, explore CONVRT’s [UGC ad production service](/ugc-video-agency) or compare the [Creative Testing packages](/pricing).
+If you’d like help deciding what to test first, request the [free Creative Growth Roadmap](/creative-growth-roadmap) for five ad concepts tailored to your brand, or explore [how CONVRT develops and produces UGC ads](/ugc-video-agency).
