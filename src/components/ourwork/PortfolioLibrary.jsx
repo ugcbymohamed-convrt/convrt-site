@@ -10,6 +10,7 @@ import VideoLightbox from './VideoLightbox.jsx'
 import { tr } from '../../i18n/tr.js'
 import { arVideos, arShowMore } from '../../i18n/ar/plural.js'
 import { spreadCreators } from '../../content/creatorOrder.js'
+import { warmStream } from '../../lib/hls.js'
 
 /* SECTION 2: the video library. A category selector, a grid of portrait cards and one shared lightbox player.
 
@@ -60,6 +61,19 @@ export default function PortfolioLibrary({ items: itemsProp, pageSize = PAGE }) 
   const [openId, setOpenId] = useState(null)
   const grid = useRef(null)
   const focusFrom = useRef(null)
+
+  /* Warm the player (the hls.js chunk and the video host connection; NO video data) at the first sign the visitor is browsing the library (a scroll or touch), or after a quiet 6 s, on a connection that is
+     neither metered nor slow. Nothing is fetched before the first posters have loaded and before any interaction on a quiet page, so the initial load is posters only. */
+  useEffect(() => {
+    const conn = navigator.connection
+    if (conn?.saveData || (conn?.effectiveType && conn.effectiveType !== '4g')) return undefined
+    const go = () => { cleanup(); const ric = window.requestIdleCallback; if (ric) ric(warmStream, { timeout: 2000 }); else warmStream() }
+    const events = ['scroll', 'touchstart', 'pointerdown']
+    const timer = window.setTimeout(go, 6000)
+    const cleanup = () => { window.clearTimeout(timer); events.forEach((e) => window.removeEventListener(e, go)) }
+    events.forEach((e) => window.addEventListener(e, go, { passive: true, once: true }))
+    return cleanup
+  }, [])
 
   const active = tabs.find((t) => t.id === catId) ?? tabs[0]
   // Translated libraries are spread by creator AFTER the filters (so a filtered view alternates too) and BEFORE "Show more" slices the list. English keeps its hand-set order (DISPLAY_ORDER); Arabic keeps its curated order (AR_SHOWCASE_ORDER) after every filter.
@@ -119,7 +133,7 @@ export default function PortfolioLibrary({ items: itemsProp, pageSize = PAGE }) 
         <ul ref={grid} key={active.id} className="ow-fade mt-5 grid grid-cols-2 gap-3 sm:gap-4 md:mt-6 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
           {shown.map((item, i) => (
             <li key={item.id}>
-              <VideoCard item={item} priority={i < 4} onOpen={openItem} />
+              <VideoCard item={item} priority={i < 2} low={i >= 6} onOpen={openItem} />
             </li>
           ))}
         </ul>

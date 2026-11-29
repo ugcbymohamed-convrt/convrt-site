@@ -3,6 +3,7 @@ import { useTr } from '../i18n/tr.js'
 import { currentLocale } from '../i18n/locale.js'
 import ClientQuote from './ClientQuote.jsx'
 import { REVIEWS as REVIEW_SOURCE } from '../content/reviews.js'
+import { useReveal } from '../lib/useReveal.js'
 
 const FULL = Object.fromEntries(REVIEW_SOURCE.map((r) => [r.id, r.full]))
 
@@ -187,17 +188,8 @@ function ReviewCard({ review, inView, delay }) {
 export default function Testimonials() {
   const tr = useTr()
   const locale = currentLocale()
-  const sectionRef = useRef(null)
-  const [inView, setInView] = useState(false)
+  const [sectionRef, inView] = useReveal()
 
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setInView(true) },
-      { threshold: 0.1 },
-    )
-    if (sectionRef.current) obs.observe(sectionRef.current)
-    return () => obs.disconnect()
-  }, [])
 
   return (
     <section

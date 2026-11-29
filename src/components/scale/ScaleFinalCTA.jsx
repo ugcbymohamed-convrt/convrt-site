@@ -1,15 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import ScaleCtaButton from './ScaleCtaButton.jsx'
+import { useReveal } from '../../lib/useReveal.js'
 
 export default function ScaleFinalCTA() {
-  const sectionRef = useRef(null)
-  const [inView, setInView] = useState(false)
+  const [sectionRef, inView] = useReveal()
 
-  useEffect(() => {
-    const obs = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) setInView(true) }, { threshold: 0.2 })
-    if (sectionRef.current) obs.observe(sectionRef.current)
-    return () => obs.disconnect()
-  }, [])
 
   return (
     <section ref={sectionRef} className="relative overflow-hidden py-16 md:py-24">

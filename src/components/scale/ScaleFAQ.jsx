@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import ScaleCtaButton from './ScaleCtaButton.jsx'
+import { useReveal } from '../../lib/useReveal.js'
 
 /* Reduced from 12 to the 8 objections a serious growth buyer actually
    needs resolved. Procurement-style questions ("who actually creates
@@ -93,15 +94,9 @@ function FAQItem({ item, isOpen, onToggle }) {
 }
 
 export default function ScaleFAQ() {
-  const sectionRef = useRef(null)
-  const [inView, setInView] = useState(false)
+  const [sectionRef, inView] = useReveal()
   const [openIndex, setOpenIndex] = useState(0)
 
-  useEffect(() => {
-    const obs = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) setInView(true) }, { threshold: 0.08 })
-    if (sectionRef.current) obs.observe(sectionRef.current)
-    return () => obs.disconnect()
-  }, [])
 
   const toggle = useCallback((i) => setOpenIndex((prev) => (prev === i ? null : i)), [])
 

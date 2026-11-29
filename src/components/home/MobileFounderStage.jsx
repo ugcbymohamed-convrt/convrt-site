@@ -9,12 +9,12 @@ import ViewsBadge from '../ugc/ViewsBadge.jsx'
 
 /* THE FOUNDER EXPERIENCE ON A PHONE (below 640 px only; the desktop rotary is untouched and is not rendered on a phone).
 
-   A luxury product exhibition instead of a crowded gallery: ONE video at a time, centred on the lit circular platform, the neighbours removed from the composition altogether. Previous / next arrows stand
+   A luxury product exhibition instead of a crowded gallery: ONE live video at a time, centred on the lit circular platform; the next and previous frames stand behind it as dimmed posters (a deck that rotates when the visitor moves on). Previous / next arrows stand
    OUTSIDE the frame (in the gutters on either side), a counter ("1 / 3", the real number of videos) and one dot per video sit below the platform, and a horizontal swipe on the frame changes video (vertical
    scrolling and the seek bar are never taken over: `touch-action: pan-y`, and a swipe that starts on a control or is mostly vertical is ignored).
    Frames keep the video's own aspect ratio: 9:16 for vertical videos (50 vw wide), 16:9 for the French landscape videos (66 vw wide), never one forced into the other.
    PERFORMANCE   exactly one <video> element exists (the active one); it has no source until the visitor starts it or the stage is reached, and it is replaced (stream destroyed, element removed) when the
-                 visitor moves on, so inactive videos cost nothing: no network, no decoder, no compositing. No 3D transforms, no perspective, no per-frame JavaScript: one CSS slide-and-fade on change.
+                 visitor moves on, so inactive videos cost nothing: no network, no decoder. The two frames standing behind the live one are poster images, and moving on is one Web Animations transition (transform, opacity, z-index): no 3D, no perspective, no per-frame JavaScript.
    PLAYBACK      the same rules as the desktop stage: the first video starts muted once the stage is reached (never with reduced motion or data saver), everything pauses when the stage leaves the screen, a video
                  the visitor selects starts (muted unless they turned sound on), and the player UI is the shared hero player (play, seek, sound, full screen). */
 
@@ -52,28 +52,33 @@ const Chevron = ({ dir }) => (
   <svg viewBox="0 0 12 12" className="h-[18px] w-[18px]" fill="none" aria-hidden="true"><path d={dir === 'left' ? 'M8 2L4 6l4 4' : 'M4 2l4 4-4 4'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
 )
 
-/* Moving on is a change of SCREEN, not of device: the bezel, the glow and the platform stay where they are (a physical stand), and only what is on the screen changes: the outgoing picture (a still of the
-   playing video when the browser allows drawing it, otherwise its poster) drifts slightly and dims while the next video is revealed over it by a soft wipe from the arrow's side (an empty gap of screen never shows). Both are
-   clipped by the screen's own rounded edge. It holds no video, so it can never play, sound or decode anything. Web Animations API: transform and opacity only, compositor-driven. */
-export const SCREEN_MS = 560
-export const SCREEN_EASE = 'cubic-bezier(0.32, 0.72, 0, 1)'
-function GhostScreen({ ghost, onDone }) {
-  const box = useRef(null)
-  const holder = useRef(null)
-  useEffect(() => {
-    const el = box.current
-    if (!el) return undefined
-    if (ghost.canvas && holder.current) { ghost.canvas.className = 'absolute inset-0 h-full w-full object-cover'; holder.current.appendChild(ghost.canvas) }
-    const anim = el.animate?.([{ opacity: 1, transform: 'translate3d(0,0,0) scale(1)' }, { opacity: 0.45, transform: `translate3d(${-ghost.dir * 5}%,0,0) scale(1.08)` }], { duration: SCREEN_MS, easing: SCREEN_EASE, fill: 'forwards' })
-    const done = () => onDone(ghost.id)
-    if (anim) anim.onfinish = done
-    const t = window.setTimeout(done, SCREEN_MS + 160)
-    return () => { window.clearTimeout(t); anim?.cancel?.() }
-  }, [ghost, onDone])
+/* THE STACK. The videos are three framed screens stacked like a deck: the front one is the live player, the next and the previous one stand behind it, a little to each side, dimmed, showing their posters only
+   (no video, no stream, no decoder: still images). Moving on ROTATES the deck: the front frame swings away to the side its arrow points to and settles behind, the card that was behind it grows and comes forward and
+   takes its place, and the third one slips behind to the other side. The whole frame (bezel, screen, controls) is what moves; the stage keeps its size (the frames are absolutely placed in a box that never changes).
+   Arrow direction and rotation direction always agree, in Arabic too (the arrow on the left is "next" there, so the next card waits on the left). The one <video> lives in the front frame and starts on the same
+   tap; the outgoing video and its sound stop at once (the frame that swings away holds a still of its last picture). Web Animations API: transform, opacity and z-index only. Reduced motion: no animation. */
+export const STACK_MS = 640
+export const STACK_EASE = 'cubic-bezier(0.22, 0.9, 0.24, 1)'
+const SLOT_X = 28 // % of the frame's width the neighbours stand to each side (a little less on landscape frames, see slotX)
+const poseOf = (role, d0, landscape) => {
+  const x = (landscape ? 20 : SLOT_X) * d0
+  if (role === 'front') return { t: 'translate3d(0,0,0) scale(1) rotate(0deg)', shade: 0, o: 1, z: 3 }
+  if (role === 'next') return { t: `translate3d(${x}%,2.5%,0) scale(0.86) rotate(${5 * d0}deg)`, shade: 0.55, o: 1, z: 2 }
+  if (role === 'prev') return { t: `translate3d(${-x}%,2.5%,0) scale(0.86) rotate(${-5 * d0}deg)`, shade: 0.55, o: 1, z: 2 }
+  return { t: 'translate3d(0,4%,0) scale(0.72) rotate(0deg)', shade: 0.7, o: 0, z: 1 } // more than three videos: the others wait behind the deck, invisible
+}
+const roleOf = (i, index, n) => (i === index ? 'front' : i === (index + 1) % n ? 'next' : n > 2 && i === (index - 1 + n) % n ? 'prev' : 'hidden')
+
+const BEZEL_BG = 'linear-gradient(150deg, #a9ac9a 0%, #3a3c33 28%, #17181a 55%, #4a4d40 100%)'
+const BEZEL_SHADOW = '0 0 0 1px rgba(213,255,64,0.7), 0 0 22px 2px rgba(213,255,64,0.3), 0 26px 34px -18px rgba(0,0,0,1), inset 0 1px 0 rgba(255,255,255,0.45), inset 0 0 0 1px rgba(255,255,255,0.1)'
+/* One framed screen (the device): the live one and the three poster-only ones are the same object. `shade` is a dimming layer, `children` is what is on the screen. */
+function Bezel({ landscape, shadeRef, children }) {
   return (
-    <div ref={box} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5] bg-black will-change-transform" style={{ transformOrigin: 'center' }}>
-      <div ref={holder} className="absolute inset-0">
-        {!ghost.canvas && <img src={stagePoster(ghost.item)} alt="" className="absolute inset-0 h-full w-full object-cover" draggable="false" />}
+    <div className={`relative h-full w-full ${landscape ? 'rounded-[2.6%/4.6%] p-[1.4%]' : 'rounded-[12%/6.7%] p-[2.5%]'} ring-1 ring-lime/60`} style={{ background: BEZEL_BG, boxShadow: BEZEL_SHADOW }}>
+      <div className={`relative h-full w-full overflow-hidden ${landscape ? 'rounded-[2%/3.6%]' : 'rounded-[10%/5.6%]'} bg-black`}>
+        {children}
+        <span ref={shadeRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[12] bg-black" style={{ opacity: 0 }} />
+        <span aria-hidden="true" className={`pointer-events-none absolute inset-0 z-10 ${landscape ? 'rounded-[2%/3.6%]' : 'rounded-[10%/5.6%]'} ring-1 ring-inset ring-white/10`} />
       </div>
     </div>
   )
@@ -90,11 +95,13 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
   const [muted, setMuted] = useState(true)
   const [progress, setProgress] = useState(0)
   const [blocked, setBlocked] = useState(false)
-  const [ghost, setGhost] = useState(null)
   const [mounted, setMounted] = useState(false)
   const autoAllowed = useAutoplayAllowed()
   const root = useRef(null)
-  const content = useRef(null) // what is on the screen: poster, video and views badge (the bezel and controls stay still)
+  const frameRef = useRef(null) // the live frame (front of the deck): bezel, screen, the one <video>, controls
+  const frameShade = useRef(null)
+  const cards = useRef({}) // id -> { el, shade, snap }: the poster-only frames of the deck
+  const running = useRef([]) // animations of the transition in progress (rapid taps finish them first)
   const ref = useRef(null) // THE one <video>: it stays for the life of the stage and changes source, so a tap can start it inside the gesture
   const stream = useRef(null)
   const indexRef = useRef(0)
@@ -105,7 +112,6 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
   const userPaused = useRef(false)
   const switching = useRef(false) // a video change is in progress: the pause of the outgoing stream is not the visitor's
   const drag = useRef(null)
-  const ghostSeq = useRef(0)
   const health = useVideoHealth(ref, 'founder', mounted)
   const itemAt = (i) => items[((i % n) + n) % n]
 
@@ -170,25 +176,65 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
 
   const fullscreen = useFullscreen(ref, { ensureStarted: () => startItem(itemAt(indexRef.current)), enabled: mounted })
 
-  /* Move to another video. `step` is +1 (next) or -1 (previous) in the reading direction; the frame that leaves goes the opposite way to the one that enters (mirrored in Arabic), then the new video starts. */
+  /* Move to another video. `step` is +1 (next) or -1 (previous) in the reading direction. The deck rotates (see STACK_MS above); the new video starts in this same call, the outgoing one is stopped by startItem. */
   const go = useCallback((target, step) => {
     const t = ((target % n) + n) % n
     if (t === indexRef.current) return
     const from = indexRef.current
-    const dir = (step ?? (t > from ? 1 : -1)) * (rtl ? -1 : 1) // +1: the next screen comes in from the right (mirrored in Arabic)
+    const d0 = rtl ? -1 : 1 // the side "next" stands on: the right in left-to-right pages, the left in Arabic
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     const v = ref.current
-    if (!reduced && content.current) {
-      let canvas = null
-      try { if (v && v.videoWidth > 0 && v.readyState >= 2) { canvas = document.createElement('canvas'); canvas.width = v.videoWidth; canvas.height = v.videoHeight; canvas.getContext('2d').drawImage(v, 0, 0) } } catch { canvas = null }
-      ghostSeq.current += 1
-      setGhost({ id: ghostSeq.current, item: itemAt(from), canvas, dir })
-    } else setGhost(null)
+    // a transition still running (rapid taps) is brought to its end first, so the next one starts from a settled deck
+    running.current.forEach((a) => { try { a.finish() } catch { /* already finished */ } }); running.current = []
+    if (!reduced) {
+      const run = (el, keys) => { const a = el?.animate?.(keys, { duration: STACK_MS, easing: STACK_EASE }); if (a) running.current.push(a) }
+      // a still of the picture that is leaving, drawn onto the frame that swings away (when the browser lets the video be read; its poster otherwise)
+      const leaving = cards.current[itemAt(from).id]
+      if (leaving?.snap) {
+        leaving.snap.replaceChildren()
+        try { if (v && v.videoWidth > 0 && v.readyState >= 2) { const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); c.className = 'absolute inset-0 h-full w-full object-cover'; leaving.snap.appendChild(c); window.setTimeout(() => leaving.snap?.replaceChildren(), STACK_MS + 120) } } catch { /* poster stays */ }
+      }
+      items.forEach((it, i) => {
+        const o = roleOf(i, from, n); const nw = roleOf(i, t, n)
+        if (o === nw) return
+        const rec = cards.current[it.id]
+        const po = poseOf(o, d0, landscape); const pn = poseOf(nw, d0, landscape)
+        if (i === t) { // the card that comes forward: the live frame grows out of the slot it stood in
+          run(frameRef.current, [
+            { offset: 0, transform: po.t, opacity: po.o, zIndex: 3 },
+            { offset: 0.42, zIndex: 3 },
+            { offset: 0.5, zIndex: 10 },
+            { offset: 1, transform: 'translate3d(0,0,0) scale(1) rotate(0deg)', opacity: 1, zIndex: 10 },
+          ])
+          run(frameShade.current, [{ opacity: po.shade }, { opacity: 0 }])
+          return
+        }
+        if (!rec?.el) return
+        let keys
+        if (o === 'front') { // the old front frame swings out to the side of its new slot, then settles behind
+          const side = nw === 'next' ? d0 : -d0
+          const mid = `translate3d(${side * 62}%,-3%,0) scale(0.94) rotate(${side * 13}deg)`
+          keys = [
+            { offset: 0, transform: po.t, opacity: 1, zIndex: 9, visibility: 'visible' },
+            { offset: 0.45, transform: mid, opacity: 1, zIndex: 9, visibility: 'visible' },
+            { offset: 0.5, transform: mid, opacity: 1, zIndex: 2, visibility: 'visible' },
+            { offset: 1, transform: pn.t, opacity: pn.o, zIndex: pn.z, visibility: 'visible' },
+          ]
+        } else if ((o === 'next' && nw === 'prev') || (o === 'prev' && nw === 'next')) { // the third card slips behind the deck to the other side
+          keys = [
+            { offset: 0, transform: po.t, opacity: 1, zIndex: 2, visibility: 'visible' },
+            { offset: 0.5, transform: 'translate3d(0,4%,0) scale(0.74) rotate(0deg)', opacity: 1, zIndex: 2, visibility: 'visible' },
+            { offset: 1, transform: pn.t, opacity: 1, zIndex: 2, visibility: 'visible' },
+          ]
+        } else keys = [{ transform: po.t, opacity: po.o, zIndex: po.z, visibility: 'visible' }, { transform: pn.t, opacity: pn.o, zIndex: pn.z, visibility: 'visible' }]
+        run(rec.el, keys)
+        run(rec.shade, [{ opacity: po.shade }, { opacity: pn.shade }])
+      })
+    }
     indexRef.current = t
     setIndex(t); setProgress(0) // `playing` is kept: the next video starts by itself, so no play button flashes between two videos
     startItem(itemAt(t))
-    if (!reduced) content.current?.animate?.([{ clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', transform: `translate3d(${dir * 12}%,0,0)` }, { clipPath: 'inset(0 0 0 0)', transform: 'translate3d(0,0,0)' }], { duration: SCREEN_MS, easing: SCREEN_EASE })
-  }, [n, rtl, startItem]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [n, rtl, startItem, items, landscape]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const toggle = () => {
     if (!armed) { startItem(itemAt(indexRef.current)); return }
@@ -217,6 +263,7 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
   }
 
   const item = items[index]
+  const d0 = rtl ? -1 : 1
   const prevStep = stepOfArrow('ArrowLeft'); const nextStep = stepOfArrow('ArrowRight')
   const showLabel = (a, b) => `${tr('Show video')} ${a} ${tr('of')} ${b}`
   const wrapW = landscape ? 'min(66vw, 320px)' : 'min(50vw, 220px)'
@@ -238,22 +285,33 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
         <div className="relative z-10 touch-pan-y select-none" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => { drag.current = null }}>
           <div className="relative mx-auto" style={{ width: wrapW }}>
             <div className="group relative z-10">
-              {/* a soft lime glow behind the frame: present, never overpowering */}
+              {/* a soft lime glow behind the deck: present, never overpowering (it stays where it is while the frames rotate) */}
               <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[118%] w-[150%] -translate-x-1/2 -translate-y-1/2 rounded-[46%]" style={{ background: 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(213,255,64,0.22) 0%, rgba(213,255,64,0.1) 58%, rgba(213,255,64,0) 100%)', filter: 'blur(22px)' }} />
-              <div
-                className={`relative ${landscape ? 'aspect-video rounded-[2.6%/4.6%] p-[1.4%]' : 'aspect-[9/16] rounded-[12%/6.7%] p-[2.5%]'} ring-1 ring-lime/60`}
-                style={{ background: 'linear-gradient(150deg, #a9ac9a 0%, #3a3c33 28%, #17181a 55%, #4a4d40 100%)', boxShadow: '0 0 0 1px rgba(213,255,64,0.7), 0 0 22px 2px rgba(213,255,64,0.3), 0 26px 34px -18px rgba(0,0,0,1), inset 0 1px 0 rgba(255,255,255,0.45), inset 0 0 0 1px rgba(255,255,255,0.1)' }}
-              >
-                <div className={`relative h-full w-full overflow-hidden ${landscape ? 'rounded-[2%/3.6%]' : 'rounded-[10%/5.6%]'} bg-black`}>
-                  <div ref={content} className="absolute inset-0 z-[6] bg-black will-change-transform">
+              {/* the deck: a box that never changes size; the frames are placed inside it and only transform */}
+              <div className="relative">
+                <div aria-hidden="true" className={landscape ? 'aspect-video' : 'aspect-[9/16]'} />
+                {/* the other frames of the deck: posters only, behind the live frame (browser only: the server HTML holds the live frame alone) */}
+                {mounted && items.map((it, i) => {
+                  const role = roleOf(i, index, n); const pose = poseOf(role, d0, landscape)
+                  return (
+                    <div key={it.id} ref={(el) => { cards.current[it.id] = el ? { el, shade: el.querySelector('[data-shade]'), snap: el.querySelector('[data-snap]') } : undefined }} aria-hidden="true" className="pointer-events-none absolute inset-0 will-change-transform" style={{ transform: pose.t, opacity: pose.o, zIndex: pose.z, visibility: role === 'front' ? 'hidden' : 'visible' }}>
+                      <Bezel landscape={landscape}>
+                        <img src={stagePoster(it)} alt="" width={landscape ? 720 : 405} height={landscape ? 405 : 720} decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
+                        <div data-snap="" className="absolute inset-0" />
+                        <span data-shade="" className="absolute inset-0 z-[13] bg-black" style={{ opacity: pose.shade }} />
+                      </Bezel>
+                    </div>
+                  )
+                })}
+                {/* the live frame: the front of the deck */}
+                <div ref={frameRef} className="absolute inset-0 will-change-transform" style={{ zIndex: 10 }}>
+                  <Bezel landscape={landscape} shadeRef={frameShade}>
                     <img src={stagePoster(item)} alt={captionOf(item)} width={landscape ? 720 : 405} height={landscape ? 405 : 720} loading="eager" decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
                     {/* always opaque (never opacity 0): WebKit on iPhone does not present frames of a fully transparent video, which looked like a frozen picture with sound; the poster image under it shows until the first frame (no black background on the video: WebKit paints it over the poster) */}
                     {mounted && <video ref={ref} playsInline preload="none" disableRemotePlayback poster={stagePoster(item)} aria-label={captionOf(item)} className="absolute inset-0 h-full w-full object-cover" />}
                     {item.views && <ViewsBadge item={item} className="absolute inset-x-0 top-[13%] z-10 mx-auto w-fit scale-[0.72]" />}
-                  </div>
-                  {ghost && <GhostScreen key={ghost.id} ghost={ghost} onDone={(id) => setGhost((g) => (g && g.id === id ? null : g))} />}
-                  <HeroPlayerControls item={item} playing={playing && !blocked} status={blocked ? 'blocked' : health.status} fullscreen={fullscreen} fsAlways muted={muted} progress={progress} barClass={armed ? '' : 'pointer-events-none opacity-0'} onTogglePlay={toggle} onToggleMute={() => setMuted((m) => !m)} onSeek={seek} />
-                  <span aria-hidden="true" className={`pointer-events-none absolute inset-0 z-10 ${landscape ? 'rounded-[2%/3.6%]' : 'rounded-[10%/5.6%]'} ring-1 ring-inset ring-white/10`} />
+                    <HeroPlayerControls item={item} playing={playing && !blocked} status={blocked ? 'blocked' : health.status} fullscreen={fullscreen} fsAlways muted={muted} progress={progress} barClass={armed ? '' : 'pointer-events-none opacity-0'} onTogglePlay={toggle} onToggleMute={() => setMuted((m) => !m)} onSeek={seek} />
+                  </Bezel>
                 </div>
               </div>
             </div>

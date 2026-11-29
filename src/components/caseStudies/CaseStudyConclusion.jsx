@@ -5,6 +5,7 @@ import { hrefFor } from '../../i18n/tr.js'
 import { currentLocale } from '../../i18n/locale.js'
 import { stat } from './format.js'
 import { statNode } from '../graspo/GraspoMetrics.jsx'
+import { whenNear } from '../../lib/useReveal.js'
 
 /* The closing section of a case study: ONE shared layout, two visual themes (owner brief, 2026-11-26).
      lime → the CONVRT brand (Graspo)          gold → the Elyon Dubai luxury palette (champagne gold on near-black)
@@ -19,17 +20,15 @@ export const THEMES = {
 }
 
 /* Rise-and-fade on scroll, armed only on the client and only when the card starts below the fold. 'static' = rendered as authored (server render, reduced motion, no IntersectionObserver). */
-function useReveal() {
+function useConclusionReveal() {
   const ref = useRef(null)
   const [state, setState] = useState('static')
   useEffect(() => {
     const el = ref.current
     if (!el || typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.85) return undefined
+    if (el.getBoundingClientRect().top < window.innerHeight * 1.45) return undefined // on screen, just below, or already passed: stay as authored
     setState('hidden')
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setState('shown'); obs.disconnect() } }, { threshold: 0.12 })
-    obs.observe(el)
-    return () => obs.disconnect()
+    return whenNear(el, () => setState('shown')) // shown before it arrives, by three independent triggers (src/lib/useReveal.js)
   }, [])
   return [ref, state]
 }
@@ -57,7 +56,7 @@ const paragraphs = (text, className) => (Array.isArray(text) ? text.map((t, i) =
 export default function CaseStudyConclusion({ id, theme = 'lime', copy, figures, links, caseStudy }) {
   const t = THEMES[theme]
   const locale = currentLocale()
-  const [ref, state] = useReveal()
+  const [ref, state] = useConclusionReveal()
   const hero = figures.find((f) => f.hero)
   const rest = figures.filter((f) => !f.hero)
   const track = (target) => () => trackEvent('case_study_related_click', { case_study: caseStudy, target })

@@ -11,7 +11,7 @@
      `startLoad()` — used for phones that only show their poster.
 ───────────────────────────────────────────── */
 
-import { alternateStreamUrl, preferredStreamUrl, markAliasWorking, STREAM_ALIAS_HOST } from './streamHost.js'
+import { alternateStreamUrl, preferredStreamUrl, markAliasWorking, STREAM_ALIAS_HOST, STREAM_HOST } from './streamHost.js'
 
 const NATIVE_HLS = 'application/vnd.apple.mpegurl'
 /* How long a stream may stay without any data before the other host is tried (a blackholed connection never errors by itself). */
@@ -19,6 +19,22 @@ const NO_DATA_MS = 9000
 
 let libPromise
 const loadHls = () => (libPromise ||= import('hls.js').then((m) => m.default))
+
+/* Warm-up for a player that is likely to be needed (a Showcase card is touched, or the page is idle and the connection is good): fetches the hls.js chunk (not on iPhone/iPad, which play HLS natively)
+   and opens the connection to the video host, so the tap that follows does not wait for either. It downloads NO video data. Never on a data-saver connection. */
+let warmed = false
+export function warmStream() {
+  if (warmed || typeof document === 'undefined') return
+  const conn = navigator.connection
+  if (conn?.saveData) return
+  warmed = true
+  try {
+    const link = document.createElement('link'); link.rel = 'preconnect'; link.href = new URL(preferredStreamUrl(`${STREAM_HOST}/warm`)).origin; link.crossOrigin = ''
+    document.head.appendChild(link)
+  } catch {}
+  const iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  if (!iOS) loadHls().catch(() => {})
+}
 
 /* @param {HTMLVideoElement} video
    @param {string} src  .m3u8 URL

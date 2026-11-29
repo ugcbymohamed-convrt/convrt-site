@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useReveal } from '../../lib/useReveal.js'
 import { GRASPO_FOLLOWING } from '../../lib/siteStats.js'
 import { useTr } from '../../i18n/tr.js'
 import { mix } from '../../i18n/ar/mix.jsx'
@@ -16,21 +17,7 @@ import { stat, pct, isEnglish } from '../caseStudies/format.js'
 
 const ACCENT = '#d5ff40'
 
-function useInView(threshold = 0.15) {
-  const ref = useRef(null)
-  const [visible, setVisible] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { setVisible(true); obs.disconnect() } },
-      { threshold }
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [threshold])
-  return [ref, visible]
-}
+const useInView = () => useReveal() // visible in the server HTML, shown before it is reached (src/lib/useReveal.js)
 
 export default function GraspoAudience() {
   const tr = useTr()

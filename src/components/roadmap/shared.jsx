@@ -3,6 +3,7 @@ import { forward } from '../../lib/rtl.js'
 import { trackEvent } from '../../lib/analytics.js'
 import { scrollToApply } from '../../lib/roadmapForm.js'
 import { tr } from '../../i18n/tr.js'
+import { whenNear } from '../../lib/useReveal.js'
 
 /* Scroll-reveal wrapper. Reduced-motion users get the final state immediately.
 
@@ -16,37 +17,34 @@ import { tr } from '../../i18n/tr.js'
    when a CTA's scroll lands. */
 export function Reveal({ children, delay = 0, className = '', early = false }) {
   const ref = useRef(null)
-  const [state, setState] = useState('initial') // 'initial' (server + first paint) | 'hidden' (below the fold, waiting) | 'shown'
+  const [state, setState] = useState('initial') // 'initial' (server + first paint) | 'hidden' (far below the fold, waiting) | 'shown'
   useEffect(() => {
     const el = ref.current
-    if (!el || typeof IntersectionObserver === 'undefined' || !window.innerHeight) return undefined // no viewport to measure (hidden frame): leave the content visible
-    const margin = early ? window.innerHeight * 0.3 : 0
-    const { top, bottom } = el.getBoundingClientRect()
-    if (bottom > 0 && top < window.innerHeight + margin) return undefined // on screen now: keep the first-paint entrance, never re-hide
+    if (!el || reducedMotion() || typeof IntersectionObserver === 'undefined' || !window.innerHeight) return undefined // nothing to measure / no motion wanted: leave the content visible
+    const ahead = early ? 0.3 : 0.45
+    const vh = window.innerHeight
+    if (el.getBoundingClientRect().top < vh * (1 + ahead)) return undefined // on screen, just below, or already scrolled past: keep the first-paint entrance, never re-hide
     setState('hidden')
-    const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { setState('shown'); obs.disconnect() } },
-      { threshold: early ? 0 : 0.08, rootMargin: early ? '0px 0px 30% 0px' : '0px' }
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
+    return whenNear(el, () => setState('shown'), ahead) // revealed BEFORE it arrives (and by three independent triggers, see lib/useReveal.js)
   }, [early])
   const shown = state === 'shown'
   return (
     <div
       ref={ref}
       data-reveal=""
-      style={state === 'initial' ? { animationDelay: `${delay}ms` } : { transitionDelay: shown ? `${delay}ms` : '0ms' }}
+      style={state === 'initial' ? { animationDelay: `${Math.min(delay, 120)}ms` } : { transitionDelay: shown ? `${Math.min(delay, 120)}ms` : '0ms' }}
       className={`${
         state === 'initial'
           ? `reveal-enter${early ? ' reveal-enter-early' : ''}`
-          : `transition-[opacity,transform] ${early ? 'duration-300' : 'duration-700'} ease-out ${shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`
+          : `transition-[opacity,transform] ${early ? 'duration-300' : 'duration-500'} ease-out ${shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`
       } motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${className}`}
     >
       {children}
     </div>
   )
 }
+
+const reducedMotion = () => !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /* Line-flanked eyebrow, same pattern as the FAQ / Testimonials headers. */
 export function Eyebrow({ children, align = 'center' }) {

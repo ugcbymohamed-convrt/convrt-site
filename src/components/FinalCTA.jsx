@@ -5,6 +5,7 @@ import { useTr } from '../i18n/tr.js'
 import { currentLocale } from '../i18n/locale.js'
 import { primaryAction } from '../i18n/cta.js'
 import { localizeStat } from '../i18n/format.js'
+import { useReveal } from '../lib/useReveal.js'
 
 /* ─────────────────────────────────────────────
    FINAL CTA — Cinematic close
@@ -41,18 +42,9 @@ export default function FinalCTA({ attributed = false, arCopy }) {
   const tr = (text) => (arCopy && currentLocale() === 'ar' && arCopy[text]) || trBase(text)
   const locale = currentLocale()
   const action = primaryAction(locale)
-  const sectionRef = useRef(null)
-  const [inView, setInView] = useState(false)
+  const [sectionRef, inView] = useReveal()
   const [btnHovered, setBtnHovered] = useState(false)
 
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setInView(true) },
-      { threshold: 0.15 },
-    )
-    if (sectionRef.current) obs.observe(sectionRef.current)
-    return () => obs.disconnect()
-  }, [])
 
   return (
     <section

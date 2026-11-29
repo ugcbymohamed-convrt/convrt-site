@@ -6,6 +6,7 @@ import { useTr, useHref, isFallbackPath } from '../i18n/tr.js'
 import { editorial } from '../i18n/editorial.js'
 import { currentLocale } from '../i18n/locale.js'
 import { primaryAction } from '../i18n/cta.js'
+import { useReveal } from '../lib/useReveal.js'
 
 /* ─────────────────────────────────────────────
    SECTION 4 — WHAT WE OFFER
@@ -90,22 +91,8 @@ const cardVars = (s) => ({
   '--svc-gb': s.glowB.rest, '--svc-gb-hi': +(s.glowB.hover - s.glowB.rest).toFixed(2), '--svc-gb-pos': s.glowB.pos, '--svc-gb-r': s.glowB.r,
 })
 
-/* ── IntersectionObserver ── */
-function useInView(threshold = 0.1) {
-  const ref = useRef(null)
-  const [visible, setVisible] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { setVisible(true); obs.disconnect() } },
-      { threshold }
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [threshold])
-  return [ref, visible]
-}
+/* ── Reveal on arrival: shared controller (visible in the server HTML, shown before it is reached) ── */
+const useInView = () => useReveal()
 
 /* ─────────────────────────────────────────────
    Section

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useReveal } from '../../lib/useReveal.js'
 import { useTr } from '../../i18n/tr.js'
 import { currentLocale } from '../../i18n/locale.js'
 import { localizeStat } from '../../i18n/format.js'
@@ -21,21 +22,7 @@ export function statNode(locale, v) {
   return locale === 'ar' && /[×+]$/.test(String(t)) ? <bdi dir="ltr">{t}</bdi> : t // a trailing sign ("5.28×", "160+") keeps its place inside right-to-left text
 }
 
-function useInView(threshold = 0.15) {
-  const ref = useRef(null)
-  const [visible, setVisible] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { setVisible(true); obs.disconnect() } },
-      { threshold }
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [threshold])
-  return [ref, visible]
-}
+const useInView = () => useReveal() // visible in the server HTML, shown before it is reached (src/lib/useReveal.js)
 
 export default function GraspoMetrics() {
   const tr = useTr()

@@ -1,19 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useReveal } from '../../../lib/useReveal.js'
 
-/* Fires once when the element enters the viewport, then disconnects.
-   Shared by every case-study section that reveals stats/charts on scroll. */
-export function useInView(threshold = 0.15, rootMargin = '0px') {
-  const ref = useRef(null)
-  const [visible, setVisible] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { setVisible(true); obs.disconnect() } },
-      { threshold, rootMargin }
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [threshold, rootMargin])
-  return [ref, visible]
+/* Case-study and Scale sections: visible in the server HTML, hidden only while far below the fold, revealed before they arrive (shared controller: src/lib/useReveal.js).
+   The arguments of the old observer-based hook are accepted and ignored so every caller keeps its signature. */
+export function useInView() {
+  return useReveal()
 }

@@ -4,6 +4,7 @@ import { CONTACT_EMAIL } from '../config.js'
 import { homeFaqFor } from '../i18n/content.js'
 import { useTr, useHref } from '../i18n/tr.js'
 import { currentLocale } from '../i18n/locale.js'
+import { useReveal } from '../lib/useReveal.js'
 
 /* ─────────────────────────────────────────────
    SECTION — FAQ
@@ -153,18 +154,9 @@ export default function FAQ({ heading, showSubline = true, showNudge = true }) {
   const tr = useTr()
   const locale = currentLocale()
   const FAQS = homeFaqFor(locale)
-  const sectionRef = useRef(null)
-  const [inView, setInView] = useState(false)
+  const [sectionRef, inView] = useReveal()
   const [openIndex, setOpenIndex] = useState(null)
 
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setInView(true) },
-      { threshold: 0.08 },
-    )
-    if (sectionRef.current) obs.observe(sectionRef.current)
-    return () => obs.disconnect()
-  }, [])
 
   const toggle = useCallback((i) => {
     setOpenIndex(prev => (prev === i ? null : i))

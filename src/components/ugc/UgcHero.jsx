@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState } from 'react'
 import { trackEvent, withUtm } from '../../lib/analytics.js'
 import { usePressFeedback } from '../../lib/usePressFeedback.js'
 import { useWordSlot } from '../../lib/useWordSlot.js'
+import { holdForWord } from '../../lib/rollTiming.js'
 import { usePreviewHost } from '../../lib/previewHost.js'
 import { OFFER_PATHS, CREATOR_SHOWCASE_PATH } from '../../config.js'
 import { SECONDARY_OFFERS, SecondaryOffer, offersShown } from '../Hero.jsx'
@@ -64,6 +65,7 @@ export const UGC_HERO = {
 const ROLL_MS = 640
 const HOLD_MS = 2300
 const HOLD_BRAND_MS = 3400
+const isPhoneWidth = () => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(max-width: 1023.98px)').matches
 
 /* The last word of the H1. Until it first rolls, it is plain text. */
 export function ReelWord({ words: ROTATING, sizer, center = false, suffix = '.' }) {
@@ -85,7 +87,7 @@ export function ReelWord({ words: ROTATING, sizer, center = false, suffix = '.' 
           setRolling(false)
           schedule((from + 1) % ROTATING.length)
         }, ROLL_MS + 40)
-      }, from === 0 ? HOLD_BRAND_MS : HOLD_MS)
+      }, isPhoneWidth() ? holdForWord(ROTATING[from], from === 0) : from === 0 ? HOLD_BRAND_MS : HOLD_MS)
     }
     schedule(0)
     return () => { window.clearTimeout(t1); window.clearTimeout(t2) }

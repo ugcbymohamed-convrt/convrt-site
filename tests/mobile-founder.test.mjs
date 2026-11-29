@@ -54,7 +54,7 @@ test('phone stage: performance rules: the video element exists only in the brows
   assert.match(stage, /h\.destroy\(\)/, 'the stream is destroyed when the source changes'); assert.match(stage, /stream\.current\?\.destroy\(\); stream\.current = null \}/, 'and when the stage unmounts')
   assert.match(stage, /className="absolute inset-0 h-full w-full object-cover" \/>/, 'the video is never opacity 0 (WebKit on iPhone presents no frames for a fully transparent video: a frozen picture with sound)')
   assert.match(stage, /autoPlayOnView && autoAllowed/, 'reduced motion and data saver never autoplay')
-  assert.match(stage, /content\.current\?\.animate\?\.\(\[\{ clipPath:/, 'the incoming screen: one clip + transform animation on the screen content, no layout'); assert.match(stage, /prefers-reduced-motion: reduce/, 'reduced motion: no animation')
+  assert.match(stage, /const a = el\?\.animate\?\.\(keys, \{ duration: STACK_MS, easing: STACK_EASE \}\)/, 'the deck rotates with Web Animations (transform, opacity, z-index), no layout'); assert.match(stage, /prefers-reduced-motion: reduce/, 'reduced motion: no animation')
 })
 
 test('founder section: the desktop rotary is unchanged and not rendered on a phone; both forms are in the server HTML; the selector follows the phone stage with real spacing', () => {

@@ -14,12 +14,14 @@ const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayout
 export function useWordSlot(count, index, key = '') {
   const ref = useRef(null)
   const [widths, setWidths] = useState(null)
+  const [narrow, setNarrow] = useState(false) // under 340 px the slot keeps the WIDEST word's width: following the current word re-wrapped the headline on such a screen (its height changed with every word: layout shifts of 0.13 to 0.34 measured at 320 px)
   const [mount, setMount] = useState(false) // the measuring list is drawn only in the browser, after the first render: the prerendered HTML holds only the current word, as before
   useEffect(() => setMount(true), [])
   useIsoLayoutEffect(() => {
     const el = ref.current
     if (!el) return undefined
     const measure = () => {
+      setNarrow(window.innerWidth < 340)
       const next = Array.from(el.children, (c) => Math.ceil(c.getBoundingClientRect().width * 100) / 100)
       setWidths((prev) => (prev && prev.length === next.length && prev.every((w, i) => Math.abs(w - next[i]) < 0.5) ? prev : next))
     }
@@ -30,5 +32,5 @@ export function useWordSlot(count, index, key = '') {
     window.addEventListener('resize', measure)
     return () => { ro?.disconnect(); window.removeEventListener('resize', measure) }
   }, [count, key, mount])
-  return { ref, width: widths?.[index], mount }
+  return { ref, width: narrow && widths?.length ? Math.max(...widths) : widths?.[index], mount }
 }

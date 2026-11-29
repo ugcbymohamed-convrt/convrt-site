@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import ScaleCtaButton from './ScaleCtaButton.jsx'
+import { useReveal } from '../../lib/useReveal.js'
 
 /* ─────────────────────────────────────────────
    Replaces the two earlier sections (CONVRT Approach + "From first
@@ -43,13 +44,10 @@ const STEPS = [
 
 export default function ScaleSystem() {
   const [activeStep, setActiveStep] = useState(-1)
-  const [headerVisible, setHeaderVisible] = useState(false)
   const stepRefs = useRef([])
-  const headerRef = useRef(null)
+  const [headerRef, headerVisible] = useReveal()
 
   useEffect(() => {
-    const hObs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setHeaderVisible(true) }, { threshold: 0.3 })
-    if (headerRef.current) hObs.observe(headerRef.current)
 
     const sObs = STEPS.map((_, i) => {
       const el = stepRefs.current[i]
@@ -63,7 +61,6 @@ export default function ScaleSystem() {
     })
 
     return () => {
-      hObs.disconnect()
       sObs.forEach((o) => o?.disconnect())
     }
   }, [])

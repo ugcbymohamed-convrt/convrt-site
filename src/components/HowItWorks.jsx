@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTr } from '../i18n/tr.js'
 import { currentLocale } from '../i18n/locale.js'
 import { primaryAction } from '../i18n/cta.js'
+import { useReveal } from '../lib/useReveal.js'
 
 /* ─────────────────────────────────────────────
    HOW IT WORKS — Scroll-driven vertical timeline
@@ -77,17 +78,10 @@ export default function HowItWorks() {
   const action = primaryAction(locale)
   /* -1 = nothing activated yet, 0–3 = highest activated index */
   const [activeStep, setActiveStep] = useState(-1)
-  const [headerVisible, setHeaderVisible] = useState(false)
   const stepRefs = useRef([])
-  const headerRef = useRef(null)
+  const [headerRef, headerVisible] = useReveal()
 
   useEffect(() => {
-    /* Header observer */
-    const hObs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) setHeaderVisible(true) },
-      { threshold: 0.3 }
-    )
-    if (headerRef.current) hObs.observe(headerRef.current)
 
     /* Step observers — progress only forward */
     const sObs = STEPS.map((_, i) => {
@@ -106,7 +100,6 @@ export default function HowItWorks() {
     })
 
     return () => {
-      hObs.disconnect()
       sObs.forEach(o => o?.disconnect())
     }
   }, [])

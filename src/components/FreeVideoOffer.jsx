@@ -5,6 +5,7 @@ import { usePressFeedback } from '../lib/usePressFeedback.js'
 import { tr, hrefFor } from '../i18n/tr.js'
 import { currentLocale } from '../i18n/locale.js'
 import { flowAvailable } from '../i18n/cta.js'
+import { useReveal } from '../lib/useReveal.js'
 
 /* ─────────────────────────────────────────────
    FREE VIDEO OFFER — a secondary homepage conversion block for translated pages ONLY (the English homepage carries the same offer in its hero's secondary cards, so it is unchanged).
@@ -19,15 +20,7 @@ import { flowAvailable } from '../i18n/cta.js'
 export default function FreeVideoOffer() {
   const locale = currentLocale()
   const press = usePressFeedback()
-  const ref = useRef(null)
-  const [seen, setSeen] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el || typeof IntersectionObserver === 'undefined') { setSeen(true); return undefined }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect() } }, { threshold: 0.15 })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
+  const [ref, seen] = useReveal()
   if (locale === 'en' || !flowAvailable(locale, 'riskFree')) return null
   return (
     <section ref={ref} id="free-video" aria-labelledby="free-video-heading" className="relative py-14 md:py-20">
