@@ -70,7 +70,7 @@ test('client work: the studio scene with three posters, the client selector in o
   assert.deepEqual(tabs, ['Adscale, SaaS', 'Elyon Dubai, E-commerce'])
   assert.match(s, /role="tablist"/); assert.equal((s.match(/aria-selected="true"/g) || []).length, 1)
   for (const c of SHOWCASE_INDUSTRIES) {
-    assert.ok(s.includes(`src="${c.logo.src}"`) && s.includes(`alt="${c.logo.alt}"`), `${c.id}: the real client logo`)
+    assert.ok(s.includes(`src="${c.logo.src.replace(/\.[a-z]+$/, '')}`) && s.includes(`alt="${c.logo.alt}"`), `${c.id}: the real client logo (its responsive variant: /clients/<name>-h<N>.webp)`)
     assert.ok(s.includes(`href="${c.link.href}"`), `${c.id}: destination ${c.link.href} stays in the HTML`)
   }
   for (const href of ['/case-studies/elyon', PATHS.saasVideoProduction]) assert.ok(s.includes(`href="${href}"`), href)
@@ -259,8 +259,8 @@ test('play when reached: the front Adscale video starts muted when the stage is 
     const buf = fs.readFileSync(path.join(ROOT, `public/showcase/adscale-${f}-poster.webp`))
     assert.equal(buf.toString('ascii', 0, 4), 'RIFF'); assert.equal(buf.toString('ascii', 8, 12), 'WEBP')
   }
-  for (const f of ['jail', 'coffee', 'women']) assert.ok(s.includes(`/showcase/adscale-${f}-poster.webp`), f)
-  assert.ok(s.indexOf('adscale-jail-poster.webp') < s.indexOf('adscale-coffee-poster.webp') && s.indexOf('adscale-jail-poster.webp') < s.indexOf('adscale-women-poster.webp'), 'the jail video is the front (first) one')
+  for (const f of ['jail', 'coffee', 'women']) assert.ok(s.includes(`/showcase/adscale-${f}-poster-w`), `${f} (its responsive variant, src/lib/images.js)`)
+  assert.ok(s.indexOf('adscale-jail-poster-w') < s.indexOf('adscale-coffee-poster-w') && s.indexOf('adscale-jail-poster-w') < s.indexOf('adscale-women-poster-w'), 'the jail video is the front (first) one')
 })
 
 // ── 4. page order ────────────────────────────────────────────────────────────────────────

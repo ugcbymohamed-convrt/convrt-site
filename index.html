@@ -12,20 +12,8 @@
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Homepage hero + case-study videos stream from Cloudflare Stream: open the connection early. -->
     <link rel="preconnect" href="https://customer-0hz43gyj10hvd956.cloudflarestream.com" crossorigin />
-    <!-- Homepage only: the hero video's poster is its largest paint. It is otherwise requested only after the
-         JS bundle has rendered the <video>, which put it ~3 s out on slow 4G. Start it during HTML parsing,
-         at high priority. Must stay identical to the first item's `poster` in src/content/homeHero.js (the hero
-         stage's active poster) so it is reused, not fetched twice. (Tested on the live site: LCP 3.03 s -> 1.43 s, slow 4G + 4x CPU.) -->
-    <script>
-      if (location.pathname === '/') {
-        var l = document.createElement('link')
-        l.rel = 'preload'
-        l.as = 'image'
-        l.fetchPriority = 'high'
-        l.href = '/portfolio/home-hero.webp'
-        document.head.appendChild(l)
-      }
-    </script>
+    <!-- The homepage hero's centre poster (the largest paint of the page, the LCP element) is preloaded by the build: vite-plugin-static-routes.js writes an image preload link with the SAME
+         srcset/sizes as the hero image element into the prerendered HTML of /, /es/, /fr/ and /ar/ (the poster differs per language), so the request starts with the document and is matched, not repeated. -->
     <title>Performance Creative Agency | CONVRT</title>
     <meta
       name="description"

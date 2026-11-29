@@ -134,7 +134,7 @@ test('LinkedIn: the company URL is unchanged until its identity with the vanity 
 
 test('hero posters: real alt text from the owner-written caption, no duplicate name on the muted video; the homepage has no empty or missing alt', () => {
   const stage = read('src/components/ugc/CreatorVideoStage.jsx')
-  assert.match(stage, /src=\{posterUrl\(item\)\}\s+alt=\{captionOf\(item\)\}/) // captionOf = item.caption in English; Spanish entries carry their own Spanish caption
+  assert.match(stage, /sizes=\{poster\.sizes\}\s+alt=\{captionOf\(item\)\}/) // the poster is posterImage(posterUrl(item)): same file, responsive variants (src/lib/images.js) // captionOf = item.caption in English; Spanish entries carry their own Spanish caption
   assert.ok(!/alt=""\s+width="540"/.test(stage))
   assert.match(stage, /<video[\s\S]*?aria-hidden="true"[\s\S]*?\/>/)
   const imgs = page('/').match(/<img\b[^>]*>/g) || []

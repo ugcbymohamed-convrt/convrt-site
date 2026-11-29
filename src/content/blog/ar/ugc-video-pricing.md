@@ -8,7 +8,7 @@ authorType: organization
 publishedAt: 2026-11-29
 translationGroup: ugc-video-cost
 image: /blog/how-much-does-a-ugc-video-cost/ugc-ad-production-pricing.webp
-imageAlt: "صانعة محتوى تعرض منتج عناية بالبشرة أمام هاتف مثبّت على حامل."
+imageAlt: "امرأة تصوّر نفسها بهاتف مثبّت على حامل بجانب إضاءة دائرية."
 seoTitle: "كم تكلفة فيديوهات UGC؟ دليل الأسعار للعلامات التجارية"
 metaDescription: "كم تكلفة فيديوهات UGC؟ تعرّف على عوامل التسعير وحقوق الاستخدام، وكيف تقارن بين عروض صناع المحتوى وباقات CONVRT Studio."
 ogTitle: "كم تكلفة فيديوهات UGC؟"

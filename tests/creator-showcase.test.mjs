@@ -181,7 +181,7 @@ test('data: the homepage client panels still show exactly the same videos, in th
   assert.deepEqual(selectShowcase('adscale').map((v) => v.poster), [undefined, '/showcase/adscale-agentic-poster.webp', '/showcase/adscale-creator-poster.webp'])
   const home = rootOf(page('/'))
   // the English homepage stage shows the owner-supplied frames (homeStagePoster); the Spanish homepage keeps the poster fields above
-  assert.ok(home.includes('/showcase/adscale-jail-poster.webp') && home.includes('/showcase/adscale-coffee-poster.webp') && home.includes('/showcase/adscale-women-poster.webp'))
+  assert.ok(home.includes('/showcase/adscale-jail-poster-w') && home.includes('/showcase/adscale-coffee-poster-w') && home.includes('/showcase/adscale-women-poster-w')) // the posters are served as responsive variants of the same frames (src/lib/images.js)
 })
 
 test('data: validation rejects bad entries; language is optional until confirmed', () => {
@@ -448,7 +448,7 @@ test('regression: the nine homepage client videos (and the six Spanish homepage-
   // Batch 2 added two descriptive links to the published case studies (their hrefs contain the slugs); the anchors name no client and no client video is shown.
   assert.ok(!/adscale|elyon|graspo/i.test(our.replace(/<script[\s\S]*?<\/script>/g, '').replace(/href="\/case-studies\/(graspo|elyon)"/g, '')), 'no client name on /creator-showcase')
   const home = rootOf(page('/'))
-  assert.ok(home.includes('id="showcase"') && home.includes('/showcase/adscale-women-poster.webp'), 'the homepage client showcase is intact')
+  assert.ok(home.includes('id="showcase"') && home.includes('/showcase/adscale-women-poster-w'), 'the homepage client showcase is intact')
 })
 
 test('regression: the 11 original portfolio entries are intact (ids, media, permissions); only the five that sit in the E-commerce folder were classified', () => {

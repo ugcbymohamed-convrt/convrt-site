@@ -570,7 +570,8 @@ test('offer matches destination: Spanish Roadmap CTAs open the Spanish Roadmap; 
 
 // ── Spanish video integration (owner folders ~/Desktop/SPANISH, uploaded to Cloudflare Stream 2026-11-22) ───────────────────────────────────────────
 const ES_VIDEOS = PORTFOLIO.filter((v) => v.onlyIn?.includes('es') && !v.showcase) // the six `showcase` entries are the Spanish homepage stage, not the creator library
-const posters = (h) => [...h.matchAll(/src="(\/portfolio\/[^"]+\.webp)"/g)].map((m) => m[1])
+// responsive variants (src/lib/images.js) are named <poster>-w405.webp?v=<hash>: map them back to the poster they are made from
+const posters = (h) => [...h.matchAll(/src="(\/portfolio\/[^"?]+\.webp)(?:\?v=[0-9a-f]+)?"/g)].map((m) => m[1].replace(/-w\d+\.webp$/, '.webp'))
 const cards = (h) => [...h.matchAll(/(?:aria-label="Reproducir vídeo: ([^"]*)"|alt="([^"]*)")/g)].map((m) => m[1] ?? m[2])
 
 test('Spanish videos: 18 approved entries, valid, Spanish-only, opaque creators, no name/brand/credit shown, no invented upload date, real Cloudflare ids and posters', () => {
@@ -605,7 +606,7 @@ test('Spanish homepage hero: Front (the Spanish version of the CONVRT ad) in the
   const es = page('/es'), en = page('/')
   assert.deepEqual(posters(es).filter((p) => /home-hero|es-ugc/.test(p)).slice(0, 3), ['/portfolio/es-home-hero.webp', '/portfolio/es-ugc-2.webp', '/portfolio/es-ugc-1.webp'], 'the hero stage (the creator carousel further down follows)')
   assert.ok(es.includes('aria-label="Vídeos UGC de creadores"'), 'the stage has a Spanish accessible name')
-  assert.ok(!/es-ugc|es-home-hero/.test(en) && en.includes('ugc-hero-1.webp') && en.includes('/portfolio/home-hero.webp'), 'the English homepage still shows its own three videos')
+  assert.ok(!/es-ugc|es-home-hero/.test(en) && en.includes('/portfolio/ugc-hero-1-w') && en.includes('/portfolio/home-hero-w'), 'the English homepage still shows its own three videos')
 })
 
 test('Spanish UGC and Spokesperson pages: hero stage (and, for UGC, the gallery) use ONLY the provided Spanish videos, in the owner\'s order; no English-library video; the Spokesperson page has no example-video gallery', () => {

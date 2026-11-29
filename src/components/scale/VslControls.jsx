@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useVideoHealth } from '../ugc/creatorVideo.jsx'
-import { isTouchDevice } from '../../lib/fullscreen.js'
+import { useVideoHealth, useFullscreen } from '../ugc/creatorVideo.jsx'
 
 /* ─────────────────────────────────────────────
    Custom VSL controls — replaces the browser's native controls so the
@@ -20,13 +19,11 @@ const TRACK_HEIGHT = 7 // px — thick enough to read clearly on any video frame
 
 export default function VslControls({ videoRef, containerRef, visible, playing, paused }) {
   const barRef = useRef(null)
-  const resumeRef = useRef(false)
   const [muted, setMuted] = useState(false)
   const [volume, setVolume] = useState(1)
-  const [isFullscreen, setIsFullscreen] = useState(false)
   const [pipSupported, setPipSupported] = useState(false)
-  const [touch, setTouch] = useState(false) // full screen is offered on touch devices only (after mount: the server HTML is identical)
-  useEffect(() => { setTouch(isTouchDevice()) }, [])
+  // Full screen = the shared hook (src/components/ugc/creatorVideo.jsx), same as every other player: touch devices only, the <video> itself (iPhone: webkitEnterFullscreen, iPad/Android: Fullscreen API), keeps playing on exit.
+  const { supported: touch, active: isFullscreen, toggle: toggleFullscreen } = useFullscreen(videoRef)
   const health = useVideoHealth(videoRef, 'vsl', playing) // frames, not the audio clock, decide "playing" (src/lib/playback.js)
   const busy = playing && !paused && (health.status === 'loading' || health.status === 'buffering' || health.status === 'frozen')
 
@@ -59,23 +56,6 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
     return () => { if (raf != null) cancelAnimationFrame(raf) }
   }, [playing, paused, videoRef])
 
-  useEffect(() => {
-    const onChange = () => setIsFullscreen(!!document.fullscreenElement || !!document.webkitFullscreenElement)
-    document.addEventListener('fullscreenchange', onChange)
-    document.addEventListener('webkitfullscreenchange', onChange)
-    const vid = videoRef.current
-    const onBegin = () => setIsFullscreen(true)
-    const onEnd = () => { setIsFullscreen(false); if (resumeRef.current && vid?.paused) vid.play?.().catch(() => {}); resumeRef.current = false } // iPhone Safari pauses on exit: keep playing
-    vid?.addEventListener('webkitbeginfullscreen', onBegin)
-    vid?.addEventListener('webkitendfullscreen', onEnd)
-    return () => {
-      vid?.removeEventListener('webkitbeginfullscreen', onBegin)
-      vid?.removeEventListener('webkitendfullscreen', onEnd)
-      document.removeEventListener('fullscreenchange', onChange)
-      document.removeEventListener('webkitfullscreenchange', onChange)
-    }
-  }, [])
-
   const togglePlay = () => {
     const v = videoRef.current
     if (!v) return
@@ -104,23 +84,6 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
     v.volume = val
     if (val > 0 && muted) { v.muted = false; setMuted(false) }
     if (val === 0 && !muted) { v.muted = true; setMuted(true) }
-  }
-
-  const toggleFullscreen = () => {
-    const el = containerRef.current
-    const v = videoRef.current
-    resumeRef.current = !!v && !v.paused
-    if (v?.webkitDisplayingFullscreen) {
-      v.webkitExitFullscreen?.() // iPhone system player
-    } else if (document.fullscreenElement || document.webkitFullscreenElement) {
-      (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)
-    } else if (el?.requestFullscreen) {
-      el.requestFullscreen().catch(() => { try { v?.webkitEnterFullscreen?.() } catch { /* the video-only player is not available either */ } })
-    } else if (el?.webkitRequestFullscreen) {
-      el.webkitRequestFullscreen()
-    } else if (v?.webkitEnterFullscreen) {
-      v.webkitEnterFullscreen() // iOS Safari: video-only fullscreen
-    }
   }
 
   const togglePip = () => {

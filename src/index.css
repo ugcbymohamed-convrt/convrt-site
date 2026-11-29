@@ -669,6 +669,9 @@ body {
 
 :root { --font-ar: 'Inter', 'IBM Plex Sans Arabic', 'Noto Sans Arabic', 'Segoe UI', 'Geeza Pro', 'Tahoma', ui-sans-serif, system-ui, sans-serif; }
 :lang(ar) body, :lang(ar) { font-family: var(--font-ar); }
+/* On a NON-Arabic page the only Arabic text is the language names (the footer / selector label «العربية», lang="ar"). Drawing them in IBM Plex Sans Arabic made every English, Spanish and French page download
+   that 33 KB font at the top priority just for one word; they use the device's own Arabic face instead (Geeza Pro on Apple, Segoe UI on Windows, Noto Sans Arabic on Android). The Arabic site is unchanged. */
+html:not(:lang(ar)) :lang(ar) { font-family: 'Noto Sans Arabic', 'Geeza Pro', 'Segoe UI', Tahoma, Arial, ui-sans-serif, system-ui, sans-serif; }
 html:lang(ar) .font-display, html:lang(ar) .font-sans, html:lang(ar) button, html:lang(ar) input, html:lang(ar) select, html:lang(ar) textarea { font-family: var(--font-ar); }
 :lang(ar) * { letter-spacing: normal !important; }
 :lang(ar) h1, :lang(ar) h2, :lang(ar) h3 { line-height: 1.28; }

@@ -41,7 +41,8 @@ export async function visitorGeo(fetchImpl = (typeof fetch === 'undefined' ? und
   const ctrl = typeof AbortController === 'undefined' ? null : new AbortController()
   const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null
   try {
-    const res = await fetchImpl(GEO_ENDPOINT, { method: 'GET', cache: 'no-store', credentials: 'same-origin', signal: ctrl?.signal })
+    // priority: 'low': an enhancement made after the page has loaded; it never competes with the page's own requests and is not a critical request
+    const res = await fetchImpl(GEO_ENDPOINT, { method: 'GET', cache: 'no-store', credentials: 'same-origin', priority: 'low', signal: ctrl?.signal })
     if (!res.ok) return none
     const j = await res.json()
     return { spain: j?.spain === true, france: j?.france === true, french: j?.french === true, arabic: j?.arabic === true, known: j?.known === true }

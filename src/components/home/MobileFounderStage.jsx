@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { attachHls } from '../../lib/hls.js'
 import { posterUrl, hlsUrl, captionOf } from '../../content/portfolio.js'
+import { posterImage, posterForSlot, FOUNDER_PHONE_SIZES, FOUNDER_PHONE_LANDSCAPE_SIZES } from '../../lib/images.js'
 import { HeroPlayerControls } from '../ugc/CreatorVideoStage.jsx'
-import { useAutoplayAllowed, useVideoHealth, useFullscreen } from '../ugc/creatorVideo.jsx'
+import { useAutoplayAllowed, useVideoHealth, useFullscreen, useChosenPoster } from '../ugc/creatorVideo.jsx'
 import { isRtlPage, stepOfArrow, stepOfSwipe } from '../../lib/rtl.js'
 import { useTr } from '../../i18n/tr.js'
 import ViewsBadge from '../ugc/ViewsBadge.jsx'
@@ -18,7 +19,7 @@ import ViewsBadge from '../ugc/ViewsBadge.jsx'
    PLAYBACK      the same rules as the desktop stage: the first video starts muted once the stage is reached (never with reduced motion or data saver), everything pauses when the stage leaves the screen, a video
                  the visitor selects starts (muted unless they turned sound on), and the player UI is the shared hero player (play, seek, sound, full screen). */
 
-const stagePoster = (item) => item.homeStagePoster ?? posterUrl(item)
+const rawPoster = (item) => item.homeStagePoster ?? posterUrl(item)
 
 /* The studio, drawn for one video on a phone: the same dark olive room, lime ring light and two-tier lit podium as the desktop scene, composed vertically. Decorative (aria-hidden), CSS only. */
 function MobileStudio() {
@@ -114,10 +115,15 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
   const drag = useRef(null)
   const health = useVideoHealth(ref, 'founder', mounted)
   const itemAt = (i) => items[((i % n) + n) % n]
+  /* ONE poster file per frame. The live frame's <img> (server-rendered) carries srcset + sizes and the browser picks the variant for this screen; everything that exists only in the browser (the other frames of the
+     deck, the <video> poster, the pre-decode) names the variant the browser would pick for the same slot, so a frame's poster is downloaded once (src/lib/images.js). */
+  const slotPx = () => (landscape ? Math.min(window.innerWidth * 0.66, 320) : Math.min(window.innerWidth * 0.5 - 12, 208))
+  const posterFor = (it) => posterForSlot(rawPoster(it), slotPx())
+  const liveImg = useRef(null)
 
   useEffect(() => { setMounted(true) }, [])
   // every poster is decoded before it is needed, so a screen never slides in blank
-  useEffect(() => { if (mounted) items.forEach((it) => { const im = new Image(); im.src = stagePoster(it) }) }, [mounted]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (mounted) items.forEach((it) => { const im = new Image(); im.src = posterFor(it) }) }, [mounted]) // eslint-disable-line react-hooks/exhaustive-deps
 
   /* Point the one <video> at an item and start it. Called inside the visitor's tap (arrows, dots, swipe, play) and, for the very first video, by the stage being reached. The outgoing stream is destroyed and the
      element paused first, in the same call, so nothing of the previous video can keep playing or sounding. */
@@ -129,7 +135,7 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
     v.pause(); v.removeAttribute('src'); try { v.load() } catch { /* nothing to reset */ }
     if (it.source.cloudflareId) { const h = attachHls(v, hlsUrl(it), { fastStart: true }); stream.current = { destroy: () => h.destroy() } } else v.src = it.source.mp4
     v.muted = mutedRef.current // the visitor's sound choice; a refusal falls back to muted
-    v.poster = stagePoster(it)
+    v.poster = posterFor(it)
     setArmed(true); setBlocked(false); userPaused.current = false
     const play = () => {
       if (auto && !inViewRef.current) return // an automatic start never begins off screen (a quick scroll past the stage); the in-view effect starts it when it returns
@@ -263,6 +269,8 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
   }
 
   const item = items[index]
+  const livePoster = posterImage(rawPoster(item), landscape ? FOUNDER_PHONE_LANDSCAPE_SIZES : FOUNDER_PHONE_SIZES)
+  const liveVideoPoster = useChosenPoster(liveImg, livePoster)
   const d0 = rtl ? -1 : 1
   const prevStep = stepOfArrow('ArrowLeft'); const nextStep = stepOfArrow('ArrowRight')
   const showLabel = (a, b) => `${tr('Show video')} ${a} ${tr('of')} ${b}`
@@ -296,7 +304,7 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
                   return (
                     <div key={it.id} ref={(el) => { cards.current[it.id] = el ? { el, shade: el.querySelector('[data-shade]'), snap: el.querySelector('[data-snap]') } : undefined }} aria-hidden="true" className="pointer-events-none absolute inset-0 will-change-transform" style={{ transform: pose.t, opacity: pose.o, zIndex: pose.z, visibility: role === 'front' ? 'hidden' : 'visible' }}>
                       <Bezel landscape={landscape}>
-                        <img src={stagePoster(it)} alt="" width={landscape ? 720 : 405} height={landscape ? 405 : 720} decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
+                        <img src={posterFor(it)} alt="" width={landscape ? 720 : 405} height={landscape ? 405 : 720} decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
                         <div data-snap="" className="absolute inset-0" />
                         <span data-shade="" className="absolute inset-0 z-[13] bg-black" style={{ opacity: pose.shade }} />
                       </Bezel>
@@ -306,9 +314,9 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
                 {/* the live frame: the front of the deck */}
                 <div ref={frameRef} className="absolute inset-0 will-change-transform" style={{ zIndex: 10 }}>
                   <Bezel landscape={landscape} shadeRef={frameShade}>
-                    <img src={stagePoster(item)} alt={captionOf(item)} width={landscape ? 720 : 405} height={landscape ? 405 : 720} loading="eager" decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
+                    <img ref={liveImg} src={livePoster.src} srcSet={livePoster.srcSet} sizes={livePoster.sizes} alt={captionOf(item)} width={landscape ? 720 : 405} height={landscape ? 405 : 720} loading="lazy" decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
                     {/* always opaque (never opacity 0): WebKit on iPhone does not present frames of a fully transparent video, which looked like a frozen picture with sound; the poster image under it shows until the first frame (no black background on the video: WebKit paints it over the poster) */}
-                    {mounted && <video ref={ref} playsInline preload="none" disableRemotePlayback poster={stagePoster(item)} aria-label={captionOf(item)} className="absolute inset-0 h-full w-full object-cover" />}
+                    {mounted && <video ref={ref} playsInline preload="none" disableRemotePlayback poster={liveVideoPoster} aria-label={captionOf(item)} className="absolute inset-0 h-full w-full object-cover" />}
                     {item.views && <ViewsBadge item={item} className="absolute inset-x-0 top-[13%] z-10 mx-auto w-fit scale-[0.72]" />}
                     <HeroPlayerControls item={item} playing={playing && !blocked} status={blocked ? 'blocked' : health.status} fullscreen={fullscreen} fsAlways muted={muted} progress={progress} barClass={armed ? '' : 'pointer-events-none opacity-0'} onTogglePlay={toggle} onToggleMute={() => setMuted((m) => !m)} onSeek={seek} />
                   </Bezel>

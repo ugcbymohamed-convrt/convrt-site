@@ -49,6 +49,22 @@ export function useIdleAfterLoad(timeout = 1500) {
   return idle
 }
 
+/* The file an <img srcset> actually drew (currentSrc), for a sibling <video poster>: pointing the video at the SAME file means the browser downloads the poster once. `poster` is the object from
+   posterImage() (src/lib/images.js). Without variants it is just the plain URL, available on the server too; with them it is known only in the browser (the server HTML has no video poster, the <img> shows it). */
+export function useChosenPoster(imgRef, poster) {
+  const [chosen, setChosen] = useState(null)
+  useEffect(() => {
+    if (!poster.srcSet) return undefined
+    const img = imgRef.current
+    if (!img) return undefined
+    const read = () => { if (img.currentSrc) setChosen(img.currentSrc) }
+    if (img.complete) read()
+    img.addEventListener('load', read)
+    return () => img.removeEventListener('load', read)
+  }, [imgRef, poster.src, poster.srcSet, poster.sizes])
+  return poster.srcSet ? (chosen ?? undefined) : poster.src
+}
+
 export const PlayGlyph = ({ className = 'h-5 w-5' }) => (
   <svg viewBox="0 0 12 12" className={`ml-0.5 ${className}`} fill="currentColor" aria-hidden="true"><path d="M3 1.8v8.4L10 6z" /></svg>
 )

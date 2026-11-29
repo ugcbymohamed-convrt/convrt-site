@@ -10,6 +10,7 @@ import { stepOfArrow, forward } from '../../lib/rtl.js'
 import RotaryStage from './RotaryStage.jsx'
 import MobileFounderStage from './MobileFounderStage.jsx'
 import StudioEnvironment from './StudioEnvironment.jsx'
+import { logoSet } from '../../lib/images.js'
 
 /* THE ENGLISH HOMEPAGE'S FOUNDER EXPERIENCE + CLIENT WORK: one centred, symmetrical composition on a single vertical axis.
 
@@ -189,7 +190,7 @@ export default function IndustryShowcase() {
                 >
                   {c.logo ? (
                     <img
-                      src={c.logo.src}
+                      {...logoSet(c.logo.src, Math.round(c.selectorHeight * 1.65))}
                       alt={c.logo.alt}
                       width={c.logo.w}
                       height={c.logo.h}

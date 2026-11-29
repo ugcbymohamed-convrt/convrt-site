@@ -8,7 +8,7 @@ authorType: organization
 publishedAt: 2026-11-29
 translationGroup: ugc-video-cost
 image: /blog/how-much-does-a-ugc-video-cost/ugc-ad-production-pricing.webp
-imageAlt: "Creator demonstrating a skincare product to a smartphone mounted on a tripod."
+imageAlt: "A woman films herself with a smartphone on a tripod beside a ring light."
 seoTitle: "How Much Does a UGC Video Cost? Pricing for Brands"
 metaDescription: "See what UGC videos cost, how paid usage and extra edits affect quotes, and when to hire a creator or a creative partner. Includes CONVRT pricing."
 ogTitle: "How Much Does a UGC Video Cost?"

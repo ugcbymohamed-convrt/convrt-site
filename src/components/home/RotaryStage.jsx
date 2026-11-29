@@ -2,8 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { tr } from '../../i18n/tr.js'
 import { attachHls } from '../../lib/hls.js'
 import { posterUrl, hlsUrl, captionOf } from '../../content/portfolio.js'
+import { posterImage, FOUNDER_ROTARY_SIZES, FOUNDER_ROTARY_LANDSCAPE_SIZES } from '../../lib/images.js'
 import { HeroPlayerControls } from '../ugc/CreatorVideoStage.jsx'
-import { useAutoplayAllowed, useVideoHealth, useFullscreen } from '../ugc/creatorVideo.jsx'
+import { useAutoplayAllowed, useVideoHealth, useFullscreen, useChosenPoster } from '../ugc/creatorVideo.jsx'
 import { poseFor, poseStyle, shortestDelta, easeInOutCubic, ROTATION_MS, round4 as f } from '../../lib/rotary.js'
 import { isRtlPage, stepOfArrow, stepOfSwipe } from '../../lib/rtl.js'
 import { useTr } from '../../i18n/tr.js'
@@ -31,10 +32,13 @@ import { currentLocale } from '../../i18n/locale.js'
 const BAR_UNTIL_STARTED = 'pointer-events-none opacity-0 transition-opacity duration-200 motion-reduce:transition-none group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100'
 
 /* The English stage's poster: an owner-supplied frame (`homeStagePoster`) where there is one, otherwise the video's usual poster. */
-const stagePoster = (item) => item.homeStagePoster ?? posterUrl(item)
+const rawPoster = (item) => item.homeStagePoster ?? posterUrl(item)
 
 function Phone({ item, i, n, active, moving, inView, autoMode, autoAll, soundOn, engaged, landscape, onSelect, setEl, setShade, mirror, showLabel }) {
   const ref = useRef(null)
+  const imgRef = useRef(null)
+  const poster = posterImage(rawPoster(item), landscape ? FOUNDER_ROTARY_LANDSCAPE_SIZES : FOUNDER_ROTARY_SIZES) // one responsive file per phone; the <video> poster names the file the <img> drew (src/lib/images.js)
+  const videoPoster = useChosenPoster(imgRef, poster)
   const [armed, setArmed] = useState(false) // the visitor pressed play once: the stream is attached from then on
   const [playing, setPlaying] = useState(false)
   const [muted, setMuted] = useState(false) // sound is on: the visitor asked for this video
@@ -122,9 +126,9 @@ function Phone({ item, i, n, active, moving, inView, autoMode, autoAll, soundOn,
         style={{ background: 'linear-gradient(150deg, #a9ac9a 0%, #3a3c33 28%, #17181a 55%, #4a4d40 100%)', boxShadow: active ? '0 0 0 1.5px rgba(213,255,64,0.85), 0 0 20px 3px rgba(213,255,64,0.6), 0 0 54px 5px rgba(213,255,64,0.3), 0 40px 60px -20px rgba(0,0,0,1), inset 0 1px 0 rgba(255,255,255,0.5), inset 0 0 0 1px rgba(255,255,255,0.1)' : '0 18px 30px -18px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.06)' }}
       >
         <div className={`relative h-full w-full overflow-hidden ${landscape ? 'rounded-[2%/3.6%]' : 'rounded-[10%/5.6%]'} bg-black`}>
-          <img src={stagePoster(item)} alt={captionOf(item)} width={landscape ? 720 : 405} height={landscape ? 405 : 720} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
+          <img ref={imgRef} src={poster.src} srcSet={poster.srcSet} sizes={poster.sizes} alt={captionOf(item)} width={landscape ? 720 : 405} height={landscape ? 405 : 720} loading="lazy" decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
           {armed && (
-            <video ref={ref} playsInline preload="none" disableRemotePlayback poster={stagePoster(item)} aria-label={captionOf(item)} className="absolute inset-0 h-full w-full object-cover" />
+            <video ref={ref} playsInline preload="none" disableRemotePlayback poster={videoPoster} aria-label={captionOf(item)} className="absolute inset-0 h-full w-full object-cover" />
           )}
           {item.views && <ViewsBadge item={item} className="absolute inset-x-0 top-[5%] z-10 mx-auto w-fit scale-[0.8]" />}
           <span ref={setShade} aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: f(poseFor(i, 0, n, landscape, mirror).shade) }} />

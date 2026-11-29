@@ -59,7 +59,7 @@ test('index.html (the shell template): no static canonical / og:url / robots, no
   assert.ok(!/<link[^>]+rel="canonical"/i.test(html), 'a static canonical would point every route at the homepage')
   assert.ok(!/property="og:url"/.test(html), 'a static og:url would be wrong on every other route')
   assert.ok(!/name="robots"/.test(html), 'a static robots tag would apply to every route')
-  const script = html.match(/<script>([\s\S]*?)<\/script>/)[1]
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? '' // the shell has no inline script any more (the hero poster preload is written per route by the build)
   assert.ok(!/canonical/.test(script), 'the homepage canonical is static in the built homepage now, not injected by script')
 })
 

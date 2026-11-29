@@ -56,7 +56,7 @@ test('Founder phone stage: one persistent <video>; a tap attaches and plays sync
   assert.ok(!/GhostScreen|clipPath/.test(s), 'the old slide-and-wipe transition is gone')
   assert.ok(!/setPlaying\(false\); setProgress\(0\)/.test(s), 'the play state is kept across a switch: no play button flashes between two videos')
   assert.ok(!/disabled=/.test(s), 'the arrows are never disabled during a transition')
-  assert.match(s, /new Image\(\); im\.src = stagePoster\(it\)/, 'every poster is decoded before it is needed: a screen never slides in blank')
+  assert.match(s, /new Image\(\); im\.src = posterFor\(it\)/, 'every poster is decoded before it is needed: a screen never slides in blank')
 })
 
 test('full screen is a touch-device feature: hook, VSL controls and native controls', async () => {

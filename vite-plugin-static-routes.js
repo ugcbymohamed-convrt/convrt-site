@@ -26,6 +26,9 @@ import { LOCALES } from './src/i18n/locales.js'
 import { loadBlogContent } from './vite-plugin-blog.js'
 import blogContent from './vite-plugin-blog.js'
 import { selectPublished } from './src/lib/blog/schema.js'
+import { HOME_HERO, HOME_HERO_ES, HOME_HERO_FR, HOME_HERO_AR } from './src/content/homeHero.js'
+import { posterPreloadTag } from './src/lib/images.js'
+import { parseCss, criticalCss, deferStylesheet } from './src/lib/routes/criticalCss.js'
 
 /* Compile the server entry into a throw-away folder INSIDE the project, so Node resolves react,
    react-dom/server etc. from the project's node_modules. Unique per build: builds can run in parallel. */
@@ -81,6 +84,17 @@ export default function staticRoutes() {
       // moved the hero (a measured layout shift of about 0.03 on a throttled mobile run). The two weights used above the fold (400 body, 700 headings) are preloaded on /ar only, so the other locales pay nothing.
       const fontPreloads = (locale) => (locale === 'ar' ? [400, 700].map((w) => `<link rel="preload" href="/fonts/ibm-plex-sans-arabic-${w}.woff2" as="font" type="font/woff2" crossorigin>`).join('') : '')
 
+      // The homepage's LCP image is the hero's centre poster, which differs per language. It is in the HTML as an <img fetchpriority=high>; this preload lets the browser start it from the document head, with the
+      // same srcset/sizes (src/lib/images.js) so the <img> reuses it instead of downloading a second file.
+      const HERO_BY_LOCALE = { en: HOME_HERO, es: HOME_HERO_ES, fr: HOME_HERO_FR, ar: HOME_HERO_AR }
+      const heroPreload = (locale, basePath) => (basePath === '/' && HERO_BY_LOCALE[locale]?.[0]?.poster ? posterPreloadTag(HERO_BY_LOCALE[locale][0].poster) : '')
+
+      // The one stylesheet is render-blocking (185 KB, 80% unused on a given page). Each prerendered page gets its own critical rules inline and loads the full file without blocking (src/lib/routes/criticalCss.js).
+      const cssName = fs.existsSync(assetsDir) ? fs.readdirSync(assetsDir).find((f) => /^index-.*\.css$/.test(f)) : undefined
+      const cssHref = cssName ? `/assets/${cssName}` : null
+      const cssRoot = cssName ? parseCss(fs.readFileSync(path.join(assetsDir, cssName), 'utf8')) : null
+      const cssCache = new Map()
+
       const ssr = await buildServerEntry(root)
       try {
         const { render } = await import(pathToFileURL(ssr.entry).href)
@@ -91,12 +105,13 @@ export default function staticRoutes() {
           const spec = buildHeadSpec(headParamsFor(p, publishedMetas))
           // A translated page may never ship with an untranslated string: every tr(...) the body render AND the head/JSON-LD build touched must have a dictionary entry.
           for (const m of globalThis.__i18nMisses ?? []) allMisses.add(`${p}  ${m}`)
-          const { locale } = parsePath(p)
-          const headHtml = headSpecToHtml(spec) + (locale === 'en' ? '' : fontPreloads(locale) + dictionaryChunk(locale))
+          const { locale, basePath } = parsePath(p)
+          const headHtml = headSpecToHtml(spec) + heroPreload(locale, basePath) + (locale === 'en' ? '' : fontPreloads(locale) + dictionaryChunk(locale))
           const page = injectPage(shell, { headHtml, bodyHtml, ssrPath: p, lang: locale === 'en' ? undefined : LOCALES[locale].htmlLang, dir: locale === 'en' ? undefined : LOCALES[locale].dir })
           const file = path.join(outDir, routeFile(p))
+          const finalPage = cssRoot ? deferStylesheet(page, cssHref, criticalCss(cssRoot, page, cssCache)) : page
           fs.mkdirSync(path.dirname(file), { recursive: true })
-          fs.writeFileSync(file, page)
+          fs.writeFileSync(file, finalPage)
         }
         if (allMisses.size && process.env.I18N_MISSES_FILE) fs.writeFileSync(process.env.I18N_MISSES_FILE, JSON.stringify([...allMisses].map((m) => m.split('  ').slice(1).join('  ').replace(/^[a-z]{2}: /, '')).filter((v, i, a) => a.indexOf(v) === i), null, 1))
         if (allMisses.size) throw new Error(`Untranslated strings (${allMisses.size}):\n  ${[...allMisses].join('\n  ')}`)

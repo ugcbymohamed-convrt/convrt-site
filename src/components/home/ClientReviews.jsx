@@ -6,6 +6,7 @@ import { currentLocale } from '../../i18n/locale.js'
 import { editorial } from '../../i18n/editorial.js'
 import { stepOfArrow } from '../../lib/rtl.js'
 import { ES_REVIEWS, ES_REVIEWS_COPY } from '../../i18n/es/reviews.js'
+import { logoImage } from '../../lib/images.js'
 
 /* THE ENGLISH HOMEPAGE'S CLIENT REVIEWS: an editorial feature, deliberately the opposite of the cinematic stage above it (typography only: no cards, no glow, no stage).
 
@@ -109,7 +110,7 @@ export default function ClientReviews() {
                   </blockquote>
                   <figcaption className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 max-lg:flex-col max-lg:justify-center max-lg:text-center md:mt-10">
                     <img
-                      src={r.logo}
+                      {...(r.logoRounded ? { src: r.logo } : logoImage(r.logo, 40))}
                       alt={locale === 'en' ? `${r.brand} logo` : es ? ES_REVIEWS_COPY.logoAlt(r.brand) : ar ? `${tr('Logo of')} ${r.brand}` : `${r.brand} ${tr('logo')}`}
                       loading="lazy"
                       decoding="async"

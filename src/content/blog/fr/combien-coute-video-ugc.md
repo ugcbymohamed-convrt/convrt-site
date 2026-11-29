@@ -8,7 +8,7 @@ authorType: organization
 publishedAt: 2026-11-29
 translationGroup: ugc-video-cost
 image: /blog/how-much-does-a-ugc-video-cost/ugc-ad-production-pricing.webp
-imageAlt: "Une créatrice présente un produit de soin face à un smartphone fixé sur un trépied."
+imageAlt: "Une femme se filme avec un smartphone sur trépied à côté d’un anneau lumineux."
 seoTitle: "Combien coûte une vidéo UGC ? Guide des tarifs"
 metaDescription: "Découvrez le prix d’une vidéo UGC, les points à vérifier dans un devis et les tarifs de CONVRT Studio pour produire et tester vos publicités."
 ogTitle: "Combien coûte une vidéo UGC ?"

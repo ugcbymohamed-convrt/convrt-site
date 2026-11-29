@@ -3,9 +3,10 @@ import { currentLocale } from '../../i18n/locale.js'
 import ViewsBadge from './ViewsBadge.jsx'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { attachHls } from '../../lib/hls.js'
+import { posterImage, HERO_SIZES, HERO_SIDE_SIZES } from '../../lib/images.js'
 import { posterUrl, hlsUrl, languageLabel, industryLabel, captionOf } from '../../content/portfolio.js'
 import { trackEvent } from '../../lib/analytics.js'
-import { useAutoplayAllowed, useIdleAfterLoad, useVideoHealth, useFullscreen, FullscreenGlyph, PlayGlyph, PauseGlyph, SoundGlyph } from './creatorVideo.jsx'
+import { useAutoplayAllowed, useIdleAfterLoad, useVideoHealth, useFullscreen, useChosenPoster, FullscreenGlyph, PlayGlyph, PauseGlyph, SoundGlyph } from './creatorVideo.jsx'
 import { tr } from '../../i18n/tr.js'
 
 /* THE HERO PHONE STAGE (same visual language and the same rotate-on-click behaviour as the homepage's CaseStudies phone carousel).
@@ -285,6 +286,9 @@ function StagePhone({ item, slot, n, index, active, load, wantPlay, muted, playi
   const health = useVideoHealth(ref, item.id) // follows the real PICTURE (presented frames), not the audio-driven `playing` event: src/lib/playback.js
   const fullscreen = useFullscreen(ref, { ensureStarted: onTogglePlay })
   const [blocked, setBlocked] = useState(false) // the browser refused autoplay even muted: show the play button instead of pretending
+  const poster = posterImage(posterUrl(item), active ? HERO_SIZES : HERO_SIDE_SIZES) // one responsive file per phone (the dimmed side phones are drawn smaller)
+  const imgRef = useRef(null)
+  const videoPoster = useChosenPoster(imgRef, poster) // the <video> poster is the file the <img> drew: one download
 
   /* The source is attached by ONE function, called from two places: the effect below (the usual, idle or visitor-pressed start) and the gesture starter (a tap on a side video, an arrow, a dot or a swipe). iPhone
      Safari only lets a video start with sound, or start at all in Low Power Mode, when play() is called inside the tap; React's effects run after it. So the tap itself attaches the stream and calls play()
@@ -362,12 +366,15 @@ function StagePhone({ item, slot, n, index, active, load, wantPlay, muted, playi
     >
       <PhoneShell active={active}>
         <img
-          src={posterUrl(item)}
+          ref={imgRef}
+          src={poster.src}
+          srcSet={poster.srcSet}
+          sizes={poster.sizes}
           alt={captionOf(item)}
           width="540"
-          height="1170"
+          height="960"
           decoding="async"
-          {...(active ? { fetchpriority: 'high' } : { loading: 'lazy' })}
+          {...(active ? { fetchpriority: 'high' } : { loading: 'lazy', fetchpriority: 'low' })}
           className="absolute inset-0 h-full w-full object-cover"
           draggable="false"
         />
@@ -377,7 +384,7 @@ function StagePhone({ item, slot, n, index, active, load, wantPlay, muted, playi
           loop
           playsInline
           preload="none"
-          poster={posterUrl(item)}
+          poster={videoPoster}
           aria-hidden="true"
           disableRemotePlayback
           className="absolute inset-0 h-full w-full object-cover"

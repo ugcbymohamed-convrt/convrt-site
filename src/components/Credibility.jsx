@@ -4,6 +4,7 @@ import { CONVRT_STATS, FOUNDER_EXPERIENCE } from '../lib/siteStats.js'
 import { useTr } from '../i18n/tr.js'
 import { currentLocale } from '../i18n/locale.js'
 import { primaryAction } from '../i18n/cta.js'
+import { logoImage } from '../lib/images.js'
 
 /* Two rows of real client logos, rendered as uniform white silhouettes so
    they read cleanly against the dark canvas regardless of original color
@@ -229,9 +230,10 @@ function LogoTile({ src, alt, height = 32, treatment = 'invert' }) {
   return (
     <div className="shrink-0 flex items-center justify-center" style={{ height: `${height + 8}px` }}>
       <img
-        src={src}
+        {...logoImage(src, height)}
         alt={alt}
         loading="lazy"
+        decoding="async"
         draggable="false"
         className={`block w-auto select-none ${filterClass} opacity-65 hover:opacity-100 transition-opacity duration-200`}
         style={{ height: `${height}px` }}
