@@ -135,11 +135,11 @@ function Block({ b }) {
     case 'table':
       return (
         <div className="my-8 overflow-x-auto rounded-2xl border border-hairline" tabIndex={0} role="region" aria-label="Table">
-          <table className="w-full min-w-[32rem] border-collapse text-left text-[15px] leading-snug">
+          <table className="w-full border-collapse text-left text-[13px] leading-snug sm:min-w-[32rem] sm:text-[15px]">
             <thead className="bg-surface-2 text-ink">
               <tr>
                 {b.header.map((h, i) => (
-                  <th key={i} scope="col" style={{ textAlign: b.aligns[i] }} className="px-4 py-3 font-semibold">
+                  <th key={i} scope="col" style={{ textAlign: b.aligns[i] }} className="px-2 py-3 font-semibold sm:px-4">
                     <Inline nodes={h} />
                   </th>
                 ))}
@@ -149,7 +149,7 @@ function Block({ b }) {
               {b.rows.map((r, ri) => (
                 <tr key={ri} className="border-t border-hairline">
                   {r.map((c, ci) => (
-                    <td key={ci} style={{ textAlign: b.aligns[ci] }} className="px-4 py-3 align-top">
+                    <td key={ci} style={{ textAlign: b.aligns[ci] }} className="px-2 py-3 align-top sm:px-4">
                       <Inline nodes={c} />
                     </td>
                   ))}

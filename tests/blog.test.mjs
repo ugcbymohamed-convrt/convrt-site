@@ -300,6 +300,22 @@ test('structured data: BlogPosting + BreadcrumbList for real articles; FAQPage o
   assert.equal(articleHead(meta({ canonicalUrl: 'https://example.com/x' })).url, 'https://example.com/x')
 })
 
+test('social metadata: own og title/description, cover alt as og:image:alt, article type; organization authors', () => {
+  const m = meta({ slug: 'a', image: '/blog/a/c.webp', imageAlt: 'A described cover.', ogTitle: 'Short social title', ogDescription: 'Social text.', author: 'CONVRT Studio', authorType: 'organization' })
+  const head = articleHead(m)
+  assert.equal(head.type, 'article')
+  assert.equal(head.ogTitle, 'Short social title')
+  assert.equal(head.ogDescription, 'Social text.')
+  assert.equal(head.image, `${SITE_URL}/blog/a/c.webp`)
+  assert.equal(head.imageAlt, 'A described cover.')
+  assert.deepEqual([head.imageWidth, head.imageHeight], [1200, 630])
+  const posting = articleJsonLd(m)[0]
+  assert.equal(posting.author['@type'], 'Organization')
+  assert.equal(posting.author.name, 'CONVRT Studio')
+  assert.equal(articleJsonLd(meta())[0].author['@type'], 'Person', 'persons stay the default')
+  assert.match(validateFrontmatter({ title: 'T', excerpt: 'E', category: 'Creative Strategy', authorType: 'robot' }, 'a').errors.join(), /authorType/)
+})
+
 test('sitemap: published articles only; the index only once it is indexable; drafts never', () => {
   const pub = selectPublished([meta({ slug: 'live' }), meta({ slug: 'hidden', status: 'draft' }), meta({ slug: 'private', noindex: true })], '2026-06-01')
   const xml = buildBlogSitemap(pub, { indexable: false })

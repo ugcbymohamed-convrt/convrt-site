@@ -139,6 +139,7 @@ test('safety net: with a PENDING configuration a real build shows placeholders, 
   fs.mkdirSync(path.join(proj, 'public'), { recursive: true })
   for (const f of ['src', 'scripts', 'index.html', 'package.json', 'vite.config.js', 'vite-plugin-blog.js', 'vite-plugin-sitemap.js', 'vite-plugin-static-routes.js', 'vite-plugin-withheld-videos.js', 'tailwind.config.js', 'postcss.config.js']) fs.cpSync(path.join(ROOT, f), path.join(proj, f), { recursive: true })
   fs.cpSync(path.join(ROOT, 'public', 'fonts'), path.join(proj, 'public', 'fonts'), { recursive: true })
+  fs.cpSync(path.join(ROOT, 'public', 'blog'), path.join(proj, 'public', 'blog'), { recursive: true }) // the real articles' images (the blog build checks they exist)
   fs.symlinkSync(path.join(ROOT, 'node_modules'), path.join(proj, 'node_modules'), 'dir')
   const pending = pendingFixture()
   fs.writeFileSync(path.join(proj, 'src/i18n/es/pricing.js'), `import { formatMoneyEs } from './money.js'

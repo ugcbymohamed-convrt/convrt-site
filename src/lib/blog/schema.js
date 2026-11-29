@@ -19,7 +19,7 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 const KNOWN_KEYS = new Set([
   'title', 'slug', 'excerpt', 'category', 'status', 'featured', 'image', 'imageAlt', 'author',
   'publishedAt', 'updatedAt', 'seoTitle', 'metaDescription', 'canonicalUrl', 'ogImage',
-  'related', 'faq', 'toc', 'noindex', 'translationGroup',
+  'related', 'faq', 'toc', 'noindex', 'translationGroup', 'ogTitle', 'ogDescription', 'authorType',
 ])
 
 /* Accepts the category label ("Creative Strategy") or slug ("creative-strategy"). */
@@ -99,6 +99,10 @@ export function validateFrontmatter(data, filename, locale = BLOG_DEFAULT_LOCALE
 
   const seoTitle = str('seoTitle', { max: 70 })
   const metaDescription = str('metaDescription', { max: 170 })
+  const ogTitle = str('ogTitle', { max: 90 })
+  const ogDescription = str('ogDescription', { max: 200 })
+  const authorType = str('authorType')
+  if (authorType && !['person', 'organization'].includes(authorType)) err('"authorType" must be "person" or "organization" (default: person)')
   const canonicalUrl = str('canonicalUrl')
   if (canonicalUrl && !isUrlOrPath(canonicalUrl, { allowPath: false })) err('"canonicalUrl" must be a full https:// URL')
 
@@ -140,9 +144,12 @@ export function validateFrontmatter(data, filename, locale = BLOG_DEFAULT_LOCALE
     image,
     imageAlt,
     author,
+    authorType,
     publishedAt,
     updatedAt,
     seoTitle,
+    ogTitle,
+    ogDescription,
     metaDescription,
     canonicalUrl,
     ogImage,

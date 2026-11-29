@@ -144,13 +144,18 @@ test('sitemap-blog.xml: published indexable articles of every language with the 
   assert.ok(!empty.includes('<url>') && !empty.includes('xmlns:xhtml'))
 })
 
+/* English articles the owner supplied for review (docs/blog-publishing.md); add a file name here only when the owner hands over the article. */
+const APPROVED_ENGLISH_ARTICLES = ['how-much-do-ugc-ads-cost.md']
+
 test('the real content folder holds no placeholder article in any language', () => {
   const dir = path.join(ROOT, 'src/content/blog')
   for (const sub of ['', 'es', 'fr', 'ar']) {
     const d = path.join(dir, sub)
     if (!fs.existsSync(d)) continue
     const mds = fs.readdirSync(d).filter((f) => f.endsWith('.md') && !f.startsWith('_'))
-    assert.deepEqual(mds, [], `${sub || 'en'}: no article files until the owner approves the first articles`)
+    // Only articles the owner has handed over for review may exist; every other language stays empty until its translation is approved.
+    const allowed = sub === '' ? APPROVED_ENGLISH_ARTICLES : []
+    assert.deepEqual(mds.filter((f) => !allowed.includes(f)), [], `${sub || 'en'}: no article files except the ones the owner has supplied`)
   }
 })
 
@@ -160,6 +165,8 @@ const read = (p) => fs.readFileSync(path.join(dist, p), 'utf8')
 before(async () => {
   tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'convrt-blog-ml-')))
   for (const f of ['src', 'index.html', 'vite.config.js', 'vite-plugin-blog.js', 'vite-plugin-sitemap.js', 'vite-plugin-static-routes.js', 'vite-plugin-withheld-videos.js', 'tailwind.config.js', 'postcss.config.js', 'package.json']) fs.cpSync(path.join(ROOT, f), path.join(tmp, f), { recursive: true })
+  // The build under test holds ONLY the fixture articles below, never the real ones.
+  for (const f of fs.readdirSync(path.join(tmp, 'src/content/blog'))) if (f.endsWith('.md') && !f.startsWith('_')) fs.rmSync(path.join(tmp, 'src/content/blog', f))
   fs.mkdirSync(path.join(tmp, 'scripts'))
   fs.copyFileSync(path.join(ROOT, 'scripts/postcss-rtl-flip.js'), path.join(tmp, 'scripts/postcss-rtl-flip.js'))
   fs.symlinkSync(path.join(ROOT, 'node_modules'), path.join(tmp, 'node_modules'), 'dir')

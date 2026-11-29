@@ -69,6 +69,7 @@ before(async () => {
   const pub = path.join(tmp, 'pub')
   fs.mkdirSync(path.join(pub, 'portfolio'), { recursive: true })
   fs.cpSync(path.join(ROOT, 'public', 'fonts'), path.join(pub, 'fonts'), { recursive: true })
+  fs.cpSync(path.join(ROOT, 'public', 'blog'), path.join(tmp, 'public', 'blog'), { recursive: true }) // the real articles' images (the blog build checks they exist)
   fs.copyFileSync(path.join(ROOT, 'public/portfolio/home-hero.webp'), path.join(pub, `portfolio/${FIXTURE_ID}.webp`))
   fs.copyFileSync(path.join(ROOT, 'public/portfolio/home-hero.webp'), path.join(pub, 'portfolio/home-hero.webp'))
   dist = path.join(tmp, 'dist')

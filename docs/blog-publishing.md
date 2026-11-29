@@ -32,6 +32,8 @@ Nothing in the page code lists articles: add a file and it appears; delete it an
 | `metaDescription` | no | ≤ 170 chars. Default: the excerpt. |
 | `canonicalUrl` | no | Full `https://` URL. Default: `https://www.convrt.studio/blog/<slug>`. |
 | `ogImage` | no | Social share image. Default: `image`. |
+| `ogTitle`, `ogDescription` | no | Social-card copy (`og:title`, `og:description`, `twitter:*`) when it should differ from the SEO title / meta description. ≤ 90 / ≤ 200 chars. Default: the SEO title and description. |
+| `authorType` | no | `person` (default) or `organization`. With `organization` the BlogPosting `author` is the CONVRT Organization (use it for a house byline such as "CONVRT Studio"). |
 | `related` | no | `[slug-a, slug-b]`. Otherwise same-category articles are suggested automatically. |
 | `faq` | no | List of `q` / `a` pairs. Shown as an accordion **and** emitted as `FAQPage` data — only add real Q&As. |
 | `toc` | no | Table of contents appears automatically with 3+ H2s; `true` / `false` overrides. |
