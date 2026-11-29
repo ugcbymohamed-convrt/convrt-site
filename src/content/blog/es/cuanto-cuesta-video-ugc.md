@@ -27,7 +27,7 @@ Un anuncio UGC es un vídeo publicitario protagonizado por un creador de conteni
 |---|---|
 | **Conceptos y guiones** | ¿Quién decide qué contar? ¿Cuántas ideas diferentes podrás revisar y aprobar? |
 | **Selección de creadores y rodaje** | ¿Puedes aprobar al creador? ¿Quién gestiona el envío del producto y las grabaciones adicionales? |
-| **Montaje y versiones** | ¿Cuántos archivos recibirás? ¿Incluyen distintos ganchos, llamadas a la acción, subtítulos y los formatos que necesitas? |
+| **Montaje y versiones** | ¿Cuántos archivos recibirás? ¿Incluyen distintos hooks, llamadas a la acción, subtítulos y los formatos que necesitas? |
 | **Revisiones** | ¿Cuántas rondas incluye el presupuesto? ¿Se cuentan por concepto o por versión? ¿Cuándo habría que volver a grabar? |
 | **Derechos de uso publicitario** | ¿Qué plataformas y territorios cubren? ¿Cuándo empieza el plazo y cuánto cuesta ampliarlo? |
 | **Extras** | Pide precios por separado para el material en bruto, los idiomas adicionales, una publicación en el perfil del creador o anuncios desde su cuenta. |
@@ -44,13 +44,13 @@ En CONVRT Studio, cada lote debe ayudarte a decidir el siguiente paso. Si ya tie
 
 ## ¿Cuántos conceptos y versiones necesitas?
 
-Un **concepto** es una idea publicitaria con un argumento propio. Una **versión** cambia algo dentro de esa idea, como el gancho inicial o la llamada a la acción.
+Un **concepto** es una idea publicitaria con un argumento propio. Una **versión** cambia algo dentro de esa idea, como el hook inicial o la llamada a la acción.
 
 Imagina que vendes una mochila de viaje. Un concepto muestra cómo se abre por completo para preparar una escapada. Otro enseña cómo sacar el portátil rápidamente en el control del aeropuerto. Un tercero muestra cómo encaja en los desplazamientos de cada día. Cada uno da al comprador un motivo distinto para elegir la mochila.
 
 Para el concepto de la escapada, podrías probar tres inicios: abrir la mochila, enseñar todo lo que cabe o preguntar qué llevarías para dos noches. Mantén el resto del anuncio lo más parecido posible entre versiones para interpretar mejor el efecto de cada cambio.
 
-**Si aún no sabes qué argumento funciona, prueba varios conceptos. Si ya tienes uno prometedor, prueba distintas formas de abrir el anuncio.** Un buen gancho ayuda a captar la atención. Las compras, los registros o los contactos cualificados te indican si la pieza está contribuyendo al objetivo comercial.
+**Si aún no sabes qué argumento funciona, prueba varios conceptos. Si ya tienes uno prometedor, prueba distintas formas de abrir el anuncio.** Un buen hook ayuda a captar la atención. Las compras, los registros o los contactos cualificados te indican si la pieza está contribuyendo al objetivo comercial.
 
 ## ¿Cómo afectan al precio los derechos de uso publicitario?
 
