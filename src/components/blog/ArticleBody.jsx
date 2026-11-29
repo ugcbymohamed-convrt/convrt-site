@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { trimDesktopNativeControls } from '../../lib/fullscreen.js'
 
 /* Renders the AST from lib/blog/markdown.js as semantic React elements with the blog's
@@ -133,35 +133,55 @@ function Block({ b }) {
         </aside>
       )
     case 'table':
-      return (
-        <div className="my-8 overflow-x-auto rounded-2xl border border-hairline" tabIndex={0} role="region" aria-label="Table">
-          <table className="w-full border-collapse text-left text-[13px] leading-snug sm:min-w-[32rem] sm:text-[15px]">
-            <thead className="bg-surface-2 text-ink">
-              <tr>
-                {b.header.map((h, i) => (
-                  <th key={i} scope="col" style={{ textAlign: b.aligns[i] }} className="px-2 py-3 font-semibold sm:px-4">
-                    <Inline nodes={h} />
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="text-zinc-300">
-              {b.rows.map((r, ri) => (
-                <tr key={ri} className="border-t border-hairline">
-                  {r.map((c, ci) => (
-                    <td key={ci} style={{ textAlign: b.aligns[ci] }} className="px-2 py-3 align-top sm:px-4">
-                      <Inline nodes={c} />
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )
+      return <ScrollTable b={b} />
     default:
       return null
   }
+}
+
+/* A table that never breaks the page: on narrow screens it fits when it can and scrolls sideways inside its own box when it cannot,
+   with a soft fade on the edge that still has columns to show (so hidden columns are discoverable). */
+function ScrollTable({ b }) {
+  const box = useRef(null)
+  const [more, setMore] = useState(false)
+  useEffect(() => {
+    const el = box.current
+    if (!el) return undefined
+    const update = () => setMore(Math.abs(el.scrollLeft) + el.clientWidth < el.scrollWidth - 2)
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => { el.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
+  }, [])
+  return (
+    <div className="relative my-8">
+      <div ref={box} className="overflow-x-auto rounded-2xl border border-hairline" tabIndex={0} role="region" aria-label="Table">
+        <table className="w-full border-collapse text-left text-[12.5px] leading-snug sm:min-w-[32rem] sm:text-[15px]">
+          <thead className="bg-surface-2 text-ink">
+            <tr>
+              {b.header.map((h, i) => (
+                <th key={i} scope="col" style={{ textAlign: b.aligns[i] }} className="px-1.5 py-3 font-semibold sm:px-4">
+                  <Inline nodes={h} />
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="text-zinc-300">
+            {b.rows.map((r, ri) => (
+              <tr key={ri} className="border-t border-hairline">
+                {r.map((c, ci) => (
+                  <td key={ci} style={{ textAlign: b.aligns[ci] }} className="px-1.5 py-3 align-top sm:px-4">
+                    <Inline nodes={c} />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {more && <div aria-hidden="true" className="pointer-events-none absolute inset-y-px right-px w-10 rounded-r-2xl bg-gradient-to-l from-canvas/95 to-transparent" />}
+    </div>
+  )
 }
 
 export function Blocks({ blocks }) {

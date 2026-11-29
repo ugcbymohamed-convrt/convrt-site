@@ -145,7 +145,7 @@ test('sitemap-blog.xml: published indexable articles of every language with the 
 })
 
 /* English articles the owner supplied for review (docs/blog-publishing.md); add a file name here only when the owner hands over the article. */
-const APPROVED_ENGLISH_ARTICLES = ['how-much-do-ugc-ads-cost.md']
+const APPROVED_ENGLISH_ARTICLES = ['how-much-does-a-ugc-video-cost.md']
 
 test('the real content folder holds no placeholder article in any language', () => {
   const dir = path.join(ROOT, 'src/content/blog')

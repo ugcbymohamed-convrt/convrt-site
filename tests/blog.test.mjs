@@ -335,9 +335,26 @@ test('content folder: every article file is valid; the template is ignored; no p
   assert.ok(!readBlogFiles().some((f) => f.filename.startsWith('_')))
   // Placeholders must not exist as article files, or they would be indexable "published" content.
   const plannedSlugs = new Set(PLANNED_TOPICS.map((t) => t.slug))
+  const OWNER_SUPPLIED = new Set(['how-much-does-a-ugc-video-cost'])
   for (const a of analyzed) {
-    if (plannedSlugs.has(a.filename)) assert.equal(a.meta.status, 'draft', `${a.filename} is a planned topic: keep it draft until it is really written`)
+    // An article the owner has supplied and approved for review replaces its planned card; any other planned topic stays draft until it is really written.
+    if (plannedSlugs.has(a.filename) && !OWNER_SUPPLIED.has(a.filename)) assert.equal(a.meta.status, 'draft', `${a.filename} is a planned topic: keep it draft until it is really written`)
   }
+})
+
+test('the supplied UGC cost article replaces its Coming-soon card (same slug) and is the only English article', () => {
+  const { problems, analyzed } = loadBlogContent()
+  assert.deepEqual(problems, [])
+  const a = analyzed.find((x) => x.filename === 'how-much-does-a-ugc-video-cost')
+  assert.equal(a.meta.status, 'published')
+  assert.equal(a.meta.author, 'CONVRT Studio')
+  assert.equal(a.meta.authorType, 'organization')
+  assert.equal(a.meta.category, 'ugc-video-ads')
+  assert.match(a.meta.image, /^\/blog\/how-much-does-a-ugc-video-cost\/ugc-ad-production-pricing\.webp$/)
+  assert.deepEqual(analyzed.filter((x) => x.locale === 'en').map((x) => x.filename), ['how-much-does-a-ugc-video-cost'])
+  const remaining = remainingPlanned(PLANNED_TOPICS, [a.meta])
+  assert.ok(!remaining.some((t) => t.slug === 'how-much-does-a-ugc-video-cost'), 'its planned card retires automatically')
+  assert.equal(remaining.length, PLANNED_TOPICS.length - 1)
 })
 
 test('content folder: the template itself parses (so it stays a working example)', () => {
