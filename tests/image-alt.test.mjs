@@ -1,5 +1,5 @@
 // Run with: node --test tests/image-alt.test.mjs
-// Image alt text (Dec 2026, docs/image-alt-text.md). Three layers:
+// Image alt text (30 Nov 2026, docs/image-alt-text.md). Three layers:
 //  1. Source: no raw <img> outside src/components/ui/Img.jsx, and every <Img> says `alt` or `decorative` (so a new image cannot ship without the author choosing).
 //  2. Component: <Img> renders real alt text, renders alt="" ONLY for an explicit `decorative` reason, and refuses (throws while prerendering) when it gets neither.
 //  3. Build: a real production build, then EVERY prerendered page of every locale has an explicit alt attribute on every <img>. alt="" is allowed (intentional); a missing attribute is not.

@@ -1,4 +1,4 @@
-# Image alt text and media controls (Dec 2026)
+# Image alt text and media controls (30 Nov 2026)
 
 Why this exists: Bing's live inspection of `/saas-video-production` flagged seven images (all `alt=""`). This is the site-wide audit that followed, the rules it left behind, and the reasons for every `alt=""` that remains.
 
