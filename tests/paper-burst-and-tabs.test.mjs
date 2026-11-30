@@ -23,12 +23,16 @@ test('the Graspo hero draws a stack for phones (under the buttons) and one for d
   }
 })
 
-test('the burst: A4 sheets only, a CMYK bar on every page, 26 sheets, and a gentle fade-out so nothing stays on the page', () => {
+test('the burst: gentle (14 small A4 sheets, soft easing), kept at the sides and out of the text, CMYK bar on every page, fades out completely', () => {
   const src = read('src/components/graspo/GraspoHeroScene.jsx')
   const code = src.replace(/\/\*[\s\S]*?\*\//g, '')
   assert.match(code, /FAR = CAST\.filter/, 'far layer')
-  assert.match(code, /for \(let c = 0; c < 5; c\+\+\) for \(let b = 0; b < 3; b\+\+\)/, 'the far field is stratified over the whole frame (5 x 3 cells, one dropped = 14 sheets)')
-  assert.match(code, /for \(let i = 0; i < 12; i\+\+\)/, 'twelve bright near sheets')
+  assert.match(code, /for \(const side of \[1, -1\]\)/); assert.match(code, /for \(let k = 0; k < 7; k\+\+\)/, 'two sides x seven slots = 14 sheets (8 far, 6 near)')
+  assert.match(code, /size: near \? pick\(0\.62, 0\.86\) : pick\(0\.42, 0\.62\)/, 'small sheets')
+  assert.match(code, /const ex = easeOutCubic\(t\), ey = smooth\(t\)/, 'soft easing, no overshoot')
+  assert.ok(!/Math\.sin\(Math\.PI \* t\) \*/.test(code), 'no arcing bulge or bump across the page')
+  assert.match(code, /tx = g\.W \* \(side > 0 \? 1\.04/, 'near sheets land mostly cropped by the screen edge')
+  assert.match(code, /g\.W - g\.margin \/ 2/, 'on a wide desktop they land inside the right-hand margin, never over the text column')
   assert.ok(!/clipPath|polygon|shard|shatter/i.test(code), 'no triangles or shards: every flying piece is a whole A4 page')
   assert.equal((code.match(/aspectRatio: '210 \/ 297'/g) || []).length >= 2, true, 'A4 proportions (210 x 297)')
   assert.match(code, /#00AEEF/); assert.match(code, /#EC008C/); assert.match(code, /#FFE000/); assert.match(code, /#111111/)
@@ -38,7 +42,7 @@ test('the burst: A4 sheets only, a CMYK bar on every page, 26 sheets, and a gent
   assert.match(code, /const f = 1 - smooth\(remap\(p, FADE_FROM, FADE_TO\)\)/, 'the whole scene fades out smoothly over the last part of the trip')
   assert.match(code, /f <= 0\.001 \|\| p <= 0/, 'faded sheets are hidden (no paint, no cost)')
   assert.match(code, /sheetsEl\.style\.opacity = f/, 'the spent stack fades too')
-  assert.ok(/alpha: pick\(0\.1, 0\.22\)/.test(code), 'far sheets end at 10-22 % opacity so the grey copy keeps its contrast')
+  assert.ok(/alpha: near \? 1 : pick\(0\.1, 0\.18\)/.test(code), 'far sheets end at 10-18 % opacity so the grey copy keeps its contrast')
   assert.ok(!/filter:|blur\(|<canvas|<img|new Image/.test(code), 'no filters, blur, canvas or images: transforms and opacity only')
   assert.match(code, /aria-hidden="true"/); assert.match(code, /pointer-events-none/)
   assert.match(code, /if \(reducedMotion\) return undefined/, 'no flying sheets under reduced motion')

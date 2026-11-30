@@ -27,7 +27,7 @@ import { usePrefersReducedMotion } from '../caseStudies/shared/usePrefersReduced
    Arabic (GraspoHero wraps the scene in a dir="ltr" island).
 
    REDUCED MOTION. No flying sheets at all: the stack stays where it is.
-   PERFORMANCE. 14 far + 12 near sheets = 26 compositor layers; no filters, no blur, no canvas, no images.
+   PERFORMANCE. 8 far + 6 near sheets = 14 compositor layers; no filters, no blur, no canvas, no images.
 ───────────────────────────────────────────── */
 
 const ACCENT = '#d5ff40'
@@ -42,7 +42,6 @@ const FADE_TO = 0.98
 const clamp = (n, a, b) => (n < a ? a : n > b ? b : n)
 const lerp = (a, b, t) => a + (b - a) * t
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3)
-const easeOutQuart = (t) => 1 - Math.pow(1 - t, 4)
 const smooth = (t) => t * t * (3 - 2 * t)
 
 function rng(seed) {
@@ -53,33 +52,24 @@ function rng(seed) {
   }
 }
 
-/* The cast: built once, deterministically (same on server and client). Positions are FRACTIONS of the hero's width (fx) and of the usable height above
-   and below the stack (u: 0 = top of the hero, 1 = bottom), turned into pixels on every tick. */
+/* The cast: built once, deterministically (same on server and client). 14 sheets, two sides x seven slots: slots 1, 3 and 5 of each side are NEAR sheets (6), the rest FAR (8).
+   Positions: u = how far down the hero the sheet lands (0 = top, 1 = bottom of the usable height); jx = a small sideways jitter. Where a sheet lands in x is decided on every
+   tick from the hero's width (see place): ALWAYS at the edges or in the side margins, never over the text column. */
 function buildCast() {
-  const r = rng(20261201)
+  const r = rng(20261202)
   const cast = []
   const pick = (a, b) => a + (b - a) * r()
-  // FAR: stratified over the whole frame (5 columns x 3 bands, 14 of the 15 cells), behind the text.
-  const cells = []
-  for (let c = 0; c < 5; c++) for (let b = 0; b < 3; b++) cells.push([c, b])
-  cells.splice(Math.floor(r() * cells.length), 1)
-  cells.forEach(([c, b], i) => {
-    cast.push({
-      layer: 'far', size: pick(0.5, 0.82),
-      fx: (c + 0.12 + 0.76 * r()) / 5, u: (b + 0.1 + 0.8 * r()) / 3,
-      rz0: pick(-6, 6), rz1: pick(-200, 200), turnsX: Math.round(pick(0, 1)), rxEnd: pick(-28, 28), ryEnd: pick(-24, 24),
-      start: pick(0.0, 0.34), dur: pick(0.56, 0.7), bulge: pick(-190, 190), alpha: pick(0.1, 0.22), phase: pick(0, 6.28), detail: i % 3, bump: 0.1,
-    })
-  })
-  // NEAR: twelve bright sheets that end half cropped against the left/right edges (alternating sides, spread over the height).
-  for (let i = 0; i < 12; i++) {
-    const side = i % 2 === 0 ? 1 : -1
-    cast.push({
-      layer: 'near', size: pick(0.85, 1.25), side,
-      fx: side > 0 ? 0.96 + 0.09 * r() : -0.06 + 0.1 * r(), u: (((i * 5) % 12) + 0.15 + 0.7 * r()) / 12,
-      rz0: pick(-6, 6), rz1: pick(-260, 260), turnsX: 1 + Math.round(r()), rxEnd: pick(-24, 24), ryEnd: pick(-22, 22),
-      start: pick(0.0, 0.4), dur: pick(0.52, 0.64), bulge: pick(-260, 260), alpha: 1, phase: pick(0, 6.28), detail: (i + 1) % 3, bump: 0.3,
-    })
+  for (const side of [1, -1]) {
+    for (let k = 0; k < 7; k++) {
+      const near = k % 2 === 1
+      const start = pick(0, 0.3)
+      cast.push({
+        layer: near ? 'near' : 'far', side, size: near ? pick(0.62, 0.86) : pick(0.42, 0.62),
+        u: (k + 0.15 + 0.7 * r()) / 7, uDesk: (k + (side < 0 ? 0.5 : 0) + 0.1 + 0.4 * r()) / 7, jx: pick(-1, 1),
+        rz0: pick(-5, 5), rz1: pick(-34, 34), rxStart: pick(-52, 52), rxEnd: pick(-14, 14), ryStart: pick(-40, 40), ryEnd: pick(-12, 12),
+        start, dur: Math.min(pick(0.58, 0.76), 1 - start), alpha: near ? 1 : pick(0.1, 0.18), phase: pick(0, 6.28), detail: (k + (side > 0 ? 0 : 1)) % 3,
+      })
+    }
   }
   return cast
 }
@@ -130,31 +120,34 @@ function Sheet({ cfg, innerRef }) {
   )
 }
 
-/* ── placement: one sheet at burst progress tg (0..1), scroll progress p, fade multiplier f ── */
+/* ── placement: one sheet at burst progress tg (0..1), scroll progress p, fade multiplier f. Gentle on purpose: the sheet drifts out sideways first (along the empty band
+   around the stack) and then rises, with soft easing, a slight tilt that settles, and no overshoot. It lands at the edge of the screen (half cropped) or, on a wide
+   desktop, inside the side margin, never over the text column. ── */
 function place(el, cfg, tg, p, f, g) {
   if (!el) return
+  if (g.desk && cfg.layer === 'far' && cfg.side < 0) { el.style.visibility = 'hidden'; return } // desktop: the burst belongs to the stack's side, ten sheets
   const t = remap(tg, cfg.start, cfg.start + cfg.dur)
-  const e = easeOutQuart(t)
-  const w = g.sw * cfg.size, h = w * ASPECT // layout box of the sheet; on a phone the near sheets fly smaller (g.k) and land further out, so the copy and buttons stay clear
-  // landing spot, in px of the hero frame
-  const tx = (cfg.layer === 'near' ? cfg.fx + (g.narrow ? cfg.side * 0.04 : 0) : cfg.fx) * g.W
-  const ty = g.yLo + cfg.u * (g.yHi - g.yLo)
-  const dx = tx - g.ox, dy = ty - g.oy, len = Math.hypot(dx, dy) || 1
-  const arc = Math.sin(Math.PI * t) * cfg.bulge
+  const ex = easeOutCubic(t), ey = smooth(t)
+  const w = g.sw * cfg.size, h = w * ASPECT
+  const side = g.desk ? 1 : cfg.side
+  let tx
+  if (g.desk) tx = g.W - g.margin / 2 + cfg.jx * g.margin * 0.36 // inside the right-hand margin
+  else if (cfg.layer === 'near') tx = g.W * (side > 0 ? 1.04 + cfg.jx * 0.02 : -0.04 + cfg.jx * 0.02) // mostly cropped by the screen edge: a strip of paper at the side
+  else tx = g.W * (side > 0 ? 0.98 + cfg.jx * 0.02 : 0.02 + cfg.jx * 0.02) // far, dim, at the edge
+  const ty = g.yLo + (g.desk ? cfg.uDesk : cfg.u) * (g.yHi - g.yLo)
   const landed = t >= 1 ? 1 : 0
-  const sway = Math.sin(p * 7 + cfg.phase) * landed // after landing: a slow drift that follows the scroll
-  const swayAmp = cfg.layer === 'far' ? 7 : 4
-  const x = g.ox + dx * e + (-dy / len) * arc + sway * swayAmp
-  const y = g.oy + dy * e + (dx / len) * arc + Math.cos(p * 6 + cfg.phase) * swayAmp * landed
-  const rz = lerp(cfg.rz0, cfg.rz1, e) + sway * 2.5
-  const rx = cfg.rxEnd + cfg.turnsX * 360 * (1 - e)
-  const ry = cfg.ryEnd + cfg.turnsX * 180 * (1 - e)
-  const scale = lerp(1 / cfg.size, 1, easeOutCubic(t)) * (1 + cfg.bump * Math.sin(Math.PI * t)) * (cfg.layer === 'near' ? lerp(1, g.k, easeOutCubic(t)) : 1)
+  const sway = Math.sin(p * 6 + cfg.phase) * landed // after landing: a very slow drift that follows the scroll
+  const x = g.ox + (tx - g.ox) * ex + sway * 3
+  const y = g.oy + (ty - g.oy) * ey + Math.cos(p * 5 + cfg.phase) * 3 * landed
+  const rz = lerp(cfg.rz0, cfg.rz1, ey) + sway * 1.5
+  const rx = cfg.rxEnd + cfg.rxStart * (1 - ey)
+  const ry = cfg.ryEnd + cfg.ryStart * (1 - ey)
+  const scale = lerp(1 / cfg.size, 1, easeOutCubic(t)) * (cfg.layer === 'near' ? lerp(1, g.k, easeOutCubic(t)) : 1)
   el.style.transform = `translate3d(${(x - w / 2).toFixed(1)}px, ${(y - h / 2).toFixed(1)}px, 0) rotateZ(${rz.toFixed(1)}deg) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) scale(${scale.toFixed(3)})`
-  const base = cfg.layer === 'far' ? lerp(1, cfg.alpha, remap(t, 0.12, 0.8)) : lerp(1, 0.96, remap(t, 0.5, 1))
+  const base = cfg.layer === 'far' ? lerp(1, cfg.alpha, remap(t, 0, 0.45)) : lerp(1, 0.92, remap(t, 0.4, 1))
   el.style.opacity = (base * f).toFixed(3)
   const shade = el.querySelector('[data-shade]')
-  if (shade) shade.style.opacity = ((1 - Math.abs(Math.cos((rx * Math.PI) / 180) * Math.cos((ry * Math.PI) / 180))) * 0.6).toFixed(3)
+  if (shade) shade.style.opacity = ((1 - Math.abs(Math.cos((rx * Math.PI) / 180) * Math.cos((ry * Math.PI) / 180))) * 0.5).toFixed(3)
 }
 
 /* The stack: reserves its space (prerendered, no layout shift) and is where the burst starts. Its flash and ring live here too. */
@@ -193,7 +186,7 @@ export function GraspoPile() {
 function DesktopPile() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 hidden xl:block">
-      <div data-paper-pile className="absolute" style={{ ...PILE_STYLE, width: 'var(--sw)', left: 'calc((3 * 100% + 960px) / 4)', bottom: '26px', transform: 'translateX(-50%)' }}>
+      <div data-paper-pile data-paper-desk className="absolute" style={{ ...PILE_STYLE, width: 'var(--sw)', left: 'calc((3 * 100% + 960px) / 4)', bottom: '26px', transform: 'translateX(-50%)' }}>
         <PileInner />
       </div>
     </div>
@@ -227,8 +220,9 @@ export default function GraspoHeroScene() {
       const sw = pileSheetWidth()
       const W = L.width, H = L.height
       const narrow = W < 700
+      const desk = pile.hasAttribute('data-paper-desk')
       const g = {
-        W, H, sw, narrow, k: narrow ? 0.78 : 1,
+        W, H, sw, narrow, desk, margin: Math.max(0, (W - 960) / 2), k: narrow ? 0.85 : 1,
         ox: P.left + P.width / 2 - L.left,
         oy: P.top + P.height - sw * ASPECT * 0.5 - 18 - L.top, // the centre of the stack's top sheet
       }
@@ -241,11 +235,11 @@ export default function GraspoHeroScene() {
     // the stack: it empties and fades with the scene; the flash and the ring leave it at the burst
     if (sheetsEl) sheetsEl.style.opacity = f.toFixed(3)
     const burst = remap(tg, 0, 0.5)
-    if (glow) glow.style.opacity = ((0.16 + 0.5 * Math.sin(Math.PI * clamp(burst * 1.4, 0, 1))) * f).toFixed(3)
+    if (glow) glow.style.opacity = ((0.16 + 0.26 * Math.sin(Math.PI * clamp(burst * 1.4, 0, 1))) * f).toFixed(3)
     if (ring) {
       const rt = remap(tg, 0.0, 0.42)
-      ring.style.transform = `translate(-50%, 50%) scale(${(0.2 + 8 * easeOutCubic(rt)).toFixed(3)})`
-      ring.style.opacity = rt > 0 && rt < 1 ? ((1 - rt) * 0.55).toFixed(3) : '0'
+      ring.style.transform = `translate(-50%, 50%) scale(${(0.2 + 5 * easeOutCubic(rt)).toFixed(3)})`
+      ring.style.opacity = rt > 0 && rt < 1 ? ((1 - rt) * 0.28).toFixed(3) : '0'
     }
   }, [visiblePile])
 
