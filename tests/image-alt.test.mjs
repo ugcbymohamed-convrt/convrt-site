@@ -16,6 +16,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { imgTags, auditDist, listHtmlFiles, routeOf } from '../scripts/audit-img-alt.mjs'
 import { MEDIA_TITLES } from '../src/content/mediaTitles.js'
 import { GRASPO_GALLERY, graspoCategoryOrder, galleryCategory } from '../src/content/graspoGallery.js'
+import { ELYON_GALLERY_CATEGORIES, elyonCategory } from '../src/content/elyonGallery.js'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SRC = path.join(ROOT, 'src')
@@ -211,5 +212,20 @@ test('build: the Elyon gallery opens on Lifestyle & social in every language and
       assert.match(p.attrs.alt, re, `${route}: poster ${p.attrs.src} needs a real description`)
       assert.ok(p.attrs.alt.length > 25)
     }
+  }
+})
+
+test('build: every Elyon gallery play button carries the clip's own accessible name (never "category, n/total"), in every language', () => {
+  for (const [route, locale] of [['/case-studies/elyon', 'en'], ['/es/case-studies/elyon', 'es'], ['/fr/case-studies/elyon', 'fr'], ['/ar/case-studies/elyon', 'ar']]) {
+    const html = fs.readFileSync(path.join(dist, route, 'index.html'), 'utf8')
+    const opening = elyonCategory(ELYON_GALLERY_CATEGORIES[0])
+    const labels = [...html.matchAll(/<button type="button" aria-label="([^"]+)"[^>]*>\s*<img /g)].map((m) => unescape(m[1]))
+    assert.equal(labels.length, opening.length, `${route}: one play button per clip of the opening tab`)
+    opening.forEach((v, i) => {
+      const title = MEDIA_TITLES[v.stream][locale]
+      assert.ok(labels[i].endsWith(title) && labels[i].length > title.length, `${route}: button ${i + 1} is "${labels[i]}", expected it to name the clip "${title}"`)
+      assert.ok(!/\d\s*\/\s*\d/.test(labels[i]), `${route}: no n/total in a name`)
+    })
+    assert.ok(!/class="[^"]*"[^>]*>\s*[^<]*${MEDIA_TITLES[opening[0].stream][locale]}/.test(html.split('id="elyon-gallery-panel"')[1] ?? ''), `${route}: the title must stay invisible`)
   }
 })

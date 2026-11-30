@@ -14,7 +14,7 @@ export const HOME_HERO = [
     creatorId: 'cv-home-hero',
     industry: 'unclassified',
     languages: ['en'],
-    caption: 'CONVRT’s Own Ad — Presenter Across Several Locations.', // frames: one presenter in a hotel room, a terrace, a street and a car, with on-screen captions and icons
+    caption: 'CONVRT’s Own Ad — Why Boring Creative Gets Ignored.', // the ad's spoken message (on-device transcript): brands lose money on ads nobody watches, boring creative is ignored, native human content wins; one presenter in a hotel room, on a terrace, in a street and in a car
     poster: '/portfolio/home-hero.webp',
     source: { cloudflareId: '20c642c760e1937953fc33e98f3d859f' },
     approval,

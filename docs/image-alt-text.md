@@ -60,16 +60,21 @@ The Bing report names only `/portfolio/saas-creator-1.webp`. The seven are recon
 | 2 | `spokesperson-hero-1.webp` | Man in a striped shirt seated in a purple-lit room | Presenter Explainer — Writing Tone Software Feature. (unchanged) | keep |
 | 3 | `saas-creator-1.webp` | Man at a desk with a laptop and a tablet, "UGC EXAMPLE" watermark | Creator at Desk — File Management App Demo. (unchanged) | keep |
 | 4 | `en-josh-saas-1.webp` | A phone camera screen scanning a plate of fruit, sausages and cheese ("SCAN FOOD") | Outdoor Creator — Food-Scanning App Demo. (unchanged) | keep: the name says what the screen shows |
-| 5 | `en-milad-saas-1.webp` | Presenter in a dark shirt at a desk with a laptop and a microphone | Presenter — Company-Management Software Explainer. (was "… CRM Software …": "CRM" is not on screen) | keep |
+| 5 | `en-milad-saas-1.webp` | Presenter in a dark shirt at a desk with a laptop and a microphone | Presenter — CRM and Company-Management Software Explainer. (the clip says "a CRM platform for your company", company management, project and task tracking) | keep |
 | 6 | `creator-10.webp` | Man in a green shirt at a desk with an open book and a laptop | Desk Presenter — Book-Scanning Gadget Demo. (unchanged) | keep |
 | 7 | `creator-15.webp` | Bald bearded man in a cabin kitchen | Cabin Skit — Walking and Step-Tracking App Ad. (was "… Captioned Talking Head": wrong, the clip opens as a couple's sofa skit) | keep |
 
 Bing may keep reporting these seven: an empty alt on an image whose button already names the video is correct and is the pattern the W3C recommends for redundant images. What changes for visitors is the quality of the names.
 
+## How the titles were verified (audio included)
+
+Local tools were enough: `ffmpeg` reads each clip's public Stream HLS manifest and writes the first 150 s of audio to a scratch folder; macOS's on-device `SpeechTranscriber` (English, already installed, no permission prompt, nothing uploaded) transcribes it. Transcripts were read for 33 clips: the seven creator clips whose titles were format-only, the other SaaS/UGC clips whose titles were written from frames, the CONVRT ad and all 16 Elyon clips. Titles state the topic, never a figure, a brand or a person. The Arabic Graspo clips were NOT transcribed: the Arabic speech model is not installed on this machine (it would be a system download), so their titles rest on the poster headlines and on-screen Arabic.
+
 ## Owner review
 
-- **Format-only titles that cannot be improved without hearing the audio:** `spokesperson-gal-2` (presenter in a trophy room), `ugc-gal-2` (outdoor presenter, no captions), `spokesperson-gal-4` (garage), `spokesperson-hero-3` (in a car), `creator-06` (podcast-style), `creator-16` (café skit), `ugc-gal-8` (hunting-themed). Tell us what each is for and the title will say it.
-- **Graspo titles were written from the posters' headlines and frames of each clip, read by me, not from a transcript.** A native Arabic reader should confirm the least certain ones: `million-2` ("water-based ink" is read from a fast caption), `team-3` (shipping), `team-5` ("three words"), `sharjah-1` and `sharjah-4` (their captions are fragments).
-- **Elyon gallery names (decision for you).** The 16 Elyon gallery posters now have descriptions in four languages (`alt` in `src/content/elyonGallery.js`), but the cards keep the name "Play video: Lifestyle & social, 1/4": the Elyon rule in `CLAUDE.md` says no title on an Elyon card. The Graspo titles were written under your 30 Nov brief; if the same is wanted for Elyon, it is a second pass in `mediaTitles.js` (the shared card already prefers a title when a clip has one).
+- **Seven creator titles are now transcript-verified** (30-day no-alcohol experiment; asbestos-claim eligibility; gig-worker cash advance; creatine chews; rifle sling; tactical earbuds; funded trading challenge). Three of them advertise regulated categories (a legal claim, a cash advance, a trading account); they were already published, but you may want to decide whether they stay public (`creator-05`, a health-screening ad, was put on hold on the same grounds).
+- **`ugc-gal-5`** is a bilingual (English and Spanish) actor introducing himself; the data says `languages: ['en']` and carries a TO VERIFY note. The speech is English with a Spanish closing line.
+- **Graspo titles were written from the posters' headlines and frames of each clip, not from a transcript.** A native Arabic reader should confirm the five least certain ones; the review packet (English title, Arabic title, the on-screen Arabic and the poster) is `CONVRT/Claude/alt-text-media-audit/arabic-review/`.
+- **Elyon gallery names** are invisible accessible names (`MEDIA_TITLES`), written from each clip's transcript; no visible title or card change.
 - **Elyon proof screenshots:** the alt texts say what each message reports and no amount; the figures themselves (ROAS 5.28, 3.63 average, nine sales) are the case study's.
 - **First-frame stills on `/scale`** stay decorative inside named play buttons.

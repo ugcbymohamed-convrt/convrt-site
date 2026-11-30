@@ -4,6 +4,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { MEDIA_TITLES, MEDIA_TITLE_ALIASES, mediaTitle } from '../src/content/mediaTitles.js'
 import { GRASPO_GALLERY } from '../src/content/graspoGallery.js'
+import { ELYON_GALLERY } from '../src/content/elyonGallery.js'
 import { PORTFOLIO } from '../src/content/portfolio.js'
 import { HOME_HERO, HOME_HERO_ES, HOME_HERO_FR, HOME_HERO_AR } from '../src/content/homeHero.js'
 
@@ -14,6 +15,13 @@ test('every Graspo gallery clip has a title in en, es, fr and ar', () => {
   for (const v of GRASPO_GALLERY) {
     assert.ok(MEDIA_TITLES[v.stream], `${v.id} (${v.stream}) has no entry in MEDIA_TITLES`)
     for (const l of LOCALES) assert.ok(MEDIA_TITLES[v.stream][l]?.trim().length > 8, `${v.id}: no ${l} title`)
+  }
+})
+
+test('every Elyon gallery clip has an accessible name in en, es, fr and ar (invisible: no title is drawn on an Elyon card)', () => {
+  for (const v of ELYON_GALLERY) {
+    assert.ok(MEDIA_TITLES[v.stream], `${v.id} (${v.stream}) has no entry in MEDIA_TITLES`)
+    for (const l of LOCALES) assert.ok(MEDIA_TITLES[v.stream][l]?.trim().length > 8, `${v.id}: no ${l} name`)
   }
 })
 
@@ -60,7 +68,7 @@ test('the same Stream clip has the same words wherever it is listed (homepage he
   for (const p of PORTFOLIO.filter((x) => x.languages?.includes('ar') && MEDIA_TITLES[x.source?.cloudflareId])) {
     assert.equal(p.title, MEDIA_TITLES[p.source.cloudflareId].ar, `${p.id}: Arabic title differs from the shared one`)
   }
-  for (const p of PORTFOLIO.filter((x) => /^showcase-graspo-/.test(x.id))) {
+  for (const p of PORTFOLIO.filter((x) => /^showcase-(graspo|elyon)-/.test(x.id))) {
     assert.equal(p.caption, `${MEDIA_TITLES[p.source.cloudflareId].en}.`, p.id)
   }
 })

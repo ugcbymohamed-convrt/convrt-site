@@ -57,18 +57,25 @@ Scope: the 39 titled videos (38 are displayed: `creator-05` is on hold, see belo
 - **Ten format-only titles** (status "Manual review" above) describe what is visible and nothing more; replace them once the subject is identified.
 - **Spanish site:** these English titles are not translated. The Spanish Showcase will use its own Spanish-specific videos.
 
-## Revision, 30 Nov 2026 (alt-text branch): five format-only or unverified titles re-checked against the footage
+## Revision, 30 Nov 2026 (alt-text branch): titles re-checked against the footage AND the audio
 
-Frames from the start to the end of each clip were re-read (captions and on-screen graphics only; the audio was not heard).
+Frames from the start to the end of each clip were re-read and the audio was transcribed on device (docs/image-alt-text.md, "How the titles were verified"). Titles state the topic only: no brand (the ads name brands; none is used), no person, no figure.
 
-| Video | Was | Now | Evidence |
+| Video | Was | Now | Evidence (transcript) |
 |---|---|---|---|
-| `spokesperson-gal-3` | Selfie-Style Presenter Outdoors — Captioned Video | Selfie Presenter Outdoors — Online-Security Software Ad | Captions "VPN", "Parental"; a security-software logo and "scripted scenario performed by paid talent. First year offer. Terms apply" at the start (brand not used) |
-| `creator-15` | Cabin Creator — Captioned Talking Head | Cabin Skit — Walking and Step-Tracking App Ad | Opens as a couple's sofa dialogue, then a man to camera ("47 day streak", "because of walking"), ends on a graphic: "Track your steps automatically / Stay motivated with goals & streaks / Lose weight by simply walking more" |
-| `en-milad-saas-1` | Presenter — CRM Software Explainer | Presenter — Company-Management Software Explainer | Captions "company management", "real time", "contact us"; "CRM" never appears (a company logo shows briefly: not used) |
-| `ugc-hero-front` | UGC Explainer — Presenter With Captions | Presenter — Polished Studio Ads vs Authentic UGC | Captions "one brand spends… a fancy studio… look shiny. Guess which ad… authentic content… with creative strategy" and a studio-set cutaway |
-| `home-hero-main` (homepage, not in the Showcase) | CONVRT UGC ad example. | CONVRT’s Own Ad — Presenter Across Several Locations. | One presenter in a hotel room, on a terrace, in a street and in a car; captions and app icons |
+| `spokesperson-gal-2` | Direct-to-Camera Presenter — Captioned Talking Head | Presenter — 30-Day No-Alcohol Experiment | "I'm not going to tell you to quit alcohol forever… do an experiment. 30 days. 0 alcohol." |
+| `spokesperson-gal-3` | Selfie-Style Presenter Outdoors — Captioned Video | Selfie Presenter Outdoors — Online-Security Software Ad | A discount on an online-security plan: antivirus, scam protection, VPN, password manager, parental controls (brand not used) |
+| `spokesperson-gal-4` | Direct-to-Camera Presenter — Garage Setting | Garage Presenter — Asbestos Claim Eligibility Ad | Families of lung-cancer patients can check asbestos-claim eligibility for free |
+| `spokesperson-hero-3` | Direct-to-Camera Presenter — Filmed in a Car | Presenter in a Car — Gig-Worker Cash Advance Ad | Gig workers and freelancers can get cash quickly with a 60-second application (brand not used) |
+| `ugc-gal-2` | Outdoor Direct-to-Camera Creator Video | Outdoor Creator — Creatine Chews Product Pitch | A 54-year-old lifter on a creatine chew with no sugar (brand not used) |
+| `ugc-gal-8` | Hunting-Themed Outdoor Creator Video | Hunting Creator — Rifle Sling Product Demo | A camouflage sling that keeps a rifle in place and slides off for instant access |
+| `creator-06` | Podcast-Style Presenter at a Microphone | Podcast-Style Presenter — Tactical Earbuds Product Pitch | A range test of tactical earbuds: hearing amplification, shot protection, Bluetooth (brand not used) |
+| `creator-16` | Two-Person Dialogue Skit — Outdoor Café | Two-Person Café Skit — Funded Trading Challenge Ad | A café dialogue about a funded trading challenge account and using AI to find setups |
+| `creator-15` | Cabin Creator — Captioned Talking Head | Cabin Skit — Walking and Step-Tracking App Ad | Couple's sofa skit, "I've got a 47 day streak", "I started using the steps app" |
+| `en-milad-saas-1` | Presenter — CRM Software Explainer | Presenter — CRM and Company-Management Software Explainer | "Are you looking for a CRM platform for your company?… company management, project management, task tracking" (an interim edit had dropped "CRM"; restored) |
+| `ugc-hero-front` | UGC Explainer — Presenter With Captions | Presenter — Polished Studio Ads vs Authentic UGC | "One brand spends [a large sum] on a commercial… another gives the product to a girl with an iPhone… that's the power of UGC" |
+| `home-hero-main` (homepage, not in the Showcase) | CONVRT UGC ad example. | CONVRT’s Own Ad — Why Boring Creative Gets Ignored. | "Brands are spending money on ads nobody's watching… they're ignoring boring… content that feels native, real human" |
 
-Also renamed: the homepage client panels (`Adscale creative 1–3`, `Elyon Dubai creative 1–3`, `Graspo creative 1–3`) now carry the on-screen hook or topic of their clip; the Arabic Graspo entries and the Graspo gallery share `src/content/mediaTitles.js`.
+Also renamed: the homepage client panels (`Adscale creative 1–3`, `Elyon Dubai creative 1–3`, `Graspo creative 1–3`) now carry the topic of their clip; the Arabic Graspo entries, the Graspo and Elyon galleries and the /scale previews share `src/content/mediaTitles.js`.
 
-Still format-only (their subject cannot be identified without audio): `spokesperson-gal-2`, `spokesperson-gal-4`, `spokesperson-hero-3`, `ugc-gal-2`, `ugc-gal-8`, `creator-06`, `creator-16`.
+Unchanged because already verified and specific: `saas-creator-1` (a PDF/file organiser on an iPad), `en-josh-saas-1` (a meal-scanning app), `creator-10` (a book scanner with OCR), `spokesperson-hero-1` (an AI-writing humaniser).

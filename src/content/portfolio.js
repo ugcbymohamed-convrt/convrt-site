@@ -1164,8 +1164,8 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'spokesperson-gal-2',
-    title: 'Direct-to-Camera Presenter — Captioned Talking Head',
-    caption: 'Direct-to-Camera Presenter — Captioned Talking Head.',
+    title: 'Presenter — 30-Day No-Alcohol Experiment',
+    caption: 'Presenter — 30-Day No-Alcohol Experiment.',
     type: 'spokesperson',
     industry: 'services',
     languages: ['en'],
@@ -1391,8 +1391,8 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'spokesperson-gal-4',
-    title: 'Direct-to-Camera Presenter — Garage Setting',
-    caption: 'Direct-to-Camera Presenter — Garage Setting.',
+    title: 'Garage Presenter — Asbestos Claim Eligibility Ad',
+    caption: 'Garage Presenter — Asbestos Claim Eligibility Ad.',
     type: 'spokesperson',
     industry: 'unclassified',
     languages: ['en'],
@@ -1452,8 +1452,8 @@ const PORTFOLIO_ENTRIES = [
   /* Milad folder clip IMG_4545 (CRM platform explainer, English on-screen captions), uploaded to Cloudflare Stream 2026-11-23. The owner moved it from the Arabic site to the English SaaS carousel and the English Creator Showcase (2026-11-25). The creator is identified only by the opaque id cv-en-c03 (the same person as ar-c05; the name map is kept privately). A company logo appears in the footage; it is never named. The title describes only the footage. Spoken language: English (on-screen captions). */
   {
     id: 'en-milad-saas-1',
-    title: 'Presenter — Company-Management Software Explainer',
-    caption: 'Presenter — Company-Management Software Explainer.',
+    title: 'Presenter — CRM and Company-Management Software Explainer',
+    caption: 'Presenter — CRM and Company-Management Software Explainer.',
     type: 'saas',
     industry: 'saas',
     languages: ['en'],
@@ -1774,8 +1774,8 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'creator-06',
-    title: 'Podcast-Style Presenter at a Microphone',
-    caption: 'Podcast-Style Presenter at a Microphone.',
+    title: 'Podcast-Style Presenter — Tactical Earbuds Product Pitch',
+    caption: 'Podcast-Style Presenter — Tactical Earbuds Product Pitch.',
     type: 'ugc',
     industry: 'ecommerce',
     source: { cloudflareId: '8d8051df7b4e99d1fed68fc3dea44f4d' },
@@ -1810,8 +1810,8 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'spokesperson-hero-3',
-    title: 'Direct-to-Camera Presenter — Filmed in a Car',
-    caption: 'Direct-to-Camera Presenter — Filmed in a Car.',
+    title: 'Presenter in a Car — Gig-Worker Cash Advance Ad',
+    caption: 'Presenter in a Car — Gig-Worker Cash Advance Ad.',
     type: 'spokesperson',
     industry: 'services',
     languages: ['en'],
@@ -1830,8 +1830,8 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'creator-16',
-    title: 'Two-Person Dialogue Skit — Outdoor Café',
-    caption: 'Two-Person Dialogue Skit — Outdoor Café.',
+    title: 'Two-Person Café Skit — Funded Trading Challenge Ad',
+    caption: 'Two-Person Café Skit — Funded Trading Challenge Ad.',
     type: 'ugc',
     industry: 'services',
     source: { cloudflareId: '6e56f6abcb371853fe557c52a7eb494a' },
@@ -1965,8 +1965,8 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'ugc-gal-8',
-    title: 'Hunting-Themed Outdoor Creator Video',
-    caption: 'Hunting-Themed Outdoor Creator Video.',
+    title: 'Hunting Creator — Rifle Sling Product Demo',
+    caption: 'Hunting Creator — Rifle Sling Product Demo.',
     type: 'ugc',
     industry: 'ecommerce',
     languages: ['en'],
@@ -2005,8 +2005,8 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'ugc-gal-2',
-    title: 'Outdoor Direct-to-Camera Creator Video',
-    caption: 'Outdoor Direct-to-Camera Creator Video.',
+    title: 'Outdoor Creator — Creatine Chews Product Pitch',
+    caption: 'Outdoor Creator — Creatine Chews Product Pitch.',
     type: 'ugc',
     industry: 'unclassified',
     languages: ['en'],
@@ -2195,7 +2195,7 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'showcase-elyon-1',
-    caption: 'Elyon Dubai — Special Eid Offer on Perfumes.',
+    caption: `${mediaTitle('fa02007b36fae2b3bb68c97cdd00e9fc', 'en')}.`, // the same clip as the gallery's discount-4
     industry: 'ecommerce',
     source: { cloudflareId: 'fa02007b36fae2b3bb68c97cdd00e9fc' },
     creatorId: 'cs-elyon-1',
@@ -2210,7 +2210,7 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'showcase-elyon-2',
-    caption: 'Elyon Dubai — Street Interview, Passers-by Smell the Fragrance.',
+    caption: `${mediaTitle('0905b814e2ba3950197b5bfe1cefae38', 'en')}.`, // the same clip as the gallery's street-4
     industry: 'ecommerce',
     source: { cloudflareId: '0905b814e2ba3950197b5bfe1cefae38' },
     creatorId: 'cs-elyon-2',
@@ -2225,7 +2225,7 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'showcase-elyon-3',
-    caption: 'Elyon Dubai — Presenter in a Car Introduces a Fragrance.',
+    caption: `${mediaTitle('7c41f4f3fe46261fe661a98c36c6ec05', 'en')}.`, // the same clip as the gallery's lifestyle-4
     industry: 'ecommerce',
     source: { cloudflareId: '7c41f4f3fe46261fe661a98c36c6ec05' },
     creatorId: 'cs-elyon-3',
