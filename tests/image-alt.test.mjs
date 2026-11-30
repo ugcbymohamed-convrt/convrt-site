@@ -215,7 +215,7 @@ test('build: the Elyon gallery opens on Lifestyle & social in every language and
   }
 })
 
-test('build: every Elyon gallery play button carries the clip's own accessible name (never "category, n/total"), in every language', () => {
+test('build: every Elyon gallery play button carries its own accessible name (never "category, n/total"), in every language', () => {
   for (const [route, locale] of [['/case-studies/elyon', 'en'], ['/es/case-studies/elyon', 'es'], ['/fr/case-studies/elyon', 'fr'], ['/ar/case-studies/elyon', 'ar']]) {
     const html = fs.readFileSync(path.join(dist, route, 'index.html'), 'utf8')
     const opening = elyonCategory(ELYON_GALLERY_CATEGORIES[0])
@@ -226,6 +226,7 @@ test('build: every Elyon gallery play button carries the clip's own accessible n
       assert.ok(labels[i].endsWith(title) && labels[i].length > title.length, `${route}: button ${i + 1} is "${labels[i]}", expected it to name the clip "${title}"`)
       assert.ok(!/\d\s*\/\s*\d/.test(labels[i]), `${route}: no n/total in a name`)
     })
-    assert.ok(!/class="[^"]*"[^>]*>\s*[^<]*${MEDIA_TITLES[opening[0].stream][locale]}/.test(html.split('id="elyon-gallery-panel"')[1] ?? ''), `${route}: the title must stay invisible`)
+    const panel = html.split('id="elyon-gallery-panel"')[1] ?? ''
+    for (const v of opening) assert.ok(!panel.includes('>' + MEDIA_TITLES[v.stream][locale].replace(/&/g, '&amp;') + '<'), `${route}: the title of ${v.id} must stay invisible (accessible name only)`)
   }
 })
