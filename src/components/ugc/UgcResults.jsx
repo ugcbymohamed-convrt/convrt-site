@@ -13,6 +13,7 @@ import { AR_REVIEWS } from '../../i18n/ar/reviews.js'
 import { ES_REVIEWS } from '../../i18n/es/reviews.js'
 import { editorial } from '../../i18n/editorial.js'
 import ClientQuote from '../ClientQuote.jsx'
+import Img from '../ui/Img.jsx'
 
 /* SECTION 4: results and client feedback, in one compact block.
    • Elyon 5.28x: ONE individual creator-led UGC video, client-reported, early learning phase, never typical or guaranteed (wording
@@ -118,7 +119,7 @@ export default function UgcResults() {
               <Reveal key={t.id} delay={120 + i * 120} className="h-full">
                 <figure className="relative flex h-full flex-col rounded-[28px] border border-hairline bg-surface-1/70 p-6 backdrop-blur-md max-lg:text-center md:p-7">
                   <span aria-hidden="true" className="absolute right-6 top-3 font-display text-6xl leading-none text-lime/25">&ldquo;</span>
-                  <img
+                  <Img
                     src={logo.src}
                     alt={logo.alt}
                     width={logo.w}

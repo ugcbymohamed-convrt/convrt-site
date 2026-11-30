@@ -8,6 +8,7 @@ import { posterUrl, hlsUrl, languageLabel, industryLabel, captionOf } from '../.
 import { trackEvent } from '../../lib/analytics.js'
 import { useAutoplayAllowed, useIdleAfterLoad, useVideoHealth, useFullscreen, useChosenPoster, FullscreenGlyph, PlayGlyph, PauseGlyph, SoundGlyph } from './creatorVideo.jsx'
 import { tr } from '../../i18n/tr.js'
+import Img from '../ui/Img.jsx'
 
 /* THE HERO PHONE STAGE (same visual language and the same rotate-on-click behaviour as the homepage's CaseStudies phone carousel).
 
@@ -148,13 +149,13 @@ export function PhoneShowcaseFallback({ portraits = false }) {
                 <PhoneShell active={isActive}>
                   {portraits ? (
                     <>
-                      <img src={PREVIEW_PORTRAITS[i]} alt="" width="600" height="750" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: '50% 30%' }} draggable="false" />
+                      <Img src={PREVIEW_PORTRAITS[i]} decorative="layout-preview portrait behind the phone, shown only while a stage has no video yet" width="600" height="750" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: '50% 30%' }} draggable="false" />
                       <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 30%, transparent 55%, rgba(0,0,0,0.7) 100%)' }} />
                     </>
                   ) : (
                     <>
                       <div className="absolute inset-0 transition-[background] duration-700 motion-reduce:transition-none" style={{ background: `radial-gradient(120% 70% at 50% 18%, ${tone}, transparent 70%), linear-gradient(180deg, #17171b 0%, #0b0b0d 100%)` }} />
-                      <img src="/convrt-logo.svg" alt="" width="120" height="47" className="absolute left-1/2 top-[44%] w-[44%] -translate-x-1/2 -translate-y-1/2 opacity-30" style={{ filter: 'brightness(0) invert(1)' }} draggable="false" />
+                      <Img src="/convrt-logo.svg" decorative="faint CONVRT watermark on a layout-preview phone" width="120" height="47" className="absolute left-1/2 top-[44%] w-[44%] -translate-x-1/2 -translate-y-1/2 opacity-30" style={{ filter: 'brightness(0) invert(1)' }} draggable="false" />
                     </>
                   )}
                   {/* short-form video chrome, drawn as quiet skeletons */}
@@ -365,7 +366,7 @@ function StagePhone({ item, slot, n, index, active, load, wantPlay, muted, playi
       style={{ transform: SLOT[slot], transitionDuration: `${MS}ms` }}
     >
       <PhoneShell active={active}>
-        <img
+        <Img
           ref={imgRef}
           src={poster.src}
           srcSet={poster.srcSet}

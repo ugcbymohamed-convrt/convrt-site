@@ -49,19 +49,19 @@ test('the heading uses the documented partnership total and unit in every langua
   assert.ok(![...code('src/components/elyon/ElyonGallery.jsx').matchAll(/tr\('([^']*)'\)/g)].some((m) => /counting|tested|videos/i.test(m[1])), 'no unsupported unit or claim in any string')
 })
 
-test('tab names are the owner\'s, in order, in four languages', () => {
-  const keys = ['Lifestyle & social', 'Street interviews', 'On-camera comparisons', 'Discount offers']
+test('tab names fit two per row on a phone (owner, 30 Nov 2026: shortened wording), in order, in four languages', () => {
+  const keys = ['Lifestyle & social', 'Street interviews', 'Comparisons', 'Discount offers']
   const want = {
-    es: ['Estilo de vida y redes sociales', 'Entrevistas en la calle', 'Comparativas a cámara', 'Ofertas y descuentos'],
-    fr: ['Lifestyle et réseaux sociaux', 'Micros-trottoirs', 'Comparatifs face caméra', 'Offres et réductions'],
-    ar: ['لايف ستايل وسوشيال ميديا', 'مقابلات الشارع', 'مقارنات أمام الكاميرا', 'عروض وخصومات'],
+    es: ['Estilo de vida', 'Entrevistas', 'Comparativas', 'Descuentos'],
+    fr: ['Lifestyle et social', 'Micros-trottoirs', 'Comparatifs', 'Promotions'],
+    ar: ['لايف ستايل وسوشيال', 'مقابلات الشارع', 'مقارنات أمام الكاميرا', 'عروض وخصومات'],
   }
   for (const [loc, v] of Object.entries(want)) assert.deepEqual(keys.map((k) => translate(loc, k)), v, loc)
   assert.deepEqual(['es', 'fr', 'ar'].map((l) => translate(l, 'Long-term clients')), ['Clientes de larga duración', 'Clients de longue date', 'عملاؤنا على المدى الطويل'])
 })
 
 test('the Elyon page in four languages opens on Lifestyle & social with its four posters, and no video, manifest or other category before a tap', () => {
-  const heads = { '/case-studies/elyon': ['Lifestyle &amp; social', '160+ creatives'], '/es/case-studies/elyon': ['Estilo de vida y redes sociales', 'más de 160 creativos'], '/fr/case-studies/elyon': ['Lifestyle et réseaux sociaux', 'plus de 160 créas'], '/ar/case-studies/elyon': ['لايف ستايل وسوشيال ميديا', 'أكثر من 160 مادة إعلانية'] }
+  const heads = { '/case-studies/elyon': ['Lifestyle &amp; social', '160+ creatives'], '/es/case-studies/elyon': ['Estilo de vida', 'más de 160 creativos'], '/fr/case-studies/elyon': ['Lifestyle et social', 'plus de 160 créas'], '/ar/case-studies/elyon': ['لايف ستايل وسوشيال', 'أكثر من 160 مادة إعلانية'] }
   for (const [p, [tab, total]] of Object.entries(heads)) {
     const s = section(page(p), 'elyon-videos')
     assert.equal((s.match(/role="tab"/g) || []).length, 4, p)

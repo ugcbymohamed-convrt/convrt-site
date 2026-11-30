@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { CloudUploadIcon, CheckIcon, PlayIcon, RefreshIcon, XIcon, AlertIcon, SpinnerIcon } from './icons.jsx'
 import { VIDEO_MAX_SECONDS, humanBytes, VIDEO_MAX_BYTES } from '../../lib/creator/constants.js'
+import Img from '../ui/Img.jsx'
 
 /* One of the three portfolio upload cards. Vertical (9:16-ish) card on tablet/desktop, a compact row on phones.
    Click, keyboard (Enter/Space) or drag-and-drop to choose a file. Shows progress, processing, a thumbnail once
@@ -78,7 +79,7 @@ export default function VideoCard({ slot, video, error, disabled, onFile, onRemo
           <>
             <div className="relative aspect-[9/16] h-24 shrink-0 overflow-hidden rounded-xl bg-surface-2 sm:absolute sm:inset-0 sm:h-auto sm:aspect-auto sm:rounded-none">
               {video.thumbnailUrl ? (
-                <img src={video.thumbnailUrl} alt={`Thumbnail of video ${slot}`} className="h-full w-full object-cover" loading="lazy" />
+                <Img src={video.thumbnailUrl} alt={`Thumbnail of video ${slot}`} className="h-full w-full object-cover" loading="lazy" />
               ) : (
                 <div className="flex h-full w-full items-center justify-center text-ink-subtle"><PlayIcon className="h-6 w-6" /></div>
               )}

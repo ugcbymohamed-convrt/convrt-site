@@ -14,6 +14,7 @@ import { localizeConfig } from '../../i18n/content.js'
 import { isRtlPage, stepOfArrow, scrollOffset, scrollAlong, forward } from '../../lib/rtl.js'
 import { Player } from './UgcWork.jsx'
 import { PORTRAITS } from './illustrations.jsx'
+import Img from '../ui/Img.jsx'
 
 /* SECTION: a horizontal gallery of real UGC examples, shown before "Results & client feedback".
 
@@ -77,9 +78,9 @@ function Card({ item, index, playing, onPlay, config }) {
           {sample && !item.portrait ? (
             <span aria-hidden="true" className="block h-full w-full" style={{ background: 'radial-gradient(120% 70% at 50% 0%, rgba(213,255,64,0.16), transparent 60%), linear-gradient(180deg, #17171b, #0c0c0f)' }} />
           ) : (
-            <img
+            <Img
               src={sample ? item.portrait : posterUrl(item)}
-              alt=""
+              decorative="poster inside a play button named after the video caption (Play video: <caption>)"
               width="405"
               height="720"
               loading="lazy"

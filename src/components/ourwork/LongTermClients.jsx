@@ -10,6 +10,7 @@ import GalleryCarousel from '../gallery/GalleryCarousel.jsx'
 import { elyonCategoryLabel } from '../elyon/ElyonGallery.jsx'
 import { graspoCategoryLabel } from '../graspo/GraspoGallery.jsx'
 import { Chevron } from './icons.jsx'
+import Img from '../ui/Img.jsx'
 
 /* ─────────────────────────────────────────────
    CREATOR SHOWCASE › "Long-term clients": the selected videos of the two long-term client case studies, grouped by client.
@@ -43,7 +44,7 @@ function ClientGroup({ group, activeId, onPlay }) {
     <section aria-labelledby={headingId} className="rounded-[28px] border border-hairline bg-surface-1/50 px-5 pb-4 pt-6 md:px-8 md:pt-8">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-4">
-          <img src={logo.src} srcSet={logo.srcSet} width={logo.width} height={logo.height} alt="" className="h-7 w-auto shrink-0 object-contain sm:h-9 md:h-10" style={{ maxWidth: 140 }} />
+          <Img src={logo.src} srcSet={logo.srcSet} width={logo.width} height={logo.height} decorative="client logo beside the heading that already reads the client name" className="h-7 w-auto shrink-0 object-contain sm:h-9 md:h-10" style={{ maxWidth: 140 }} />
           <h3 id={headingId} className="min-w-0 text-balance font-display text-2xl font-bold leading-tight tracking-display text-ink md:text-3xl">{name}</h3>
         </div>
         <a

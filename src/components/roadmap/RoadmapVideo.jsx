@@ -9,6 +9,7 @@ import {
   ROADMAP_VIDEO_POSTER_SMALL,
   ROADMAP_VIDEO_POSTER_SIZE,
 } from '../../content/roadmapVideo.js'
+import Img from '../ui/Img.jsx'
 
 /* ─────────────────────────────────────────────
    ROADMAP VIDEO — the video-first top of /creative-growth-roadmap.
@@ -184,13 +185,13 @@ export default function RoadmapVideo() {
           <div className="relative aspect-video w-full overflow-hidden rounded-[20px] border border-lime/25 bg-black ring-1 ring-black/60 md:rounded-[28px]">
           {!playing && (
             <>
-              <img
+              <Img
                 src={ROADMAP_VIDEO_POSTER}
                 srcSet={`${ROADMAP_VIDEO_POSTER_SMALL} 640w, ${ROADMAP_VIDEO_POSTER} 1280w`}
                 sizes="(min-width: 1120px) 1040px, 100vw"
                 width={ROADMAP_VIDEO_POSTER_SIZE.width}
                 height={ROADMAP_VIDEO_POSTER_SIZE.height}
-                alt=""
+                decorative="poster of the Roadmap video; the on-image label and the play control name it"
                 fetchpriority="high"
                 decoding="async"
                 draggable="false"

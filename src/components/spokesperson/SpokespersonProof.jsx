@@ -4,6 +4,7 @@ import { SPOKESPERSON_PROOF, SPOKESPERSON_EXPECTATIONS } from '../../content/spo
 import { tr } from '../../i18n/tr.js'
 import { currentLocale } from '../../i18n/locale.js'
 import { localizeConfig } from '../../i18n/content.js'
+import Img from '../ui/Img.jsx'
 
 /* Proof for /spokesperson-video-production: verified, spokesperson-specific material only (src/content/spokespersonPage.js).
 
@@ -100,7 +101,7 @@ function Results({ config }) {
               <figure className="relative flex h-full flex-col rounded-[28px] border border-hairline bg-surface-1/70 p-6 backdrop-blur-md max-lg:text-center md:p-7">
                 <span aria-hidden="true" className="absolute right-6 top-3 font-display text-6xl leading-none text-lime/25">&ldquo;</span>
                 {t.logo && (
-                  <img src={t.logo.src} alt={t.logo.alt} width={t.logo.w} height={t.logo.h} loading="lazy" decoding="async" draggable="false" className="h-7 w-auto max-w-[140px] object-contain object-left max-lg:mx-auto max-lg:object-center" style={{ filter: 'brightness(0) invert(1)' }} />
+                  <Img src={t.logo.src} alt={t.logo.alt} width={t.logo.w} height={t.logo.h} loading="lazy" decoding="async" draggable="false" className="h-7 w-auto max-w-[140px] object-contain object-left max-lg:mx-auto max-lg:object-center" style={{ filter: 'brightness(0) invert(1)' }} />
                 )}
                 <blockquote lang={currentLocale() === 'en' ? undefined : 'en'} className="mt-4 flex-1 text-[15px] leading-relaxed text-ink">&ldquo;{t.quote}&rdquo;</blockquote>
                 <figcaption className="mt-4 text-sm text-ink-muted"><span className="font-semibold text-ink">{t.brand}</span> · {t.category}</figcaption>

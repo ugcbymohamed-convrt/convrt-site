@@ -11,6 +11,7 @@ import { selectShowcase } from '../content/portfolio.js'
 import { streamPoster } from '../content/posterFrames.js'
 import { streamHls } from '../lib/streamHost.js'
 import { useVideoHealth, useFullscreen, FullscreenGlyph } from './ugc/creatorVideo.jsx'
+import Img from './ui/Img.jsx'
 
 /* ─────────────────────────────────────────────
    SECTION 3 — CASE STUDIES / CREATIVE SHOWCASE
@@ -140,7 +141,7 @@ export default function CaseStudies() {
 
             {/* Brand logo */}
             <div className="cs-fade-up" style={{ animationDelay: '0ms' }}>
-              <img
+              <Img
                 src={active.logo.src}
                 alt={active.logo.alt}
                 style={{

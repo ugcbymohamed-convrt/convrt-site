@@ -56,7 +56,7 @@ export default function CategoryGallery({ slug, categories, videosOf, labelOf, h
           {heading}
         </h2>
 
-        <div role="tablist" aria-label={tablistLabel} className="mt-8 flex flex-wrap items-center justify-center gap-2 md:mt-10">
+        <div role="tablist" aria-label={tablistLabel} className="mx-auto mt-8 grid max-w-[26rem] grid-cols-2 gap-2 md:mt-10 sm:max-w-xl lg:flex lg:max-w-none lg:flex-wrap lg:items-center lg:justify-center">
           {categories.map((id) => {
             const selected = id === category
             return (
@@ -71,7 +71,7 @@ export default function CategoryGallery({ slug, categories, videosOf, labelOf, h
                 tabIndex={selected ? 0 : -1}
                 onClick={() => select(id)}
                 onKeyDown={onTabKey}
-                className={`min-h-[44px] max-w-full rounded-full px-4 py-2 text-center text-[14px] font-semibold leading-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--ga,213_255_64)/1)] motion-reduce:transition-none ${selected ? 'bg-[rgb(var(--ga,213_255_64)/1)] text-canvas' : 'border border-hairline bg-surface-2 text-ink-muted hover:text-ink'}`}
+                className={`flex min-h-[44px] max-w-full items-center justify-center rounded-full px-2.5 py-2 text-center text-[13px] font-semibold leading-tight lg:px-4 lg:text-[14px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--ga,213_255_64)/1)] motion-reduce:transition-none ${selected ? 'bg-[rgb(var(--ga,213_255_64)/1)] text-canvas' : 'border border-hairline bg-surface-2 text-ink-muted hover:text-ink'}`}
               >
                 {labelOf(tr, id)}
               </button>

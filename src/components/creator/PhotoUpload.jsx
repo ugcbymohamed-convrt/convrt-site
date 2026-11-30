@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { ImageIcon, UploadIcon, SpinnerIcon, AlertIcon } from './icons.jsx'
+import Img from '../ui/Img.jsx'
 
 /* Optional profile photo row (JPG or PNG; resized in the browser before upload). Preview, replace, remove. */
 export default function PhotoUpload({ photo, previewUrl, busy, error, disabled, onFile, onRemove }) {
@@ -17,7 +18,7 @@ export default function PhotoUpload({ photo, previewUrl, busy, error, disabled, 
         <input ref={input} type="file" accept="image/jpeg,image/png" className="sr-only" tabIndex={-1} aria-label="Choose profile photo" data-testid="photo-input"
           onChange={(e) => { if (e.target.files?.[0]) onFile(e.target.files[0]); e.target.value = '' }} />
         {has && previewUrl ? (
-          <img src={previewUrl} alt="Your profile photo" className="h-14 w-14 shrink-0 rounded-full object-cover" />
+          <Img src={previewUrl} alt="Your profile photo" className="h-14 w-14 shrink-0 rounded-full object-cover" />
         ) : (
           <ImageIcon className="h-7 w-7 shrink-0 text-lime" />
         )}

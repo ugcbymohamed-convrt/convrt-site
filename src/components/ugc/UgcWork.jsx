@@ -8,6 +8,7 @@ import { Section, Head, Reveal, RoadmapCta, TextLink } from './shared.jsx'
 import { useAttachSource, PlayGlyph } from './creatorVideo.jsx'
 import { tr } from '../../i18n/tr.js'
 import { trimDesktopNativeControls } from '../../lib/fullscreen.js'
+import Img from '../ui/Img.jsx'
 
 /* SECTION 2: our best UGC work. A data-driven portfolio of approved vertical creator videos (src/content/portfolio.js).
 
@@ -69,7 +70,7 @@ function Card({ item, tone, playing, onPlay }) {
             aria-label={`${tr('Play video:')} ${captionOf(item)}`}
             className="absolute inset-0 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-lime"
           >
-            <img src={posterUrl(item)} alt="" width="405" height="720" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none" />
+            <Img src={posterUrl(item)} decorative="poster inside a play button named after the video caption, repeated in the visible figcaption" width="405" height="720" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none" />
             <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
             <span aria-hidden="true" className="absolute left-3 top-3 rounded-full border border-white/20 bg-black/50 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-ink backdrop-blur">
               {(item.languages ?? []).map((l) => l.toUpperCase()).join(' · ')}

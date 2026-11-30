@@ -1,4 +1,5 @@
 import { useInView } from '../caseStudies/shared/useInView.js'
+import Img from '../ui/Img.jsx'
 
 /* ─────────────────────────────────────────────
    Replaces the old marketplace-style review cards. No Fiverr, no
@@ -73,7 +74,7 @@ export default function ScalePartnershipProof() {
             <FadeUp key={p.id} show={visible} delay={110 + i * 90}>
               <div className="h-full flex flex-col gap-5 rounded-3xl border border-hairline bg-surface-1/40 backdrop-blur-md px-6 py-7">
                 <div className="flex items-start justify-between gap-3">
-                  <img
+                  <Img
                     src={p.logo}
                     alt={`${p.client} logo`}
                     className="h-9 w-auto object-contain"

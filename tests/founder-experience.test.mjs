@@ -144,7 +144,7 @@ test('hero posters: real alt text from the owner-written caption, no duplicate n
   const decorative = (i) => /width="(405|64)"/.test(i)
   assert.deepEqual(imgs.filter((i) => /\balt=""/.test(i) && !decorative(i)), [], 'no empty alt on the homepage')
   assert.ok(imgs.filter((i) => /\balt=""/.test(i)).every(decorative))
-  for (const c of ['CONVRT UGC ad example.', 'Creator-led UGC ad example 1.', 'Creator-led UGC ad example 2.']) assert.ok(page('/').includes(`alt="${c}"`), c)
+  for (const c of ['CONVRT’s Own Ad — Why Boring Creative Gets Ignored.', 'Moving-Planner App Ad — Presenter With Captions.', 'Creator Reel — Several Character Styles.']) assert.ok(page('/').includes(`alt="${c}"`), c)
 })
 
 test('favicon.ico and apple-touch-icon exist (real files from the existing mark) and every page links them beside the SVG icon', () => {
