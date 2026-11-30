@@ -70,7 +70,7 @@ const OWN = {
   "Meet the team": "El equipo",
   // Elyon proof screenshots: alt text describing each WhatsApp message (ElyonProof.jsx)
   "WhatsApp message from the client, in English: over two days, four ads returned an average ROAS of 3.63, two of them carrying it, on a cold ad account still in learning.": "Mensaje de WhatsApp del cliente, en inglés: en dos días, cuatro anuncios lograron un ROAS medio de 3,63, con dos de ellos tirando del resultado, en una cuenta publicitaria fría que aún estaba aprendiendo.",
-  "WhatsApp message from the client, in English, reporting 9 sales and a revenue of $3,421.25.": "Mensaje de WhatsApp del cliente, en inglés, que informa de 9 ventas y unos ingresos de 3.421,25 USD.",
+  "WhatsApp message from the client, in English, reporting 9 sales and the revenue they brought in.": "Mensaje de WhatsApp del cliente, en inglés, que informa de 9 ventas y de los ingresos que generaron.",
   "WhatsApp message from the client, in English, confirming a ROAS of 5.28.": "Mensaje de WhatsApp del cliente, en inglés, que confirma un ROAS de 5,28.",
   "WhatsApp message from the client, in English, asking for more videos, perhaps in a voice-over style.": "Mensaje de WhatsApp del cliente, en inglés, que pide más vídeos, quizá con locución en off.",
   "WhatsApp message from the client, in English, agreeing to a weekly rhythm of seven videos.": "Mensaje de WhatsApp del cliente, en inglés, que acepta un ritmo semanal de siete vídeos.",

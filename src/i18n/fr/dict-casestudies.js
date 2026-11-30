@@ -67,7 +67,7 @@ export default {
   "Meet the team": "L’équipe",
   // Elyon proof screenshots: alt text describing each WhatsApp message (ElyonProof.jsx)
   "WhatsApp message from the client, in English: over two days, four ads returned an average ROAS of 3.63, two of them carrying it, on a cold ad account still in learning.": "Message WhatsApp du client, en anglais : en deux jours, quatre publicités ont généré un ROAS moyen de 3,63, deux d’entre elles portant le résultat, sur un compte publicitaire froid encore en phase d’apprentissage.",
-  "WhatsApp message from the client, in English, reporting 9 sales and a revenue of $3,421.25.": "Message WhatsApp du client, en anglais, annonçant 9 ventes et un chiffre d’affaires de 3 421,25 USD.",
+  "WhatsApp message from the client, in English, reporting 9 sales and the revenue they brought in.": "Message WhatsApp du client, en anglais, annonçant 9 ventes et le chiffre d’affaires qu’elles ont généré.",
   "WhatsApp message from the client, in English, confirming a ROAS of 5.28.": "Message WhatsApp du client, en anglais, confirmant un ROAS de 5,28.",
   "WhatsApp message from the client, in English, asking for more videos, perhaps in a voice-over style.": "Message WhatsApp du client, en anglais, demandant davantage de vidéos, peut-être avec une voix off.",
   "WhatsApp message from the client, in English, agreeing to a weekly rhythm of seven videos.": "Message WhatsApp du client, en anglais, acceptant un rythme hebdomadaire de sept vidéos.",

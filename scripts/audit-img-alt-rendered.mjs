@@ -129,10 +129,10 @@ async function auditRoute(browser, route) {
   return { route, viewport, errors, consoleErrors, hydrationErrors, unnamedControls: [...unnamed], imgs: [...seen.values()] }
 }
 
-const browser = await puppeteer.launch({ executablePath: chromePath, headless: 'new', args: ['--no-sandbox'] })
+const browser = await puppeteer.launch({ executablePath: chromePath, headless: 'new', args: ['--no-sandbox'], protocolTimeout: 240000 })
 const results = []
 const queue = [...routes]
-const worker = async () => { while (queue.length) { const r = queue.shift(); const res = await auditRoute(browser, r); results.push(res); console.log(`${r} [${viewport}] imgs=${res.imgs.length} missing=${res.imgs.filter((i) => !i.hasAlt).length} empty=${res.imgs.filter((i) => i.hasAlt && !i.alt.trim()).length}${res.errors.length ? ' ERR ' + res.errors.join('; ') : ''}`) } }
+const worker = async () => { while (queue.length) { const r = queue.shift(); let res = await auditRoute(browser, r); if (res.errors.some((e) => /timed out|Target closed|Navigation/.test(e))) res = await auditRoute(browser, r); results.push(res); console.log(`${r} [${viewport}] imgs=${res.imgs.length} missing=${res.imgs.filter((i) => !i.hasAlt).length} empty=${res.imgs.filter((i) => i.hasAlt && !i.alt.trim()).length}${res.errors.length ? ' ERR ' + res.errors.join('; ') : ''}`) } }
 await Promise.all([worker(), worker(), worker(), worker()])
 await browser.close()
 results.sort((a, b) => a.route.localeCompare(b.route))

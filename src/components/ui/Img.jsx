@@ -19,13 +19,13 @@ const Img = forwardRef(function Img({ alt, decorative, ...rest }, ref) {
   if (decorative !== undefined && decorative !== false) {
     if (typeof decorative !== 'string' || !decorative.trim()) fail(rest.src, '`decorative` must be a short reason, e.g. decorative="poster of a named play button"')
     if (alt) fail(rest.src, 'an image cannot have both `alt` text and `decorative`')
-    return <img ref={ref} {...rest} alt="" />
+    return <img ref={ref} alt="" {...rest} />
   }
   if (typeof alt !== 'string' || !alt.trim()) {
     fail(rest.src, 'give it `alt` text, or `decorative="<reason>"` when it is purely decorative or redundant')
-    return <img ref={ref} {...rest} alt="" />
+    return <img ref={ref} alt="" {...rest} />
   }
-  return <img ref={ref} {...rest} alt={alt} />
+  return <img ref={ref} alt={alt} {...rest} />
 })
 
 function fail(src, what) {

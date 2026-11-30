@@ -10,7 +10,7 @@ const BASE = '/case-studies/elyon/proof'
 const WIDE_QUOTE = { src: `${BASE}/proof-weekly-cadence.webp`, w: 700, h: 144, caption: 'On scaling up production', alt: "WhatsApp message from the client, in English, agreeing to a weekly rhythm of seven videos." }
 
 const QUOTES = [
-  { src: `${BASE}/proof-nine-sales.webp`, w: 700, h: 145, caption: 'On the standout result', alt: "WhatsApp message from the client, in English, reporting 9 sales and a revenue of $3,421.25." },
+  { src: `${BASE}/proof-nine-sales.webp`, w: 700, h: 145, caption: 'On the standout result', alt: "WhatsApp message from the client, in English, reporting 9 sales and the revenue they brought in." },
   { src: `${BASE}/proof-roas-528.webp`, w: 700, h: 110, caption: 'Same creative, confirmed ROAS', alt: "WhatsApp message from the client, in English, confirming a ROAS of 5.28." },
   { src: `${BASE}/proof-voiceover-request.webp`, w: 700, h: 154, caption: 'Asking for more, after one video performed', alt: "WhatsApp message from the client, in English, asking for more videos, perhaps in a voice-over style." },
 ]
