@@ -1,4 +1,4 @@
-/* THE ELYON DUBAI CASE-STUDY GALLERY: the 15 selected paid ads behind "We've produced 160+ creatives for Elyon Dubai." (src/components/elyon/ElyonGallery.jsx, the Elyon case study in all four languages) and the Elyon row of the
+/* THE ELYON DUBAI CASE-STUDY GALLERY: the 16 selected paid ads behind "We've produced 160+ creatives for Elyon Dubai." (src/components/elyon/ElyonGallery.jsx, the Elyon case study in all four languages) and the Elyon row of the
    Creator Showcase's "Long-term clients" filter (src/components/ourwork/LongTermClients.jsx).
 
    ONE inventory for every language: the footage keeps its own spoken language (English) and its original frames as posters; only the interface (heading, tab names, accessible names) is translated.
@@ -22,6 +22,7 @@ export const ELYON_GALLERY = [
   { id: 'street-1', category: 'street', stream: '0aa5a90c53d3afe89e531f2988a162d0', poster: '/showcase/elyon-gallery/street-1.webp' },
   { id: 'street-2', category: 'street', stream: 'c72427d4e81d7db890f16ae6d83d2165', poster: '/showcase/elyon-gallery/street-2.webp' },
   { id: 'street-3', category: 'street', stream: '250a5720d7e8d996dd59da35e8337ead', poster: '/showcase/elyon-gallery/street-3.webp' },
+  { id: 'street-4', category: 'street', stream: '0905b814e2ba3950197b5bfe1cefae38', poster: '/showcase/elyon-gallery/street-4.webp' },
   { id: 'comparison-1', category: 'comparison', stream: '7638897d79ac1a2795680a85a2f69281', poster: '/showcase/elyon-gallery/comparison-1.webp' },
   { id: 'comparison-2', category: 'comparison', stream: '6d8a6d9a9d0e13591a5543caf4e60760', poster: '/showcase/elyon-gallery/comparison-2.webp' },
   { id: 'comparison-3', category: 'comparison', stream: 'a749508bc2d3b6f216c183e5cf382321', poster: '/showcase/elyon-gallery/comparison-3.webp' },

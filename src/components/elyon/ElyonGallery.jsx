@@ -1,5 +1,6 @@
 import { useTr } from '../../i18n/tr.js'
 import { ELYON_GALLERY_CATEGORIES, elyonCategory } from '../../content/elyonGallery.js'
+import { ACCENT } from './theme.js'
 import CategoryGallery from '../gallery/CategoryGallery.jsx'
 
 /* ─────────────────────────────────────────────
@@ -24,6 +25,7 @@ export default function ElyonGallery() {
   return (
     <CategoryGallery
       slug="elyon"
+      accent={{ hex: ACCENT, rgb: '201 166 104' }}
       sectionId="elyon-videos"
       categories={ELYON_GALLERY_CATEGORIES}
       videosOf={elyonCategory}
@@ -32,7 +34,7 @@ export default function ElyonGallery() {
       regionLabel={tr('Elyon Dubai paid ads. Scroll sideways to see more.')}
       heading={<>
         {tr('We’ve produced')}{' '}
-        <span className="whitespace-nowrap text-[1.14em] font-extrabold text-lime">{tr('160+ creatives')}</span>{' '}
+        <span className="whitespace-nowrap text-[1.14em] font-extrabold" style={{ color: ACCENT }}>{tr('160+ creatives')}</span>{' '}
         {tr('for Elyon Dubai.')}
       </>}
     />

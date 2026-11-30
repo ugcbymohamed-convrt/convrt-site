@@ -18,11 +18,11 @@ const code = (f) => read(f).replace(/\/\*[\s\S]*?\*\//g, '')
 const page = (p) => fs.readFileSync(path.join(ROOT, 'dist', p.replace(/^\//, ''), 'index.html'), 'utf8')
 const section = (h, id) => { const i = h.indexOf(`id="${id}"`); return h.slice(h.lastIndexOf('<section', i), h.indexOf('</section>', i)) }
 
-test('inventory: 15 genuine videos in four categories (4 / 3 / 4 / 4), Lifestyle & social first, each once with a real Stream id and its own poster', () => {
+test('inventory: 16 genuine videos in four categories (4 / 4 / 4 / 4), Lifestyle & social first, each once with a real Stream id and its own poster', () => {
   assert.deepEqual(ELYON_GALLERY_CATEGORIES, ['lifestyle', 'street', 'comparison', 'discount'])
-  assert.deepEqual(ELYON_GALLERY_CATEGORIES.map((c) => elyonCategory(c).length), [4, 3, 4, 4])
-  assert.equal(ELYON_GALLERY.length, 15)
-  for (const k of ['id', 'stream', 'poster']) assert.equal(new Set(ELYON_GALLERY.map((v) => v[k])).size, 15, `${k} is unique`)
+  assert.deepEqual(ELYON_GALLERY_CATEGORIES.map((c) => elyonCategory(c).length), [4, 4, 4, 4])
+  assert.equal(ELYON_GALLERY.length, 16)
+  for (const k of ['id', 'stream', 'poster']) assert.equal(new Set(ELYON_GALLERY.map((v) => v[k])).size, 16, `${k} is unique`)
   const graspo = new Set(GRASPO_GALLERY.map((v) => v.stream))
   for (const v of ELYON_GALLERY) {
     assert.match(v.stream, /^[0-9a-f]{32}$/, `${v.id}: a Cloudflare Stream uid, never a placeholder`)
@@ -32,7 +32,8 @@ test('inventory: 15 genuine videos in four categories (4 / 3 / 4 / 4), Lifestyle
     assert.ok(v.poster.startsWith('/showcase/elyon-gallery/') && v.poster.includes(v.id))
   }
   assert.equal(ELYON_GALLERY.find((v) => v.id === 'discount-4').stream, 'fa02007b36fae2b3bb68c97cdd00e9fc', 'the already-hosted Eid offer clip is reused, not uploaded twice')
-  assert.deepEqual(ELYON_GALLERY.map((v) => v.id), ['lifestyle-1', 'lifestyle-2', 'lifestyle-3', 'lifestyle-4', 'street-1', 'street-2', 'street-3', 'comparison-1', 'comparison-2', 'comparison-3', 'comparison-4', 'discount-1', 'discount-2', 'discount-3', 'discount-4'])
+  assert.deepEqual(ELYON_GALLERY.map((v) => v.id), ['lifestyle-1', 'lifestyle-2', 'lifestyle-3', 'lifestyle-4', 'street-1', 'street-2', 'street-3', 'street-4', 'comparison-1', 'comparison-2', 'comparison-3', 'comparison-4', 'discount-1', 'discount-2', 'discount-3', 'discount-4'])
+  assert.equal(ELYON_GALLERY.find((v) => v.id === 'street-4').stream, '0905b814e2ba3950197b5bfe1cefae38', 'the 4th street interview is the video on the right of the homepage Founder experience stage (showcase-elyon-2), reused, not uploaded twice')
   assert.ok(!ELYON_GALLERY.some((v) => ['views', 'title', 'caption', 'result', 'roas', 'creator'].some((k) => k in v)), 'no per-ad result, view count, title or creator is invented')
 })
 
@@ -114,7 +115,7 @@ test('Showcase client rows: both groups from the case-study records, one "View c
     assert.equal(hrefFor(PATHS.caseStudyElyon, loc), `${pre}/case-studies/elyon`); assert.equal(hrefFor(PATHS.caseStudyGraspo, loc), `${pre}/case-studies/graspo`)
     assert.ok(fs.existsSync(path.join(ROOT, 'dist', pre.slice(1), 'case-studies/elyon/index.html')) && fs.existsSync(path.join(ROOT, 'dist', pre.slice(1), 'case-studies/graspo/index.html')), `${loc}: both destinations are prerendered`)
   }
-  assert.equal(ELYON_GALLERY.length + GRASPO_GALLERY.length, 33)
+  assert.equal(ELYON_GALLERY.length + GRASPO_GALLERY.length, 34)
   assert.match(code('src/components/ourwork/PortfolioLibrary.jsx'), /active\.id === CLIENTS_TAB\.id \? <Suspense[\s\S]*?<LongTermClients \/><\/Suspense>/, 'mounted only while the filter is selected')
   assert.match(code('src/components/ourwork/PortfolioLibrary.jsx'), /lazy\(\(\) => import\('\.\/LongTermClients\.jsx'\)\)/, 'its code loads on demand')
 })
@@ -122,6 +123,17 @@ test('Showcase client rows: both groups from the case-study records, one "View c
 test('raw media stays out of the repository; the poster script reads only the owner\'s folder', () => {
   const walk = (d) => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]))
   const files = walk('public/showcase/elyon-gallery')
-  assert.ok(files.every((f) => f.endsWith('.webp')) && files.length === 60)
+  assert.ok(files.every((f) => f.endsWith('.webp')) && files.length === 64)
   assert.ok(!walk('public').some((f) => /elyon/i.test(f) && /\.(zip|mp4|mov)$/i.test(f)), 'no Elyon ZIP or MP4 in public/')
+})
+
+test('colours: the Elyon case-study gallery wears the case study\'s champagne gold; Graspo and the Showcase rows keep the sitewide lime', () => {
+  const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8')
+  const elyon = read('src/components/elyon/ElyonGallery.jsx')
+  assert.match(elyon, /import \{ ACCENT \} from '\.\/theme\.js'/, 'the colour comes from the Elyon theme tokens')
+  assert.match(elyon, /accent=\{\{ hex: ACCENT, rgb: '201 166 104' \}\}/, 'the gallery is given the Elyon accent (#c9a668)')
+  assert.ok(!/text-lime|bg-lime|border-lime/.test(elyon), 'no lime utility on the Elyon gallery')
+  for (const p of ['src/components/graspo/GraspoGallery.jsx', 'src/components/ourwork/LongTermClients.jsx']) assert.ok(!/accent=/.test(read(p)), `${p} stays lime`)
+  const shared = read('src/components/gallery/GalleryCarousel.jsx') + read('src/components/gallery/CategoryGallery.jsx')
+  assert.ok(!/(?<![\w-])(?:bg|text|border|outline|hover:bg|hover:border|border-t)-lime/.test(shared.split('\n').filter((l) => !/^\s*(\/\*|\*)/.test(l)).join('\n')), 'the shared modules read the --ga accent variable, not fixed lime utilities')
 })

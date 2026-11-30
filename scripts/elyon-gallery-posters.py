@@ -14,9 +14,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'public', 'showcase', 'elyon-gallery')
 SECONDS = {
     'lifestyle-1': 5.6, 'lifestyle-2': 6.5, 'lifestyle-3': 10.0, 'lifestyle-4': 8.0,
-    'street-1': 3.6, 'street-2': 1.4, 'street-3': 8.3,
-    'comparison-1': 5.7, 'comparison-2': 4.2, 'comparison-3': 32.4, 'comparison-4': 21.1,
-    'discount-1': 4.2, 'discount-2': 7.1, 'discount-3': 13.7, 'discount-4': 1.4,
+    'street-1': 3.6, 'street-2': 1.4, 'street-3': 8.3, 'street-4': 3.5,
+    'comparison-1': 25.0, 'comparison-2': 26.3, 'comparison-3': 32.4, 'comparison-4': 27.3,
+    'discount-1': 8.8, 'discount-2': 9.9, 'discount-3': 10.0, 'discount-4': 1.4,
 }
 W, H = 540, 960
 

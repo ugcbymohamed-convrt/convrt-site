@@ -16,7 +16,9 @@ import GalleryCarousel from './GalleryCarousel.jsx'
 
 const ACCENT = '#d5ff40'
 
-export default function CategoryGallery({ slug, categories, videosOf, labelOf, heading, tablistLabel, regionLabel, headingId = `${slug}-gallery-heading`, sectionId = 'showcase', eventPrefix = slug }) {
+export default function CategoryGallery({ slug, categories, videosOf, labelOf, heading, tablistLabel, regionLabel, headingId = `${slug}-gallery-heading`, sectionId = 'showcase', eventPrefix = slug, accent = null }) {
+  /* `accent` { hex, rgb: 'r g b' } re-colours the section (the Elyon case study's champagne gold); without it the gallery is the sitewide lime. The rgb channels are the --ga variable the lime classes read (var(--ga,213 255 64)). */
+  const tone = accent || { hex: ACCENT, rgb: '213 255 64' }
   const tr = useTr()
   const [category, setCategory] = useState(categories[0])
   const [activeId, setActiveId] = useState(null) // the one card that has a player
@@ -43,11 +45,11 @@ export default function CategoryGallery({ slug, categories, videosOf, labelOf, h
   }
 
   return (
-    <section id={sectionId} aria-labelledby={headingId} className="relative overflow-hidden scroll-mt-20 py-16 md:scroll-mt-24 md:py-24">
+    <section id={sectionId} aria-labelledby={headingId} className="relative overflow-hidden scroll-mt-20 py-16 md:scroll-mt-24 md:py-24" style={accent ? { '--ga': accent.rgb } : undefined}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 h-[420px] w-[900px] rounded-full opacity-[0.05] blur-[120px]"
-        style={{ background: ACCENT }}
+        style={{ background: tone.hex }}
       />
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <h2 id={headingId} className="mx-auto max-w-3xl text-balance text-center font-display text-[1.9rem] font-bold leading-[1.1] tracking-display text-ink sm:text-4xl md:text-[44px]">
@@ -69,7 +71,7 @@ export default function CategoryGallery({ slug, categories, videosOf, labelOf, h
                 tabIndex={selected ? 0 : -1}
                 onClick={() => select(id)}
                 onKeyDown={onTabKey}
-                className={`min-h-[44px] max-w-full rounded-full px-4 py-2 text-center text-[14px] font-semibold leading-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime motion-reduce:transition-none ${selected ? 'bg-lime text-canvas' : 'border border-hairline bg-surface-2 text-ink-muted hover:text-ink'}`}
+                className={`min-h-[44px] max-w-full rounded-full px-4 py-2 text-center text-[14px] font-semibold leading-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--ga,213_255_64)/1)] motion-reduce:transition-none ${selected ? 'bg-[rgb(var(--ga,213_255_64)/1)] text-canvas' : 'border border-hairline bg-surface-2 text-ink-muted hover:text-ink'}`}
               >
                 {labelOf(tr, id)}
               </button>

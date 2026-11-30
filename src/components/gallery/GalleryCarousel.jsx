@@ -32,8 +32,8 @@ export function formatViews(locale, n) {
 export function ViewsBadge({ views }) {
   const tr = useTr()
   return (
-    <span className="absolute inset-x-2 bottom-3 mx-auto flex w-fit max-w-[calc(100%-1rem)] flex-col items-center rounded-2xl border border-lime/70 bg-black/85 px-3.5 py-2 text-center leading-none shadow-[0_8px_24px_-8px_rgba(0,0,0,0.9)]">
-      <bdi dir="ltr" className="font-display text-[19px] font-extrabold tabular-nums tracking-tight text-lime sm:text-xl">{formatViews(currentLocale(), views)}</bdi>
+    <span className="absolute inset-x-2 bottom-3 mx-auto flex w-fit max-w-[calc(100%-1rem)] flex-col items-center rounded-2xl border border-[rgb(var(--ga,213_255_64)/0.7)] bg-black/85 px-3.5 py-2 text-center leading-none shadow-[0_8px_24px_-8px_rgba(0,0,0,0.9)]">
+      <bdi dir="ltr" className="font-display text-[19px] font-extrabold tabular-nums tracking-tight text-[rgb(var(--ga,213_255_64)/1)] sm:text-xl">{formatViews(currentLocale(), views)}</bdi>
       <span className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white">{tr('views')}</span>
     </span>
   )
@@ -84,7 +84,7 @@ export function GalleryPlayer({ video, label }) {
       />
       {busy && (
         <span role="status" className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-          <span aria-hidden="true" className="h-10 w-10 animate-spin rounded-full border-2 border-white/25 border-t-lime motion-reduce:animate-none" />
+          <span aria-hidden="true" className="h-10 w-10 animate-spin rounded-full border-2 border-white/25 border-t-[rgb(var(--ga,213_255_64)/1)] motion-reduce:animate-none" />
           <span className="sr-only">{tr('Loading video')}</span>
         </span>
       )}
@@ -96,7 +96,7 @@ export function GalleryCard({ video, label, playing, onPlay }) {
   const tr = useTr()
   const poster = posterImage(video.poster, POSTER_SIZES)
   return (
-    <figure className="group relative aspect-[9/16] overflow-hidden rounded-3xl border border-lime/25 bg-surface-1 shadow-[0_26px_60px_-30px_rgba(0,0,0,0.9),0_0_44px_-26px_rgba(213,255,64,0.5)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-lime/60 hover:shadow-[0_30px_64px_-28px_rgba(0,0,0,0.9),0_0_56px_-18px_rgba(213,255,64,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+    <figure className="group relative aspect-[9/16] overflow-hidden rounded-3xl border border-[rgb(var(--ga,213_255_64)/0.25)] bg-surface-1 shadow-[0_26px_60px_-30px_rgba(0,0,0,0.9),0_0_44px_-26px_rgb(var(--ga,213_255_64)/0.5)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[rgb(var(--ga,213_255_64)/0.6)] hover:shadow-[0_30px_64px_-28px_rgba(0,0,0,0.9),0_0_56px_-18px_rgb(var(--ga,213_255_64)/0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       {playing ? (
         <GalleryPlayer video={video} label={label} />
       ) : (
@@ -104,7 +104,7 @@ export function GalleryCard({ video, label, playing, onPlay }) {
           type="button"
           onClick={onPlay}
           aria-label={`${tr('Play video:')} ${label}`}
-          className="absolute inset-0 cursor-pointer text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-lime"
+          className="absolute inset-0 cursor-pointer text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[rgb(var(--ga,213_255_64)/1)]"
         >
           <img
             src={poster.src}
@@ -120,7 +120,7 @@ export function GalleryCard({ video, label, playing, onPlay }) {
           />
           <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35" />
           {video.views ? <ViewsBadge views={video.views} /> : null}
-          <span aria-hidden="true" className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-lime/60 bg-lime/20 text-ink backdrop-blur transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none">
+          <span aria-hidden="true" className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[rgb(var(--ga,213_255_64)/0.6)] bg-[rgb(var(--ga,213_255_64)/0.2)] text-ink backdrop-blur transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none">
             <PlayGlyph />
           </span>
         </button>
@@ -195,7 +195,7 @@ export default function GalleryCarousel({ videos, labelOf, activeId, onPlay, reg
           onPointerLeave={end}
           onPointerCancel={end}
           onClickCapture={(e) => { if (drag.current.moved) { e.preventDefault(); e.stopPropagation(); drag.current.moved = false } }}
-          className={`-mx-5 scroll-px-5 overflow-x-auto overscroll-x-contain px-5 pb-5 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:scroll-px-1 md:px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime ${dragging ? 'cursor-grabbing select-none snap-none' : 'cursor-grab snap-x snap-mandatory'}`}
+          className={`-mx-5 scroll-px-5 overflow-x-auto overscroll-x-contain px-5 pb-5 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:scroll-px-1 md:px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[rgb(var(--ga,213_255_64)/1)] ${dragging ? 'cursor-grabbing select-none snap-none' : 'cursor-grab snap-x snap-mandatory'}`}
         >
           <ul key={resetKey} className="flex gap-4">
             {videos.map((video, i) => (
@@ -212,7 +212,7 @@ export default function GalleryCarousel({ videos, labelOf, activeId, onPlay, reg
 
       <div className="mt-2 flex items-center gap-4">
         <div aria-hidden="true" className="relative h-1 flex-1 overflow-hidden rounded-full bg-white/10">
-          <span className="absolute inset-y-0 rounded-full bg-lime transition-[left] duration-150 motion-reduce:transition-none" style={isRtlPage() ? { width: `${bar.thumb}%`, right: `${bar.left}%` } : { width: `${bar.thumb}%`, left: `${bar.left}%` }} />
+          <span className="absolute inset-y-0 rounded-full bg-[rgb(var(--ga,213_255_64)/1)] transition-[left] duration-150 motion-reduce:transition-none" style={isRtlPage() ? { width: `${bar.thumb}%`, right: `${bar.left}%` } : { width: `${bar.thumb}%`, left: `${bar.left}%` }} />
         </div>
         <div className="flex items-center gap-2">
           {[-1, 1].map((dir) => (
@@ -222,7 +222,7 @@ export default function GalleryCarousel({ videos, labelOf, activeId, onPlay, reg
               onClick={() => by(dir)}
               disabled={dir < 0 ? !bar.prev : !bar.next}
               aria-label={(dir < 0) !== isRtlPage() ? tr('Scroll videos left') : tr('Scroll videos right')}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-lime/40 bg-surface-2 text-lime transition-colors hover:bg-lime hover:text-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime disabled:cursor-default disabled:border-hairline disabled:text-ink-muted disabled:hover:bg-surface-2 disabled:hover:text-ink-muted"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[rgb(var(--ga,213_255_64)/0.4)] bg-surface-2 text-[rgb(var(--ga,213_255_64)/1)] transition-colors hover:bg-[rgb(var(--ga,213_255_64)/1)] hover:text-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-[rgb(var(--ga,213_255_64)/1)] disabled:cursor-default disabled:border-hairline disabled:text-ink-muted disabled:hover:bg-surface-2 disabled:hover:text-ink-muted"
             >
               <Chevron dir={dir} />
             </button>
