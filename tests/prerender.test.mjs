@@ -248,7 +248,7 @@ const unescape = (s) => s.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replac
 test('/pricing HTML: title, description, ONE canonical, indexable, and the pricing graph, all before any JavaScript', () => {
   const h = page('/pricing')
   const head = headOf(h)
-  assert.match(head, /<title>UGC &amp; Video Production Pricing \| CONVRT Studio<\/title>/)
+  assert.match(head, /<title>UGC &amp; Video Production Pricing \| CONVRT<\/title>/)
   assert.ok(head.includes(`<link rel="canonical" href="${SITE_URL}/pricing" />`))
   assert.equal(count(head, /rel="canonical"/g), 1)
   assert.ok(!/name="robots"/.test(head), 'pricing stays indexable')

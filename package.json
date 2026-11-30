@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs",
+    "seo:audit": "node scripts/seo-audit.mjs",
     "e2e:creator": "node scripts/e2e-creator-submission.mjs"
   },
   "dependencies": {

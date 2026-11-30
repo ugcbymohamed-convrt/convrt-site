@@ -369,7 +369,7 @@ test('Spanish prices are the owner-approved EUR amounts: shown everywhere a pric
   assert.ok(textOf(page('/es/ugc-video-agency')).join('\n').includes(eurText(2750)))
   // metadata
   assert.match(headOf(page('/es/ugc-video-agency')), new RegExp(`desde ${eurText(2750).replace(' ', ' ')}/mes`))
-  assert.match(ES_SEO['/pricing'].description, /precios claros en euros/)
+  assert.match(ES_SEO['/pricing'].description, /precios en euros/)
   // Offers: EUR, exactly the approved amounts
   const offers = JSON.stringify(jsonLd(page('/es/pricing'))[0]['@graph'])
   const prices = [...offers.matchAll(/"price":([\d.]+),"priceCurrency":"(\w+)"/g)].map((m) => [Number(m[1]), m[2]])
@@ -699,7 +699,7 @@ test('Spanish homepage: approved copy, one-line short CTA (hero and navigation),
     assert.ok(!/\bganchos?\b/i.test(x), `${p}: "gancho" (an advertising hook is a "hook"; owner rule 2026-11-26)`)
     assert.ok(suppliedAbout || !/vídeos? con presentador(?!es)/i.test(x.replace(/Vídeos con presentadores/g, '')), `${p}: the service is "Spokesperson", not "con presentador"`)
   }
-  assert.match(headOf(page('/es/spokesperson-video-production')), /<title>Vídeos Spokesperson \| Vídeos con presentador/)
+  assert.match(headOf(page('/es/spokesperson-video-production')), /<title>Vídeos Spokesperson con presentador/)
 })
 
 test('Spanish free offers: the hero shows the same two cards as English: 1 free video (a link to the existing, held application) and 10 free hooks (visible, NOT clickable, "Próximamente"); the five free concepts stay primary', () => {

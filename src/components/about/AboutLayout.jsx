@@ -90,7 +90,7 @@ export default function AboutLayout({ content: c, locale }) {
               <li key={label}>
                 <Reveal delay={(i % 3) * 90} className="h-full">
                   <div className="h-full rounded-3xl border border-hairline-strong bg-surface-1/70 p-6 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-lime/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                    <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-lime">{t(label)}</h3>
+                    <p className="about-label text-xs font-semibold uppercase tracking-[0.2em] text-lime">{t(label)}</p>
                     <p className={`mt-3 text-[15px] text-ink-muted ${lh}`}>{text(body)}</p>
                   </div>
                 </Reveal>

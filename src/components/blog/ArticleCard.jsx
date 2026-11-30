@@ -11,7 +11,8 @@ import { trackEvent } from '../../lib/analytics.js'
 const card =
   'group relative flex h-full flex-col overflow-hidden rounded-3xl border border-hairline bg-surface-1 transition-[border-color,box-shadow,transform] duration-200 motion-reduce:transition-none'
 
-export default function ArticleCard({ item }) {
+/* `as`: the heading level of the card title. h3 where the grid sits under an h2 (the English index, "Keep reading"); h2 on an index whose cards follow the h1 directly. */
+export default function ArticleCard({ item, as: Heading = 'h3' }) {
   if (item.kind === 'planned') {
     return (
       <article className={`${card} hover:border-hairline-strong`}>
@@ -21,7 +22,7 @@ export default function ArticleCard({ item }) {
         </div>
         <div className="flex flex-1 flex-col p-5 md:p-6">
           <CategoryLabel>{item.categoryLabel}</CategoryLabel>
-          <h3 className="mt-3 font-display text-xl font-bold leading-[1.2] tracking-snug text-ink">{item.title}</h3>
+          <Heading className="mt-3 font-display text-xl font-bold leading-[1.2] tracking-snug text-ink">{item.title}</Heading>
           <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{item.description}</p>
         </div>
       </article>
@@ -33,7 +34,7 @@ export default function ArticleCard({ item }) {
       <Thumb item={item} />
       <div className="flex flex-1 flex-col p-5 md:p-6">
         <CategoryLabel>{item.categoryLabel}</CategoryLabel>
-        <h3 className="mt-3 font-display text-xl font-bold leading-[1.2] tracking-snug text-ink">
+        <Heading className="mt-3 font-display text-xl font-bold leading-[1.2] tracking-snug text-ink">
           <a
             href={item.href}
             onClick={() => trackEvent('blog_article_click', { slug: item.slug, location: 'grid' })}
@@ -41,7 +42,7 @@ export default function ArticleCard({ item }) {
           >
             {item.title}
           </a>
-        </h3>
+        </Heading>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{item.description}</p>
         <p className="mt-auto flex items-center justify-between gap-3 pt-5 text-[13px] text-ink-muted">
           <time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time>

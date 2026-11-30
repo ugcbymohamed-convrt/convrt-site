@@ -31,7 +31,7 @@ export const ES_SEO = {
   '/about': {
     title: 'Sobre CONVRT | Estudio creativo de producción de vídeo',
     description:
-      'CONVRT es un estudio creativo que combina estrategia, creadores de contenido y producción audiovisual para crear vídeos que captan la atención y mejoran los resultados de las marcas.',
+      'CONVRT es un estudio creativo que une estrategia, creadores y producción de vídeo para crear contenido que capta la atención y mejora los resultados.',
   },
   '/contact': {
     title: 'Contacto | Cuéntanos tu proyecto | CONVRT',
@@ -44,12 +44,12 @@ export const ES_SEO = {
       'Cómo CONVRT Studio recoge, utiliza y protege los datos personales en convrt.studio, y cómo controlar las cookies y tus datos.',
   },
   '/terms': {
-    title: 'Términos y condiciones | CONVRT Studio',
+    title: 'Términos y condiciones | CONVRT',
     description:
       'Condiciones de uso del sitio web de CONVRT Studio y de sus ofertas gratuitas, y cómo se acuerdan los servicios de pago. Para empresas.',
   },
   '/legal-notice': {
-    title: 'Aviso legal | CONVRT Studio',
+    title: 'Aviso legal | CONVRT',
     description:
       'Quién gestiona convrt.studio: el titular, el NIF, la dirección postal y los datos de contacto que exige la ley española, y cómo puede utilizarse el sitio web.',
   },
@@ -64,15 +64,15 @@ export const ES_SEO = {
     title: 'Agencia UGC | Vídeos UGC para anuncios | CONVRT',
     // The "desde X/mes" price appears only once the owner has approved the EUR amount; until then the description makes no price claim.
     description: isPricingApproved('es')
-      ? `Agencia UGC: producción de vídeos UGC para anuncios en redes sociales, de principio a fin. Paquetes desde ${formatPrice('es', priceOf('es', SPRINT.monthly))}/mes, con ${USAGE_RIGHTS.includedMonths} meses de derechos de uso mundiales incluidos.`
-      : `Agencia UGC: producción de vídeos UGC para anuncios en redes sociales, de principio a fin. Paquetes mensuales y puntuales, con ${USAGE_RIGHTS.includedMonths} meses de derechos de uso mundiales incluidos.`,
+      ? `Agencia UGC: vídeos UGC para anuncios en redes sociales, de principio a fin. Paquetes desde ${formatPrice('es', priceOf('es', SPRINT.monthly))}/mes, con ${USAGE_RIGHTS.includedMonths} meses de derechos de uso mundiales incluidos.`
+      : `Agencia UGC: vídeos UGC para anuncios en redes sociales, de principio a fin. Paquetes mensuales y puntuales, con ${USAGE_RIGHTS.includedMonths} meses de derechos de uso mundiales incluidos.`,
     ogTitle: 'CONVRT: anuncios UGC pensados para redes sociales de pago',
     ogDescription: 'Anuncios UGC con creadores reales, producidos de principio a fin, con precios y derechos de uso transparentes.',
   },
   '/spokesperson-video-production': {
-    title: 'Vídeos Spokesperson | Vídeos con presentador para marcas | CONVRT',
+    title: 'Vídeos Spokesperson con presentador para marcas | CONVRT',
     description:
-      'Vídeos Spokesperson con presentadores humanos reales para webs, demos de producto, apps y publicidad de pago. Producción multilingüe, del guion al montaje final.',
+      'Vídeos Spokesperson con presentadores humanos reales para webs, demos, apps y publicidad de pago. Producción multilingüe, del guion al montaje final.',
     ogTitle: 'CONVRT: producción de vídeos Spokesperson con presentador profesional',
     ogDescription: 'Vídeos Spokesperson con presentador humano y multilingües para webs, demos de producto, apps y publicidad de pago, del guion al montaje final.',
   },
@@ -86,14 +86,14 @@ export const ES_SEO = {
   '/saas-video-production': {
     title: 'Producción de vídeos para SaaS y aplicaciones | CONVRT',
     description:
-      'Producción de vídeos para SaaS, software y aplicaciones: explicativos, demos de producto, vídeos animados y anuncios de rendimiento, del concepto a la entrega, con personas reales.',
+      'Vídeos para SaaS, software y apps: explicativos, demos de producto, vídeos animados y anuncios de rendimiento, del concepto a la entrega, con personas reales.',
     ogTitle: 'CONVRT: producción de vídeos para marcas de SaaS, software y aplicaciones',
     ogDescription: 'Explicativos, demos de producto, vídeos animados y anuncios para empresas de SaaS, software y aplicaciones web y móviles, con estrategia, guion, presentadores, motion graphics y edición en un solo lugar.',
   },
   '/pricing': {
     title: 'Tarifas UGC y precios de producción de vídeo | CONVRT',
     description:
-      'Paquetes de producción de UGC, anuncios en vídeo y contenido para redes sociales de CONVRT: precios claros en euros, entregables, derechos de uso y política de revisiones.',
+      'Paquetes de UGC, anuncios en vídeo y contenido para redes sociales de CONVRT: precios en euros, entregables, derechos de uso y política de revisiones.',
   },
   '/creator-showcase': {
     title: 'Ejemplos de vídeos UGC de creadores | CONVRT',
@@ -123,14 +123,14 @@ export const ES_SEO = {
   // The two case studies (/es/case-studies is their duplicate default and canonicalises to /es/case-studies/graspo, so it has no entry of its own).
   // Figures come from the data modules, never retyped; the Elyon 5.28x keeps its "reported by the client" and "one video" qualifiers.
   '/case-studies/graspo': {
-    title: `Caso de éxito Graspo: ${graspoFigure('Total Views')} de visualizaciones orgánicas | CONVRT`,
-    description: `Cómo CONVRT construyó la presencia orgánica de Graspo, pensada en árabe: ${graspoFigure('Total Views')} de visualizaciones, ${graspoFigure('Accounts Reached')} de cuentas alcanzadas y ${graspoFigure('Unique Inbound Leads')} leads entrantes únicos, de enero a junio de 2026.`,
+    title: `Caso de éxito Graspo: ${graspoFigure('Total Views')} de visualizaciones | CONVRT`,
+    description: `Cómo CONVRT construyó la presencia orgánica de Graspo en árabe: ${graspoFigure('Total Views')} de visualizaciones, ${graspoFigure('Accounts Reached')} de cuentas alcanzadas y ${graspoFigure('Unique Inbound Leads')} leads entrantes (ene.–jun. 2026).`,
     ogTitle: `Graspo × CONVRT: de la experiencia en impresión a ${graspoFigure('Total Views')} de visualizaciones orgánicas y demanda cualificada en MENA`,
     ogDescription: 'Un caso de gestión de contenido en redes sociales: cómo una estrategia pensada en árabe desde el origen, la producción y la gestión de los contactos entrantes convirtieron a Graspo en un nombre reconocido en Arabia Saudí, Irak, Marruecos, Egipto y el resto de la región MENA.',
   },
   '/case-studies/elyon': {
-    title: 'Caso de éxito Elyon Dubai: anuncios de lujo con creadores | CONVRT',
-    description: `Cómo CONVRT creó un sistema repetible de anuncios con creadores para Elyon Dubai: más de ${es(ELYON_PROOF.creativesProduced).replace('+', '')} creativos, entrevistas en la calle y un vídeo con un ROAS de ${es(ELYON_PROOF.roas)} comunicado por el cliente.`,
+    title: 'Caso de éxito Elyon Dubai: anuncios con creadores | CONVRT',
+    description: `Cómo CONVRT creó un sistema de anuncios con creadores para Elyon Dubai: más de ${es(ELYON_PROOF.creativesProduced).replace('+', '')} creativos y un vídeo con un ROAS de ${es(ELYON_PROOF.roas)} según el cliente.`,
     ogTitle: 'Elyon Dubai × CONVRT: creativos de rendimiento para una marca de fragancias de lujo',
     ogDescription: 'Anuncios con creadores, entrevistas en la calle y testeo creativo continuo, convertidos en compras y ROAS medibles para Elyon Dubai.',
   },

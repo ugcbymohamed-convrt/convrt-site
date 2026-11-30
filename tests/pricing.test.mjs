@@ -438,7 +438,7 @@ test('blog JSON-LD references the shared Organization; drafts/placeholders produ
 // ── metadata ────────────────────────────────────────────────────────────────────────────
 test('pricing metadata: new title/description, canonical, indexable', () => {
   const h = pageHead('/pricing')
-  assert.equal(h.title, 'UGC & Video Production Pricing | CONVRT Studio')
+  assert.equal(h.title, 'UGC & Video Production Pricing | CONVRT')
   assert.equal(h.description, "Explore CONVRT's UGC, video ad and social media production packages, with clear pricing, creative deliverables, usage rights and revision policies.")
   assert.equal(h.url, `${SITE_URL}/pricing`)
   assert.equal(h.noindex, false)
