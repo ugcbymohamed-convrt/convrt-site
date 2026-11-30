@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { trimDesktopNativeControls } from '../../lib/fullscreen.js'
+import Img from '../ui/Img.jsx'
 
 /* Renders the AST from lib/blog/markdown.js as semantic React elements with the blog's
    reading typography. Article text can't inject markup: everything is an element or text node,
@@ -76,7 +77,7 @@ function Block({ b }) {
     case 'image':
       return (
         <figure className="my-9">
-          <img
+          <Img
             src={b.src}
             alt={b.alt}
             width={b.width}

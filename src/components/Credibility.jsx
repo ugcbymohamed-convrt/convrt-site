@@ -5,6 +5,7 @@ import { useTr } from '../i18n/tr.js'
 import { currentLocale } from '../i18n/locale.js'
 import { primaryAction } from '../i18n/cta.js'
 import { logoImage } from '../lib/images.js'
+import Img from './ui/Img.jsx'
 
 /* Two rows of real client logos, rendered as uniform white silhouettes so
    they read cleanly against the dark canvas regardless of original color
@@ -229,7 +230,7 @@ function LogoTile({ src, alt, height = 32, treatment = 'invert' }) {
 
   return (
     <div className="shrink-0 flex items-center justify-center" style={{ height: `${height + 8}px` }}>
-      <img
+      <Img
         {...logoImage(src, height)}
         alt={alt}
         loading="lazy"

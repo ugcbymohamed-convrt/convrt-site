@@ -6,6 +6,7 @@ import ScaleCtaButton from './ScaleCtaButton.jsx'
 import VslControls from './VslControls.jsx'
 import { streamPoster } from '../../content/posterFrames.js'
 import { streamHls, alternateStreamUrl, retryOtherHost } from '../../lib/streamHost.js'
+import Img from '../ui/Img.jsx'
 
 /* ─────────────────────────────────────────────
    VSL is hosted on Cloudflare Stream — same pattern as the homepage
@@ -301,9 +302,9 @@ export default function ScaleHero() {
                 <>
                   {posterOk && !playing && (
                     <>
-                      <img
+                      <Img
                         src={VSL_POSTER}
-                        alt=""
+                        decorative="poster of the founder video; its on-image caption and the play control name it"
                         className="absolute inset-0 h-full w-full object-cover"
                         draggable="false"
                         onError={(e) => { if (!e.currentTarget.dataset.hostSwap && alternateStreamUrl(e.currentTarget.getAttribute('src') || '')) retryOtherHost(e); else setPosterOk(false) }}

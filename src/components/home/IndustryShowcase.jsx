@@ -11,6 +11,7 @@ import RotaryStage from './RotaryStage.jsx'
 import MobileFounderStage from './MobileFounderStage.jsx'
 import StudioEnvironment from './StudioEnvironment.jsx'
 import { logoSet } from '../../lib/images.js'
+import Img from '../ui/Img.jsx'
 
 /* THE ENGLISH HOMEPAGE'S FOUNDER EXPERIENCE + CLIENT WORK: one centred, symmetrical composition on a single vertical axis.
 
@@ -189,7 +190,7 @@ export default function IndustryShowcase() {
                   className={`flex min-h-[96px] flex-col items-center justify-center gap-[0.55rem] rounded-[20px] border px-2 py-3 sm:min-h-[122px] sm:gap-[0.7rem] sm:py-4 transition-[background-color,border-color,box-shadow] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime motion-reduce:transition-none ${on ? 'border-lime/80 bg-black/30 shadow-[0_0_24px_-5px_rgba(213,255,64,0.6),inset_0_0_14px_rgba(213,255,64,0.12)]' : 'border-transparent hover:bg-white/[0.05]'}`}
                 >
                   {c.logo ? (
-                    <img
+                    <Img
                       {...logoSet(c.logo.src, Math.round(c.selectorHeight * 1.65))}
                       alt={c.logo.alt}
                       width={c.logo.w}

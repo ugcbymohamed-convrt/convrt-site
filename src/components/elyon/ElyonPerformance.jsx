@@ -6,6 +6,7 @@ import { ELYON_EARLY_TEST as EARLY, ELYON_STANDOUT as STANDOUT } from '../../cas
 import { roasStat, usd, isEnglish, cx, ltrRun } from '../caseStudies/format.js'
 import { elyonAr } from '../../i18n/ar/elyonScoped.js'
 import { isRtlPage } from '../../lib/rtl.js'
+import Img from '../ui/Img.jsx'
 
 /* ─────────────────────────────────────────────
    PERFORMANCE
@@ -121,9 +122,9 @@ export default function ElyonPerformance() {
 function ProofBadge({ src, label, center = false }) {
   return (
     <div className={`mt-6 flex items-center gap-2.5 ${center ? 'justify-center' : 'justify-center'}`}>
-      <img
+      <Img
         src={src}
-        alt=""
+        decorative="small proof thumbnail beside its own visible label, hidden from assistive technology"
         aria-hidden="true"
         loading="lazy"
         width={64}

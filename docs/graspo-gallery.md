@@ -37,3 +37,7 @@ To replace or add a video: upload to Stream, put its uid in `graspoGallery.js`, 
 
 ## Arabic Organic Social page hero (30 Nov 2026)
 The three hero phones of `/ar/social-media-video-production` are now `ar-organic-1` (centre, = million-2, exact count 1,968,076), `ar-organic-2` (right, = quality-3) and `ar-organic-3` (left, = team-4) in `src/content/portfolio.js` (`serviceOnly`: on that page only). The three older Arabic Graspo videos (`ar-graspo-1..3`) are `showcaseOnly` now: still in the Arabic Creator Showcase and the homepage Graspo panel, no longer on the Organic page. To swap the centre video, reorder the three entries in the file.
+
+## Clip titles (30 Nov 2026)
+
+Each video has one title in en/es/fr/ar in `src/content/mediaTitles.js` (keyed by Stream id): the play button is "Play video: <title>" and the player carries the same label. The titles are written from the clip's frames and on-screen Arabic and are not shown as text on the cards. The `/scale` previews and the Arabic Organic page / homepage panel use the same record. See `docs/image-alt-text.md` for the rules and the owner-review list.

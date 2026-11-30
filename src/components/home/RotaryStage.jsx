@@ -10,6 +10,7 @@ import { isRtlPage, stepOfArrow, stepOfSwipe } from '../../lib/rtl.js'
 import { useTr } from '../../i18n/tr.js'
 import ViewsBadge from '../ugc/ViewsBadge.jsx'
 import { currentLocale } from '../../i18n/locale.js'
+import Img from '../ui/Img.jsx'
 
 /* THE ROTARY VIDEO STAGE (English homepage, client work).
 
@@ -126,7 +127,7 @@ function Phone({ item, i, n, active, moving, inView, autoMode, autoAll, soundOn,
         style={{ background: 'linear-gradient(150deg, #a9ac9a 0%, #3a3c33 28%, #17181a 55%, #4a4d40 100%)', boxShadow: active ? '0 0 0 1.5px rgba(213,255,64,0.85), 0 0 20px 3px rgba(213,255,64,0.6), 0 0 54px 5px rgba(213,255,64,0.3), 0 40px 60px -20px rgba(0,0,0,1), inset 0 1px 0 rgba(255,255,255,0.5), inset 0 0 0 1px rgba(255,255,255,0.1)' : '0 18px 30px -18px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.3), inset 0 0 0 1px rgba(255,255,255,0.06)' }}
       >
         <div className={`relative h-full w-full overflow-hidden ${landscape ? 'rounded-[2%/3.6%]' : 'rounded-[10%/5.6%]'} bg-black`}>
-          <img ref={imgRef} src={poster.src} srcSet={poster.srcSet} sizes={poster.sizes} alt={captionOf(item)} width={landscape ? 720 : 405} height={landscape ? 405 : 720} loading="lazy" decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
+          <Img ref={imgRef} src={poster.src} srcSet={poster.srcSet} sizes={poster.sizes} alt={captionOf(item)} width={landscape ? 720 : 405} height={landscape ? 405 : 720} loading="lazy" decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
           {armed && (
             <video ref={ref} playsInline preload="none" disableRemotePlayback poster={videoPoster} aria-label={captionOf(item)} className="absolute inset-0 h-full w-full object-cover" />
           )}

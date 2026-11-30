@@ -1,6 +1,7 @@
 import { Reveal, SectionHeader } from '../roadmap/shared.jsx'
 import { useTr, hrefFor } from '../../i18n/tr.js'
 import { forward } from '../../lib/rtl.js'
+import Img from '../ui/Img.jsx'
 
 /* ─────────────────────────────────────────────
    WHY REFER CONVRT — lowers the reputational risk of recommending us.
@@ -76,7 +77,7 @@ export default function ReferralWhyRefer() {
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">{tr('From our work')}</p>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 {FRAMES.map((f) => (
-                  <img
+                  <Img
                     key={f.src}
                     src={f.src}
                     width={f.w}

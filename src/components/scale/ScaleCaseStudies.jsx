@@ -1,6 +1,7 @@
 import { useInView } from '../caseStudies/shared/useInView.js'
 import ScaleCtaButton from './ScaleCtaButton.jsx'
 import { trackEvent } from '../../lib/analytics.js'
+import Img from '../ui/Img.jsx'
 
 /* ─────────────────────────────────────────────
    Outcome-led, not explainer-led — the full Challenge/Approach story
@@ -78,7 +79,7 @@ export default function ScaleCaseStudies() {
                 />
 
                 <div className="relative flex items-center justify-between gap-3">
-                  <img src={s.logo} alt={s.brand} className="h-8 w-auto object-contain [filter:brightness(0)_invert(1)] opacity-85" />
+                  <Img src={s.logo} alt={s.brand} className="h-8 w-auto object-contain [filter:brightness(0)_invert(1)] opacity-85" />
                   <span
                     className="rounded-full border px-3 py-1 text-[11px] font-semibold"
                     style={{ borderColor: s.accentBorder, background: s.accentSoft, color: s.accent }}

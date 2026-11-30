@@ -11,6 +11,7 @@ import { blogUi } from './content/blogUi.js'
 import { currentLocale } from './i18n/locale.js'
 import { useDocumentHead } from './lib/useDocumentHead.js'
 import { captureAttribution, trackEvent } from './lib/analytics.js'
+import Img from './components/ui/Img.jsx'
 
 /* ─────────────────────────────────────────────
    /blog/<slug> — the reusable article template.
@@ -125,7 +126,7 @@ export default function BlogArticlePage() {
 
           {meta.image && (
             <figure className="mt-9 md:mt-12">
-              <img
+              <Img
                 src={meta.image}
                 alt={meta.imageAlt}
                 width="1200"

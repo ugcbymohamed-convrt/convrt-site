@@ -6,6 +6,8 @@ import { useTr } from '../../i18n/tr.js'
 import { currentLocale } from '../../i18n/locale.js'
 import { isRtlPage, stepOfArrow, scrollOffset, scrollAlong } from '../../lib/rtl.js'
 import { PlayGlyph, useVideoHealth } from '../ugc/creatorVideo.jsx'
+import { mediaTitle } from '../../content/mediaTitles.js'
+import Img from '../ui/Img.jsx'
 
 /* ─────────────────────────────────────────────
    THE SHARED VIDEO CAROUSEL of the Graspo and Elyon Dubai case-study galleries and of the Creator Showcase's "Long-term clients" rows.
@@ -92,25 +94,28 @@ export function GalleryPlayer({ video, label }) {
   )
 }
 
+/* The card's name: the clip's own title where it has one (src/content/mediaTitles.js: the Graspo clips, in the page's language), else the caller's label (category and position, e.g. the Elyon clips, which carry no title on purpose).
+   The poster's description is the record's `alt` (what is visible in the frame, translated through the dictionaries); every gallery record has one. */
 export function GalleryCard({ video, label, playing, onPlay }) {
   const tr = useTr()
   const poster = posterImage(video.poster, POSTER_SIZES)
+  const name = mediaTitle(video.stream, currentLocale()) || label
   return (
     <figure className="group relative aspect-[9/16] overflow-hidden rounded-3xl border border-[rgb(var(--ga,213_255_64)/0.25)] bg-surface-1 shadow-[0_26px_60px_-30px_rgba(0,0,0,0.9),0_0_44px_-26px_rgb(var(--ga,213_255_64)/0.5)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[rgb(var(--ga,213_255_64)/0.6)] hover:shadow-[0_30px_64px_-28px_rgba(0,0,0,0.9),0_0_56px_-18px_rgb(var(--ga,213_255_64)/0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       {playing ? (
-        <GalleryPlayer video={video} label={label} />
+        <GalleryPlayer video={video} label={name} />
       ) : (
         <button
           type="button"
           onClick={onPlay}
-          aria-label={`${tr('Play video:')} ${label}`}
+          aria-label={`${tr('Play video:')} ${name}`}
           className="absolute inset-0 cursor-pointer text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[rgb(var(--ga,213_255_64)/1)]"
         >
-          <img
+          <Img
             src={poster.src}
             srcSet={poster.srcSet}
             sizes={poster.sizes}
-            alt=""
+            alt={tr(video.alt)}
             width="540"
             height="960"
             loading="lazy"

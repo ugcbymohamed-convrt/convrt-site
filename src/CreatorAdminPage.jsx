@@ -7,6 +7,7 @@ import { privateHead } from './seo/privateSeo.js'
 import { PRIVATE_PATHS } from './routes.js'
 import { STATUS_LABELS } from './lib/creator/constants.js'
 import { OWNER_REVIEW_BLOCKERS, OWNER_APPROVAL_ITEMS, LEGAL_STATUS } from './content/creatorLegal.js'
+import Img from './components/ui/Img.jsx'
 
 /* /creator-admin — the owner's minimal review page. Everything here is authorised on the SERVER: the page itself
    holds no secret. Signing in posts the owner password to /api/creator-admin/login, which sets an HttpOnly,
@@ -272,7 +273,7 @@ function Detail({ id, onBack, reload }) {
             <div className="relative aspect-[9/14] overflow-hidden rounded-xl bg-surface-2">
               {thumbs[v.slot] ? (
                 <button type="button" className="group relative h-full w-full" onClick={() => setPlayer({ slot: v.slot, src: thumbs[v.slot].playbackUrl })} aria-label={`Play video ${v.slot}`}>
-                  <img src={thumbs[v.slot].thumbnailUrl} alt="" className="h-full w-full object-cover" />
+                  <Img src={thumbs[v.slot].thumbnailUrl} decorative="admin-only preview of a submitted video; its slot row carries the label" className="h-full w-full object-cover" />
                   <span className="absolute inset-0 flex items-center justify-center bg-canvas/30 text-lime opacity-90 group-hover:opacity-100"><PlayIcon className="h-10 w-10" /></span>
                 </button>
               ) : (
@@ -293,7 +294,7 @@ function Detail({ id, onBack, reload }) {
 
       {sub.assets.photo && !sub.assets.photo.deletedAt && !withdrawn && (
         <div className="mt-6 flex items-center gap-4">
-          <img src={`/api/creator-admin/photo?id=${encodeURIComponent(id)}`} alt="Profile" className="h-20 w-20 rounded-full object-cover" />
+          <Img src={`/api/creator-admin/photo?id=${encodeURIComponent(id)}`} alt="Profile" className="h-20 w-20 rounded-full object-cover" />
           <span className="text-sm text-ink-muted">Profile photo</span>
           <a className={btn} href={`/api/creator-admin/photo?id=${encodeURIComponent(id)}`} download={`profile-photo-${id}.jpg`}><DownloadIcon className="h-4 w-4" />Download</a>
         </div>

@@ -3,15 +3,16 @@ import Eyebrow from '../caseStudies/shared/Eyebrow.jsx'
 import { ACCENT } from './theme.js'
 import { useTr } from '../../i18n/tr.js'
 import { isEnglish } from '../caseStudies/format.js'
+import Img from '../ui/Img.jsx'
 
 const BASE = '/case-studies/elyon/proof'
 
-const WIDE_QUOTE = { src: `${BASE}/proof-weekly-cadence.webp`, w: 700, h: 144, caption: 'On scaling up production' }
+const WIDE_QUOTE = { src: `${BASE}/proof-weekly-cadence.webp`, w: 700, h: 144, caption: 'On scaling up production', alt: "WhatsApp message from the client, in English, agreeing to a weekly rhythm of seven videos." }
 
 const QUOTES = [
-  { src: `${BASE}/proof-nine-sales.webp`, w: 700, h: 145, caption: 'On the standout result' },
-  { src: `${BASE}/proof-roas-528.webp`, w: 700, h: 110, caption: 'Same creative, confirmed ROAS' },
-  { src: `${BASE}/proof-voiceover-request.webp`, w: 700, h: 154, caption: 'Asking for more, after one video performed' },
+  { src: `${BASE}/proof-nine-sales.webp`, w: 700, h: 145, caption: 'On the standout result', alt: "WhatsApp message from the client, in English, reporting 9 sales and the revenue they brought in." },
+  { src: `${BASE}/proof-roas-528.webp`, w: 700, h: 110, caption: 'Same creative, confirmed ROAS', alt: "WhatsApp message from the client, in English, confirming a ROAS of 5.28." },
+  { src: `${BASE}/proof-voiceover-request.webp`, w: 700, h: 154, caption: 'Asking for more, after one video performed', alt: "WhatsApp message from the client, in English, asking for more videos, perhaps in a voice-over style." },
 ]
 
 export default function ElyonProof() {
@@ -49,6 +50,7 @@ export default function ElyonProof() {
                 w={700}
                 h={553}
                 caption={tr('The early test, sent unprompted')}
+                alt={tr("WhatsApp message from the client, in English: over two days, four ads returned an average ROAS of 3.63, two of them carrying it, on a cold ad account still in learning.")}
                 featured
               />
             </div>
@@ -63,7 +65,7 @@ export default function ElyonProof() {
                 transition: 'opacity 0.6s 90ms cubic-bezier(0.22,1,0.36,1), transform 0.6s 90ms cubic-bezier(0.22,1,0.36,1)',
               }}
             >
-              <ProofCard src={WIDE_QUOTE.src} w={WIDE_QUOTE.w} h={WIDE_QUOTE.h} caption={tr(WIDE_QUOTE.caption)} />
+              <ProofCard src={WIDE_QUOTE.src} w={WIDE_QUOTE.w} h={WIDE_QUOTE.h} caption={tr(WIDE_QUOTE.caption)} alt={tr(WIDE_QUOTE.alt)} />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-5">
@@ -76,7 +78,7 @@ export default function ElyonProof() {
                     transition: `opacity 0.6s ${160 + i * 70}ms cubic-bezier(0.22,1,0.36,1), transform 0.6s ${160 + i * 70}ms cubic-bezier(0.22,1,0.36,1)`,
                   }}
                 >
-                  <ProofCard src={q.src} w={q.w} h={q.h} caption={tr(q.caption)} />
+                  <ProofCard src={q.src} w={q.w} h={q.h} caption={tr(q.caption)} alt={tr(q.alt)} />
                 </div>
               ))}
             </div>
@@ -87,7 +89,7 @@ export default function ElyonProof() {
   )
 }
 
-function ProofCard({ src, w, h, caption, featured = false }) {
+function ProofCard({ src, w, h, caption, alt, featured = false }) {
   const tr = useTr()
   return (
     <div
@@ -101,9 +103,9 @@ function ProofCard({ src, w, h, caption, featured = false }) {
         <span className="h-2 w-2 rounded-full" style={{ background: '#25D366' }} />
         <span className="text-[11px] font-semibold text-ink-muted">{isEnglish() ? <>Elyon Dubai &middot; WhatsApp</> : tr('Elyon Dubai · WhatsApp (screenshot in English)')}</span>
       </div>
-      <img
+      <Img
         src={src}
-        alt={caption}
+        alt={alt}
         width={w}
         height={h}
         loading="lazy"
