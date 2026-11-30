@@ -1,0 +1,157 @@
+# IndexNow: tells participating search engines (Bing, Yandex, Naver, Seznam, Yep, Amazon) which production URLs were added, changed or removed.
+# Documentation: docs/indexnow.md. Code: scripts/indexnow/. Nothing here is secret: the IndexNow key is a public ownership token (public/<key>.txt).
+#
+# When it runs
+#   - deployment_status + repository_dispatch (vercel.deployment.success): Vercel reports a PRODUCTION deployment as successful. Both are listed on purpose
+#     (Vercel sends both; whichever arrives second finds nothing new and sends nothing). Previews, pending, failed and cancelled deployments are ignored.
+#   - schedule (every 6 hours): safety net. Retries notifications that failed earlier and covers a missed event. It sends nothing when nothing is pending.
+#   - workflow_dispatch: by hand (dry run by default), to submit specific URLs, to approve a large change set, or to record a baseline from an older commit.
+#
+# What it does: builds the deployed commit, fingerprints every page, compares with the last successful run (stored on the `indexnow-state` branch),
+# confirms the live site serves that content, and submits only the URLs that meaningfully changed.
+name: IndexNow
+
+on:
+  deployment_status:
+  repository_dispatch:
+    types: [vercel.deployment.success]
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: show what would be submitted, send nothing, save nothing'
+        type: boolean
+        default: true
+      urls:
+        description: 'Optional: submit exactly these canonical URLs (space-separated) instead of detecting changes'
+        type: string
+        default: ''
+      approve_large:
+        description: 'Approve a held change set that exceeds the automatic limit'
+        type: boolean
+        default: false
+      since_ref:
+        description: 'First setup only: git ref (commit/tag) of the version search engines already know; URLs that changed since then are submitted'
+        type: string
+        default: ''
+
+# One run at a time: state updates are serialised and duplicate/concurrent deployments queue instead of racing.
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+permissions:
+  contents: write # only used to push the `indexnow-state` branch
+
+jobs:
+  indexnow:
+    if: (github.event_name != 'deployment_status' && github.event_name != 'repository_dispatch') || (github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production') || (github.event_name == 'repository_dispatch' && github.event.client_payload.environment == 'production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      STATE_BRANCH: indexnow-state
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The commit Vercel deployed (deployment_status already runs on it; repository_dispatch reports it in the payload).
+          ref: ${{ github.event.client_payload.git.sha || github.sha }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Same build as production (the deployed commit for deployment events, main for schedule/manual runs).
+      - run: npm run build
+
+      - name: Load saved state
+        run: |
+          mkdir -p .indexnow-state
+          if git ls-remote --exit-code --heads origin "$STATE_BRANCH" >/dev/null 2>&1; then
+            git fetch --depth 1 origin "$STATE_BRANCH"
+            git show FETCH_HEAD:state.json > .indexnow-state/state.json
+            echo "Loaded state: $(wc -c < .indexnow-state/state.json) bytes"
+          else
+            echo "No state branch yet: first run records a baseline and submits nothing (unless since_ref is given)."
+          fi
+
+      - name: Build the reference version (since_ref)
+        if: github.event_name == 'workflow_dispatch' && inputs.since_ref != '' && inputs.urls == ''
+        env:
+          SINCE_REF: ${{ inputs.since_ref }}
+        run: |
+          git fetch --depth 1 origin "$SINCE_REF"
+          git worktree add ../since FETCH_HEAD
+          (cd ../since && npm ci && npm run build)
+          # The reference commit may predate this tooling: fingerprint its build with the CURRENT code.
+          node scripts/indexnow/cli.mjs manifest --dist ../since/dist --vercel ../since/vercel.json --out .indexnow-state/since-manifest.json
+
+      - name: Run IndexNow
+        id: run
+        env:
+          DEPLOYMENT_ID: ${{ github.event.deployment.id }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          MANUAL_URLS: ${{ github.event_name == 'workflow_dispatch' && inputs.urls || '' }}
+          APPROVE_LARGE: ${{ github.event_name == 'workflow_dispatch' && inputs.approve_large }}
+          SINCE_REF: ${{ github.event_name == 'workflow_dispatch' && inputs.since_ref || '' }}
+        run: |
+          set +e
+          SHA="$(git rev-parse HEAD)"
+          ARGS=(--dist dist --state .indexnow-state/state.json --sha "$SHA" --report .indexnow-state/report.md)
+          [ "$DRY_RUN" = "true" ] && ARGS+=(--dry-run)
+          if [ -n "$MANUAL_URLS" ]; then
+            # shellcheck disable=SC2086
+            node scripts/indexnow/cli.mjs submit-url $MANUAL_URLS --dist dist --state .indexnow-state/state.json $([ "$DRY_RUN" = "true" ] && echo --dry-run) | tee .indexnow-state/report.md
+            rc=${PIPESTATUS[0]}
+          else
+            [ -n "$DEPLOYMENT_ID" ] && ARGS+=(--deployment "$DEPLOYMENT_ID")
+            [ "$APPROVE_LARGE" = "true" ] && ARGS+=(--approve-large)
+            [ -f .indexnow-state/since-manifest.json ] && ARGS+=(--since-manifest .indexnow-state/since-manifest.json)
+            ARGS+=(--verify-live)
+            node scripts/indexnow/cli.mjs run "${ARGS[@]}"
+            rc=$?
+          fi
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          [ -f .indexnow-state/report.md ] && cat .indexnow-state/report.md >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+
+      - name: Save state
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        run: |
+          [ -f .indexnow-state/state.json ] || { echo "No state to save."; exit 0; }
+          rm -rf ../state-repo && mkdir ../state-repo && cd ../state-repo
+          git init -q
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          for attempt in 1 2 3 4; do
+            if git ls-remote --exit-code --heads origin "$STATE_BRANCH" >/dev/null 2>&1; then
+              git fetch -q --depth 1 origin "$STATE_BRANCH"
+              git checkout -q -B "$STATE_BRANCH" FETCH_HEAD
+            else
+              git checkout -q --orphan "$STATE_BRANCH"
+            fi
+            cp "$GITHUB_WORKSPACE/.indexnow-state/state.json" state.json
+            printf '# IndexNow state\n\nWritten by .github/workflows/indexnow.yml. Public by design: it holds page fingerprints and the URLs already submitted.\nSee docs/indexnow.md in the main branch.\n' > README.md
+            # Keep Vercel from building this data-only branch.
+            printf '{\n  "git": { "deploymentEnabled": false }\n}\n' > vercel.json
+            git add -A
+            if git diff --cached --quiet; then echo "State unchanged."; exit 0; fi
+            git commit -q -m "IndexNow state ${{ github.run_id }} [skip ci] [vercel skip]"
+            if git push -q origin "HEAD:refs/heads/$STATE_BRANCH"; then echo "State saved."; exit 0; fi
+            echo "Push raced with another run (attempt $attempt); retrying."; sleep $((attempt * 5))
+          done
+          echo "::error::Could not save IndexNow state after 4 attempts"; exit 1
+
+      - name: Result
+        env:
+          RC: ${{ steps.run.outputs.rc }}
+        run: |
+          case "$RC" in
+            0) echo "IndexNow finished cleanly." ;;
+            3) echo "::error::Held: more URLs changed than the automatic limit. Review the summary, then run this workflow manually with approve_large."; exit 3 ;;
+            *) echo "::error::IndexNow did not complete (exit $RC). Failed URLs stay pending and are retried by the next run (every 6 hours or the next deployment)."; exit 1 ;;
+          esac
