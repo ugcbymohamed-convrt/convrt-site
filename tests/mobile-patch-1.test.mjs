@@ -62,7 +62,7 @@ test('Founder phone stage: one persistent <video>; a tap attaches and plays sync
 test('full screen is a touch-device feature: hook, VSL controls and native controls', async () => {
   const lib = read('src/lib/fullscreen.js')
   assert.match(lib, /export const isTouchDevice = \(\) =>[\s\S]*?\(pointer: coarse\)[\s\S]*?\(hover: none\)/, 'decided by the input device, not the window width')
-  assert.match(code('src/components/ugc/creatorVideo.jsx'), /setSupported\(isTouchDevice\(\) && fullscreenMode\(v\) !== 'none'\)/)
+  assert.match(code('src/components/ugc/creatorVideo.jsx'), /setSupported\(isTouchDevice\(\) && \(fallbackRef \? true : fullscreenMode\(v\) !== 'none'\)\)/)
   assert.match(code('src/components/scale/VslControls.jsx'), /\{touch && <div className="absolute left-3 top-3/)
   for (const f of ['src/components/blog/ArticleBody.jsx', 'src/components/creator/PlayerModal.jsx', 'src/components/ugc/UgcWork.jsx']) assert.match(code(f), /trimDesktopNativeControls/, f)
   // behaviour of the pure helper with a fake window

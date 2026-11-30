@@ -7,7 +7,7 @@ import GraspoHero from './components/graspo/GraspoHero.jsx'
 import GraspoMetrics from './components/graspo/GraspoMetrics.jsx'
 import GraspoChallenge from './components/graspo/GraspoChallenge.jsx'
 import GraspoStrategy from './components/graspo/GraspoStrategy.jsx'
-import GraspoShowcase from './components/graspo/GraspoShowcase.jsx'
+import GraspoGallery from './components/graspo/GraspoGallery.jsx'
 import GraspoDistribution from './components/graspo/GraspoDistribution.jsx'
 import GraspoAudience from './components/graspo/GraspoAudience.jsx'
 import GraspoFunnel from './components/graspo/GraspoFunnel.jsx'
@@ -27,7 +27,7 @@ export default function GraspoCaseStudyPage() {
       <SectionDivider />
       <GraspoStrategy />
       <SectionDivider />
-      <GraspoShowcase />
+      <GraspoGallery />
       <SectionDivider />
       <GraspoDistribution />
       <SectionDivider />

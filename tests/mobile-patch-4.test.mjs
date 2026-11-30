@@ -19,7 +19,7 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 test('Roadmap / Scale video: full screen goes through the shared hook (touch devices only, the <video> itself), not a private div-fullscreen path', () => {
   const s = code('src/components/scale/VslControls.jsx')
-  assert.match(s, /useFullscreen\(videoRef\)/, 'the same hook as every other player (iPhone: webkitEnterFullscreen on the video; iPad/Android: the Fullscreen API on the video)')
+  assert.match(s, /useFullscreen\(videoRef, \{ fallbackRef: containerRef \}\)/, 'the same hook as every other player (iPhone: webkitEnterFullscreen on the video; iPad/Android: the Fullscreen API on the video)')
   assert.ok(!/requestFullscreen|webkitRequestFullscreen|webkitEnterFullscreen/.test(s), 'no private fullscreen calls: on iPhone a div.webkitRequestFullscreen exists, does nothing and never reaches the video-only API')
   assert.match(s, /\{touch && <div className="absolute left-3 top-3/, 'the button is drawn on touch devices only: a desktop browser has no full screen button here')
 })

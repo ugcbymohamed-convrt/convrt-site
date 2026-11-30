@@ -101,13 +101,13 @@ test('dictionary: complete for every literal tr() of the Arabic pages; figures a
     assert.ok(typeof v === 'string' && (v.trim() !== '' || k === 'answered.'), `empty Arabic value: ${k.slice(0, 60)}`)
     if (seen.has(k)) assert.equal(seen.get(k), v, `duplicate key "${k.slice(0, 50)}" disagrees (${part})`)
     seen.set(k, v)
-    assert.ok(!/[٠-٩]/.test(v), `Arabic-Indic digits are not used on the site: ${k.slice(0, 50)}`)
+    assert.ok(k === '180 videos' /* the Graspo gallery heading, owner-supplied wording (30 Nov 2026: ١٨٠) */ || !/[٠-٩]/.test(v), `Arabic-Indic digits are not used on the site: ${k.slice(0, 50)}`)
     assert.ok(!/\$\s?\d/.test(v), `a dollar amount is typed in the Arabic dictionary (use {{price:key}}): ${k.slice(0, 60)}`)
     const es = ES_PARTS && Object.values(ES_PARTS).map((x) => x[k]).find((x) => x !== undefined)
     const tok = (s) => (s.match(/\{\{[^}]+\}\}/g) || []).sort().join('|')
     if (es !== undefined) assert.equal(tok(v), tok(es), `price tokens differ from the approved sentence: ${k.slice(0, 70)}`)
     // the owner's Elyon copy (2026-11-26) writes the snapshot ordinals as words: «النتائج الأولى» / «النتائج الثانية»; the weekly cadence as «سبعة فيديوهات»
-    if (/\d/.test(k) && !/^\[\[|https?:|mohamed@/.test(k) && !WORD_FOR_ONE.has(k) && !/^Performance Snapshot [12]$/.test(k) && k !== '7-video weekly creative cadence.') { // (the owner writes «سبعة فيديوهات أسبوعيًا» with the number word)
+    if (/\d/.test(k) && !/^\[\[|https?:|mohamed@/.test(k) && !WORD_FOR_ONE.has(k) && !/^Performance Snapshot [12]$/.test(k) && k !== '7-video weekly creative cadence.' && k !== '180 videos' /* Graspo gallery heading, owner-supplied Arabic-Indic digits */) { // (the owner writes «سبعة فيديوهات أسبوعيًا» with the number word)
       const priced = /\{\{[^}]+\}\}/.test(v)
       // Arabic counts concepts with the number word (owner, 2026-11-26): «خمس كونسيبتات» for 5 and «عشر كونسيبتات» for 10, so those two digits are not expected in the translation
       const wordForm = /(خمس|عشر) كونسيبتات/.test(v)

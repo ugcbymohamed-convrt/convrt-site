@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { useInView } from '../caseStudies/shared/useInView.js'
 import { trackEvent } from '../../lib/analytics.js'
-import { streamMp4, retryOtherHost } from '../../lib/streamHost.js'
+import { streamMp4, streamThumbnail, retryOtherHost } from '../../lib/streamHost.js'
 import { useFullscreen, FullscreenGlyph } from '../ugc/creatorVideo.jsx'
 
 /* ─────────────────────────────────────────────
@@ -18,10 +19,15 @@ import { useFullscreen, FullscreenGlyph } from '../ugc/creatorVideo.jsx'
    ~15MB, or a Cloudflare Stream/Mux ID like the homepage hero uses)
    for adscale-1/2/3.mp4 and elyon-1/2.mp4 before they can go live.
 
-   preload="metadata" renders each clip's real first frame as its own
-   poster at near-zero bandwidth cost; nothing else downloads until
-   the visitor taps play.
+   NOTHING DOWNLOADS UNTIL THE VISITOR TAPS PLAY (Nov 2026 mobile fix). The cards used to mount four
+   <video src preload="metadata"> elements on load, to use each clip's first frame as its picture; the
+   browser pulled about 17 MB of the four MP4 files before anyone pressed anything (measured on the
+   page, Slow 4G, 8 s idle) and held four decoders open, which competed with the founder video and with
+   scrolling. Each card now shows a small JPEG of the same first frame (a Stream thumbnail, ~40 KB), and
+   the <video> is created, with its source, only for the card that is tapped.
 ───────────────────────────────────────────── */
+
+const posterOf = (src) => { const id = src.split('/')[3]; return streamThumbnail(id, { time: 0, height: 640 }) } // the first frame, as before
 
 const CREATIVES = [
   {
@@ -96,27 +102,42 @@ function CreativeCard({ item }) {
   const [playing, setPlaying] = useState(false)
   const [muted, setMuted] = useState(true)
   const videoRef = useRef(null)
-  const fullscreen = useFullscreen(videoRef, { ensureStarted: () => { if (!playing) setPlaying(true) } })
+  const fullscreen = useFullscreen(videoRef, { enabled: playing, ensureStarted: () => { if (!playing) setPlaying(true) } })
 
   const handlePlay = () => {
     trackEvent('creative_preview_play', { page: 'scale', client: item.client, id: item.id })
-    setPlaying(true)
-    requestAnimationFrame(() => videoRef.current?.play().catch(() => {}))
+    flushSync(() => setPlaying(true)) // the <video> exists as soon as this returns, so play() still runs inside the tap (iPhone needs that)
+    videoRef.current?.play().catch(() => {})
   }
 
   return (
     <div className="group relative aspect-[9/16] w-full overflow-hidden rounded-[22px] border border-hairline bg-black">
-      <video
-        ref={videoRef}
-        src={item.src}
-        onError={retryOtherHost}
-        preload="metadata"
-        playsInline
-        loop
-        muted={muted}
-        className="absolute inset-0 h-full w-full object-cover"
-        onClick={() => { if (playing) videoRef.current?.paused ? videoRef.current.play() : videoRef.current.pause() }}
-      />
+      {playing ? (
+        <video
+          ref={videoRef}
+          src={item.src}
+          onError={retryOtherHost}
+          preload="auto"
+          playsInline
+          loop
+          muted={muted}
+          aria-label={`${item.client} creative preview`}
+          className="absolute inset-0 h-full w-full object-cover"
+          onClick={() => { videoRef.current?.paused ? videoRef.current.play() : videoRef.current.pause() }}
+        />
+      ) : (
+        <img
+          src={posterOf(item.src)}
+          onError={retryOtherHost}
+          alt=""
+          width="360"
+          height="640"
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      )}
 
       <div
         aria-hidden="true"

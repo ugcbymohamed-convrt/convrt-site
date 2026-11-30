@@ -23,7 +23,7 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
   const [volume, setVolume] = useState(1)
   const [pipSupported, setPipSupported] = useState(false)
   // Full screen = the shared hook (src/components/ugc/creatorVideo.jsx), same as every other player: touch devices only, the <video> itself (iPhone: webkitEnterFullscreen, iPad/Android: Fullscreen API), keeps playing on exit.
-  const { supported: touch, active: isFullscreen, toggle: toggleFullscreen } = useFullscreen(videoRef)
+  const { supported: touch, active: isFullscreen, pseudo, toggle: toggleFullscreen } = useFullscreen(videoRef, { fallbackRef: containerRef }) // fallbackRef: where the browser cannot enter native fullscreen, the player expands to the whole viewport instead
   const health = useVideoHealth(videoRef, 'vsl', playing) // frames, not the audio clock, decide "playing" (src/lib/playback.js)
   const busy = playing && !paused && (health.status === 'loading' || health.status === 'buffering' || health.status === 'frozen')
 
@@ -104,7 +104,7 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
         </span>
       )}
       {/* Fullscreen: always visible while the video runs, 44 px target, never part of a fade or a hover state */}
-      {touch && <div className="absolute left-3 top-3 z-20 flex items-center rounded-full bg-black/60 p-1 md:left-4 md:top-4" style={{ color: LIME }}>
+      {touch && <div className="absolute left-3 top-3 z-30 flex items-center rounded-full bg-black/60 p-1 md:left-4 md:top-4" style={{ color: LIME }}>
         <IconButton label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'} onClick={toggleFullscreen} size="lg">
           {isFullscreen ? (
             <path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" />
@@ -113,13 +113,25 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
           )}
         </IconButton>
       </div>}
-      {/* Top icons — fade with pointer activity */}
+      {/* Full-viewport fallback only (the browser would not enter native fullscreen): an obvious close control, always visible, top right */}
+      {pseudo && (
+        <button
+          type="button"
+          onClick={toggleFullscreen}
+          aria-label="Close full screen"
+          className="absolute right-3 top-3 z-40 flex h-11 items-center gap-2 rounded-full bg-black/75 px-4 text-[13px] font-semibold text-white shadow-[0_0_0_1px_rgba(255,255,255,0.25)] active:scale-95"
+          style={{ top: 'max(0.75rem, env(safe-area-inset-top))' }}
+        >
+          <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg>
+          Close
+        </button>
+      )}
+      {/* Top icons — fade with pointer activity. The wrapper itself never takes a tap (it spans the whole top edge, including the fullscreen button above): only its two pills do, and only while visible. */}
       <div
-        className="absolute inset-x-0 top-0 z-20 flex items-start justify-between p-3 md:p-4"
+        className={`pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between p-3 md:p-4 ${visible ? '[&>div]:pointer-events-auto' : ''}`}
         style={{
           opacity: visible ? 1 : 0,
           transition: 'opacity 0.25s ease',
-          pointerEvents: visible ? 'auto' : 'none',
         }}
       >
         {/* left slot: PiP only (fades with the other controls); the FULLSCREEN button is outside this fading group so it is always visible while the video runs (touch visitors never see hover or idle states) */}
@@ -132,7 +144,7 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
           )}
         </div>
 
-        <div className="flex items-center gap-1 rounded-full bg-black/60 p-1 pr-1.5" style={{ color: LIME }}>
+        <div className={`flex items-center gap-1 rounded-full bg-black/60 p-1 pr-1.5 ${pseudo ? 'invisible' : ''}`} style={{ color: LIME }} /* hidden while the full-viewport player is open: the Close control takes this corner, and mute stays in the bottom strip */>
           <input
             type="range"
             min="0"
@@ -155,14 +167,13 @@ export default function VslControls({ videoRef, containerRef, visible, playing, 
 
       {/* Bottom control strip — pause/play, rewind 10s, mute. Fades with pointer activity. */}
       <div
-        className="absolute inset-x-0 z-20 flex items-center gap-0.5 px-2.5 pb-2 pt-12 md:px-3.5"
+        className={`pointer-events-none absolute inset-x-0 z-20 flex items-center gap-0.5 px-2.5 pb-2 pt-12 md:px-3.5 ${visible ? '[&>button]:pointer-events-auto' : ''}`}
         style={{
           bottom: TRACK_HEIGHT,
           background: 'linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0))',
           color: LIME,
           opacity: visible ? 1 : 0,
           transition: 'opacity 0.25s ease',
-          pointerEvents: visible ? 'auto' : 'none',
         }}
       >
         <IconButton label={paused ? 'Play' : 'Pause'} onClick={togglePlay} size="lg">

@@ -11,7 +11,7 @@ const src = fs.readFileSync(path.join(ROOT, 'src/components/scale/ScaleHero.jsx'
 
 test('desktop (>= 768 px) is unchanged: 62vw resting width (min 320 px), 1.48x growth, same sticky offsets, radius and shadow maths', () => {
   assert.match(src, /md:min-w-\[320px\] md:max-w-\[min\(62vw,calc\(\(100vh_-_128px\)\*1\.28\)\)\]/, 'the old inline max-width, now an md: class with the identical expression')
-  assert.match(src, /isMobile \? \(window\.innerWidth \* 0\.94\) \/ frame\.offsetWidth : 1\.48/, 'desktop growth is still exactly 1.48')
+  assert.match(src, /isMobile \? \(window\.innerWidth \* 0\.94\) \/ frameW : 1\.48/, 'desktop growth is still exactly 1.48')
   assert.ok(src.includes("const navH = isMobile ? 72 : 96") && src.includes("const stickyOffset = () => (window.innerWidth < 768 ? 72 : 96)"))
   assert.ok(src.includes('frame.style.borderRadius = `${(28 - p * 18).toFixed(1)}px`'))
   assert.ok(src.includes('const copyFade = Math.min(p / 0.6, 1)'))

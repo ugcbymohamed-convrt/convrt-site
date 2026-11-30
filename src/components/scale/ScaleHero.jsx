@@ -55,6 +55,8 @@ export default function ScaleHero() {
     if (!section || !copy || !frame || reducedMotion) return
 
     let pinDistance = 1
+    let frameW = 1 // layout size of the frame, measured with the section (a transform never changes it), so the scroll frame does not force a layout to read it
+    let frameH = 1
     let rafId = null
 
     // The pin starts when the section's top reaches the sticky offset (= header
@@ -65,6 +67,8 @@ export default function ScaleHero() {
     const stickyOffset = () => (window.innerWidth < 768 ? 72 : 96)
     const measure = () => {
       pinDistance = Math.max(section.offsetHeight - stickyRef.current.offsetHeight, 1)
+      frameW = frame.offsetWidth || 1
+      frameH = frame.offsetHeight || 1
     }
 
     // The video re-centres itself in the visible area (below the header) as it
@@ -82,11 +86,11 @@ export default function ScaleHero() {
       // Never let the grown video exceed the visible height (header and a small
       // margin excluded) — on wide, short screens 92vw would otherwise be taller
       // than the viewport and push the bottom controls off screen.
-      const fitScale = (window.innerHeight - navH - 32) / frame.offsetHeight
+      const fitScale = (window.innerHeight - navH - 32) / frameH
       // Desktop (>= 768 px): unchanged, grows 1.48x (62vw -> about 92vw).
       // Phones (< 768 px): the frame rests at a narrower width (see its className) and grows to 94% of the screen width, so it expands progressively with
       // the scroll in proportion to the screen, never wider than the screen (no horizontal overflow). It used to stop at 1.08x, i.e. about 26 px.
-      const widthScale = isMobile ? (window.innerWidth * 0.94) / frame.offsetWidth : 1.48
+      const widthScale = isMobile ? (window.innerWidth * 0.94) / frameW : 1.48
       const maxScale = Math.min(Math.max(1, widthScale), Math.max(1, fitScale))
       const scale = 1 + p * (maxScale - 1)
 
@@ -106,6 +110,7 @@ export default function ScaleHero() {
 
     const compute = () => {
       rafId = null
+      if (document.documentElement.hasAttribute('data-pseudo-fullscreen')) return // the player is open full-viewport (src/components/ugc/creatorVideo.jsx): the frame's transform must stay off until it closes, or `position: fixed` would be measured against the frame
       measure() // cheap, and keeps the range correct as fonts/images settle layout
       const rect = section.getBoundingClientRect()
       const scrolled = stickyOffset() - rect.top
@@ -404,8 +409,8 @@ function FounderPlaceholderArt() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-[0.16] blur-[90px]"
-        style={{ background: '#d5ff40' }}
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[110%] w-[110%] -translate-x-1/2 -translate-y-1/2"
+        style={{ background: 'radial-gradient(closest-side, rgba(213,255,64,0.15), rgba(213,255,64,0.07) 55%, rgba(213,255,64,0) 100%)' }} /* a plain gradient, not a 90px blur filter: the blur sat inside the frame that is re-drawn on every scroll frame of the pin (about 12 ms per frame on WebKit, nothing on screen once the poster loads) */
       />
       <div
         aria-hidden="true"

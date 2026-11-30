@@ -88,42 +88,107 @@ export const FullscreenGlyph = ({ exit = false, className = 'h-4 w-4' }) => (
   </svg>
 )
 
-/* FULL SCREEN for one <video>: { supported, active, toggle }. `ensureStarted()` (optional) is called when the visitor asks for fullscreen before the stream has been attached (nothing loads before a tap),
+/* FULL SCREEN for one <video>: { supported, active, pseudo, toggle }. `ensureStarted()` (optional) is called when the visitor asks for fullscreen before the stream has been attached (nothing loads before a tap),
    and the request is made as soon as metadata exists. After leaving fullscreen a video that was playing keeps playing (iPhone Safari pauses it on exit). Detection happens after mount, so the server
-   HTML and the first client render are identical (no button until the browser has been asked). */
-export function useFullscreen(ref, { ensureStarted, enabled = true } = {}) {
+   HTML and the first client render are identical (no button until the browser has been asked).
+
+   FALLBACK (`fallbackRef`, optional): the element that wraps the video AND its custom controls. When the browser cannot or will not enter native fullscreen (an iPhone in-app browser, a refused request, no API at
+   all), the same tap expands that element to the whole viewport instead (`enterPseudoFullscreen`), the page behind it locked and its scroll position remembered; leaving puts everything back exactly as it was
+   and the visitor lands where they were. The element keeps playing: it is the same <video>, never a second player. Without `fallbackRef` nothing changes. */
+const PSEUDO_Z = '2147483000'
+
+function enterPseudoFullscreen(target, video) {
+  const undo = []
+  const set = (el, props) => {
+    const prev = {}
+    for (const k of Object.keys(props)) { prev[k] = el.style[k]; el.style[k] = props[k] }
+    undo.push(() => { for (const k of Object.keys(prev)) el.style[k] = prev[k] })
+  }
+  const scrollY = window.scrollY
+  const root = document.documentElement
+  // 1. the target covers the viewport (dvh follows the phone's collapsing toolbars, vh is the fallback)
+  set(target, { position: 'fixed', inset: '0', width: '100%', height: '100vh', maxWidth: 'none', borderRadius: '0', zIndex: PSEUDO_Z, opacity: '1', pointerEvents: 'auto', transform: 'none', background: '#000' })
+  if (window.CSS?.supports?.('height', '100dvh')) target.style.height = '100dvh'
+  // 2. an ancestor that is transformed, filtered, contained or sits in its own stacking context would make `position: fixed` relative to itself or paint it under the header: neutralise those while open
+  for (let el = target.parentElement; el && el !== document.body; el = el.parentElement) {
+    const cs = getComputedStyle(el)
+    const props = {}
+    if (cs.transform !== 'none') props.transform = 'none'
+    if (cs.filter !== 'none') props.filter = 'none'
+    if (cs.perspective !== 'none') props.perspective = 'none'
+    if (cs.willChange !== 'auto') props.willChange = 'auto'
+    if (cs.contain !== 'none') props.contain = 'none'
+    if (cs.overflow !== 'visible') props.overflow = 'visible'
+    if (cs.position !== 'static') props.zIndex = PSEUDO_Z // a positioned ancestor (sticky ones always are a stacking context) would keep the player beneath the sticky site header, whose z-index is higher
+    if (Number(cs.opacity) < 1) props.opacity = '1'
+    if (Object.keys(props).length) set(el, props)
+  }
+  // 3. the video fills the screen without cropping (a landscape video letterboxes on a portrait phone)
+  set(video, { objectFit: 'contain' })
+  // 4. lock the page behind it and remember where the visitor was
+  set(document.body, { position: 'fixed', top: `-${scrollY}px`, left: '0', right: '0', width: '100%', overflow: 'hidden' })
+  set(root, { overscrollBehavior: 'none' })
+  root.setAttribute('data-pseudo-fullscreen', '')
+  return () => {
+    undo.reverse().forEach((f) => f())
+    root.removeAttribute('data-pseudo-fullscreen')
+    const prevBehavior = root.style.scrollBehavior
+    root.style.scrollBehavior = 'auto'
+    window.scrollTo(0, scrollY)
+    root.style.scrollBehavior = prevBehavior
+  }
+}
+
+export function useFullscreen(ref, { ensureStarted, enabled = true, fallbackRef } = {}) {
   const [supported, setSupported] = useState(false)
-  const [active, setActive] = useState(false)
+  const [nativeOn, setNativeOn] = useState(false)
+  const [pseudo, setPseudo] = useState(false)
   const wasPlaying = useRef(false)
+  const leavePseudo = useRef(null)
+  const exitPseudo = useCallback(() => {
+    const leave = leavePseudo.current
+    if (!leave) return
+    leavePseudo.current = null
+    leave()
+    setPseudo(false)
+    const v = ref.current
+    if (v) { v.controls = false; if (wasPlaying.current && v.paused) v.play?.().catch(() => {}) }
+    wasPlaying.current = false
+  }, [ref])
   useEffect(() => {
     const v = ref.current
     if (!v || !enabled) return undefined
-    setSupported(isTouchDevice() && fullscreenMode(v) !== 'none') // phones and tablets only
+    setSupported(isTouchDevice() && (fallbackRef ? true : fullscreenMode(v) !== 'none')) // phones and tablets only; with a fallback a tap always has somewhere to go
     const sync = () => {
       const on = isFullscreen(v)
-      setActive(on)
+      setNativeOn(on)
       if (!on) {
         v.controls = false
         if (wasPlaying.current && v.paused) v.play?.().catch(() => {})
         wasPlaying.current = false
       }
     }
+    const onKey = (e) => { if (e.key === 'Escape') exitPseudo() }
+    document.addEventListener('keydown', onKey)
     const offs = FULLSCREEN_EVENTS.map(([target, name]) => { const el = target === 'document' ? document : v; el.addEventListener(name, sync); return () => el.removeEventListener(name, sync) })
-    return () => offs.forEach((f) => f())
-  }, [ref, enabled])
+    return () => { offs.forEach((f) => f()); document.removeEventListener('keydown', onKey); exitPseudo() }
+  }, [ref, enabled, fallbackRef, exitPseudo])
 
   const toggle = useCallback(async () => {
     const v = ref.current
     if (!v) return
+    if (leavePseudo.current) { exitPseudo(); return }
     if (isFullscreen(v)) { await exitFullscreen(v); return }
     wasPlaying.current = !v.paused
     if (fullscreenMode(v) === 'ios' && v.readyState < 1) {
       ensureStarted?.()
       await new Promise((resolve) => { const done = () => resolve(); v.addEventListener('loadedmetadata', done, { once: true }); window.setTimeout(done, 5000) })
     }
-    await enterFullscreen(v)
-  }, [ref, ensureStarted])
-  return { supported, active, toggle }
+    const entered = await enterFullscreen(v)
+    const target = fallbackRef?.current
+    if (!entered && target && !leavePseudo.current) { leavePseudo.current = enterPseudoFullscreen(target, v); setPseudo(true) }
+  }, [ref, ensureStarted, fallbackRef, exitPseudo])
+  return { supported, active: nativeOn || pseudo, pseudo, toggle }
 }
 
 /* The loading / buffering / frozen state of one <video> as followed by src/lib/playback.js: { status, markStart, markStop, ready }. `ready` becomes true when a first frame has really been presented

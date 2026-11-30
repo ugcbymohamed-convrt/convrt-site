@@ -42,7 +42,7 @@ export default function ScaleStickyCTA() {
 
   return (
     <div
-      className="lg:hidden fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(env(safe-area-inset-bottom),12px)] pt-6"
+      className="pointer-events-none lg:hidden fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(env(safe-area-inset-bottom),12px)] pt-6" /* the full-width gradient wrapper never takes a tap, only the button does: it used to cover the bottom 80 px of every screen with a transparent tap-catcher */
       style={{
         transform: show ? 'translateY(0)' : 'translateY(120%)',
         transition: 'transform 0.35s cubic-bezier(0.22,1,0.36,1)',
@@ -54,7 +54,7 @@ export default function ScaleStickyCTA() {
         href={OFFER_PATHS.roadmap}
         tabIndex={show ? 0 : -1}
         onClick={handleClick}
-        className="cta-gradient flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-canvas shadow-[0_20px_50px_-15px_rgba(213,255,64,0.5)]"
+        className="pointer-events-auto cta-gradient flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-canvas shadow-[0_20px_50px_-15px_rgba(213,255,64,0.5)]"
       >
         {SCALE_CTA_LABEL}
         <svg viewBox="0 0 12 12" className="h-3.5 w-3.5" fill="none">

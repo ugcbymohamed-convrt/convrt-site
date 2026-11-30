@@ -59,10 +59,16 @@ export default {
 "Comments and DMs treated as pipeline": "التعليقات والرسائل الخاصة كفرص مبيعات",
 "Every serious inquiry, a quote request, a sample ask, a partnership pitch, tracked, qualified and moved toward Graspo's sales team.": "كل استفسار جاد، سواء كان طلب عرض سعر أو عينات أو مقترح شراكة، جرى تسجيله وتصنيفه وتوجيهه إلى فريق مبيعات غراسبو.",
   // showcase
-"The Content": "المحتوى",
-"What actually ran on the feed.": "المحتوى الذي نُشر فعليًا.",
-"Native, platform-ready short-form video, built to stop the scroll of someone who might genuinely need a print run, not just to look good in a portfolio.": "فيديوهات قصيرة مصممة لمنصات التواصل الاجتماعي، هدفها جذب انتباه من يحتاج فعلًا إلى خدمات الطباعة، لا مجرد الظهور بشكل جميل في معرض الأعمال.",
-"Graspo organic content still": "لقطة من أحد فيديوهات غراسبو",
+"We’ve created": "أنتجنا",
+"180 videos": "١٨٠ فيديو",
+"for Graspo and counting.": "لغراسبو، والعدد في ازدياد.",
+"Millions of views": "ملايين المشاهدات",
+"Print quality & expertise": "جودة الطباعة وخبرتنا",
+"Meet the team": "فريق غراسبو",
+"Sharjah Book Fair interviews": "مقابلات في معرض الشارقة للكتاب",
+"Graspo video categories": "فئات فيديوهات غراسبو",
+"Graspo videos. Scroll sideways to see more.": "فيديوهات غراسبو. مرّر جانبيًا لعرض المزيد.",
+// Graspo gallery (src/components/graspo/GraspoGallery.jsx): heading in three pieces, tab names (owner copy, 30 Nov 2026) and accessible names
 "Mute": "كتم الصوت",
   // distribution
 "Organic Distribution": "الانتشار",

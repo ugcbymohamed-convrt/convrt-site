@@ -112,7 +112,7 @@ const PORTFOLIO_ENTRIES = [
      1080 p and uploaded to Cloudflare Stream on 2026-11-23 as AR-MOHAMED-01..03 and AR-ONEROYAL-01..03. A fourth file (the Sharjah book-fair clip) features third parties, so it was NOT uploaded.
      Mohamed is the CONVRT founder and presents on camera; the owner asked for these to be featured (this brief), so portfolioUse and creatorConsent are true. One Royal (a trading brand) and Graspo are
      shown by name on the owner's instruction (brandDisplay). The three Graspo entries are the SAME three Stream videos as the English homepage's Graspo panel (showcase-graspo-1..3), copied here as
-     Arabic-only entries (the English entries and the English pages are unchanged); their `views` are the figures already published on the English Graspo case study (src/components/graspo/GraspoShowcase.jsx,
+     Arabic-only entries (the English entries and the English pages are unchanged); their `views` are the figures already published on the English Graspo case study (the Graspo case study,
      Meta Business Suite, Jan to Jun 2026), mapped by Stream id: nothing here is estimated. The owner's brief mentioned "7M, 5M and 3M"; the records support 7.5M, 1.2M and 295K, so those are used.
      `production: 'convrt'` only for Graspo (the published case study documents CONVRT's content work); Mohamed's and One Royal's production is left unset. */
   /* ── ARABIC VIDEOS (owner folder ~/Desktop/CONVRT/CREATORS/Arabic: default*.mp4 and the "Milad" folder; uploaded to Cloudflare Stream 2026-11-23 as AR-CREATOR-nn) ───────────────────────────────

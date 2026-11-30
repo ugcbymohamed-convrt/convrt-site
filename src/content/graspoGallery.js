@@ -1,0 +1,35 @@
+/* THE GRASPO CASE-STUDY GALLERY: the 18 videos behind "We've created 180 videos for Graspo and counting." (src/components/graspo/GraspoGallery.jsx, the Graspo case study in all four languages).
+
+   ONE inventory for every language: the videos are Arabic-language Graspo content, the posters are their original frames, and only the interface (heading, tab names, accessible names, view badges) is translated.
+   The source of truth is the owner's media folder (Graspo.zip, 30 Nov 2026), whose folder structure gives the categories and the order; each leaf folder pairs one MP4 with its JPG poster. The raw ZIP and the
+   source MP4s are NOT in this repository. Posters: scripts/graspo-gallery-posters.py -> public/showcase/graspo-gallery/<id>.webp (+ responsive variants from scripts/optimize-images.py). Videos: Cloudflare Stream
+   (src/lib/streamHost.js plays them from the account's own customer hostname). docs/graspo-gallery.md has the folder -> id -> Stream id table and how to add or replace a video.
+
+   RULES. The `views` field exists only where the owner supplied the exact count (the first category, "Million+ videos": 7,554,467 / 1,968,076 / 1,203,387 / 264,338): it is shown as given, never rounded, summed, dated or
+   attributed to a platform. No title, caption, guest name or performance claim is invented for any video. Order inside a category is the folder order; the first category is sorted by views, descending.
+   Two clips (million-1, million-3) are the Stream assets the Graspo case study already used (graspo-3 and graspo-2, matching frames verified); the other sixteen were uploaded on 30 Nov 2026. */
+
+export const GRASPO_GALLERY_CATEGORIES = ['million', 'quality', 'team', 'sharjah']
+
+export const GRASPO_GALLERY = [
+  { id: 'million-1', category: 'million', stream: 'c1379ace38f2fa19ef2a45de1bb5d4b1', poster: '/showcase/graspo-gallery/million-1.webp', views: 7554467 },
+  { id: 'million-2', category: 'million', stream: 'eb83d57a116122332c6f537096a5d602', poster: '/showcase/graspo-gallery/million-2.webp', views: 1968076 },
+  { id: 'million-3', category: 'million', stream: '3616606e3ca6d1a85c8a57d7cc2f656f', poster: '/showcase/graspo-gallery/million-3.webp', views: 1203387 },
+  { id: 'million-4', category: 'million', stream: 'f01e72af6f9f858081e9fbbb0bb48c95', poster: '/showcase/graspo-gallery/million-4.webp', views: 264338 },
+  { id: 'quality-1', category: 'quality', stream: '59bb32c64f11bd2390bf5630c0deeab6', poster: '/showcase/graspo-gallery/quality-1.webp' },
+  { id: 'quality-2', category: 'quality', stream: '126b9975b450540f6d1371e360e96559', poster: '/showcase/graspo-gallery/quality-2.webp' },
+  { id: 'quality-3', category: 'quality', stream: '093e5bb1871d8d21542d585cdbcc7e26', poster: '/showcase/graspo-gallery/quality-3.webp' },
+  { id: 'quality-4', category: 'quality', stream: '7d230b42c094e22b89bb14a8fe73cec1', poster: '/showcase/graspo-gallery/quality-4.webp' },
+  { id: 'team-1', category: 'team', stream: '8e83acc62f6fc87c416aa9b040cffdad', poster: '/showcase/graspo-gallery/team-1.webp' },
+  { id: 'team-2', category: 'team', stream: 'b840cec099c34fdbe4f9adb1e8c89a3b', poster: '/showcase/graspo-gallery/team-2.webp' },
+  { id: 'team-3', category: 'team', stream: '6b8d2b115ddf32eb4431e601bdf74755', poster: '/showcase/graspo-gallery/team-3.webp' },
+  { id: 'team-4', category: 'team', stream: '058a9e8009f438b52fb066323b81b39e', poster: '/showcase/graspo-gallery/team-4.webp' },
+  { id: 'team-5', category: 'team', stream: 'e9445b307226d79d626b2eb295811262', poster: '/showcase/graspo-gallery/team-5.webp' },
+  { id: 'team-6', category: 'team', stream: '194ffba432188b73f1fa1ed8029e1e48', poster: '/showcase/graspo-gallery/team-6.webp' },
+  { id: 'sharjah-1', category: 'sharjah', stream: 'd25bb9473811d606336ca112cf98102f', poster: '/showcase/graspo-gallery/sharjah-1.webp' },
+  { id: 'sharjah-2', category: 'sharjah', stream: 'e621f50bdc320bb4cf9d06b9e414b338', poster: '/showcase/graspo-gallery/sharjah-2.webp' },
+  { id: 'sharjah-3', category: 'sharjah', stream: 'bd12dc3a39a4a109f609552da5c358e5', poster: '/showcase/graspo-gallery/sharjah-3.webp' },
+  { id: 'sharjah-4', category: 'sharjah', stream: 'c65373f14d151cfabf72e13fa220cb89', poster: '/showcase/graspo-gallery/sharjah-4.webp' },
+]
+
+export const galleryCategory = (id) => GRASPO_GALLERY.filter((v) => v.category === id)
