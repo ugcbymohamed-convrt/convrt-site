@@ -20,7 +20,7 @@ Added 30 Nov 2026. Branch `indexnow-automation`. Nothing here changes the site's
 | Live-site check | `scripts/indexnow/live.mjs` |
 | One full pass (state in, state out) | `scripts/indexnow/run.mjs` |
 | Command line | `scripts/indexnow/cli.mjs` (`npm run indexnow -- <command>`) |
-| The automation (workflow source, tested) | `scripts/indexnow/indexnow.workflow.yml`, installed as `.github/workflows/indexnow.yml` (see "Install the workflow") |
+| The automation (workflow source, tested) | `scripts/indexnow/indexnow.workflow.yml`, installed as `.github/workflows/indexnow.yml` (see "One-time setup", step 0) |
 | Saved state | branch `indexnow-state`, file `state.json` (created by the first run) |
 | Tests | `tests/indexnow-*.test.mjs` (mocks only: no test ever calls the live API) |
 
