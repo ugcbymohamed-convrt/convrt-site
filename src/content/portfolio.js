@@ -2226,7 +2226,7 @@ const PORTFOLIO_ENTRIES = [
     id: 'showcase-elyon-3',
     caption: 'Elyon Dubai creative 3.',
     industry: 'ecommerce',
-    source: { cloudflareId: '9e6cb8438c9b0c1ab8b55953718eddde' },
+    source: { cloudflareId: '7c41f4f3fe46261fe661a98c36c6ec05' },
     creatorId: 'cs-elyon-3',
     brand: 'Elyon Dubai',
     showcase: 'elyon',

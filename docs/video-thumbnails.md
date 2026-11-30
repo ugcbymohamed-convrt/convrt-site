@@ -81,7 +81,7 @@ Not changed: the Roadmap explainer keeps its deliberately chosen 25.6 s frame; t
 | `8d8051df…` | 24.8s | portfolio:creator-06 |
 | `93584825…` | 3.9s | portfolio:creator-10 |
 | `9bbc9020…` | 1s | portfolio:creator-02 |
-| `9e6cb843…` | 5.4s | portfolio:showcase-elyon-3 (home panel elyon); elyon case study: Performance Concept |
+| `7c41f4f3…` | 8.0s | portfolio:showcase-elyon-3 (home panel elyon, left video; replaced the earlier 9e6cb843 "Performance Concept" on 2026-11-30 by the owner's car interview "No seriously", the same video as the Elyon gallery's lifestyle-4; the contact sheet image still shows the previous video) |
 | `9e721f7d…` | 10.2s | portfolio:es-spokesperson-5 [es] |
 | `9e7fca5c…` | 13.6s | portfolio:ar-mohamed-clothing [ar] |
 | `9eedb31e…` | 3s | portfolio:fr-showcase-fixd-1 (home panel fixd) [fr] |
