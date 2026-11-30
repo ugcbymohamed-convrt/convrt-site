@@ -7,7 +7,7 @@ import { useTr } from '../../i18n/tr.js'
 import { currentLocale } from '../../i18n/locale.js'
 import { isRtlPage, stepOfArrow, scrollOffset, scrollAlong } from '../../lib/rtl.js'
 import { PlayGlyph, useVideoHealth } from '../ugc/creatorVideo.jsx'
-import { GRASPO_GALLERY_CATEGORIES, galleryCategory } from '../../content/graspoGallery.js'
+import { graspoCategoryOrder, galleryCategory } from '../../content/graspoGallery.js'
 
 /* ─────────────────────────────────────────────
    GRASPO CASE STUDY: "We've created 180 videos for Graspo and counting."  (replaces "What actually ran on the feed." and its three phone mockups, same place, all four languages)
@@ -24,12 +24,11 @@ const ACCENT = '#d5ff40'
 const POSTER_SIZES = '(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 768px) 31vw, (min-width: 640px) 42vw, 66vw'
 const POSTER_CSS_PX = 290
 
-/* The first category's view counts, written in full for the reader's language: 7,554,467 / 7.554.467 / 7 554 467 (narrow no-break space, U+202F) / ٧٬٥٥٤٬٤٦٧. Grouped by hand so the server render and every browser agree. */
-const SEPARATOR = { en: ',', es: '.', fr: '\u202f', ar: '\u066c' }
-const ARABIC_INDIC = '٠١٢٣٤٥٦٧٨٩'
+/* View counts, written in full for the reader's language: 7,554,467 / 7.554.467 / 7 554 467 (narrow no-break space, U+202F). Arabic keeps Western digits 0123456789 like the rest of the Arabic site (owner, 30 Nov 2026:
+   "not Arabic numerals"), grouped with a comma. Grouped by hand so the server render and every browser agree. */
+const SEPARATOR = { en: ',', es: '.', fr: '\u202f', ar: ',' }
 export function formatViews(locale, n) {
-  const grouped = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, SEPARATOR[locale] ?? ',')
-  return locale === 'ar' ? grouped.replace(/\d/g, (d) => ARABIC_INDIC[d]) : grouped
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, SEPARATOR[locale] ?? ',')
 }
 
 function categoryLabel(tr, id) {
@@ -139,7 +138,8 @@ function Card({ video, index, total, categoryName, playing, onPlay }) {
 
 export default function GraspoGallery() {
   const tr = useTr()
-  const [category, setCategory] = useState(GRASPO_GALLERY_CATEGORIES[0]) // the first category on every fresh load, Arabic included
+  const order = graspoCategoryOrder(currentLocale())
+  const [category, setCategory] = useState(order[0]) // the first tab of the language's order on every fresh load, Arabic included
   const [activeId, setActiveId] = useState(null) // the one card that has a player
   const tabRefs = useRef({})
   const scroller = useRef(null)
@@ -175,15 +175,15 @@ export default function GraspoGallery() {
     trackEvent('graspo_gallery_category', { category: id })
   }
   const onTabKey = (e) => {
-    const i = GRASPO_GALLERY_CATEGORIES.indexOf(category)
+    const i = order.indexOf(category)
     let next = null
     const step = stepOfArrow(e.key)
-    if (step) next = (i + step + GRASPO_GALLERY_CATEGORIES.length) % GRASPO_GALLERY_CATEGORIES.length
+    if (step) next = (i + step + order.length) % order.length
     else if (e.key === 'Home') next = 0
-    else if (e.key === 'End') next = GRASPO_GALLERY_CATEGORIES.length - 1
+    else if (e.key === 'End') next = order.length - 1
     if (next === null) return
     e.preventDefault()
-    select(GRASPO_GALLERY_CATEGORIES[next], { focus: true })
+    select(order[next], { focus: true })
   }
 
   const by = (dir) => {
@@ -226,7 +226,7 @@ export default function GraspoGallery() {
         </h2>
 
         <div role="tablist" aria-label={tr('Graspo video categories')} className="mt-8 flex flex-wrap items-center justify-center gap-2 md:mt-10">
-          {GRASPO_GALLERY_CATEGORIES.map((id) => {
+          {order.map((id) => {
             const selected = id === category
             return (
               <button

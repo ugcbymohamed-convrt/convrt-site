@@ -98,6 +98,7 @@ import { editorial } from '../i18n/editorial.js'
 const AR_APPROVAL = { status: 'approved', portfolioUse: true, creatorConsent: true, approvedBy: 'CONVRT owner (Arabic site brief, 2026-11-23: approved Arabic-speaking creator videos)', approvedOn: '2026-11-23' }
 /* Arabic revision (owner brief 2026-11-23): Mohamed (the founder), One Royal and Graspo. brandDisplay: the owner asked for the clients to be named. See the entries' comment. */
 const AR_PLACEMENT_APPROVAL = { ...AR_APPROVAL, approvedBy: 'CONVRT owner (2026-11-25: the Videos Placement folder, UGC carousel positions 2 and 4)', approvedOn: '2026-11-25' }
+const AR_ORGANIC_APPROVAL = { status: 'approved', portfolioUse: true, creatorConsent: true, brandDisplay: true, approvedBy: 'CONVRT owner (confirmed in chat 2026-11-30: the three videos for the Arabic Organic Social page hero)', approvedOn: '2026-11-30' }
 const AR_BRAND_APPROVAL = { ...AR_APPROVAL, brandDisplay: true, approvedBy: 'CONVRT owner (Arabic revision brief, 2026-11-23: feature Mohamed, One Royal and the Graspo videos)' }
 
 const FR_APPROVAL = { status: 'approved', portfolioUse: true, creatorConsent: true, approvedBy: 'CONVRT owner (French creator folder supplied for the French site; signed portfolio agreements to be confirmed)', approvedOn: '2026-11-23' }
@@ -469,7 +470,7 @@ const PORTFOLIO_ENTRIES = [
     production: 'convrt',
     views: '7.5M',
     showcase: 'graspo',
-    placement: 'hero',
+    placement: 'gallery', showcaseOnly: true, // 30 Nov 2026: replaced on the Arabic Organic page hero by ar-organic-1..3; still in the Creator Showcase and the Arabic homepage Graspo panel
     caseStudyHref: '/case-studies/graspo',
     approval: AR_BRAND_APPROVAL,
   },
@@ -488,7 +489,7 @@ const PORTFOLIO_ENTRIES = [
     production: 'convrt',
     views: '295K',
     showcase: 'graspo',
-    placement: 'hero',
+    placement: 'gallery', showcaseOnly: true, // 30 Nov 2026: replaced on the Arabic Organic page hero by ar-organic-1..3; still in the Creator Showcase and the Arabic homepage Graspo panel
     caseStudyHref: '/case-studies/graspo',
     approval: AR_BRAND_APPROVAL,
   },
@@ -507,9 +508,68 @@ const PORTFOLIO_ENTRIES = [
     production: 'convrt',
     views: '1.2M',
     showcase: 'graspo',
-    placement: 'hero',
+    placement: 'gallery', showcaseOnly: true, // 30 Nov 2026: replaced on the Arabic Organic page hero by ar-organic-1..3; still in the Creator Showcase and the Arabic homepage Graspo panel
     caseStudyHref: '/case-studies/graspo',
     approval: AR_BRAND_APPROVAL,
+  },
+  /* ── ARABIC ORGANIC PAGE HERO (owner, 2026-11-30): "replace the 3 videos in the hero section by the 3 I just attached" ──────────────────────────────────────────────────────────────────────────────────
+     Three videos of the Graspo gallery (src/content/graspoGallery.js: million-2, quality-3, team-4; Stream ids uploaded 2026-11-30). Stage order = file order: centre, right, left. They are on the Arabic Organic page ONLY
+     (`serviceOnly`: not in the Creator Showcase, not in a homepage panel). The first carries the exact view count the owner supplied for it; no figure exists for the other two, so they carry none. The team video shows Graspo
+     staff on camera: the owner chose it for this page. Neutral titles and captions, no invented guest name or result. */
+  {
+    id: 'ar-organic-1',
+    title: 'فيديو عضوي لشركة Graspo (4)',
+    caption: 'فيديو عضوي قصير لشركة Graspo للطباعة.',
+    type: 'organic',
+    industry: 'unclassified',
+    languages: ['ar'],
+    onlyIn: ['ar'],
+    source: { cloudflareId: 'eb83d57a116122332c6f537096a5d602' },
+    poster: '/portfolio/ar-organic-1.webp',
+    creatorId: 'ar-organic-c1',
+    brand: 'Graspo',
+    production: 'convrt',
+    views: '1,968,076',
+    placement: 'hero',
+    serviceOnly: true,
+    caseStudyHref: '/case-studies/graspo',
+    approval: AR_ORGANIC_APPROVAL,
+  },
+  {
+    id: 'ar-organic-2',
+    title: 'فيديو عضوي لشركة Graspo (5)',
+    caption: 'فيديو عضوي قصير لشركة Graspo للطباعة.',
+    type: 'organic',
+    industry: 'unclassified',
+    languages: ['ar'],
+    onlyIn: ['ar'],
+    source: { cloudflareId: '093e5bb1871d8d21542d585cdbcc7e26' },
+    poster: '/portfolio/ar-organic-2.webp',
+    creatorId: 'ar-organic-c2',
+    brand: 'Graspo',
+    production: 'convrt',
+    placement: 'hero',
+    serviceOnly: true,
+    caseStudyHref: '/case-studies/graspo',
+    approval: AR_ORGANIC_APPROVAL,
+  },
+  {
+    id: 'ar-organic-3',
+    title: 'فيديو عضوي لشركة Graspo (6)',
+    caption: 'فيديو عضوي قصير لشركة Graspo للطباعة.',
+    type: 'organic',
+    industry: 'unclassified',
+    languages: ['ar'],
+    onlyIn: ['ar'],
+    source: { cloudflareId: '058a9e8009f438b52fb066323b81b39e' },
+    poster: '/portfolio/ar-organic-3.webp',
+    creatorId: 'ar-organic-c3',
+    brand: 'Graspo',
+    production: 'convrt',
+    placement: 'hero',
+    serviceOnly: true,
+    caseStudyHref: '/case-studies/graspo',
+    approval: AR_ORGANIC_APPROVAL,
   },
   /* ── FRENCH VIDEOS (owner folder ~/Desktop/CONVRT/CREATORS/French, uploaded to Cloudflare Stream 2026-11-23 for the French site) ─────────────────────────────────────────────────────────
      French-only entries: `languages: ['fr']` + `onlyIn: ['fr']`, so they appear on /fr/ pages only (the French Showcase, the UGC gallery and hero, the homepage hero) and never change an English or Spanish page.
@@ -2401,7 +2461,7 @@ export function portfolioProblems(item) {
   }
   if (item.placement !== undefined && item.placement !== 'hero' && item.placement !== 'gallery') p.push("placement must be 'hero' or 'gallery'")
   if (item.showcase !== undefined && !/^[a-z][a-z0-9-]*$/.test(item.showcase)) p.push('showcase must be a lowercase slug')
-  if (item.views !== undefined && !(typeof item.views === 'string' && /^\d+(\.\d+)?[KM]$/.test(item.views))) p.push("views must be a verified figure like '7.5M' or '295K' (copy it from the published case study; never estimate)")
+  if (item.views !== undefined && !(typeof item.views === 'string' && (/^\d+(\.\d+)?[KM]$/.test(item.views) || /^\d{1,3}(,\d{3})+$/.test(item.views)))) p.push("views must be a verified figure like '7.5M' or '295K', or an exact count written in full like '1,968,076' (copy it from the published case study or the owner's figure; never estimate)")
   if (item.homeCreator !== undefined) {
     const okPos = (n) => Number.isInteger(n) && n >= 1 && n <= 20
     const ok = okPos(item.homeCreator) || (item.homeCreator && typeof item.homeCreator === 'object' && !Array.isArray(item.homeCreator) && Object.entries(item.homeCreator).every(([l, n]) => /^[a-z]{2}$/.test(l) && okPos(n)))
@@ -2448,7 +2508,7 @@ export const displayableFor = (locale, items = PORTFOLIO) => items.filter(isDisp
 /* /creator-showcase: everything approved for the portfolio.
    The Arabic library has its own curated order (AR_SHOWCASE_ORDER): the owner asked that no creator ever has two videos side by side, so the order is fixed here, not computed on the page. */
 export const selectOurWork = (items = PORTFOLIO) => {
-  const list = selectDisplayable(items)
+  const list = selectDisplayable(items).filter((i) => !i.serviceOnly) // `serviceOnly`: on its service page and nowhere else (the mirror of `showcaseOnly`)
   return currentLocale() === 'ar' ? orderedBy(list, AR_SHOWCASE_ORDER) : list
 }
 

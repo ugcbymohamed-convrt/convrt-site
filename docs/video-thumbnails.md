@@ -131,3 +131,6 @@ Not changed: the Roadmap explainer keeps its deliberately chosen 25.6 s frame; t
 | `fff13512…` | 7.6s | portfolio:es-spokesperson-1 [es] |
 | `573acd81…` | 19.2s | portfolio:ar-mohamed-clothing-2 [ar] |
 | `ed635c7d…` | 9s | portfolio:ar-mohamed-bottle [ar] |
+| `eb83d57a…` | 2.5s | portfolio:ar-organic-1 [ar]; Graspo gallery million-2 (owner cover image is the poster file) |
+| `093e5bb1…` | 3s | portfolio:ar-organic-2 [ar]; Graspo gallery quality-3 (owner cover image is the poster file) |
+| `058a9e80…` | 3.5s | portfolio:ar-organic-3 [ar]; Graspo gallery team-4 (owner cover image is the poster file) |

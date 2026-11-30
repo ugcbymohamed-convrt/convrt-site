@@ -130,6 +130,9 @@ export const POSTER_FRAMES = {
   'd2edf70e059c4db4d4ab1368048bd6f4': 2.8, // portfolio:en-mohamed-ugc-1 (clear face, open eyes, the story starts)
   '2a37b139606ef2d9640281ed09c9d99f': 7.8, // portfolio:en-mohamed-ugc-2 (confident look to camera, lime caption); owner-chosen frame 2026-11-24 (holding the device out to camera)
   'a5e60be52e693016bb47bed4c801eb5f': 9.2, // scale VSL (poster, no time)
+  'eb83d57a116122332c6f537096a5d602': 2.5, // portfolio:ar-organic-1 [ar] (Graspo gallery million-2): the nearest frame to the owner-supplied cover image, which IS the poster file (public/portfolio/ar-organic-1.webp); this time only serves Stream thumbnails
+  '093e5bb1871d8d21542d585cdbcc7e26': 3.0, // portfolio:ar-organic-2 [ar] (Graspo gallery quality-3): same note, cover image = the poster file
+  '058a9e8009f438b52fb066323b81b39e': 3.5, // portfolio:ar-organic-3 [ar] (Graspo gallery team-4): same note, cover image = the poster file
 }
 
 /* A poster file that must show a DIFFERENT frame from the shared one for its video (same-origin poster path -> seconds). The three Arabic Graspo posters use it: those Stream videos also appear on the English homepage panels and case

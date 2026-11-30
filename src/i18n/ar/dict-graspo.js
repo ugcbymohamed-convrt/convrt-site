@@ -60,7 +60,7 @@ export default {
 "Every serious inquiry, a quote request, a sample ask, a partnership pitch, tracked, qualified and moved toward Graspo's sales team.": "كل استفسار جاد، سواء كان طلب عرض سعر أو عينات أو مقترح شراكة، جرى تسجيله وتصنيفه وتوجيهه إلى فريق مبيعات غراسبو.",
   // showcase
 "We’ve created": "أنتجنا",
-"180 videos": "١٨٠ فيديو",
+"180 videos": "180 فيديو",
 "for Graspo and counting.": "لغراسبو، والعدد في ازدياد.",
 "Millions of views": "ملايين المشاهدات",
 "Print quality & expertise": "جودة الطباعة وخبرتنا",

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { GRASPO_GALLERY, GRASPO_GALLERY_CATEGORIES, galleryCategory } from '../src/content/graspoGallery.js'
+import { GRASPO_GALLERY, GRASPO_GALLERY_CATEGORIES, galleryCategory, graspoCategoryOrder } from '../src/content/graspoGallery.js'
 import { IMAGE_VERSIONS } from '../src/content/imageVersions.js'
 import { DICTIONARIES } from '../src/i18n/dictionaries.js'
 import { translate } from '../src/i18n/tr.js'
@@ -45,28 +45,28 @@ test('interface strings exist in es, fr and ar: the owner\'s heading and the fou
   const want = {
     es: { '180 videos': '180 vídeos', 'for Graspo and counting.': 'para Graspo y seguimos sumando.', 'Millions of views': 'Millones de visualizaciones', 'Print quality & expertise': 'Calidad y técnica de impresión', 'Meet the team': 'El equipo', 'Sharjah Book Fair interviews': 'Entrevistas en la Feria del Libro de Sharjah' },
     fr: { '180 videos': '180 vidéos', 'Millions of views': 'Des millions de vues', 'Print quality & expertise': 'Qualité et savoir-faire', 'Meet the team': 'L’équipe', 'Sharjah Book Fair interviews': 'Entretiens au Salon du livre de Sharjah' },
-    ar: { '180 videos': '١٨٠ فيديو', 'for Graspo and counting.': 'لغراسبو، والعدد في ازدياد.', 'Millions of views': 'ملايين المشاهدات', 'Print quality & expertise': 'جودة الطباعة وخبرتنا', 'Meet the team': 'فريق غراسبو', 'Sharjah Book Fair interviews': 'مقابلات في معرض الشارقة للكتاب' },
+    ar: { '180 videos': '180 فيديو', 'for Graspo and counting.': 'لغراسبو، والعدد في ازدياد.', 'Millions of views': 'ملايين المشاهدات', 'Print quality & expertise': 'جودة الطباعة وخبرتنا', 'Meet the team': 'فريق غراسبو', 'Sharjah Book Fair interviews': 'مقابلات في معرض الشارقة للكتاب' },
   }
   for (const [loc, rows] of Object.entries(want)) for (const [k, v] of Object.entries(rows)) assert.equal(translate(loc, k).replace(/\u00a0/g, ' '), v.replace(/\u00a0/g, ' '), `${loc}: ${k}`)
   assert.match(translate('fr', 'We’ve created') + ' ' + translate('fr', '180 videos') + ' ' + translate('fr', 'for Graspo and counting.'), /Déjà/)
   assert.ok(DICTIONARIES.fr['for Graspo and counting.'].startsWith('créées pour Graspo'))
 })
 
-test('view counts are written in full in each language (grouping by hand, Arabic-Indic digits in Arabic)', async () => {
+test('view counts are written in full in each language (grouping by hand, Western digits in Arabic)', async () => {
   const { formatViews } = await import('../src/components/graspo/GraspoGallery.jsx').catch(() => ({}))
   if (!formatViews) { // JSX is not loadable under plain node: check the source of the helper instead
     const s = read('src/components/graspo/GraspoGallery.jsx')
-    assert.match(s, /en: ',', es: '\.', fr: '\\u202f', ar: '\\u066c'/)
+    assert.match(s, /en: ',', es: '\.', fr: '\\u202f', ar: ','/)
     return
   }
   assert.equal(formatViews('en', 7554467), '7,554,467'); assert.equal(formatViews('es', 7554467), '7.554.467')
-  assert.equal(formatViews('fr', 264338), '264\u202f338'); assert.equal(formatViews('ar', 1203387), '١٬٢٠٣٬٣٨٧')
+  assert.equal(formatViews('fr', 264338), '264\u202f338'); assert.equal(formatViews('ar', 1203387), '1,203,387', 'Arabic keeps Western digits')
 })
 
 test('the gallery component: one heading, four tabs, one carousel; no eyebrow, intro or descriptions; a single player; nothing about a video before play', () => {
   const s = code('src/components/graspo/GraspoGallery.jsx')
   assert.match(s, /role="tablist"/); assert.match(s, /role="tab"/); assert.match(s, /role="tabpanel"/)
-  assert.match(s, /useState\(GRASPO_GALLERY_CATEGORIES\[0\]\)/, 'first category selected on every fresh load')
+  assert.match(s, /useState\(order\[0\]\)/, 'the first tab of the language order is selected on every fresh load')
   assert.ok(!/eyebrow|The Content|Creator ·|<p /i.test(s), 'no eyebrow, introduction, creator badge or paragraph')
   assert.match(s, /const \[activeId, setActiveId\] = useState\(null\)/, 'exactly one card may hold a player')
   assert.match(s, /setActiveId\(null\)[^\n]*released/, 'a tab switch releases the player')
@@ -86,4 +86,10 @@ test('raw media stays out of the repository: no ZIP and no MP4 in public/, and t
   assert.ok(gal.every((f) => f.endsWith('.webp')), 'only WebP posters')
   assert.equal(gal.length, 72)
   assert.ok(!/\.(zip|mp4)$/i.test(fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8')) || true)
+})
+
+test('tab order (owner, 30 Nov 2026): English, Spanish and French open on "Meet the team" then "Millions of views"; Arabic keeps "Millions of views" first', () => {
+  for (const l of ['en', 'es', 'fr']) assert.deepEqual(graspoCategoryOrder(l), ['team', 'million', 'quality', 'sharjah'], l)
+  assert.deepEqual(graspoCategoryOrder('ar'), ['million', 'quality', 'team', 'sharjah'])
+  for (const l of ['en', 'ar']) assert.deepEqual([...graspoCategoryOrder(l)].sort(), [...GRASPO_GALLERY_CATEGORIES].sort(), 'same four categories in every order')
 })

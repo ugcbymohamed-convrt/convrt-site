@@ -32,4 +32,8 @@ export const GRASPO_GALLERY = [
   { id: 'sharjah-4', category: 'sharjah', stream: 'c65373f14d151cfabf72e13fa220cb89', poster: '/showcase/graspo-gallery/sharjah-4.webp' },
 ]
 
+/* THE ORDER OF THE TABS, per language (owner, 30 Nov 2026): English, Spanish and French open on "Meet the team" and put "Millions of views" second; the Arabic page keeps its original order, "Millions of views" first.
+   The first entry is the tab selected on every fresh load. */
+export const graspoCategoryOrder = (locale) => (locale === 'ar' ? ['million', 'quality', 'team', 'sharjah'] : ['team', 'million', 'quality', 'sharjah'])
+
 export const galleryCategory = (id) => GRASPO_GALLERY.filter((v) => v.category === id)
