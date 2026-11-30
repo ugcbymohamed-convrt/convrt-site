@@ -14,15 +14,7 @@ export default function LEGAL_FR(c) {
   const frDate = (en) => en.replace(/^(\d{1,2}) ([A-Za-z]+) (\d{4})$/, (m, d, mo, y) => (FR_MONTHS[mo] ? `${d === '1' ? '1er' : d} ${FR_MONTHS[mo]} ${y}` : m))
   const dates = { privacy: frDate(c.englishDates.privacy), terms: frDate(c.englishDates.terms), legalNotice: frDate(c.englishDates.legalNotice) } // each document's own English date, preserved
   const address = o.address.replace(/, Spain$/, ', Espagne') // street and postal code unchanged; only the country name is written in French
-  // The supplied Privacy Policy writes the operator line without "(autónomo)", the supplied Legal Notice with it: kept exactly as supplied (reported).
-  const operatorListPrivacy = [
-    `Nom commercial : ${o.tradingName}`,
-    `Exploitant : ${o.name}, professionnel indépendant immatriculé en Espagne`,
-    `Numéro d'identification fiscale (NIF) : ${o.taxId}`,
-    `Adresse postale : ${address}`,
-    `E-mail : ${mail}`,
-    `Autres moyens de nous contacter directement : [[formulaire de contact|${L.contact}]] et [[CONVRT Studio sur LinkedIn|${L.companyLinkedin}]]`,
-  ]
+  // The Legal Notice keeps the full operator list; the Privacy Policy no longer lists operator details (owner, 30 Nov 2026).
   const operatorListNotice = [
     `Nom commercial : ${o.tradingName}`,
     `Exploitant : ${o.name}, professionnel indépendant (autónomo) immatriculé en Espagne`,
@@ -39,8 +31,7 @@ export default function LEGAL_FR(c) {
       {
         heading: 'Responsable du traitement de vos données',
         body: [
-          `Le site www.convrt.studio est exploité par ${o.name}, professionnel indépendant (autónomo) immatriculé en Espagne, exerçant sous le nom commercial ${o.tradingName} (« CONVRT », « nous »). Nous déterminons les finalités et les modalités d'utilisation des données décrites ci-dessous : nous sommes le responsable du traitement.`,
-          { list: operatorListPrivacy },
+          `Le site www.convrt.studio est exploité par un professionnel indépendant, exerçant sous le nom commercial ${o.tradingName} (« CONVRT », « nous »). Nous déterminons les finalités et les modalités d'utilisation des données décrites ci-dessous : nous sommes le responsable du traitement.`,
           `Pour toute question concernant cette politique ou vos données, écrivez à ${mail}. Les coordonnées complètes de l'exploitant figurent dans nos [[Mentions légales|${L.legalNotice}]].`,
         ],
       },
