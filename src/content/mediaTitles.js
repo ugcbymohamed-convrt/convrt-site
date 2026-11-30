@@ -30,11 +30,11 @@ export const MEDIA_TITLES = {
     fr: `Visite de la machine numérique${NB}: impression, pliage et encre à l’eau`,
     ar: 'جولة على الماكينة الرقمية: الطباعة والطي والحبر المائي',
   },
-  '3616606e3ca6d1a85c8a57d7cc2f656f': { // million-3 (digital press, print head, animation of an ink droplet landing on paper)
-    en: 'Inside the Digital Press: An Ink Droplet on Paper',
-    es: 'Dentro de la máquina digital: una gota de tinta sobre el papel',
-    fr: `Dans la machine numérique${NB}: une goutte d’encre sur le papier`,
-    ar: 'داخل الماكينة الرقمية: قطرة حبر على الورق',
+  '3616606e3ca6d1a85c8a57d7cc2f656f': { // million-3 (poster headline "an important part" over a black machine part; the clip goes on to an animation of an ink droplet landing on paper)
+    en: 'A Key Part of the Digital Press and Its Ink Droplets',
+    es: 'Una pieza clave de la máquina digital y sus gotas de tinta',
+    fr: 'Une pièce clé de la machine numérique et ses gouttes d’encre',
+    ar: 'قطعة مهمة في الماكينة الرقمية وقطرات الحبر',
   },
   f01e72af6f9f858081e9fbbb0bb48c95: { // million-4 (print floor, then a printed book opened; headline: "all books are the same, there is no difference")
     en: 'Are All Books the Same? A Closer Look at a Printed Book',
@@ -44,11 +44,11 @@ export const MEDIA_TITLES = {
   },
 
   // ── Graspo gallery: Print quality & expertise ──
-  '59bb32c64f11bd2390bf5630c0deeab6': { // quality-1 (press operator, then the spine of a bound book; headline about "not enough types of binding")
-    en: 'Book Binding Types',
-    es: 'Tipos de encuadernación de libros',
-    fr: 'Les types de reliure de livres',
-    ar: 'أنواع تجليد الكتب',
+  '59bb32c64f11bd2390bf5630c0deeab6': { // quality-1 (poster headline "20+ binding types"; press operator, then the spine of a bound book)
+    en: 'More Than 20 Types of Book Binding',
+    es: 'Más de 20 tipos de encuadernación de libros',
+    fr: 'Plus de 20 types de reliure de livres',
+    ar: 'أكثر من 20 نوعًا من تجليد الكتب',
   },
   '126b9975b450540f6d1371e360e96559': { // quality-2 (blue ink on the press rollers, then a presenter holding a black hardcover among stacks of them)
     en: 'Blue Ink on the Press Rollers and Black Hardcover Books',
@@ -70,17 +70,17 @@ export const MEDIA_TITLES = {
   },
 
   // ── Graspo gallery: Meet the team ──
-  '8e83acc62f6fc87c416aa9b040cffdad': { // team-1 (walking through the print floor with a man in a green hoodie; headlines: "investment?", "cleaning")
-    en: 'Print-Floor Walk: Investment and Cleaning',
-    es: 'Recorrido por la planta de impresión: inversión y limpieza',
-    fr: `Visite de l’atelier d’impression${NB}: investissement et nettoyage`,
-    ar: 'جولة في قاعة الطباعة: الاستثمار والتنظيف',
+  '8e83acc62f6fc87c416aa9b040cffdad': { // team-1 (poster headline "is it worth it?"; walking through the print floor with a man in a green hoodie; headlines: "investment?", "cleaning")
+    en: 'Is It Worth It? Investment and Cleaning on the Print Floor',
+    es: '¿Merece la pena? Inversión y limpieza en la planta de impresión',
+    fr: `Ça vaut le coup${NB}? Investissement et nettoyage dans l’atelier d’impression`,
+    ar: 'هل يستحق؟ الاستثمار والتنظيف في قاعة الطباعة',
   },
-  b840cec099c34fdbe4f9adb1e8c89a3b: { // team-2 (two men outside the plant; headlines mention "some products" and "with the paper")
-    en: 'Conversation Outside the Plant About Products and Paper',
-    es: 'Conversación a las puertas de la planta sobre productos y papel',
-    fr: 'Conversation devant l’usine sur les produits et le papier',
-    ar: 'حديث خارج المصنع عن المنتجات والورق',
+  b840cec099c34fdbe4f9adb1e8c89a3b: { // team-2 (poster headline "printing is dead"; two men outside the plant)
+    en: '“Printing Is Dead”? A Conversation Outside the Plant',
+    es: '«¿La impresión ha muerto?» Una conversación a las puertas de la planta',
+    fr: `« L’imprimerie est morte${NB}» ? Une conversation devant l’usine`,
+    ar: '«الطباعة ماتت»؟ حديث خارج المصنع',
   },
   '6b8d2b115ddf32eb4431e601bdf74755': { // team-3 (same two men; headlines: "countries", container-port footage)
     en: 'Conversation on Shipping to Other Countries',
@@ -94,11 +94,11 @@ export const MEDIA_TITLES = {
     fr: 'La qualité des livres, de l’usine d’impression à un salon du livre',
     ar: 'جودة الكتب من المطبعة إلى معرض للكتاب',
   },
-  e9445b307226d79d626b2eb295811262: { // team-5 (interview at an office table; headlines: "can you describe…", "a hard question")
-    en: 'Office Interview: A Tough Question',
-    es: 'Entrevista en la oficina: una pregunta difícil',
-    fr: `Entretien au bureau${NB}: une question difficile`,
-    ar: 'مقابلة في المكتب: سؤال صعب',
+  e9445b307226d79d626b2eb295811262: { // team-5 (poster headline "three words"; interview at an office table; headlines: "can you describe…", "a hard question")
+    en: 'Office Interview: Describe It in Three Words',
+    es: 'Entrevista en la oficina: descríbelo en tres palabras',
+    fr: `Entretien au bureau${NB}: le décrire en trois mots`,
+    ar: 'مقابلة في المكتب: صِف بثلاث كلمات',
   },
   '194ffba432188b73f1fa1ed8029e1e48': { // team-6 (same interview, "CEO" label; headlines: "excellent quality", "across Europe")
     en: 'Interview With the CEO: Quality and Reach Across Europe',

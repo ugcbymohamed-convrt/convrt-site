@@ -68,7 +68,7 @@ Bing may keep reporting these seven: an empty alt on an image whose button alrea
 ## Owner review
 
 - **Format-only titles that cannot be improved without hearing the audio:** `spokesperson-gal-2` (presenter in a trophy room), `ugc-gal-2` (outdoor presenter, no captions), `spokesperson-gal-4` (garage), `spokesperson-hero-3` (in a car), `creator-06` (podcast-style), `creator-16` (café skit), `ugc-gal-8` (hunting-themed). Tell us what each is for and the title will say it.
-- **Graspo titles were written from frames and on-screen Arabic, not from a transcript.** A native Arabic reader should confirm the least certain ones: `team-2` (conversation outside the plant: only fragments of its captions are readable), `team-4`, `sharjah-4`, and the "water-based ink" wording of `million-2`.
+- **Graspo titles were written from the posters' headlines and frames of each clip, read by me, not from a transcript.** A native Arabic reader should confirm the least certain ones: `million-2` ("water-based ink" is read from a fast caption), `team-3` (shipping), `team-5` ("three words"), `sharjah-1` and `sharjah-4` (their captions are fragments).
 - **Elyon case-study labels** ("Creator-Led Ad", "Street Interview", "Performance Concept", `ELYON_VIDEOS`) are visible owner-era labels and were left alone; the first clip is an Eid-offer product shot and the third a Ramadan street interview, so the labels may not describe them.
 - **Elyon proof screenshots:** the alt texts say what each message reports and no amount; the figures themselves (ROAS 5.28, 3.63 average, nine sales) are the case study's.
 - **First-frame stills on `/scale`** stay decorative inside named play buttons.
