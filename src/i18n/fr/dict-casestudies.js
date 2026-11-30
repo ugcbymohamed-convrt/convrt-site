@@ -315,4 +315,14 @@ export default {
   "Almería": "Almería",
   "Granada": "Grenade",
   "Marbella": "Marbella",
+  // Elyon Dubai gallery (src/components/elyon/ElyonGallery.jsx) and the Showcase's Long-term clients filter: heading in three pieces, tab names (owner copy, 30 Nov 2026), accessible names
+  "We’ve produced": "Nous avons produit",
+  "160+ creatives": "plus de 160 créas",
+  "for Elyon Dubai.": "pour Elyon Dubai.",
+  "Lifestyle & social": "Lifestyle et réseaux sociaux",
+  "Street interviews": "Micros-trottoirs",
+  "On-camera comparisons": "Comparatifs face caméra",
+  "Discount offers": "Offres et réductions",
+  "Elyon Dubai video categories": "Catégories de créas Elyon Dubai",
+  "Elyon Dubai paid ads. Scroll sideways to see more.": "Publicités payantes Elyon Dubai. Faites défiler latéralement pour en voir plus.",
 }

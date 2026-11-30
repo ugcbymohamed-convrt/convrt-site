@@ -99,7 +99,7 @@ test('owner copy (2026-11-26): headings, section labels, the three video ordinal
   for (const w of [
     'من إطلاق علامة عطور فاخرة إلى إعلانات تحقق مبيعات.', 'التجارة الإلكترونية', 'اختبار الإعلانات', 'المجال', 'السوق', 'طبيعة التعاون', 'شراكة إبداعية مستمرة', 'فيديو ونسخة إعلانية', 'وما زال الإنتاج مستمرًا', 'مدن للتصوير',
     'استراتيجية إنتاج مستمرة، وليس مجرد مجموعة فيديوهات.', 'التركيز على المبيعات، وليس المشاهدات فقط', 'من إنتاج المحتوى', 'إلى منظومة إعلانية متكاملة.', 'ردود فعل حقيقية تعزز الثقة بالمنتج.',
-    'الفيديو الأول', 'إعلان مع صانع محتوى', 'الفيديو الثاني', 'مقابلة في الشارع', 'الفيديو الثالث', 'كونسيبت إعلاني يركز على المبيعات',
+    'أنتجنا', 'أكثر من ١٦٠ مادة إعلانية', 'لإيليون دبي.', // the gallery heading (owner wording, 30 Nov 2026; replaced the three phone mockups and their ordinals)
     'الأداء الإعلاني', 'إعلانات لم تكتفِ بجذب الانتباه.', 'بل حققت مبيعات.', 'النتائج الأولى', 'الاختبار الأولي', 'متوسط ROAS', 'ثاني أفضل إعلان', 'نتائج أكدها العميل عبر واتساب', 'نتيجة مستقلة بعد عدة أسابيع',
     'النتائج الثانية', 'الإعلان الأفضل أداءً', 'إعلان واحد. 9 عمليات شراء.', 'إيرادات المبيعات', 'عمليات شراء', 'عندما ينجح الإعلان،', 'نطوّر المزيد من الأفكار انطلاقًا منه.', '01 · الدفعة الأولى', '02 · التوسع', '03 · الإنتاج المستمر',
     'سبعة فيديوهات أسبوعيًا.', 'النتائج في الحساب الإعلاني.', 'والتأكيد من العميل.', 'إيليون دبي · واتساب', 'تأكيد العائد على الإنفاق الإعلاني للفيديو نفسه', 'العلامة الفاخرة تستحق إعلانات تليق بها.',
@@ -129,13 +129,14 @@ test('primary CTAs open the Arabic Free Creative Growth Roadmap; no calendar or 
 test('hero secondary CTA scrolls to the video section on the same page; the section exists with a scroll margin for the fixed header', () => {
   const h = root(page(ELYON))
   assert.match(h, /<a href="#elyon-videos"[^>]*>\s*شاهد الفيديوهات التي أنتجناها\s*<\/a>/)
-  assert.match(h, /<section id="elyon-videos" class="[^"]*scroll-mt-20[^"]*md:scroll-mt-24/)
+  assert.match(h, /<section id="elyon-videos"[^>]* class="[^"]*scroll-mt-20[^"]*md:scroll-mt-24/)
   const src = fs.readFileSync(path.join(ROOT, 'src/components/elyon/ElyonHero.jsx'), 'utf8')
   assert.ok(src.includes("(prefers-reduced-motion: reduce)") && src.includes('scrollIntoView') && src.includes('heading.focus'), 'reduced motion and keyboard focus are handled')
 })
 
 test('gold identity: no lime anywhere in the Elyon components, RTL arrows are turned, the bottle scene is an LTR island', () => {
   for (const f of fs.readdirSync(path.join(ROOT, 'src/components/elyon'))) {
+    if (f === 'ElyonGallery.jsx') continue // the gallery follows the owner's lime heading and the shared Graspo/Showcase card look (30 Nov 2026)
     assert.ok(!/#d5ff40|text-lime|bg-lime|border-lime/i.test(fs.readFileSync(path.join(ROOT, 'src/components/elyon', f), 'utf8')), `${f}: no lime`)
   }
   const h = root(page(ELYON))

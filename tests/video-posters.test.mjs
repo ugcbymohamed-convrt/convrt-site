@@ -42,7 +42,7 @@ test('Stream thumbnails read the chosen time; the homepage client panels, both c
   assert.equal(streamPoster(id, { height: 600 }), `https://customer-0hz43gyj10hvd956.cloudflarestream.com/${id}/thumbnails/thumbnail.jpg?time=${POSTER_FRAMES[id]}s&height=600`)
   assert.equal(streamPoster('f'.repeat(32)), `https://customer-0hz43gyj10hvd956.cloudflarestream.com/${'f'.repeat(32)}/thumbnails/thumbnail.jpg?time=0s&height=720`, 'an unlisted video keeps its first frame')
   assert.ok(posterUrl({ source: { cloudflareId: id } }).includes(`time=${POSTER_FRAMES[id]}s`))
-  for (const f of ['src/components/CaseStudies.jsx', 'src/components/elyon/ElyonShowcase.jsx', 'src/components/scale/ScaleHero.jsx']) {
+  for (const f of ['src/components/CaseStudies.jsx', 'src/components/scale/ScaleHero.jsx']) {
     const t = read(f)
     assert.ok(!/thumbnail\.jpg/.test(t), `${f}: builds no Stream thumbnail URL by hand`)
     assert.match(t, /streamPoster\(/, f)

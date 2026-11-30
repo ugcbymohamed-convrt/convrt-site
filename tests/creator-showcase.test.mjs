@@ -520,7 +520,7 @@ test('regression: an unclassified video is in All Work only, never under Other o
   // rendering: All Work only, a card without an industry badge, no word "Unclassified" anywhere
   const html = renderToStaticMarkup(createElement(Library.default, { items: unknown }))
   assert.ok(!/Unclassified|>Other<|>Organic Social</i.test(html), 'never exposed')
-  assert.equal((html.match(/aria-pressed=/g) || []).length, 1, 'only the All Work pill')
+  assert.equal((html.match(/aria-pressed=/g) || []).length, 2, 'only the All Work pill and the Long-term clients filter (no industry tab)')
   assert.equal((html.match(/aria-label="Play video: /g) || []).length, 3)
   assert.ok(!/uppercase tracking-\[0\.08em\] text-ink backdrop-blur/.test(html), 'no industry badge on an unclassified card')
   // the facets of the UGC grid ignore unclassified videos too

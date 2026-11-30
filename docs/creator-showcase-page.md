@@ -57,3 +57,6 @@ only when tagged).
 - Tests: `tests/creator-showcase.test.mjs`; the portfolio gate is also covered by `tests/ugc-page.test.mjs`.
 
 Descriptive titles and their evidence: `docs/creator-showcase-titles.md`. A title must describe what the footage shows (never a brand or creator name without permission); videos whose subject could not be verified carry a format-only title and are listed there for manual identification.
+
+## Long-term clients filter (30 Nov 2026)
+The last pill of the filter row, `Long-term clients` (en/es/fr/ar), is not an industry or type: it swaps the grid for two client rows (Elyon Dubai, Graspo) built from the case-study galleries' own records (`src/content/elyonGallery.js`, `graspoGallery.js`), each with a "View case study" link in the visitor's language. It has no count, is never the default, and its code and posters load only when it is selected. Details: `docs/elyon-gallery.md`.

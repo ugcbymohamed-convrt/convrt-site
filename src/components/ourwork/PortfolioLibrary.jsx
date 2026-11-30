@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { availableCategories, countIn, filterByCategory, prioritizeLanguage, buildFacets, matchesFilters, languageLabel } from '../../content/portfolio.js'
 import { currentLocale } from '../../i18n/locale.js'
 import { trackEvent } from '../../lib/analytics.js'
@@ -7,6 +7,7 @@ import { RoadmapCta, GhostCta } from '../ugc/shared.jsx'
 import CategoryTabs from './CategoryTabs.jsx'
 import VideoCard from './VideoCard.jsx'
 import VideoLightbox from './VideoLightbox.jsx'
+const LongTermClients = lazy(() => import('./LongTermClients.jsx')) // its code (the two client rows) is fetched only when the filter is first selected: the ordinary Showcase pays nothing for it
 import { tr } from '../../i18n/tr.js'
 import { arVideos, arShowMore } from '../../i18n/ar/plural.js'
 import { spreadCreators } from '../../content/creatorOrder.js'
@@ -29,6 +30,7 @@ import { warmStream } from '../../lib/hls.js'
    background and the cards never change colour wholesale. */
 
 const PAGE = 12
+const CLIENTS_TAB = { id: 'clients', label: 'Long-term clients', color: '#f1ead8' }
 
 function EmptyState() {
   // A language page with no approved videos in that language (the Spanish Showcase has its own creators and videos, never the English library): say so plainly.
@@ -54,8 +56,9 @@ export default function PortfolioLibrary({ items: itemsProp, pageSize = PAGE }) 
   const items = useMemo(() => prioritizeLanguage(itemsProp, locale), [itemsProp, locale])
   const languages = useMemo(() => buildFacets(items).language, [items])
   const [lang, setLang] = useState(null)
-  const tabs = useMemo(() => availableCategories(items), [items])
-  const counts = useMemo(() => Object.fromEntries(tabs.map((t) => [t.id, countIn(items, t.id)])), [items, tabs])
+  // The "Long-term clients" filter sits at the same level as the others, last. It is a view of the two client case studies' own videos (not of `items`), so it has no count and never changes the ordinary list.
+  const tabs = useMemo(() => [...availableCategories(items), CLIENTS_TAB], [items])
+  const counts = useMemo(() => Object.fromEntries(tabs.filter((t) => t.id !== CLIENTS_TAB.id).map((t) => [t.id, countIn(items, t.id)])), [items, tabs])
   const [catId, setCatId] = useState('all')
   const [limit, setLimit] = useState(pageSize)
   const [openId, setOpenId] = useState(null)
@@ -119,7 +122,7 @@ export default function PortfolioLibrary({ items: itemsProp, pageSize = PAGE }) 
         <h2 id="library-heading" className="sr-only">{tr('Video library')}</h2>
         <CategoryTabs tabs={tabs} activeId={active.id} counts={counts} onSelect={select} />
         {/* Language filter: appears only when the confirmed data holds two or more spoken languages (so it is absent while every confirmed video is in one language). */}
-        {languages.length >= 2 && (
+        {languages.length >= 2 && active.id !== CLIENTS_TAB.id && (
           <div role="group" aria-label={tr('Filter videos by spoken language')} className="mt-4 flex flex-wrap items-center gap-2">
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">{tr('Language')}</span>
             {[{ value: null, label: tr('All languages') }, ...languages].map((l) => (
@@ -127,9 +130,10 @@ export default function PortfolioLibrary({ items: itemsProp, pageSize = PAGE }) 
             ))}
           </div>
         )}
-        <p className="sr-only" aria-live="polite">{locale === 'en' ? `Showing ${filtered.length} ${label}${filtered.length === 1 ? 'video' : 'videos'}` : locale === 'ar' ? `${arVideos(filtered.length)}${label ? ` · ${label}` : ''}` : `${tr('Showing')} ${filtered.length} ${filtered.length === 1 ? tr('video') : tr('videos')}${label ? ` · ${label}` : ''}`}</p>
+        <p className="sr-only" aria-live="polite">{active.id === CLIENTS_TAB.id ? tr(CLIENTS_TAB.label) : locale === 'en' ? `Showing ${filtered.length} ${label}${filtered.length === 1 ? 'video' : 'videos'}` : locale === 'ar' ? `${arVideos(filtered.length)}${label ? ` · ${label}` : ''}` : `${tr('Showing')} ${filtered.length} ${filtered.length === 1 ? tr('video') : tr('videos')}${label ? ` · ${label}` : ''}`}</p>
 
-        {/* keyed by the category: the grid re-enters with a short fade whenever it changes */}
+        {/* "Long-term clients": two client rows (Elyon Dubai, Graspo), mounted only while selected, so nothing of them loads on the ordinary Showcase and switching away releases any playing video */}
+        {active.id === CLIENTS_TAB.id ? <Suspense fallback={<div aria-hidden="true" className="mt-6 min-h-[560px] md:mt-8" />}><LongTermClients /></Suspense> : (
         <ul ref={grid} key={active.id} className="ow-fade mt-5 grid grid-cols-2 gap-3 sm:gap-4 md:mt-6 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
           {shown.map((item, i) => (
             <li key={item.id}>
@@ -137,8 +141,9 @@ export default function PortfolioLibrary({ items: itemsProp, pageSize = PAGE }) 
             </li>
           ))}
         </ul>
+        )}{/* the grid above is keyed by the category: it re-enters with a short fade whenever it changes */}
 
-        {filtered.length > limit && (
+        {active.id !== CLIENTS_TAB.id && filtered.length > limit && (
           <div className="mt-8 flex justify-center">
             <button
               type="button"

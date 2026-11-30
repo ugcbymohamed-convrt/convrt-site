@@ -307,6 +307,16 @@ export const LINK_LABEL_OVERRIDES = {
   "Read the full case studies:": "Ver los casos completos:",
   "Read how we approached [[Graspo|/case-studies/graspo]] and [[Elyon Dubai|/case-studies/elyon]], then [[get in touch|/contact]] or apply for the [[free Creative Growth Roadmap|/creative-growth-roadmap]].": "Lee cómo trabajamos con [[Graspo|/case-studies/graspo]] y [[Elyon Dubai|/case-studies/elyon]], y después [[ponte en contacto|/contact]] o solicita la [[Hoja de Ruta de Crecimiento Creativo gratuita|/creative-growth-roadmap]].",
   "Client work: Graspo, 10.7M organic views on Facebook and Instagram, January to June 2026 ([[case study|/case-studies/graspo]]). Elyon Dubai, 160+ creatives produced, including one creator-led video with a client-reported 5.28x ROAS ([[case study|/case-studies/elyon]]). Results are specific to each client and period; they are not typical and not guaranteed.": "Trabajo con clientes: Graspo, 10,7 M de visualizaciones orgánicas en Facebook e Instagram, de enero a junio de 2026 ([[caso de éxito|/case-studies/graspo]]). Elyon Dubai, más de 160 creativos producidos, incluido un vídeo liderado por un creador con un ROAS de 5,28x comunicado por el cliente ([[caso de éxito|/case-studies/elyon]]). Los resultados son específicos de cada cliente y periodo; no son habituales ni están garantizados.",
+  // Elyon Dubai gallery (src/components/elyon/ElyonGallery.jsx) and the Showcase's Long-term clients filter: heading in three pieces, tab names (owner copy, 30 Nov 2026), accessible names
+  "We’ve produced": "Hemos producido",
+  "160+ creatives": "más de 160 creativos",
+  "for Elyon Dubai.": "para Elyon Dubai.",
+  "Lifestyle & social": "Estilo de vida y redes sociales",
+  "Street interviews": "Entrevistas en la calle",
+  "On-camera comparisons": "Comparativas a cámara",
+  "Discount offers": "Ofertas y descuentos",
+  "Elyon Dubai video categories": "Categorías de creativos de Elyon Dubai",
+  "Elyon Dubai paid ads. Scroll sideways to see more.": "Anuncios de pago de Elyon Dubai. Desplázate hacia los lados para ver más.",
 }
 
 export default { ...OWN, ...LINK_LABEL_OVERRIDES }

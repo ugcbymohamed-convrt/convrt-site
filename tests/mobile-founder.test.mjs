@@ -92,7 +92,7 @@ test('fullscreen button placement: hero corner button is visible before the vide
   const vsl = read('src/components/scale/VslControls.jsx')
   assert.match(vsl, /Fullscreen: always visible while the video runs/, 'VSL: its own always-visible pill')
   assert.match(vsl, /size="lg"/)
-  for (const f of ['src/components/ourwork/VideoLightbox.jsx', 'src/components/CaseStudies.jsx', 'src/components/elyon/ElyonShowcase.jsx', 'src/components/scale/ScaleCreativeShowcase.jsx']) {
+  for (const f of ['src/components/ourwork/VideoLightbox.jsx', 'src/components/CaseStudies.jsx', 'src/components/scale/ScaleCreativeShowcase.jsx']) {
     assert.match(read(f), /before:absolute before:-inset-(1|1\.5) before:content-\['']/, `${f}: touch target extended to 44 px`)
   }
 })

@@ -17,9 +17,6 @@ export const ELYON_AR = {
   'performance|Purchases': 'عمليات شراء',
   'performance|ROAS': 'العائد على الإنفاق الإعلاني (ROAS)',
   // the three videos, in the order they are shown
-  'showcase|Video 1': 'الفيديو الأول',
-  'showcase|Video 2': 'الفيديو الثاني',
-  'showcase|Video 3': 'الفيديو الثالث',
   // the "next case study" card on the Elyon page
   'next|View case study': 'شاهد دراسة الحالة',
 }

@@ -122,4 +122,14 @@ export default {
 "See the videos we made": "شاهد الفيديوهات التي أنتجناها",
 "Client": "العميل",
 "Next Case Study": "دراسة الحالة التالية",
+  // Elyon Dubai gallery (src/components/elyon/ElyonGallery.jsx) and the Showcase's Long-term clients filter: heading in three pieces, tab names (owner copy, 30 Nov 2026), accessible names
+  "We’ve produced": "أنتجنا",
+  "160+ creatives": "أكثر من ١٦٠ مادة إعلانية",
+  "for Elyon Dubai.": "لإيليون دبي.",
+  "Lifestyle & social": "لايف ستايل وسوشيال ميديا",
+  "Street interviews": "مقابلات الشارع",
+  "On-camera comparisons": "مقارنات أمام الكاميرا",
+  "Discount offers": "عروض وخصومات",
+  "Elyon Dubai video categories": "فئات إعلانات إيليون دبي",
+  "Elyon Dubai paid ads. Scroll sideways to see more.": "إعلانات إيليون دبي المدفوعة. مرّر جانبيًا لعرض المزيد.",
 }

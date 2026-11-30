@@ -144,7 +144,7 @@ test('Elyon secondary hero CTA: in-page link to the Elyon videos, localized labe
     assert.ok(m && m[1] === label, `${p}: ${m?.[1]}`)
     assert.ok(!/<a href="#elyon-videos"[^>]*target=/.test(h), `${p}: no new tab`)
     assert.ok(!h.includes('href="https://ugcbymohamed.com"'), `${p}: no longer leaves the case study`)
-    assert.match(h, /<section id="elyon-videos" class="[^"]*scroll-mt-20[^"]*md:scroll-mt-24/, `${p}: anchor with header offset`)
+    assert.match(h, /<section id="elyon-videos"[^>]* class="[^"]*scroll-mt-20[^"]*md:scroll-mt-24/, `${p}: anchor with header offset`)
   }
   assert.equal(read('src/i18n/ar/dict-graspo.js').includes('"See the videos we made": "شاهد الفيديوهات التي أنتجناها"'), true, 'Arabic label ready (no Arabic Elyon page exists)')
   const src = read('src/components/elyon/ElyonHero.jsx')
