@@ -287,6 +287,21 @@ test('baseline from a reference build: only what changed since then is submitted
   assert.equal(r.report.status, 'submitted')
 })
 
+test('an explicit reference build overrides an already recorded baseline (initial submission after the automatic first run)', async () => {
+  const dist = makeDist(baseSpec({ '/pricing': { alt: 'New alt' } }))
+  const first = await runIndexNow({ distDir: dist, sha: 'a', fetchImpl: apiFetch(), sleep: nosleep }) // automatic first run: baseline only
+  assert.equal(first.report.status, 'baseline-recorded')
+  const ref = buildManifest(readInventory(makeDist(baseSpec())))
+  const dry = await runIndexNow({ distDir: dist, state: first.state, sinceManifest: ref, dryRun: true, sha: 'b', fetchImpl: apiFetch(), sleep: nosleep })
+  assert.deepEqual(dry.report.wouldSubmit, [U('/pricing')])
+  assert.deepEqual(dry.state, first.state) // dry run saves nothing
+  const api = apiFetch()
+  const r = await runIndexNow({ distDir: dist, state: first.state, sinceManifest: ref, sha: 'b', fetchImpl: api, sleep: nosleep })
+  assert.deepEqual(sent(api), [U('/pricing')])
+  const again = await runIndexNow({ distDir: dist, state: r.state, sha: 'c', fetchImpl: apiFetch(), sleep: nosleep })
+  assert.equal(again.report.status, 'no-changes') // the baseline advanced; nothing is re-sent
+})
+
 test('the manifest is deterministic for the same content', () => {
   const a = buildManifest(readInventory(makeDist(baseSpec())))
   const b = buildManifest(readInventory(makeDist(baseSpec({ '/about': { assetHash: 'OTHER123' } }))))

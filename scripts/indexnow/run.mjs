@@ -48,7 +48,8 @@ export async function runIndexNow({
     return { state, report }
   }
 
-  const prev = st.baseline?.manifest ?? sinceManifest
+  // An explicit reference build (manual run with since_ref) wins over the saved baseline: it is the owner saying "search engines last saw THIS version".
+  const prev = sinceManifest ?? st.baseline?.manifest
   const record = (status, extra = {}) => {
     report.status = status
     st.history = keep([...st.history, { at, sha, deployment, status, submitted: report.submitted, failed: report.failed.map((f) => ({ url: f.url, outcome: f.outcome, status: f.status })), notLive: report.notLive.map((n) => ({ url: n.url, why: n.why })), responses: report.responses, ...extra }], 40)

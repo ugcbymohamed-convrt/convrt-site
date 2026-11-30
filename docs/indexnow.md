@@ -94,7 +94,7 @@ The real URL structure is `/`, `/es/`, `/fr/`, `/ar/` + the English slug for pag
 
 ### Initial submission
 
-The sitemap and the pages were already submitted to Bing by hand, and IndexNow is for *recent* changes (not the whole site, not old history). So the first run records a baseline and **sends nothing**. To send only what changed since search engines last saw the site, run the workflow once manually with `since_ref` = the commit that was live when the manual submission was made (a commit hash or tag), `dry_run` ticked to preview, then unticked (with `approve_large` if it lists more than 30). It builds that commit, fingerprints it with the current tooling and sends the difference.
+The sitemap and the pages were already submitted to Bing by hand, and IndexNow is for *recent* changes (not the whole site, not old history). So the first run records a baseline and **sends nothing** (on a real deployment this happens automatically on the first production deploy after the merge). To send only what changed since search engines last saw the site, run the workflow once manually with `since_ref` (it overrides the saved baseline, so it works after that first automatic run too) = the commit that was live when the manual submission was made (a commit hash or tag), `dry_run` ticked to preview, then unticked (with `approve_large` if it lists more than 30). It builds that commit, fingerprints it with the current tooling and sends the difference.
 
 Preview, measured on 30 Nov 2026: against commit `1b6f31f` (the 29 Nov release) 55 of the 60 indexable URLs differ, because the alt-text, accessibility, galleries, metadata and heading work touched nearly every page. Against a later commit the list is shorter. Choosing the reference commit is the owner's decision.
 
