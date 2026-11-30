@@ -176,7 +176,7 @@ test('data: each page is a view of the same list: our-work = all approved, UGC p
 test('data: the homepage client panels still show exactly the same videos, in the same order, as before the data was centralised', () => {
   const key = (v) => v.source.cloudflareId ?? v.source.mp4
   assert.deepEqual(selectShowcase('adscale').map(key), ['8d4dbbeabac272bddb23068c91037af8', '08abef50c734085f25f345cdde4b1e33', '/showcase/adscale-creator.mp4'])
-  assert.deepEqual(selectShowcase('elyon').map(key), ['fa02007b36fae2b3bb68c97cdd00e9fc', '0905b814e2ba3950197b5bfe1cefae38', '9e6cb8438c9b0c1ab8b55953718eddde'])
+  assert.deepEqual(selectShowcase('elyon').map(key), ['fa02007b36fae2b3bb68c97cdd00e9fc', '0905b814e2ba3950197b5bfe1cefae38', '7c41f4f3fe46261fe661a98c36c6ec05'])
   assert.deepEqual(selectShowcase('graspo').map(key), ['15dd5505109f6821ccdcb13fc3cdc1fd', '3616606e3ca6d1a85c8a57d7cc2f656f', 'c1379ace38f2fa19ef2a45de1bb5d4b1'])
   assert.deepEqual(selectShowcase('adscale').map((v) => v.poster), [undefined, '/showcase/adscale-agentic-poster.webp', '/showcase/adscale-creator-poster.webp'])
   const home = rootOf(page('/'))
@@ -520,7 +520,7 @@ test('regression: an unclassified video is in All Work only, never under Other o
   // rendering: All Work only, a card without an industry badge, no word "Unclassified" anywhere
   const html = renderToStaticMarkup(createElement(Library.default, { items: unknown }))
   assert.ok(!/Unclassified|>Other<|>Organic Social</i.test(html), 'never exposed')
-  assert.equal((html.match(/aria-pressed=/g) || []).length, 1, 'only the All Work pill')
+  assert.equal((html.match(/aria-pressed=/g) || []).length, 2, 'only the All Work pill and the Long-term clients filter (no industry tab)')
   assert.equal((html.match(/aria-label="Play video: /g) || []).length, 3)
   assert.ok(!/uppercase tracking-\[0\.08em\] text-ink backdrop-blur/.test(html), 'no industry badge on an unclassified card')
   // the facets of the UGC grid ignore unclassified videos too

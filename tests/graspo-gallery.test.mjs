@@ -55,7 +55,7 @@ test('interface strings exist in es, fr and ar: the owner\'s heading and the fou
 test('view counts are written in full in each language (grouping by hand, Western digits in Arabic)', async () => {
   const { formatViews } = await import('../src/components/graspo/GraspoGallery.jsx').catch(() => ({}))
   if (!formatViews) { // JSX is not loadable under plain node: check the source of the helper instead
-    const s = read('src/components/graspo/GraspoGallery.jsx')
+    const s = read('src/components/gallery/GalleryCarousel.jsx')
     assert.match(s, /en: ',', es: '\.', fr: '\\u202f', ar: ','/)
     return
   }
@@ -64,15 +64,17 @@ test('view counts are written in full in each language (grouping by hand, Wester
 })
 
 test('the gallery component: one heading, four tabs, one carousel; no eyebrow, intro or descriptions; a single player; nothing about a video before play', () => {
-  const s = code('src/components/graspo/GraspoGallery.jsx')
+  // since 30 Nov 2026 the tabs, carousel and player are the shared gallery modules (also used by the Elyon gallery and the Showcase client rows); the Graspo file is the thin wrapper with its heading and labels
+  const s = code('src/components/graspo/GraspoGallery.jsx') + code('src/components/gallery/CategoryGallery.jsx') + code('src/components/gallery/GalleryCarousel.jsx')
+  assert.match(code('src/components/graspo/GraspoGallery.jsx'), /categories=\{graspoCategoryOrder\(currentLocale\(\)\)\}/)
   assert.match(s, /role="tablist"/); assert.match(s, /role="tab"/); assert.match(s, /role="tabpanel"/)
-  assert.match(s, /useState\(order\[0\]\)/, 'the first tab of the language order is selected on every fresh load')
+  assert.match(s, /useState\(categories\[0\]\)/, 'the first tab of the language order is selected on every fresh load')
   assert.ok(!/eyebrow|The Content|Creator ·|<p /i.test(s), 'no eyebrow, introduction, creator badge or paragraph')
   assert.match(s, /const \[activeId, setActiveId\] = useState\(null\)/, 'exactly one card may hold a player')
   assert.match(s, /setActiveId\(null\)[^\n]*released/, 'a tab switch releases the player')
   assert.match(s, /v\.removeAttribute\('src'\)[\s\S]*v\.load\(\)/, 'the unmounted player empties its source')
   assert.match(s, /<h2 id=\{headingId\}/, 'the existing case-study heading level')
-  assert.match(s, /<ul key=\{category\}/, 'only the selected category is rendered: other posters never load')
+  assert.match(s, /<ul key=\{resetKey\}/, 'only the selected category is rendered: other posters never load')
   assert.match(s, /loading="lazy"/); assert.match(s, /width="540"[\s\S]*height="960"/, 'reserved poster dimensions')
   assert.ok(!/<video/.test(s.slice(0, s.indexOf('function GalleryPlayer'))), 'no <video> outside the player')
   const page = read('src/GraspoCaseStudyPage.jsx')

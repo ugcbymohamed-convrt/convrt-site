@@ -8,7 +8,7 @@ import ElyonHero from './components/elyon/ElyonHero.jsx'
 import ElyonMetrics from './components/elyon/ElyonMetrics.jsx'
 import ElyonPositioning from './components/elyon/ElyonPositioning.jsx'
 import ElyonCreativeSystem from './components/elyon/ElyonCreativeSystem.jsx'
-import ElyonShowcase from './components/elyon/ElyonShowcase.jsx'
+import ElyonGallery from './components/elyon/ElyonGallery.jsx'
 import ElyonPerformance from './components/elyon/ElyonPerformance.jsx'
 import ElyonScale from './components/elyon/ElyonScale.jsx'
 import ElyonProof from './components/elyon/ElyonProof.jsx'
@@ -26,7 +26,7 @@ export default function ElyonCaseStudyPage() {
       <SectionDivider />
       <ElyonCreativeSystem />
       <SectionDivider />
-      <ElyonShowcase />
+      <ElyonGallery />
       <SectionDivider />
       <ElyonPerformance />
       <SectionDivider />

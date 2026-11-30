@@ -33,9 +33,10 @@ Why this exists: Bing's live inspection of `/saas-video-production` flagged seve
 | Decorative portrait illustrations | `ugc/illustrations.jsx` (process scenes) | Stylised faces beside text that says everything | The surrounding text |
 | Product cutout in an animated scene | `ElyonHeroScene` (`aria-hidden` scene) | Pure motion decoration; the case study text names the client and product | The headline and text |
 | Tiny proof thumbnail beside its own label | `ElyonPerformance` (`ProofBadge`, `aria-hidden`) | The label next to it reads "Client-verified via WhatsApp" | The label (the full screenshots are in `ElyonProof` with real alt text) |
+| Client logo beside its heading | `ourwork/LongTermClients` (Showcase "Long-term clients") | The `<h3>` next to it reads the client name | The heading |
 | Creator admin preview | `CreatorAdminPage` (private, noindex) | Preview beside its slot row | The row |
 
-Images that **do** have text now: logos (brand name, localized wording «Logo …»), hero and rotary posters (the video caption), blog covers and body images (required by the blog schema), the Graspo gallery posters (18 posters x 4 languages: what is visible in the frame), the Elyon proof screenshots, Elyon stills, Adscale posters.
+Images that **do** have text now: logos (brand name, localized wording «Logo …»), hero and rotary posters (the video caption), blog covers and body images (required by the blog schema), the Graspo and Elyon gallery posters (18 + 16 posters x 4 languages: what is visible in the frame), the Elyon proof screenshots, Elyon stills, Adscale posters.
 
 ## Play controls and other media controls
 
@@ -69,6 +70,6 @@ Bing may keep reporting these seven: an empty alt on an image whose button alrea
 
 - **Format-only titles that cannot be improved without hearing the audio:** `spokesperson-gal-2` (presenter in a trophy room), `ugc-gal-2` (outdoor presenter, no captions), `spokesperson-gal-4` (garage), `spokesperson-hero-3` (in a car), `creator-06` (podcast-style), `creator-16` (café skit), `ugc-gal-8` (hunting-themed). Tell us what each is for and the title will say it.
 - **Graspo titles were written from the posters' headlines and frames of each clip, read by me, not from a transcript.** A native Arabic reader should confirm the least certain ones: `million-2` ("water-based ink" is read from a fast caption), `team-3` (shipping), `team-5` ("three words"), `sharjah-1` and `sharjah-4` (their captions are fragments).
-- **Elyon case-study labels** ("Creator-Led Ad", "Street Interview", "Performance Concept", `ELYON_VIDEOS`) are visible owner-era labels and were left alone; the first clip is an Eid-offer product shot and the third a Ramadan street interview, so the labels may not describe them.
+- **Elyon gallery names (decision for you).** The 16 Elyon gallery posters now have descriptions in four languages (`alt` in `src/content/elyonGallery.js`), but the cards keep the name "Play video: Lifestyle & social, 1/4": the Elyon rule in `CLAUDE.md` says no title on an Elyon card. The Graspo titles were written under your 30 Nov brief; if the same is wanted for Elyon, it is a second pass in `mediaTitles.js` (the shared card already prefers a title when a clip has one).
 - **Elyon proof screenshots:** the alt texts say what each message reports and no amount; the figures themselves (ROAS 5.28, 3.63 average, nine sales) are the case study's.
 - **First-frame stills on `/scale`** stay decorative inside named play buttons.

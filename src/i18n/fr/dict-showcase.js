@@ -25,4 +25,6 @@ export default {
   "organic social media case study": "étude de cas Graspo",
   "and our": "et notre",
   "paid social UGC case study": "étude de cas Elyon Dubai",
+  // Elyon Dubai gallery (src/components/elyon/ElyonGallery.jsx) and the Showcase's Long-term clients filter: heading in three pieces, tab names (owner copy, 30 Nov 2026), accessible names
+  "Long-term clients": "Clients de longue date",
 }

@@ -478,6 +478,214 @@ export const IMAGE_VERSIONS = {
 ],
 "v": "17f4a18c"
 },
+"/showcase/elyon-gallery/comparison-1-w270.webp": "d55e11dc",
+"/showcase/elyon-gallery/comparison-1-w405.webp": "edc8aa89",
+"/showcase/elyon-gallery/comparison-1-w540.webp": "863af0d1",
+"/showcase/elyon-gallery/comparison-1.webp": {
+"w": 540,
+"h": 960,
+"set": [
+270,
+405,
+540
+],
+"v": "652f7b19"
+},
+"/showcase/elyon-gallery/comparison-2-w270.webp": "61ceecc0",
+"/showcase/elyon-gallery/comparison-2-w405.webp": "37c2c2cf",
+"/showcase/elyon-gallery/comparison-2-w540.webp": "9e38e78c",
+"/showcase/elyon-gallery/comparison-2.webp": {
+"w": 540,
+"h": 960,
+"set": [
+270,
+405,
+540
+],
+"v": "c8c63062"
+},
+"/showcase/elyon-gallery/comparison-3-w270.webp": "088af52b",
+"/showcase/elyon-gallery/comparison-3-w405.webp": "fe410b5c",
+"/showcase/elyon-gallery/comparison-3-w540.webp": "3988ef09",
+"/showcase/elyon-gallery/comparison-3.webp": {
+"w": 540,
+"h": 960,
+"set": [
+270,
+405,
+540
+],
+"v": "7307ceb1"
+},
+"/showcase/elyon-gallery/comparison-4-w270.webp": "adc8af54",
+"/showcase/elyon-gallery/comparison-4-w405.webp": "9de69cd3",
+"/showcase/elyon-gallery/comparison-4-w540.webp": "b38539ef",
+"/showcase/elyon-gallery/comparison-4.webp": {
+"w": 540,
+"h": 960,
+"set": [
+270,
+405,
+540
+],
+"v": "02f5ef86"
+},
+"/showcase/elyon-gallery/discount-1-w270.webp": "63afba54",
+"/showcase/elyon-gallery/discount-1-w405.webp": "7be14176",
+"/showcase/elyon-gallery/discount-1-w540.webp": "acf78722",
+"/showcase/elyon-gallery/discount-1.webp": {
+"w": 540,
+"h": 960,
+"set": [
+270,
+405,
+540
+],
+"v": "562168a9"
+},
+"/showcase/elyon-gallery/discount-2-w270.webp": "a051d134",
+"/showcase/elyon-gallery/discount-2-w405.webp": "dc8d8bc6",
+"/showcase/elyon-gallery/discount-2-w540.webp": "8612ea20",
+"/showcase/elyon-gallery/discount-2.webp": {
+"w": 540,
+"h": 960,
+"set": [
+270,
+405,
+540
+],
+"v": "1514bc4f"
+},
+"/showcase/elyon-gallery/discount-3-w270.webp": "0a7463d1",
+"/showcase/elyon-gallery/discount-3-w405.webp": "9e2437dd",
+"/showcase/elyon-gallery/discount-3-w540.webp": "71db971f",
+"/showcase/elyon-gallery/discount-3.webp": {
+"w": 540,
+"h": 960,
+"set": [
+270,
+405,
+540
+],
+"v": "bbf09172"
+},
+"/showcase/elyon-gallery/discount-4-w270.webp": "84917c7b",
+"/showcase/elyon-gallery/discount-4-w405.webp": "e1d5acb7",
+"/showcase/elyon-gallery/discount-4-w540.webp": "2ceba4f4",
+"/showcase/elyon-gallery/discount-4.webp": {
+"w": 540,
+"h": 960,
+"set": [
+270,
+405,
+540
+],
+"v": "d9132f31"
+},
+"/showcase/elyon-gallery/lifestyle-1-w270.webp": "2c186152",
+"/showcase/elyon-gallery/lifestyle-1-w405.webp": "ea91b3a1",
+"/showcase/elyon-gallery/lifestyle-1-w540.webp": "ce983923",
+"/showcase/elyon-gallery/lifestyle-1.webp": {
+"w": 540,
+"h": 960,
+"set": [
+270,
+405,
+540
+],
+"v": "be135a27"
+},
+"/showcase/elyon-gallery/lifestyle-2-w270.webp": "d2bb11df",
+"/showcase/elyon-gallery/lifestyle-2-w405.webp": "9f121384",
+"/showcase/elyon-gallery/lifestyle-2-w540.webp": "d9687fe8",
+"/showcase/elyon-gallery/lifestyle-2.webp": {
+"w": 540,
+"h": 960,
+"set": [
+270,
+405,
+540
+],
+"v": "4d428946"
+},
+"/showcase/elyon-gallery/lifestyle-3-w270.webp": "a8442fff",
+"/showcase/elyon-gallery/lifestyle-3-w405.webp": "a1cd9d03",
+"/showcase/elyon-gallery/lifestyle-3-w540.webp": "c4dd5a06",
+"/showcase/elyon-gallery/lifestyle-3.webp": {
+"w": 540,
+"h": 960,
+"set": [
+270,
+405,
+540
+],
+"v": "93cfd921"
+},
+"/showcase/elyon-gallery/lifestyle-4-w270.webp": "b087d9a7",
+"/showcase/elyon-gallery/lifestyle-4-w405.webp": "47868767",
+"/showcase/elyon-gallery/lifestyle-4-w540.webp": "c2eeee1c",
+"/showcase/elyon-gallery/lifestyle-4.webp": {
+"w": 540,
+"h": 960,
+"set": [
+270,
+405,
+540
+],
+"v": "8a83cc3f"
+},
+"/showcase/elyon-gallery/street-1-w270.webp": "9c72c281",
+"/showcase/elyon-gallery/street-1-w405.webp": "a865c33c",
+"/showcase/elyon-gallery/street-1-w540.webp": "71fc1c95",
+"/showcase/elyon-gallery/street-1.webp": {
+"w": 540,
+"h": 960,
+"set": [
+270,
+405,
+540
+],
+"v": "8f965449"
+},
+"/showcase/elyon-gallery/street-2-w270.webp": "6b40b05a",
+"/showcase/elyon-gallery/street-2-w405.webp": "69b5530e",
+"/showcase/elyon-gallery/street-2-w540.webp": "7553bab3",
+"/showcase/elyon-gallery/street-2.webp": {
+"w": 540,
+"h": 960,
+"set": [
+270,
+405,
+540
+],
+"v": "0a9599cc"
+},
+"/showcase/elyon-gallery/street-3-w270.webp": "384603a6",
+"/showcase/elyon-gallery/street-3-w405.webp": "278831ac",
+"/showcase/elyon-gallery/street-3-w540.webp": "9a0d90dd",
+"/showcase/elyon-gallery/street-3.webp": {
+"w": 540,
+"h": 960,
+"set": [
+270,
+405,
+540
+],
+"v": "fb5806ca"
+},
+"/showcase/elyon-gallery/street-4-w270.webp": "101484f9",
+"/showcase/elyon-gallery/street-4-w405.webp": "39833e8a",
+"/showcase/elyon-gallery/street-4-w540.webp": "04a67882",
+"/showcase/elyon-gallery/street-4.webp": {
+"w": 540,
+"h": 960,
+"set": [
+270,
+405,
+540
+],
+"v": "fbc54301"
+},
 "/showcase/graspo-gallery/million-1-w270.webp": "8320e0e8",
 "/showcase/graspo-gallery/million-1-w405.webp": "dd6838b1",
 "/showcase/graspo-gallery/million-1-w540.webp": "43239e8e",

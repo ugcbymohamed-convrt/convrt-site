@@ -83,7 +83,7 @@ export default function CategoryTabs({ tabs, activeId, counts, onSelect }) {
             >
               <Icon className={`h-[18px] w-[18px] shrink-0 transition-colors duration-300 motion-reduce:transition-none ${active ? 'text-canvas' : 'text-[var(--c)]'}`} />
               {tr(t.label)}
-              <span className={`text-[12px] font-bold tabular-nums ${active ? 'text-canvas/70' : 'text-ink-subtle'}`}>{counts[t.id]}</span>
+              {counts[t.id] !== undefined && <span className={`text-[12px] font-bold tabular-nums ${active ? 'text-canvas/70' : 'text-ink-subtle'}`}>{counts[t.id]}</span>}
               {/* translated pages: a plain space after the count, so « Toutes les vidéos 9 » and the next label never read as one run of text (“Toutes les vidéos9UGC”) in extracted text */}
               {currentLocale() === 'fr' && ' '}
             </button>

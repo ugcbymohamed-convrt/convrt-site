@@ -116,7 +116,7 @@ export const POSTER_FRAMES = {
   '08abef50c734085f25f345cdde4b1e33': 37.5, // portfolio:showcase-adscale-2 (home panel adscale)
   'fa02007b36fae2b3bb68c97cdd00e9fc': 26.4, // portfolio:showcase-elyon-1 (home panel elyon); elyon: Creator-Led Ad
   '0905b814e2ba3950197b5bfe1cefae38': 10.6, // portfolio:showcase-elyon-2 (home panel elyon); elyon: Street Interview
-  '9e6cb8438c9b0c1ab8b55953718eddde': 5.4, // portfolio:showcase-elyon-3 (home panel elyon); elyon: Performance Concept
+  '7c41f4f3fe46261fe661a98c36c6ec05': 8.0, // portfolio:showcase-elyon-3 (home panel elyon, left video, owner 2026-11-30: the car interview 'No seriously'); also the Elyon gallery's lifestyle-4
   '15dd5505109f6821ccdcb13fc3cdc1fd': 9.0, // portfolio:showcase-graspo-1 (home panel graspo); graspo 295K
   '3616606e3ca6d1a85c8a57d7cc2f656f': 3.6, // portfolio:showcase-graspo-2 (home panel graspo); graspo 1.2M
   'c1379ace38f2fa19ef2a45de1bb5d4b1': 4.6, // portfolio:showcase-graspo-3 (home panel graspo); graspo 7.5M

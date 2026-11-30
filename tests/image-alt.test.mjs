@@ -200,3 +200,16 @@ test('build: the /scale previews are each named after their own clip (no "creati
   assert.ok(names.every((n) => !/creative preview/i.test(n)), names.join(' | '))
   assert.ok(names.some((n) => n.includes(MEDIA_TITLES['15dd5505109f6821ccdcb13fc3cdc1fd'].en)), 'the CTP clip keeps its title on /scale')
 })
+
+test('build: the Elyon gallery opens on Lifestyle & social in every language and its posters carry a description (the clips carry no title on purpose: the name is category and position)', () => {
+  for (const [route, re] of [['/case-studies/elyon', /(\S+\s+){5,}\S+/], ['/es/case-studies/elyon', /(\S+\s+){5,}\S+/], ['/fr/case-studies/elyon', /(\S+\s+){5,}\S+/], ['/ar/case-studies/elyon', /[؀-ۿ]/]]) {
+    const html = fs.readFileSync(path.join(dist, route, 'index.html'), 'utf8')
+    const posters = imgTags(html).filter((t) => /\/showcase\/elyon-gallery\//.test(t.attrs.src ?? ''))
+    assert.equal(posters.length, 4, `${route}: the opening tab shows four clips`)
+    assert.ok(posters.every((p) => /lifestyle-\d/.test(p.attrs.src)), `${route}: the gallery must open on the Lifestyle & social tab`)
+    for (const p of posters) {
+      assert.match(p.attrs.alt, re, `${route}: poster ${p.attrs.src} needs a real description`)
+      assert.ok(p.attrs.alt.length > 25)
+    }
+  }
+})
