@@ -5,12 +5,13 @@
    aria-hidden, and the page says in words that the scenes are illustrative. Colours are the site's own accents. */
 
 import { isRtlPage } from '../../lib/rtl.js'
+import Img from '../ui/Img.jsx'
 export const PORTRAITS = [1, 2, 3, 4, 5].map((n) => `/creators/portrait-${n}.webp`)
 
 /* A portrait that fills its box (object-fit: cover, framed on the face). variant 0-4 picks the person. */
 export function Avatar({ variant = 0, className = '', pos = '50% 24%' }) {
   const v = ((variant % PORTRAITS.length) + PORTRAITS.length) % PORTRAITS.length
-  return <img src={PORTRAITS[v]} alt="" width="600" height="750" loading="lazy" decoding="async" draggable="false" className={`object-cover ${className}`} style={{ objectPosition: pos }} />
+  return <Img src={PORTRAITS[v]} decorative="decorative portrait illustration; the surrounding text carries the meaning" width="600" height="750" loading="lazy" decoding="async" draggable="false" className={`object-cover ${className}`} style={{ objectPosition: pos }} />
 }
 
 /* A tiny vertical "video": a creator portrait, a soft tone wash, an optional caption bar and a corner badge. */

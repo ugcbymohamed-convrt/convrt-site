@@ -9,6 +9,7 @@ import { useVideoHealth, useFullscreen, FullscreenGlyph } from '../ugc/creatorVi
 import { ELYON_VIDEOS as VIDEOS } from '../../caseStudies/data.js'
 import { isEnglish } from '../caseStudies/format.js'
 import { elyonAr } from '../../i18n/ar/elyonScoped.js'
+import Img from '../ui/Img.jsx'
 
 /* Real Elyon creative — the same three Cloudflare Stream assets featured
    in the homepage Case Studies carousel, reused here so the case study
@@ -113,7 +114,7 @@ function VideoPhone({ video, ordinal }) {
               loop muted playsInline preload="metadata"
             />
           ) : (
-            <img
+            <Img
               src={streamPoster(video.id, { height: 600 })}
               onError={retryOtherHost}
               alt={isEnglish() ? `Elyon ${video.label} still` : `${tr('Elyon still')}: ${tr(video.label)}`}

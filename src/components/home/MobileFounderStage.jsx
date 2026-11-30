@@ -7,6 +7,7 @@ import { useAutoplayAllowed, useVideoHealth, useFullscreen, useChosenPoster } fr
 import { isRtlPage, stepOfArrow, stepOfSwipe } from '../../lib/rtl.js'
 import { useTr } from '../../i18n/tr.js'
 import ViewsBadge from '../ugc/ViewsBadge.jsx'
+import Img from '../ui/Img.jsx'
 
 /* THE FOUNDER EXPERIENCE ON A PHONE (below 640 px only; the desktop rotary is untouched and is not rendered on a phone).
 
@@ -304,7 +305,7 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
                   return (
                     <div key={it.id} ref={(el) => { cards.current[it.id] = el ? { el, shade: el.querySelector('[data-shade]'), snap: el.querySelector('[data-snap]') } : undefined }} aria-hidden="true" className="pointer-events-none absolute inset-0 will-change-transform" style={{ transform: pose.t, opacity: pose.o, zIndex: pose.z, visibility: role === 'front' ? 'hidden' : 'visible' }}>
                       <Bezel landscape={landscape}>
-                        <img src={posterFor(it)} alt="" width={landscape ? 720 : 405} height={landscape ? 405 : 720} decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
+                        <Img src={posterFor(it)} decorative="back card of the hero deck (aria-hidden); the live frame in front carries the description" width={landscape ? 720 : 405} height={landscape ? 405 : 720} decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
                         <div data-snap="" className="absolute inset-0" />
                         <span data-shade="" className="absolute inset-0 z-[13] bg-black" style={{ opacity: pose.shade }} />
                       </Bezel>
@@ -314,7 +315,7 @@ export default function MobileFounderStage({ items, label, autoPlayOnView = fals
                 {/* the live frame: the front of the deck */}
                 <div ref={frameRef} className="absolute inset-0 will-change-transform" style={{ zIndex: 10 }}>
                   <Bezel landscape={landscape} shadeRef={frameShade}>
-                    <img ref={liveImg} src={livePoster.src} srcSet={livePoster.srcSet} sizes={livePoster.sizes} alt={captionOf(item)} width={landscape ? 720 : 405} height={landscape ? 405 : 720} loading="lazy" decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
+                    <Img ref={liveImg} src={livePoster.src} srcSet={livePoster.srcSet} sizes={livePoster.sizes} alt={captionOf(item)} width={landscape ? 720 : 405} height={landscape ? 405 : 720} loading="lazy" decoding="async" draggable="false" className="absolute inset-0 h-full w-full object-cover" />
                     {/* always opaque (never opacity 0): WebKit on iPhone does not present frames of a fully transparent video, which looked like a frozen picture with sound; the poster image under it shows until the first frame (no black background on the video: WebKit paints it over the poster) */}
                     {mounted && <video ref={ref} playsInline preload="none" disableRemotePlayback poster={liveVideoPoster} aria-label={captionOf(item)} className="absolute inset-0 h-full w-full object-cover" />}
                     {item.views && <ViewsBadge item={item} className="absolute inset-x-0 top-[13%] z-10 mx-auto w-fit scale-[0.72]" />}

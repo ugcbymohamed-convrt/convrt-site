@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react'
 import { useScrollDriver, remap } from '../caseStudies/shared/useScrollDriver.js'
 import { usePrefersReducedMotion } from '../caseStudies/shared/usePrefersReducedMotion.js'
+import Img from '../ui/Img.jsx'
 
 /* ─────────────────────────────────────────────
    ELYON HERO SCENE
@@ -132,10 +133,10 @@ export default function ElyonHeroScene({ mobile = false }) {
             : { left: 0, top: '50%', transform: 'translateY(-50%)', width: 'clamp(240px, 20vw, 320px)', zIndex: 2 }
         }
       >
-        <img
+        <Img
           ref={bottleRef}
           src={BOTTLE_SRC}
-          alt=""
+          decorative="animated product cutout inside an aria-hidden hero scene; the case-study text names the client and product"
           className="w-full h-auto select-none"
           style={{ opacity: 0, willChange: 'transform, opacity, filter' }}
           draggable="false"

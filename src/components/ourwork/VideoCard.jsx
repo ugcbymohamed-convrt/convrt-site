@@ -5,6 +5,7 @@ import { tr } from '../../i18n/tr.js'
 import { currentLocale } from '../../i18n/locale.js'
 import { editorial } from '../../i18n/editorial.js'
 import { warmStream } from '../../lib/hls.js'
+import Img from '../ui/Img.jsx'
 
 const sharedFounderNote = () => Boolean(editorial()?.hideFounderOnCards)
 
@@ -37,9 +38,9 @@ export default function VideoCard({ item, priority = false, low = false, onOpen 
       style={{ '--c': color }}
       className="group relative block aspect-[9/16] w-full overflow-hidden rounded-2xl border border-hairline bg-surface-1 text-left transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[var(--c)] hover:shadow-[0_18px_40px_-24px_var(--c)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--c)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:rounded-3xl"
     >
-      <img
+      <Img
         src={posterUrl(item)}
-        alt=""
+        decorative="poster inside a play button whose name and visible title are the video title"
         width="405"
         height="720"
         decoding="async"

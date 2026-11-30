@@ -4,6 +4,7 @@ import { currentLocale } from '../i18n/locale.js'
 import ClientQuote from './ClientQuote.jsx'
 import { REVIEWS as REVIEW_SOURCE } from '../content/reviews.js'
 import { useReveal } from '../lib/useReveal.js'
+import Img from './ui/Img.jsx'
 
 const FULL = Object.fromEntries(REVIEW_SOURCE.map((r) => [r.id, r.full]))
 
@@ -130,7 +131,7 @@ function ReviewCard({ review, inView, delay }) {
           <div className="flex items-start justify-between gap-3">
             {/* Logo */}
             <div className="flex-shrink-0">
-              <img
+              <Img
                 src={review.logo}
                 alt={`${review.brand} logo`}
                 className="h-10 w-auto object-contain"

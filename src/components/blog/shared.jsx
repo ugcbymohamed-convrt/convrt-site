@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { trackEvent } from '../../lib/analytics.js'
 import { usePressFeedback } from '../../lib/usePressFeedback.js'
 import CoverArt from './CoverArt.jsx'
+import Img from '../ui/Img.jsx'
 
 /* Small pieces shared by the blog index and the article template. */
 
@@ -68,7 +69,7 @@ export function Thumb({ item, priority = false, className = '' }) {
   return (
     <div className={`relative aspect-[16/10] w-full overflow-hidden bg-surface-1 ${className}`}>
       {showImage ? (
-        <img
+        <Img
           src={item.image}
           alt={item.imageAlt || ''}
           width="1200"

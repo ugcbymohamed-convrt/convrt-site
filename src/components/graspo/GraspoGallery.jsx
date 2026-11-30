@@ -8,6 +8,7 @@ import { currentLocale } from '../../i18n/locale.js'
 import { isRtlPage, stepOfArrow, scrollOffset, scrollAlong } from '../../lib/rtl.js'
 import { PlayGlyph, useVideoHealth } from '../ugc/creatorVideo.jsx'
 import { graspoCategoryOrder, galleryCategory } from '../../content/graspoGallery.js'
+import Img from '../ui/Img.jsx'
 
 /* ─────────────────────────────────────────────
    GRASPO CASE STUDY: "We've created 180 videos for Graspo and counting."  (replaces "What actually ran on the feed." and its three phone mockups, same place, all four languages)
@@ -107,11 +108,11 @@ function Card({ video, index, total, categoryName, playing, onPlay }) {
           aria-label={`${tr('Play video:')} ${label}`}
           className="absolute inset-0 cursor-pointer text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-lime"
         >
-          <img
+          <Img
             src={poster.src}
             srcSet={poster.srcSet}
             sizes={poster.sizes}
-            alt=""
+            alt={tr(video.alt)}
             width="540"
             height="960"
             loading="lazy"

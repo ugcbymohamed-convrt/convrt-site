@@ -76,6 +76,12 @@ export default {
 "Street Interview": "مقابلة في الشارع",
 "Performance Concept": "كونسيبت إعلاني يركز على المبيعات",
 "Elyon still": "لقطة من إعلان إيليون دبي",
+// Elyon proof screenshots: alt text describing each WhatsApp message (ElyonProof.jsx)
+"WhatsApp message from the client, in English: over two days, four ads returned an average ROAS of 3.63, two of them carrying it, on a cold ad account still in learning.": "رسالة واتساب من العميل بالإنجليزية: خلال يومين حققت أربعة إعلانات عائدًا متوسطًا على الإنفاق الإعلاني (ROAS) بلغ 3.63، وقاد إعلانان منها هذه النتيجة، على حساب إعلاني جديد لا يزال في مرحلة التعلّم.",
+"WhatsApp message from the client, in English, reporting 9 sales and a revenue of $3,421.25.": "رسالة واتساب من العميل بالإنجليزية تذكر 9 مبيعات وإيرادات قدرها 3,421.25 دولار.",
+"WhatsApp message from the client, in English, confirming a ROAS of 5.28.": "رسالة واتساب من العميل بالإنجليزية تؤكد عائدًا على الإنفاق الإعلاني (ROAS) بقيمة 5.28.",
+"WhatsApp message from the client, in English, asking for more videos, perhaps in a voice-over style.": "رسالة واتساب من العميل بالإنجليزية يطلب فيها المزيد من الفيديوهات، ربما بأسلوب التعليق الصوتي.",
+"WhatsApp message from the client, in English, agreeing to a weekly rhythm of seven videos.": "رسالة واتساب من العميل بالإنجليزية يوافق فيها على إنتاج سبعة فيديوهات أسبوعيًا.",
 "Performance": "الأداء الإعلاني",
 "Creative that didn't just get watched.": "إعلانات لم تكتفِ بجذب الانتباه.",
 "It sold perfume.": "بل حققت مبيعات.",

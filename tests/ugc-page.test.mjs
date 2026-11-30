@@ -574,7 +574,7 @@ test('empty hero stage: rotates by itself, can be taken over, pauses on hover an
 test('process scenes: richer illustrations built from stylised (not photographic, not AI) creators, aria-hidden, no invented facts; testing scenes cover one concept, the scale and the loop', () => {
   const ill = read('src/components/ugc/illustrations.jsx')
   for (let n = 1; n <= 5; n++) assert.ok(fs.existsSync(path.join(ROOT, `public/creators/portrait-${n}.webp`)), `portrait-${n}.webp`)
-  assert.ok(/portrait photographs supplied by the owner/.test(ill) && /<img /.test(ill) && !/<svg[^>]*viewBox="0 0 100 130"/.test(ill), 'realistic portraits replace the cartoon avatars')
+  assert.ok(/portrait photographs supplied by the owner/.test(ill) && /<Img /.test(ill) && !/<svg[^>]*viewBox="0 0 100 130"/.test(ill), 'realistic portraits replace the cartoon avatars')
   assert.ok(!/ellipse|<circle cx="50" cy="62"/.test(ill), 'no cartoon drawing is left')
   const proc = read('src/components/ugc/UgcProcess.jsx')
   assert.ok(/aria-hidden="true" className="pricing-panel-in/.test(proc) && /<Visual \/>/.test(proc))

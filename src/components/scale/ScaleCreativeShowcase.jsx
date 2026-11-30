@@ -4,6 +4,7 @@ import { useInView } from '../caseStudies/shared/useInView.js'
 import { trackEvent } from '../../lib/analytics.js'
 import { streamMp4, streamThumbnail, retryOtherHost } from '../../lib/streamHost.js'
 import { useFullscreen, FullscreenGlyph } from '../ugc/creatorVideo.jsx'
+import Img from '../ui/Img.jsx'
 
 /* ─────────────────────────────────────────────
    Real creative, not a portfolio grid. The four web-sized clips are played from Cloudflare
@@ -100,6 +101,9 @@ export default function ScaleCreativeShowcase() {
 
 function CreativeCard({ item }) {
   const [playing, setPlaying] = useState(false)
+  // Two or more cards of one client (Graspo has three) would all be announced as "Play Graspo creative preview": number them so every play control has its own name.
+  const sameClient = CREATIVES.filter((c) => c.client === item.client)
+  const previewName = sameClient.length > 1 ? `${item.client} ${sameClient.indexOf(item) + 1}` : item.client
   const [muted, setMuted] = useState(true)
   const videoRef = useRef(null)
   const fullscreen = useFullscreen(videoRef, { enabled: playing, ensureStarted: () => { if (!playing) setPlaying(true) } })
@@ -121,15 +125,15 @@ function CreativeCard({ item }) {
           playsInline
           loop
           muted={muted}
-          aria-label={`${item.client} creative preview`}
+          aria-label={`${previewName} creative preview`}
           className="absolute inset-0 h-full w-full object-cover"
           onClick={() => { videoRef.current?.paused ? videoRef.current.play() : videoRef.current.pause() }}
         />
       ) : (
-        <img
+        <Img
           src={posterOf(item.src)}
           onError={retryOtherHost}
-          alt=""
+          decorative="poster inside a play button named after the creative (client name and number)"
           width="360"
           height="640"
           loading="lazy"
@@ -149,7 +153,7 @@ function CreativeCard({ item }) {
         <button
           type="button"
           onClick={handlePlay}
-          aria-label={`Play ${item.client} creative preview`}
+          aria-label={`Play ${previewName} creative preview`}
           className="absolute inset-0 flex items-center justify-center"
         >
           <span className="relative flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-black/40 transition-transform duration-300 group-hover:scale-110">
