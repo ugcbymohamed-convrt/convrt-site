@@ -55,7 +55,7 @@ The Bing report names only `/portfolio/saas-creator-1.webp`. The seven are recon
 
 | # | Poster (`/portfolio/…`) | What it shows | Play button name (after this revision) | Alt decision |
 |---|---|---|---|---|
-| 1 | `spokesperson-gal-3.webp` | Bearded man in a cap and plaid shirt filming himself outdoors by a barn, one caption word | Selfie-Style Presenter Outdoors — Online-Security Software Ad. (was "… Captioned Video": vague) | keep `alt=""`: repeats the named video |
+| 1 | `spokesperson-gal-3.webp` | Bearded man in a cap and plaid shirt filming himself outdoors by a barn, one caption word | Selfie Presenter Outdoors — Online-Security Software Ad. (was "… Captioned Video": vague) | keep `alt=""`: repeats the named video |
 | 2 | `spokesperson-hero-1.webp` | Man in a striped shirt seated in a purple-lit room | Presenter Explainer — Writing Tone Software Feature. (unchanged) | keep |
 | 3 | `saas-creator-1.webp` | Man at a desk with a laptop and a tablet, "UGC EXAMPLE" watermark | Creator at Desk — File Management App Demo. (unchanged) | keep |
 | 4 | `en-josh-saas-1.webp` | A phone camera screen scanning a plate of fruit, sausages and cheese ("SCAN FOOD") | Outdoor Creator — Food-Scanning App Demo. (unchanged) | keep: the name says what the screen shows |

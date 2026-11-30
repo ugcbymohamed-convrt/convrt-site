@@ -63,7 +63,7 @@ Frames from the start to the end of each clip were re-read (captions and on-scre
 
 | Video | Was | Now | Evidence |
 |---|---|---|---|
-| `spokesperson-gal-3` | Selfie-Style Presenter Outdoors — Captioned Video | Selfie-Style Presenter Outdoors — Online-Security Software Ad | Captions "VPN", "Parental"; a security-software logo and "scripted scenario performed by paid talent. First year offer. Terms apply" at the start (brand not used) |
+| `spokesperson-gal-3` | Selfie-Style Presenter Outdoors — Captioned Video | Selfie Presenter Outdoors — Online-Security Software Ad | Captions "VPN", "Parental"; a security-software logo and "scripted scenario performed by paid talent. First year offer. Terms apply" at the start (brand not used) |
 | `creator-15` | Cabin Creator — Captioned Talking Head | Cabin Skit — Walking and Step-Tracking App Ad | Opens as a couple's sofa dialogue, then a man to camera ("47 day streak", "because of walking"), ends on a graphic: "Track your steps automatically / Stay motivated with goals & streaks / Lose weight by simply walking more" |
 | `en-milad-saas-1` | Presenter — CRM Software Explainer | Presenter — Company-Management Software Explainer | Captions "company management", "real time", "contact us"; "CRM" never appears (a company logo shows briefly: not used) |
 | `ugc-hero-front` | UGC Explainer — Presenter With Captions | Presenter — Polished Studio Ads vs Authentic UGC | Captions "one brand spends… a fancy studio… look shiny. Guess which ad… authentic content… with creative strategy" and a studio-set cutaway |

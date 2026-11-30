@@ -1265,8 +1265,8 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'spokesperson-gal-3',
-    title: 'Selfie-Style Presenter Outdoors — Online-Security Software Ad',
-    caption: 'Selfie-Style Presenter Outdoors — Online-Security Software Ad.',
+    title: 'Selfie Presenter Outdoors — Online-Security Software Ad',
+    caption: 'Selfie Presenter Outdoors — Online-Security Software Ad.',
     type: 'spokesperson',
     industry: 'saas',
     languages: ['en'],

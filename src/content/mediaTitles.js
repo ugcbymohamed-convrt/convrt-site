@@ -88,11 +88,11 @@ export const MEDIA_TITLES = {
     fr: 'Conversation sur les expéditions vers d’autres pays',
     ar: 'حديث عن الشحن إلى دول أخرى',
   },
-  '058a9e8009f438b52fb066323b81b39e': { // team-4 (opens on the Sharjah International Book Fair banner; headlines about quality)
-    en: 'Book Quality and the Sharjah International Book Fair',
-    es: 'La calidad de los libros y la Feria Internacional del Libro de Sharjah',
-    fr: 'La qualité des livres et le Salon international du livre de Sharjah',
-    ar: 'جودة الكتب ومعرض الشارقة الدولي للكتاب',
+  '058a9e8009f438b52fb066323b81b39e': { // team-4 (opens on a book-fair banner, then two men outside the plant; headlines about quality). The word "Sharjah" is kept out of this title on purpose: this clip is an Arabic portfolio entry (ar-organic-3) and tests/arabic.test.mjs keeps the portfolio free of place names.
+    en: 'Book Quality, From the Print Plant to a Book Fair',
+    es: 'La calidad de los libros, de la planta de impresión a una feria del libro',
+    fr: 'La qualité des livres, de l’usine d’impression à un salon du livre',
+    ar: 'جودة الكتب من المطبعة إلى معرض للكتاب',
   },
   e9445b307226d79d626b2eb295811262: { // team-5 (interview at an office table; headlines: "can you describe…", "a hard question")
     en: 'Office Interview: A Tough Question',
