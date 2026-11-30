@@ -1,0 +1,133 @@
+# IndexNow: automatic notification of new, changed and removed pages
+
+Added 30 Nov 2026. Branch `indexnow-automation`. Nothing here changes the site's pages, design, URLs, sitemaps or metadata; the only public addition is the key file.
+
+**What it does.** After a *production* deployment is live, a GitHub Actions job works out which pages meaningfully changed and tells IndexNow (`https://api.indexnow.org/indexnow`), which shares the notice with Bing, Yandex, Naver, Seznam, Yep and Amazon. No Claude Code session, no manual submission in Bing Webmaster Tools.
+
+**What it does not do.** A notification (HTTP 200/202) means *the search engine received the URL*. It does not mean the page was crawled, indexed, ranked or cited. IndexNow is a hint, used next to the sitemaps (which stay the complete inventory). Nothing here promises faster indexing.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Key (public ownership token, 32 hex characters, generated with a CSPRNG) | `scripts/indexnow/config.mjs` (`KEY`) |
+| Key file, served at the site root | `public/<KEY>.txt` → `https://www.convrt.studio/541cc9825500290a102dcdeafc6a8814.txt` (UTF-8, exactly the key, no newline) |
+| Endpoint, host, limits | `scripts/indexnow/config.mjs` |
+| Submission client (validation, batching, retries, dry run) | `scripts/indexnow/client.mjs` |
+| Build reader / route classification | `scripts/indexnow/inventory.mjs`, `html.mjs` |
+| Content fingerprints | `scripts/indexnow/manifest.mjs` |
+| What changed → what to send | `scripts/indexnow/diff.mjs` |
+| Live-site check | `scripts/indexnow/live.mjs` |
+| One full pass (state in, state out) | `scripts/indexnow/run.mjs` |
+| Command line | `scripts/indexnow/cli.mjs` (`npm run indexnow -- <command>`) |
+| The automation (workflow source, tested) | `scripts/indexnow/indexnow.workflow.yml`, installed as `.github/workflows/indexnow.yml` (see "Install the workflow") |
+| Saved state | branch `indexnow-state`, file `state.json` (created by the first run) |
+| Tests | `tests/indexnow-*.test.mjs` (mocks only: no test ever calls the live API) |
+
+The key is **not a secret**: the protocol requires it to be readable at the key URL. There is no private credential anywhere in this integration and the workflow uses only GitHub's built-in `GITHUB_TOKEN` (to write the state branch). Nothing in `src/`, `dist/` or any page references IndexNow (a test enforces this): there is no client-side request.
+
+## How a deployment becomes a notification
+
+1. **Trigger.** The workflow runs when Vercel reports a **successful Production** deployment (`deployment_status` with environment `Production`, and Vercel's `repository_dispatch` `vercel.deployment.success` with environment `production`; both are listed, the second to arrive finds nothing new). Preview, pending, failed, cancelled and errored deployments never start a run. Two more triggers: every 6 hours (safety net that retries failed notifications and covers a missed event; it sends nothing when nothing is pending) and a manual button (Actions → IndexNow → Run workflow).
+2. **Build.** It checks out the deployed commit and runs `npm ci && npm run build`: the same prerendered pages Vercel serves. Never during Vercel's own build.
+3. **Fingerprint.** Every page in `dist` is read as a crawler would: title, description, canonical, robots, hreflang, social tags, headings, visible text, image `alt`, video/button labels, JSON-LD (offers and prices are in the text and JSON-LD). Each becomes a short hash. Ignored: build time, deployment ids, hashed asset file names, scripts, analytics, CSS, whitespace, attribute order, JSON key order. Header, nav and footer are excluded.
+4. **Compare** with the fingerprints saved by the last successful run (`indexnow-state`). A page is sent when it is **new** (or became indexable), **updated** (any component differs), **removed** (404), **redirected** (now a permanent redirect rule), **deindexed** (now `noindex`) or **canonicalized** (its canonical now points elsewhere). The FAQ asks for deleted and redirected URLs to be sent too.
+5. **Shared components.** A text block, media item or JSON-LD node that is identical on 6 or more pages of one language (the closing call to action, the Organization schema, a cookie notice) is *shared*: editing it is a change to the site, not to a page, so it does not make 40 pages "updated". A rewritten dictionary string used on one page changes that page only. If a change genuinely rewrites many pages, they are all sent, up to the limit below.
+6. **Limit.** More than **30** changed URLs in one deployment are **held**: nothing is sent, the saved state does not advance, the run fails visibly. Open the run summary, check the list, then run the workflow manually with `approve_large`. This is what stops "submit everything after every deploy".
+7. **Live check.** It fetches each URL from `www.convrt.studio` and compares what the live page shows with the deployed commit's build (same normalisation). A URL that does not match yet (still propagating, or a newer deployment is live) is not sent and stays pending; it polls for up to 5 minutes. Removed/redirected/deindexed URLs are checked for 404 / 3xx / noindex.
+8. **Debounce.** The same URL is not sent twice within 5 minutes (IndexNow FAQ).
+9. **Submit** (`POST /indexnow`, JSON `{host, key, keyLocation, urlList}`), batches of up to 1,000, 15 s timeout, up to 4 attempts with exponential backoff (2 s, 4 s, 8 s plus jitter; `Retry-After` wins) for 429, 5xx, timeouts and network errors.
+10. **Save state.** URLs that were accepted advance the saved fingerprints; URLs that failed or were not live keep their old fingerprint, so the *same change is detected again* by the next run (next deployment, or within 6 hours). That is the retry mechanism: there is no separate queue to lose.
+11. **Log.** The job summary lists every URL, why it was sent (component names), the HTTP status, attempts and the wording above about "received". The last 40 runs are kept in `state.json`.
+
+### Response codes
+
+| Code | Meaning | What the code does |
+|---|---|---|
+| 200 | received | success |
+| 202 | received, key validation pending (normal on the first submission) | success |
+| 400 | bad request / malformed | not retried; reported |
+| 403 | key not found at `keyLocation`, or the file does not hold the key | not retried; remaining batches not attempted; fails the run |
+| 422 | URLs not on the host, or key schema problem | not retried; same as 403 |
+| 429 | too many requests | retried with backoff / `Retry-After`; if it persists the run stops and the URLs stay pending |
+| 5xx, timeout, network error | temporary | retried (3 retries), then pending |
+
+## Which URLs are eligible
+
+Only pages that are **indexable and their own canonical** on `https://www.convrt.studio`, taken from the production build. A URL is rejected before sending if it is not https, not the `www` host, carries a query or fragment (tracking parameters included), is the key file, `/api/*`, an asset or a media file (`.js .css .mp4 .png …`, `/assets/`, `/videos/`, …), or is a duplicate within the batch. Preview, localhost and `*.vercel.app` hosts can never pass. Noindex pages (including the `X-Robots-Tag` rules in `vercel.json`) and pages whose canonical points elsewhere are never sent as pages; they are only sent when they *used to be* indexable (the deindexed / canonicalized cases above).
+
+### Route inventory (build of `main` at 9257c34, all four languages)
+
+91 pages are prerendered (90 route folders + `404.html`). They are all accounted for; **there are no accidental omissions from the sitemap**.
+
+| Class | Count | Examples |
+|---|---|---|
+| Canonical, indexable, in a sitemap | **60** | 56 in `sitemap.xml` + 4 blog articles (en/es/fr/ar) in `sitemap-blog.xml` |
+| Intentionally `noindex` | 26 | Roadmap, free hooks, risk-free trial, referrals, project application (en/es/fr/ar), `/scale`, blog indexes, creator onboarding/admin |
+| Duplicate, canonical elsewhere | 4 | `/case-studies`, `/es|fr|ar/case-studies` → their Graspo study |
+| Not found shell | 1 | `404.html` |
+
+So the "91 vs 56" gap is: 91 − 56 = 35 = 4 blog articles (listed in the separate `sitemap-blog.xml`; Bing reports `sitemap.xml` only) + 26 noindex + 4 duplicates + the 404 shell. `node scripts/indexnow/cli.mjs reconcile` reproduces the table from any build and exits non-zero if an indexable page is missing from the sitemaps or a sitemap URL is not an indexable page; `tests/indexnow-site.test.mjs` enforces the same. Two vercel.json redirect rules (`/creative-testing-sprint`, `/our-work`) are permanent redirects; conditional ones (apex host, `?case=elyon`) are not page retirements and are ignored.
+
+## Languages and blog articles
+
+The real URL structure is `/`, `/es/`, `/fr/`, `/ar/` + the English slug for pages, and a **translated slug** for blog articles (`/blog/how-much-does-a-ugc-video-cost`, `/es/blog/cuanto-cuesta-video-ugc`, `/fr/blog/combien-coute-video-ugc`, `/ar/blog/ugc-video-pricing`). The code never builds a URL from a slug: it submits each page's own `<link rel="canonical">`.
+
+- A **new article in four languages** = four new indexable pages → four URLs.
+- **Updating only the Spanish article** changes only that page's fingerprint → one URL. The other languages are sent only if their own content, hreflang set or metadata changed.
+- Adding a translation to an existing English page changes that page's hreflang set, which is a genuine metadata change: the English page and the new page are both sent.
+- Publishing is unchanged: edit `src/content/blog/...md` (`docs/blog-publishing.md`), merge to `main`, Vercel deploys, IndexNow follows. **A draft article is not built, so it is never sent.** The blog index stays `noindex` (`BLOG_INDEXABLE`) and is therefore never sent either; an article's `updated` front-matter date also moves its entry in `sitemap-blog.xml`.
+
+## One-time setup (owner)
+
+0. **Install the workflow.** Claude's GitHub token has no `workflow` scope, so GitHub refused to accept a file under `.github/workflows/` from it. The tested workflow is committed as `scripts/indexnow/indexnow.workflow.yml`. Install it once, either way:
+   - *Web:* GitHub → repository → **Add file → Create new file**, name `.github/workflows/indexnow.yml`, paste the whole content of `scripts/indexnow/indexnow.workflow.yml`, commit it **on the `indexnow-automation` branch** (so it merges with everything else); or
+   - *Token:* give the token Claude uses the `workflow` scope (GitHub → Settings → Developer settings → Personal access tokens → edit → tick **workflow**) and ask Claude to add the file; or
+   - *Terminal:* `mkdir -p .github/workflows && cp scripts/indexnow/indexnow.workflow.yml .github/workflows/indexnow.yml`, then commit and push with a credential that has the `workflow` scope.
+   A test fails if the installed copy ever differs from the source copy.
+1. Approve and merge the branch to `main` (never done by Claude). Wait for the Production deployment.
+2. Check the key: open `https://www.convrt.studio/541cc9825500290a102dcdeafc6a8814.txt` (it must show only the key as plain text), or run `npm run indexnow -- verify-key`.
+3. GitHub → repository → **Settings → Actions → General**: make sure Actions are allowed. The workflow declares its own `contents: write` permission (used only to push the `indexnow-state` branch). If your organization forces "read-only" workflow tokens, set **Workflow permissions → Read and write**. **No secrets or variables are needed.**
+4. First run, nothing sent: **Actions → IndexNow → Run workflow** with `dry_run` ticked. With no saved state it reports "would record the baseline only".
+5. Decide the **initial submission** (below), then run the workflow with `dry_run` unticked. From then on everything is automatic.
+6. Bing Webmaster Tools: submit `https://www.convrt.studio/sitemap-blog.xml` under Sitemaps if it is not there (Bing reports 56 URLs = `sitemap.xml` only).
+
+### Initial submission
+
+The sitemap and the pages were already submitted to Bing by hand, and IndexNow is for *recent* changes (not the whole site, not old history). So the first run records a baseline and **sends nothing**. To send only what changed since search engines last saw the site, run the workflow once manually with `since_ref` = the commit that was live when the manual submission was made (a commit hash or tag), `dry_run` ticked to preview, then unticked (with `approve_large` if it lists more than 30). It builds that commit, fingerprints it with the current tooling and sends the difference.
+
+Preview, measured on 30 Nov 2026: against commit `1b6f31f` (the 29 Nov release) 55 of the 60 indexable URLs differ, because the alt-text, accessibility, galleries, metadata and heading work touched nearly every page. Against a later commit the list is shorter. Choosing the reference commit is the owner's decision.
+
+## Manual use
+
+```bash
+npm run build
+npm run indexnow -- run --dist dist --state /tmp/state.json --dry-run     # what would be sent (never sends)
+npm run indexnow -- submit-url https://www.convrt.studio/pricing --dry-run  # one URL, dry run
+npm run indexnow -- submit-url https://www.convrt.studio/pricing           # one URL, really sent
+npm run indexnow -- verify-key                                            # key file check against production
+npm run indexnow -- reconcile                                             # routes vs sitemaps
+```
+
+In GitHub: **Actions → IndexNow → Run workflow**, `urls` = one or more canonical URLs (space-separated). They must be indexable canonical pages of the build (or previously indexable); an ineligible URL is reported, not sent.
+
+## Operations
+
+- **A run failed / URLs pending.** Open the run's summary. Pending URLs retry on the next deployment or within 6 hours. To retry now: run the workflow manually (`dry_run` unticked).
+- **"held".** More than 30 URLs changed. Read the list in the summary; if it is a real large release, run manually with `approve_large`.
+- **403 / invalid key.** The key file is not served or does not match `KEY`. Open the key URL (must be 200, `text/plain`, exactly the key, no redirect). Check `vercel.json` did not gain a rewrite/redirect that catches `/*.txt`. Never "fix" it by changing the key in only one place.
+- **422.** A URL not on `www.convrt.studio` slipped into a submission, or the key does not match the schema (8-128 characters of `a-z A-Z 0-9 -`).
+- **429.** Too frequent. The run backs off and the URLs stay pending. Do not trigger manual runs repeatedly.
+- **Rollback.** A reverted commit deploys like any other: the pages differ from the saved state again and are sent. An *instant rollback* in the Vercel dashboard creates no new commit and no event; the next 6-hourly run (which builds `main`, then sees the live site differ) does not send until the live site matches the build, so decide whether to push the revert to `main`.
+- **Concurrent deployments.** Runs are serialised (`concurrency: indexnow`). An older deployment's run sees the newer site live, sends nothing for the URLs that no longer match and leaves them pending; the newer run covers them.
+- **Duplicate events.** The same deployment id is processed once; a second event for unchanged content finds no change.
+- **Rotating the key.** Generate a new one (`node -e "console.log(require('crypto').randomBytes(16).toString('hex'))"`), put it in `KEY` (`scripts/indexnow/config.mjs`), add `public/<new>.txt` containing exactly the key, delete the old file, deploy, then run `verify-key`. Search engines re-verify on the next submission. Update the key URL in this document and in `CLAUDE.md`.
+- **Checking in Bing Webmaster Tools.** Bing Webmaster Tools → IndexNow (or Sitemaps / URL inspection) shows received submissions. Check a changed URL there; remember that "received" is not "indexed".
+- **Other search engines.** The global endpoint shares each notification with every participating engine. Google does not take part in IndexNow; it is reached through the sitemaps.
+- **Cost.** GitHub Actions minutes for a public repository are free; each run is a one-minute build plus a few requests. No paid service.
+
+## Known limits
+
+- Replacing an image file under the same file name (same `src`, same `alt`) is not detected; change the `alt`, the name or the page text, or submit the page manually.
+- The fingerprint is computed from the CI build. If Vercel's production environment variables changed what a page *renders* (not scripts), the live check keeps those URLs pending instead of sending them.
+- The instant-rollback case above and `autoJobCancelation` (Vercel may cancel a queued build; the surviving deployment's run covers the cancelled one's changes).

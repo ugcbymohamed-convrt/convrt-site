@@ -6,3 +6,4 @@ public/hero-ad.mp4
 *.local
 # Private SEO/GEO research (keyword workbook, Reddit exports). The repo is public: never commit these.
 research/
+.indexnow-state/
