@@ -478,9 +478,9 @@ export const IMAGE_VERSIONS = {
 ],
 "v": "17f4a18c"
 },
-"/showcase/elyon-gallery/comparison-1-w270.webp": "5422dcc3",
-"/showcase/elyon-gallery/comparison-1-w405.webp": "22392740",
-"/showcase/elyon-gallery/comparison-1-w540.webp": "95d56f5f",
+"/showcase/elyon-gallery/comparison-1-w270.webp": "d55e11dc",
+"/showcase/elyon-gallery/comparison-1-w405.webp": "edc8aa89",
+"/showcase/elyon-gallery/comparison-1-w540.webp": "863af0d1",
 "/showcase/elyon-gallery/comparison-1.webp": {
 "w": 540,
 "h": 960,
@@ -489,11 +489,11 @@ export const IMAGE_VERSIONS = {
 405,
 540
 ],
-"v": "0c144fea"
+"v": "652f7b19"
 },
-"/showcase/elyon-gallery/comparison-2-w270.webp": "1e880d04",
-"/showcase/elyon-gallery/comparison-2-w405.webp": "46f4f3d5",
-"/showcase/elyon-gallery/comparison-2-w540.webp": "a0c410a1",
+"/showcase/elyon-gallery/comparison-2-w270.webp": "61ceecc0",
+"/showcase/elyon-gallery/comparison-2-w405.webp": "37c2c2cf",
+"/showcase/elyon-gallery/comparison-2-w540.webp": "9e38e78c",
 "/showcase/elyon-gallery/comparison-2.webp": {
 "w": 540,
 "h": 960,
@@ -502,11 +502,11 @@ export const IMAGE_VERSIONS = {
 405,
 540
 ],
-"v": "b8e8aabe"
+"v": "c8c63062"
 },
-"/showcase/elyon-gallery/comparison-3-w270.webp": "9c272290",
-"/showcase/elyon-gallery/comparison-3-w405.webp": "8bdf3b8b",
-"/showcase/elyon-gallery/comparison-3-w540.webp": "170a0c14",
+"/showcase/elyon-gallery/comparison-3-w270.webp": "088af52b",
+"/showcase/elyon-gallery/comparison-3-w405.webp": "fe410b5c",
+"/showcase/elyon-gallery/comparison-3-w540.webp": "3988ef09",
 "/showcase/elyon-gallery/comparison-3.webp": {
 "w": 540,
 "h": 960,
@@ -515,11 +515,11 @@ export const IMAGE_VERSIONS = {
 405,
 540
 ],
-"v": "ac3ff015"
+"v": "7307ceb1"
 },
-"/showcase/elyon-gallery/comparison-4-w270.webp": "b0d73e8c",
-"/showcase/elyon-gallery/comparison-4-w405.webp": "85ca17ae",
-"/showcase/elyon-gallery/comparison-4-w540.webp": "ddc5f55a",
+"/showcase/elyon-gallery/comparison-4-w270.webp": "adc8af54",
+"/showcase/elyon-gallery/comparison-4-w405.webp": "9de69cd3",
+"/showcase/elyon-gallery/comparison-4-w540.webp": "b38539ef",
 "/showcase/elyon-gallery/comparison-4.webp": {
 "w": 540,
 "h": 960,
@@ -528,7 +528,7 @@ export const IMAGE_VERSIONS = {
 405,
 540
 ],
-"v": "9608ab90"
+"v": "02f5ef86"
 },
 "/showcase/elyon-gallery/discount-1-w270.webp": "63afba54",
 "/showcase/elyon-gallery/discount-1-w405.webp": "7be14176",
@@ -543,9 +543,9 @@ export const IMAGE_VERSIONS = {
 ],
 "v": "562168a9"
 },
-"/showcase/elyon-gallery/discount-2-w270.webp": "814e5705",
-"/showcase/elyon-gallery/discount-2-w405.webp": "c02d4d0c",
-"/showcase/elyon-gallery/discount-2-w540.webp": "9f935d5f",
+"/showcase/elyon-gallery/discount-2-w270.webp": "a051d134",
+"/showcase/elyon-gallery/discount-2-w405.webp": "dc8d8bc6",
+"/showcase/elyon-gallery/discount-2-w540.webp": "8612ea20",
 "/showcase/elyon-gallery/discount-2.webp": {
 "w": 540,
 "h": 960,
@@ -554,11 +554,11 @@ export const IMAGE_VERSIONS = {
 405,
 540
 ],
-"v": "080cd623"
+"v": "1514bc4f"
 },
-"/showcase/elyon-gallery/discount-3-w270.webp": "636e7be9",
-"/showcase/elyon-gallery/discount-3-w405.webp": "66f3bce0",
-"/showcase/elyon-gallery/discount-3-w540.webp": "f455e40c",
+"/showcase/elyon-gallery/discount-3-w270.webp": "0a7463d1",
+"/showcase/elyon-gallery/discount-3-w405.webp": "9e2437dd",
+"/showcase/elyon-gallery/discount-3-w540.webp": "71db971f",
 "/showcase/elyon-gallery/discount-3.webp": {
 "w": 540,
 "h": 960,
@@ -567,7 +567,7 @@ export const IMAGE_VERSIONS = {
 405,
 540
 ],
-"v": "eeac0685"
+"v": "bbf09172"
 },
 "/showcase/elyon-gallery/discount-4-w270.webp": "84917c7b",
 "/showcase/elyon-gallery/discount-4-w405.webp": "e1d5acb7",

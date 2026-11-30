@@ -32,13 +32,13 @@ Videos are on Cloudflare Stream. The ZIP holds 16 files in four folders; one (St
 | street-2 | Street Interviews / Video #13 - Interview - Aria with Perfume expert.mp4 | `c72427d4e81d7db890f16ae6d83d2165` | 1.4 s |
 | street-3 | Street Interviews / Video #15 - Interview - Aging Paid off.mp4 | `250a5720d7e8d996dd59da35e8337ead` | 8.3 s |
 | street-4 | homepage Founder experience stage, right video (`showcase-elyon-2`), already on Stream | `0905b814e2ba3950197b5bfe1cefae38` | 3.5 s |
-| comparison-1 | Comparison Angle / Video #19 - Elyon vs Other perfumes.mp4 | `7638897d79ac1a2795680a85a2f69281` | 25.0 s |
-| comparison-2 | Comparison Angle / Video #20 - Save on Perfumes (Comparison Angle - Infinity).mp4 | `6d8a6d9a9d0e13591a5543caf4e60760` | 26.3 s |
-| comparison-3 | Comparison Angle / Video #21 - Exposing perfume brands (Comparison Angle - Infinity).mp4 | `a749508bc2d3b6f216c183e5cf382321` | 32.4 s |
-| comparison-4 | Comparison Angle / Video #22 - Oil Concentration Focused (Comparison Angle - Infinity).mp4 | `a26b6ab5952b2b86be592e67098dd40d` | 27.3 s |
+| comparison-1 | Comparison Angle / Video #19 - Elyon vs Other perfumes.mp4 | `7638897d79ac1a2795680a85a2f69281` | 15.0 s |
+| comparison-2 | Comparison Angle / Video #20 - Save on Perfumes (Comparison Angle - Infinity).mp4 | `6d8a6d9a9d0e13591a5543caf4e60760` | 25.5 s |
+| comparison-3 | Comparison Angle / Video #21 - Exposing perfume brands (Comparison Angle - Infinity).mp4 | `a749508bc2d3b6f216c183e5cf382321` | 22.8 s |
+| comparison-4 | Comparison Angle / Video #22 - Oil Concentration Focused (Comparison Angle - Infinity).mp4 | `a26b6ab5952b2b86be592e67098dd40d` | 21.3 s |
 | discount-1 | Discount Angle / Video #16 - Full Set Discount.mp4 | `1beeef747981382ca5c2d67a1edf0450` | 8.8 s |
-| discount-2 | Discount Angle / Video #17 - Full Set Discount #2.mp4 | `0d80349dcc1cc6ad7f1628c84869c6ac` | 9.9 s |
-| discount-3 | Discount Angle / Video #18- Bundle discount (Discount Angle - All).mp4 | `11eae57c655feed61aa0e475415c7772` | 10.0 s |
+| discount-2 | Discount Angle / Video #17 - Full Set Discount #2.mp4 | `0d80349dcc1cc6ad7f1628c84869c6ac` | 32.0 s |
+| discount-3 | Discount Angle / Video #18- Bundle discount (Discount Angle - All).mp4 | `11eae57c655feed61aa0e475415c7772` | 22.0 s |
 | discount-4 | Discount Angle / Video #8_ Faceless UGC - Eid Offer.mp4 | `fa02007b36fae2b3bb68c97cdd00e9fc` | 1.4 s |
 
 To add or replace a video: upload to Stream, put its uid in `elyonGallery.js`, add its second to the poster script, run both scripts, update the counts in the test.
@@ -46,4 +46,4 @@ To add or replace a video: upload to Stream, put its uid in `elyonGallery.js`, a
 ## Open points for the owner
 - **Graspo default tab.** The brief says Graspo must open on "Million+ videos" in all four languages; the Graspo branch tip (7026baa, pushed 15:02 after this work started) deliberately makes "Meet the team" first on en/es/fr. This branch keeps that commit's order. To open on Million+ everywhere, make `graspoCategoryOrder` in `src/content/graspoGallery.js` return `['million','quality','team','sharjah']` and update its test.
 - RESOLVED (owner, 30 Nov 2026): the 4th street interview is the homepage right-hand video (see above), and the homepage Elyon panel's LEFT video (`showcase-elyon-3` in `portfolio.js`) is now the car interview "No seriously" (`7c41f4f3…`, the same Stream video as `lifestyle-4`, poster frame 8.0 s in `posterFrames.js`); the previous left video `9e6cb843…` is no longer used by the homepage. The English homepage only: the Spanish, French and Arabic homepage panels keep their own videos. It was: the Street Interviews folder asks (in the file name of the duplicate) for "the interview already shared in the founder's experience (right one)" as its fourth video, and one Lifestyle file's name mentions replacing the left video of the homepage "Founder experience" section. Neither was acted on: a file name is not an instruction, so Street interviews shows three videos and the homepage is untouched. Confirm which Stream video the fourth one is (and whether the homepage should change) and it is a one-line addition.
-- Frames (revised 30 Nov 2026 at the owner's request): the comparison and discount posters were re-picked from a denser contact sheet (every ~2 s) for a more inviting frame, the presenter smiling to camera or holding up the perfume (the faceless Eid offer keeps its title frame). Each poster was chosen from an eight-frame contact sheet; captions burned into the footage sit under some play buttons (the footage's own text).
+- Frames (revised twice on 30 Nov 2026 at the owner's request; second pass: for every video that shows the presenter, a frame of him smiling to camera, ideally holding up the perfume, from a ~0.7 s contact sheet): the comparison and discount posters were re-picked from a denser contact sheet (every ~2 s) for a more inviting frame, the presenter smiling to camera or holding up the perfume (the faceless Eid offer keeps its title frame). Each poster was chosen from an eight-frame contact sheet; captions burned into the footage sit under some play buttons (the footage's own text).
