@@ -16,7 +16,7 @@ import CategoryGallery from '../gallery/CategoryGallery.jsx'
 export function elyonCategoryLabel(tr, id) {
   if (id === 'lifestyle') return tr('Lifestyle & social')
   if (id === 'street') return tr('Street interviews')
-  if (id === 'comparison') return tr('On-camera comparisons')
+  if (id === 'comparison') return tr('Comparisons')
   return tr('Discount offers')
 }
 
@@ -34,7 +34,7 @@ export default function ElyonGallery() {
       regionLabel={tr('Elyon Dubai paid ads. Scroll sideways to see more.')}
       heading={<>
         {tr('We’ve produced')}{' '}
-        <span className="whitespace-nowrap text-[1.14em] font-extrabold" style={{ color: ACCENT }}>{tr('160+ creatives')}</span>{' '}
+        <span className="text-[1.14em] font-extrabold sm:whitespace-nowrap" style={{ color: ACCENT }}>{tr('160+ creatives')}</span>{' '}
         {tr('for Elyon Dubai.')}
       </>}
     />

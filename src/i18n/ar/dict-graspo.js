@@ -63,9 +63,9 @@ export default {
 "180 videos": "180 فيديو",
 "for Graspo and counting.": "لغراسبو، والعدد في ازدياد.",
 "Millions of views": "ملايين المشاهدات",
-"Print quality & expertise": "جودة الطباعة وخبرتنا",
+"Print expertise": "جودة الطباعة وخبرتنا",
 "Meet the team": "فريق غراسبو",
-"Sharjah Book Fair interviews": "مقابلات في معرض الشارقة للكتاب",
+"Sharjah Book Fair": "معرض الشارقة للكتاب",
 "Graspo video categories": "فئات فيديوهات غراسبو",
 "Graspo videos. Scroll sideways to see more.": "فيديوهات غراسبو. مرّر جانبيًا لعرض المزيد.",
 // Graspo gallery poster descriptions (alt text; src/content/graspoGallery.js)
