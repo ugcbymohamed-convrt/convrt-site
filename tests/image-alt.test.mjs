@@ -14,6 +14,8 @@ import react from '@vitejs/plugin-react'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { imgTags, auditDist, listHtmlFiles, routeOf } from '../scripts/audit-img-alt.mjs'
+import { MEDIA_TITLES } from '../src/content/mediaTitles.js'
+import { GRASPO_GALLERY, graspoCategoryOrder, galleryCategory } from '../src/content/graspoGallery.js'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SRC = path.join(ROOT, 'src')
@@ -169,4 +171,32 @@ test('build: a described alt is never a file name, a bare "image"/"photo", or an
     }
   }
   assert.deepEqual(bad, [])
+})
+
+const unescape = (t) => t.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+
+test('build: every Graspo gallery play button is named after its clip, in every language, on the tab the page opens on', () => {
+  for (const [route, locale] of [['/case-studies/graspo', 'en'], ['/es/case-studies/graspo', 'es'], ['/fr/case-studies/graspo', 'fr'], ['/ar/case-studies/graspo', 'ar']]) {
+    const html = fs.readFileSync(path.join(dist, route, 'index.html'), 'utf8')
+    const opening = galleryCategory(graspoCategoryOrder(locale)[0])
+    assert.ok(opening.length >= 4)
+    const labels = [...html.matchAll(/<button type="button" aria-label="([^"]+)"[^>]*>\s*<img /g)].map((m) => unescape(m[1]))
+    assert.equal(labels.length, opening.length, `${route}: expected one play button per clip of the opening tab`)
+    opening.forEach((v, i) => {
+      const title = MEDIA_TITLES[v.stream][locale]
+      assert.ok(labels[i].endsWith(title), `${route}: button ${i + 1} is "${labels[i]}", expected it to end with "${title}"`)
+      assert.ok(labels[i].length > title.length, `${route}: the play button must say it plays a video, not only repeat the title`)
+    })
+    assert.equal(new Set(labels).size, labels.length, `${route}: two play buttons share a name`)
+  }
+  assert.equal(GRASPO_GALLERY.length, Object.keys(MEDIA_TITLES).filter((id) => GRASPO_GALLERY.some((v) => v.stream === id)).length)
+})
+
+test('build: the /scale previews are each named after their own clip (no "creative preview", no repeated name)', () => {
+  const html = fs.readFileSync(path.join(dist, 'scale', 'index.html'), 'utf8')
+  const names = [...html.matchAll(/aria-label="(Play [^"]+ video: [^"]+)"/g)].map((m) => unescape(m[1]))
+  assert.equal(names.length, 4, names.join(' | '))
+  assert.equal(new Set(names).size, 4)
+  assert.ok(names.every((n) => !/creative preview/i.test(n)), names.join(' | '))
+  assert.ok(names.some((n) => n.includes(MEDIA_TITLES['15dd5505109f6821ccdcb13fc3cdc1fd'].en)), 'the CTP clip keeps its title on /scale')
 })

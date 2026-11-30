@@ -8,6 +8,7 @@ import { currentLocale } from '../../i18n/locale.js'
 import { isRtlPage, stepOfArrow, scrollOffset, scrollAlong } from '../../lib/rtl.js'
 import { PlayGlyph, useVideoHealth } from '../ugc/creatorVideo.jsx'
 import { graspoCategoryOrder, galleryCategory } from '../../content/graspoGallery.js'
+import { mediaTitle } from '../../content/mediaTitles.js'
 import Img from '../ui/Img.jsx'
 
 /* ─────────────────────────────────────────────
@@ -92,11 +93,11 @@ function GalleryPlayer({ video, label }) {
   )
 }
 
-function Card({ video, index, total, categoryName, playing, onPlay }) {
+function Card({ video, playing, onPlay }) {
   const tr = useTr()
   const locale = currentLocale()
   const poster = posterImage(video.poster, POSTER_SIZES)
-  const label = `${categoryName}, ${index + 1}/${total}`
+  const label = mediaTitle(video.stream, locale) // the clip's own title (src/content/mediaTitles.js): what the play button and the player are called
   return (
     <figure className="group relative aspect-[9/16] overflow-hidden rounded-3xl border border-lime/25 bg-surface-1 shadow-[0_26px_60px_-30px_rgba(0,0,0,0.9),0_0_44px_-26px_rgba(213,255,64,0.5)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-lime/60 hover:shadow-[0_30px_64px_-28px_rgba(0,0,0,0.9),0_0_56px_-18px_rgba(213,255,64,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       {playing ? (
@@ -266,13 +267,10 @@ export default function GraspoGallery() {
               className={`-mx-5 overflow-x-auto overscroll-x-contain px-5 pb-5 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime ${dragging ? 'cursor-grabbing select-none snap-none' : 'cursor-grab snap-x snap-mandatory'}`}
             >
               <ul key={category} className="flex gap-4">
-                {videos.map((video, i) => (
+                {videos.map((video) => (
                   <li key={video.id} className="w-[66%] shrink-0 snap-start sm:w-[42%] md:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]">
                     <Card
                       video={video}
-                      index={i}
-                      total={videos.length}
-                      categoryName={categoryLabel(tr, category)}
                       playing={activeId === video.id}
                       onPlay={() => { setActiveId(video.id); trackEvent('graspo_gallery_play', { category, video: video.id }) }}
                     />

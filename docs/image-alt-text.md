@@ -39,8 +39,36 @@ Images that **do** have text now: logos (brand name, localized wording «Logo �
 
 ## Play controls and other media controls
 
-Every play control is a `<button>` with a specific localized `aria-label` ("Play video: …", "Reproducir vídeo: …", "Lire la vidéo : …", «تشغيل الفيديو: …»). The Graspo gallery names its cards "Play video: <category>, n/total" because the owner supplied no per-video titles (never invent one). Icon-only controls (fullscreen, mute, carousel arrows, tab buttons) were checked in the rendered audit for a non-empty accessible name.
+Every play control is a `<button>` with a specific localized `aria-label` ("Play video: <title>", "Reproducir vídeo: …", "Lire la vidéo : …", «تشغيل الفيديو: …»), and the `<video>` that replaces it keeps the clip's title as its label. Icon-only controls (fullscreen, mute, carousel arrows, tab buttons) were checked in the rendered audit: none is unnamed.
 
-## Known gaps for the owner
+### Video titles (30 Nov 2026 revision)
 
-See the final report of this branch: generic captions ("CONVRT UGC ad example.", "Creator-led UGC ad example 1/2.", "Adscale creative 1-3."), placeholder creator video titles, Graspo gallery titles and the on-screen Arabic text, and the first-frame stills on `/scale`.
+A title is what a visitor (or a screen reader) uses to choose a clip, so it says what the clip is about. Rules: written after watching frames of the clip and reading its on-screen text; only what is on screen (process, object, topic raised by a headline); no brand unless `approval.brandDisplay`, no creator or guest name, no result, no typed currency amount; one title per clip wherever it appears.
+
+- **Graspo clips (gallery, `/scale` previews, the Arabic Organic page and homepage panel):** `src/content/mediaTitles.js`, keyed by Stream id, four languages, with aliases for the separate MP4 uploads used on `/scale`. `tests/media-titles.test.mjs` fails when a clip loses a language, repeats a title, numbers a clip again ("(4)", "1/4", "creative 2"), or when the Arabic portfolio entries drift from the shared title. Titles are not shown as visible text (layout unchanged); they are the play button's and the player's accessible name.
+- **Homepage hero and client panels (English):** `src/content/homeHero.js` and `src/content/portfolio.js`. The hero's Moving-Planner and Creator Reel videos use the same words as their `ugc-hero-1` / `ugc-hero-2` entries (the test compares them by Stream id). The Spanish hero's CONVRT ad has its own Spanish caption.
+- **Service-page and Creator Showcase titles:** `src/content/portfolio.js`; the evidence table is `docs/creator-showcase-titles.md`.
+
+### The seven images Bing flagged on `/saas-video-production`
+
+The Bing report names only `/portfolio/saas-creator-1.webp`. The seven are reconstructed from the local production build: the page ships exactly seven `<img alt="">`, all the posters of the "Creator-led videos for software and app brands." gallery; the three hero-stage images carry the hero captions as alt. All seven sit inside a play button with a specific name, so they stay `alt=""`.
+
+| # | Poster (`/portfolio/…`) | What it shows | Play button name (after this revision) | Alt decision |
+|---|---|---|---|---|
+| 1 | `spokesperson-gal-3.webp` | Bearded man in a cap and plaid shirt filming himself outdoors by a barn, one caption word | Selfie-Style Presenter Outdoors — Online-Security Software Ad. (was "… Captioned Video": vague) | keep `alt=""`: repeats the named video |
+| 2 | `spokesperson-hero-1.webp` | Man in a striped shirt seated in a purple-lit room | Presenter Explainer — Writing Tone Software Feature. (unchanged) | keep |
+| 3 | `saas-creator-1.webp` | Man at a desk with a laptop and a tablet, "UGC EXAMPLE" watermark | Creator at Desk — File Management App Demo. (unchanged) | keep |
+| 4 | `en-josh-saas-1.webp` | A phone camera screen scanning a plate of fruit, sausages and cheese ("SCAN FOOD") | Outdoor Creator — Food-Scanning App Demo. (unchanged) | keep: the name says what the screen shows |
+| 5 | `en-milad-saas-1.webp` | Presenter in a dark shirt at a desk with a laptop and a microphone | Presenter — Company-Management Software Explainer. (was "… CRM Software …": "CRM" is not on screen) | keep |
+| 6 | `creator-10.webp` | Man in a green shirt at a desk with an open book and a laptop | Desk Presenter — Book-Scanning Gadget Demo. (unchanged) | keep |
+| 7 | `creator-15.webp` | Bald bearded man in a cabin kitchen | Cabin Skit — Walking and Step-Tracking App Ad. (was "… Captioned Talking Head": wrong, the clip opens as a couple's sofa skit) | keep |
+
+Bing may keep reporting these seven: an empty alt on an image whose button already names the video is correct and is the pattern the W3C recommends for redundant images. What changes for visitors is the quality of the names.
+
+## Owner review
+
+- **Format-only titles that cannot be improved without hearing the audio:** `spokesperson-gal-2` (presenter in a trophy room), `ugc-gal-2` (outdoor presenter, no captions), `spokesperson-gal-4` (garage), `spokesperson-hero-3` (in a car), `creator-06` (podcast-style), `creator-16` (café skit), `ugc-gal-8` (hunting-themed). Tell us what each is for and the title will say it.
+- **Graspo titles were written from frames and on-screen Arabic, not from a transcript.** A native Arabic reader should confirm the least certain ones: `team-2` (conversation outside the plant: only fragments of its captions are readable), `team-4`, `sharjah-4`, and the "water-based ink" wording of `million-2`.
+- **Elyon case-study labels** ("Creator-Led Ad", "Street Interview", "Performance Concept", `ELYON_VIDEOS`) are visible owner-era labels and were left alone; the first clip is an Eid-offer product shot and the third a Ramadan street interview, so the labels may not describe them.
+- **Elyon proof screenshots:** the alt texts say what each message reports and no amount; the figures themselves (ROAS 5.28, 3.63 average, nine sales) are the case study's.
+- **First-frame stills on `/scale`** stay decorative inside named play buttons.

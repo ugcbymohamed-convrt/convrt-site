@@ -91,6 +91,7 @@ import { currentLocale } from '../i18n/locale.js'
 import { DEFAULT_LOCALE } from '../i18n/locales.js'
 import { streamPoster } from './posterFrames.js'
 import { streamHls } from '../lib/streamHost.js'
+import { mediaTitle } from './mediaTitles.js'
 import { AR_LANGUAGE_LABELS, AR_INDUSTRY_LABELS, AR_TYPE_LABELS, AR_PRODUCTION_LABELS, captionAr } from '../i18n/ar/labels.js'
 
 import { editorial } from '../i18n/editorial.js'
@@ -457,8 +458,8 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'ar-graspo-1',
-    title: 'فيديو عضوي لشركة Graspo (1)',
-    caption: 'فيديو عضوي قصير لشركة Graspo للطباعة، من العمل الموثّق في دراسة الحالة.',
+    title: mediaTitle('c1379ace38f2fa19ef2a45de1bb5d4b1', 'ar'),
+    caption: mediaTitle('c1379ace38f2fa19ef2a45de1bb5d4b1', 'ar'), // one title per clip (src/content/mediaTitles.js), the same one the Graspo gallery and the /scale previews use
     type: 'organic',
     industry: 'unclassified',
     languages: ['ar'],
@@ -476,8 +477,8 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'ar-graspo-3',
-    title: 'فيديو عضوي لشركة Graspo (3)',
-    caption: 'فيديو عضوي قصير لشركة Graspo للطباعة، من العمل الموثّق في دراسة الحالة.',
+    title: mediaTitle('15dd5505109f6821ccdcb13fc3cdc1fd', 'ar'),
+    caption: mediaTitle('15dd5505109f6821ccdcb13fc3cdc1fd', 'ar'), // one title per clip (src/content/mediaTitles.js), the same one the Graspo gallery and the /scale previews use
     type: 'organic',
     industry: 'unclassified',
     languages: ['ar'],
@@ -495,8 +496,8 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'ar-graspo-2',
-    title: 'فيديو عضوي لشركة Graspo (2)',
-    caption: 'فيديو عضوي قصير لشركة Graspo للطباعة، من العمل الموثّق في دراسة الحالة.',
+    title: mediaTitle('3616606e3ca6d1a85c8a57d7cc2f656f', 'ar'),
+    caption: mediaTitle('3616606e3ca6d1a85c8a57d7cc2f656f', 'ar'), // one title per clip (src/content/mediaTitles.js), the same one the Graspo gallery and the /scale previews use
     type: 'organic',
     industry: 'unclassified',
     languages: ['ar'],
@@ -518,8 +519,8 @@ const PORTFOLIO_ENTRIES = [
      staff on camera: the owner chose it for this page. Neutral titles and captions, no invented guest name or result. */
   {
     id: 'ar-organic-1',
-    title: 'فيديو عضوي لشركة Graspo (4)',
-    caption: 'فيديو عضوي قصير لشركة Graspo للطباعة.',
+    title: mediaTitle('eb83d57a116122332c6f537096a5d602', 'ar'),
+    caption: mediaTitle('eb83d57a116122332c6f537096a5d602', 'ar'), // one title per clip (src/content/mediaTitles.js), the same one the Graspo gallery and the /scale previews use
     type: 'organic',
     industry: 'unclassified',
     languages: ['ar'],
@@ -537,8 +538,8 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'ar-organic-2',
-    title: 'فيديو عضوي لشركة Graspo (5)',
-    caption: 'فيديو عضوي قصير لشركة Graspo للطباعة.',
+    title: mediaTitle('093e5bb1871d8d21542d585cdbcc7e26', 'ar'),
+    caption: mediaTitle('093e5bb1871d8d21542d585cdbcc7e26', 'ar'), // one title per clip (src/content/mediaTitles.js), the same one the Graspo gallery and the /scale previews use
     type: 'organic',
     industry: 'unclassified',
     languages: ['ar'],
@@ -555,8 +556,8 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'ar-organic-3',
-    title: 'فيديو عضوي لشركة Graspo (6)',
-    caption: 'فيديو عضوي قصير لشركة Graspo للطباعة.',
+    title: mediaTitle('058a9e8009f438b52fb066323b81b39e', 'ar'),
+    caption: mediaTitle('058a9e8009f438b52fb066323b81b39e', 'ar'), // one title per clip (src/content/mediaTitles.js), the same one the Graspo gallery and the /scale previews use
     type: 'organic',
     industry: 'unclassified',
     languages: ['ar'],
@@ -1264,8 +1265,8 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'spokesperson-gal-3',
-    title: 'Selfie-Style Presenter Outdoors — Captioned Video',
-    caption: 'Selfie-Style Presenter Outdoors — Captioned Video.',
+    title: 'Selfie-Style Presenter Outdoors — Online-Security Software Ad',
+    caption: 'Selfie-Style Presenter Outdoors — Online-Security Software Ad.',
     type: 'spokesperson',
     industry: 'saas',
     languages: ['en'],
@@ -1451,8 +1452,8 @@ const PORTFOLIO_ENTRIES = [
   /* Milad folder clip IMG_4545 (CRM platform explainer, English on-screen captions), uploaded to Cloudflare Stream 2026-11-23. The owner moved it from the Arabic site to the English SaaS carousel and the English Creator Showcase (2026-11-25). The creator is identified only by the opaque id cv-en-c03 (the same person as ar-c05; the name map is kept privately). A company logo appears in the footage; it is never named. The title describes only the footage. Spoken language: English (on-screen captions). */
   {
     id: 'en-milad-saas-1',
-    title: 'Presenter — CRM Software Explainer',
-    caption: 'Presenter — CRM Software Explainer.',
+    title: 'Presenter — Company-Management Software Explainer',
+    caption: 'Presenter — Company-Management Software Explainer.',
     type: 'saas',
     industry: 'saas',
     languages: ['en'],
@@ -1527,8 +1528,8 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'creator-15',
-    title: 'Cabin Creator — Captioned Talking Head',
-    caption: 'Cabin Creator — Captioned Talking Head.',
+    title: 'Cabin Skit — Walking and Step-Tracking App Ad',
+    caption: 'Cabin Skit — Walking and Step-Tracking App Ad.',
     type: 'ugc',
     industry: 'saas',
     source: { cloudflareId: '0d98f3a55ebd26c9b400e348d02972d9' },
@@ -1608,8 +1609,8 @@ const PORTFOLIO_ENTRIES = [
      the first hero item = the centre phone. ugc-hero-1 stays in the Creator Showcase (`showcaseOnly`) and the homepage hero (homeHero.js has its own entry); it is just no longer on the UGC page. */
   {
     id: 'ugc-hero-front',
-    title: 'UGC Explainer — Presenter With Captions',
-    caption: 'UGC Explainer — Presenter With Captions.',
+    title: 'Presenter — Polished Studio Ads vs Authentic UGC',
+    caption: 'Presenter — Polished Studio Ads vs Authentic UGC.',
     type: 'ugc',
     industry: 'unclassified',
     languages: ['en'],
@@ -2144,7 +2145,7 @@ const PORTFOLIO_ENTRIES = [
      (then fill in its languages and a real title). creatorId below is an internal placeholder; type and production are unconfirmed. Industry is the one on the homepage tab (Adscale SaaS, Elyon E-commerce); Graspo's is unconfirmed. */
   {
     id: 'showcase-adscale-1',
-    caption: 'Adscale creative 1.',
+    caption: 'Adscale — How to Get Out of 2–3x ROAS Jail.',
     industry: 'saas',
     source: { cloudflareId: '8d4dbbeabac272bddb23068c91037af8' },
     homeStagePoster: '/showcase/adscale-jail-poster.webp', // ENGLISH homepage stage only: the owner-supplied frame, 0 s ("How to get out of 2-3x ROAS Jail")
@@ -2160,7 +2161,7 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'showcase-adscale-2',
-    caption: 'Adscale creative 2.',
+    caption: 'Adscale — Agentic Creatives and No Resizing Chaos.',
     industry: 'saas',
     source: { cloudflareId: '08abef50c734085f25f345cdde4b1e33' },
     poster: '/showcase/adscale-agentic-poster.webp',
@@ -2177,7 +2178,7 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'showcase-adscale-3',
-    caption: 'Adscale creative 3.',
+    caption: 'Adscale — Creator Pitch With AdScale Plus on Screen.',
     industry: 'saas',
     source: { mp4: '/showcase/adscale-creator.mp4' },
     poster: '/showcase/adscale-creator-poster.webp',
@@ -2194,7 +2195,7 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'showcase-elyon-1',
-    caption: 'Elyon Dubai creative 1.',
+    caption: 'Elyon Dubai — Special Eid Offer on Perfumes.',
     industry: 'ecommerce',
     source: { cloudflareId: 'fa02007b36fae2b3bb68c97cdd00e9fc' },
     creatorId: 'cs-elyon-1',
@@ -2209,7 +2210,7 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'showcase-elyon-2',
-    caption: 'Elyon Dubai creative 2.',
+    caption: 'Elyon Dubai — Street Interview, Passers-by Smell the Fragrance.',
     industry: 'ecommerce',
     source: { cloudflareId: '0905b814e2ba3950197b5bfe1cefae38' },
     creatorId: 'cs-elyon-2',
@@ -2224,7 +2225,7 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'showcase-elyon-3',
-    caption: 'Elyon Dubai creative 3.',
+    caption: 'Elyon Dubai — Street Interview: Best Perfume for Ramadan?',
     industry: 'ecommerce',
     source: { cloudflareId: '9e6cb8438c9b0c1ab8b55953718eddde' },
     creatorId: 'cs-elyon-3',
@@ -2239,7 +2240,7 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'showcase-graspo-1',
-    caption: 'Graspo creative 1.',
+    caption: `${mediaTitle('15dd5505109f6821ccdcb13fc3cdc1fd', 'en')}.`,
     industry: 'unclassified',
     source: { cloudflareId: '15dd5505109f6821ccdcb13fc3cdc1fd' },
     creatorId: 'cs-graspo-1',
@@ -2254,7 +2255,7 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'showcase-graspo-2',
-    caption: 'Graspo creative 2.',
+    caption: `${mediaTitle('3616606e3ca6d1a85c8a57d7cc2f656f', 'en')}.`,
     industry: 'unclassified',
     source: { cloudflareId: '3616606e3ca6d1a85c8a57d7cc2f656f' },
     creatorId: 'cs-graspo-2',
@@ -2269,7 +2270,7 @@ const PORTFOLIO_ENTRIES = [
   },
   {
     id: 'showcase-graspo-3',
-    caption: 'Graspo creative 3.',
+    caption: `${mediaTitle('c1379ace38f2fa19ef2a45de1bb5d4b1', 'en')}.`,
     industry: 'unclassified',
     source: { cloudflareId: 'c1379ace38f2fa19ef2a45de1bb5d4b1' },
     creatorId: 'cs-graspo-3',

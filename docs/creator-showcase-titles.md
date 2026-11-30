@@ -56,3 +56,19 @@ Scope: the 39 titled videos (38 are displayed: `creator-05` is on hold, see belo
 - **Duplicate to review later:** `ugc-hero-1` and `saas-creator-2` are the same footage (identical frames and 62 s duration), uploaded twice. Both stay for now; their titles differ only because titles must be unique.
 - **Ten format-only titles** (status "Manual review" above) describe what is visible and nothing more; replace them once the subject is identified.
 - **Spanish site:** these English titles are not translated. The Spanish Showcase will use its own Spanish-specific videos.
+
+## Revision, 30 Nov 2026 (alt-text branch): five format-only or unverified titles re-checked against the footage
+
+Frames from the start to the end of each clip were re-read (captions and on-screen graphics only; the audio was not heard).
+
+| Video | Was | Now | Evidence |
+|---|---|---|---|
+| `spokesperson-gal-3` | Selfie-Style Presenter Outdoors — Captioned Video | Selfie-Style Presenter Outdoors — Online-Security Software Ad | Captions "VPN", "Parental"; a security-software logo and "scripted scenario performed by paid talent. First year offer. Terms apply" at the start (brand not used) |
+| `creator-15` | Cabin Creator — Captioned Talking Head | Cabin Skit — Walking and Step-Tracking App Ad | Opens as a couple's sofa dialogue, then a man to camera ("47 day streak", "because of walking"), ends on a graphic: "Track your steps automatically / Stay motivated with goals & streaks / Lose weight by simply walking more" |
+| `en-milad-saas-1` | Presenter — CRM Software Explainer | Presenter — Company-Management Software Explainer | Captions "company management", "real time", "contact us"; "CRM" never appears (a company logo shows briefly: not used) |
+| `ugc-hero-front` | UGC Explainer — Presenter With Captions | Presenter — Polished Studio Ads vs Authentic UGC | Captions "one brand spends… a fancy studio… look shiny. Guess which ad… authentic content… with creative strategy" and a studio-set cutaway |
+| `home-hero-main` (homepage, not in the Showcase) | CONVRT UGC ad example. | CONVRT’s Own Ad — Presenter Across Several Locations. | One presenter in a hotel room, on a terrace, in a street and in a car; captions and app icons |
+
+Also renamed: the homepage client panels (`Adscale creative 1–3`, `Elyon Dubai creative 1–3`, `Graspo creative 1–3`) now carry the on-screen hook or topic of their clip; the Arabic Graspo entries and the Graspo gallery share `src/content/mediaTitles.js`.
+
+Still format-only (their subject cannot be identified without audio): `spokesperson-gal-2`, `spokesperson-gal-4`, `spokesperson-hero-3`, `ugc-gal-2`, `ugc-gal-8`, `creator-06`, `creator-16`.

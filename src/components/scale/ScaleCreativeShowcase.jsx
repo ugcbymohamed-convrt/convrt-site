@@ -5,6 +5,7 @@ import { trackEvent } from '../../lib/analytics.js'
 import { streamMp4, streamThumbnail, retryOtherHost } from '../../lib/streamHost.js'
 import { useFullscreen, FullscreenGlyph } from '../ugc/creatorVideo.jsx'
 import Img from '../ui/Img.jsx'
+import { mediaTitle } from '../../content/mediaTitles.js'
 
 /* ─────────────────────────────────────────────
    Real creative, not a portfolio grid. The four web-sized clips are played from Cloudflare
@@ -30,10 +31,16 @@ import Img from '../ui/Img.jsx'
 
 const posterOf = (src) => { const id = src.split('/')[3]; return streamThumbnail(id, { time: 0, height: 640 }) } // the first frame, as before
 
+/* Each card's `title` is what its play button and its <video> are called ("Play Graspo video: <title>"): the same title the clip has everywhere else (the Graspo gallery, src/content/mediaTitles.js; the three
+   Graspo previews are separate MP4 uploads of gallery clips, matched on their first frame and on-screen text: CTP, the digital-press ink droplet, the mistake in a printed book). The Elyon preview is a
+   street-interview cut (passers-by smell and react to the fragrance; the brand name appears on screen). The title is not shown on the card, so the layout is unchanged. */
+const graspoTitle = (id) => mediaTitle(id, 'en')
+
 const CREATIVES = [
   {
     id: 'elyon-3',
     src: streamMp4('daa9db8b9fbe1f3f2fcc2c8d0c9a9222'),
+    title: 'Street Interview: Passers-by React to Elyon Dubai Fragrance',
     client: 'Elyon Dubai',
     category: 'Luxury Fragrance · Paid Social',
     format: 'Street-interview format',
@@ -41,6 +48,7 @@ const CREATIVES = [
   {
     id: 'graspo-1',
     src: streamMp4('c51fc81e13f188ae8497ab2b3f4723ec'),
+    title: graspoTitle('c51fc81e13f188ae8497ab2b3f4723ec'),
     client: 'Graspo',
     category: 'Printing & Manufacturing · Organic',
     format: 'Arabic-first social content',
@@ -48,6 +56,7 @@ const CREATIVES = [
   {
     id: 'graspo-2',
     src: streamMp4('dd1434e663a4b2e53a5510e161f23d8e'),
+    title: graspoTitle('dd1434e663a4b2e53a5510e161f23d8e'),
     client: 'Graspo',
     category: 'Printing & Manufacturing · Organic',
     format: 'Arabic-first social content',
@@ -55,6 +64,7 @@ const CREATIVES = [
   {
     id: 'graspo-3',
     src: streamMp4('e5bf6b68ff43007124e8dfc817c4c985'),
+    title: graspoTitle('e5bf6b68ff43007124e8dfc817c4c985'),
     client: 'Graspo',
     category: 'Printing & Manufacturing · Organic',
     format: 'Arabic-first social content',
@@ -101,9 +111,8 @@ export default function ScaleCreativeShowcase() {
 
 function CreativeCard({ item }) {
   const [playing, setPlaying] = useState(false)
-  // Two or more cards of one client (Graspo has three) would all be announced as "Play Graspo creative preview": number them so every play control has its own name.
-  const sameClient = CREATIVES.filter((c) => c.client === item.client)
-  const previewName = sameClient.length > 1 ? `${item.client} ${sameClient.indexOf(item) + 1}` : item.client
+  // Every play control has its own name: the client and the clip's title (three cards are Graspo, so the client alone would repeat).
+  const previewName = `${item.client}: ${item.title}`
   const [muted, setMuted] = useState(true)
   const videoRef = useRef(null)
   const fullscreen = useFullscreen(videoRef, { enabled: playing, ensureStarted: () => { if (!playing) setPlaying(true) } })
@@ -125,7 +134,7 @@ function CreativeCard({ item }) {
           playsInline
           loop
           muted={muted}
-          aria-label={`${previewName} creative preview`}
+          aria-label={previewName}
           className="absolute inset-0 h-full w-full object-cover"
           onClick={() => { videoRef.current?.paused ? videoRef.current.play() : videoRef.current.pause() }}
         />
@@ -133,7 +142,7 @@ function CreativeCard({ item }) {
         <Img
           src={posterOf(item.src)}
           onError={retryOtherHost}
-          decorative="poster inside a play button named after the creative (client name and number)"
+          decorative="poster inside a play button named after the clip (client and the clip's title)"
           width="360"
           height="640"
           loading="lazy"
@@ -153,7 +162,7 @@ function CreativeCard({ item }) {
         <button
           type="button"
           onClick={handlePlay}
-          aria-label={`Play ${previewName} creative preview`}
+          aria-label={`Play ${item.client} video: ${item.title}`}
           className="absolute inset-0 flex items-center justify-center"
         >
           <span className="relative flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-black/40 transition-transform duration-300 group-hover:scale-110">

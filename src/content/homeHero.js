@@ -14,7 +14,7 @@ export const HOME_HERO = [
     creatorId: 'cv-home-hero',
     industry: 'unclassified',
     languages: ['en'],
-    caption: 'CONVRT UGC ad example.',
+    caption: 'CONVRT’s Own Ad — Presenter Across Several Locations.', // frames: one presenter in a hotel room, a terrace, a street and a car, with on-screen captions and icons
     poster: '/portfolio/home-hero.webp',
     source: { cloudflareId: '20c642c760e1937953fc33e98f3d859f' },
     approval,
@@ -24,7 +24,7 @@ export const HOME_HERO = [
     creatorId: 'cv-hero-1',
     industry: 'unclassified',
     languages: ['en'],
-    caption: 'Creator-led UGC ad example 1.',
+    caption: 'Moving-Planner App Ad — Presenter With Captions.', // the same Stream video and the same words as portfolio.js ugc-hero-1 (tests/media-titles.test.mjs keeps them equal)
     poster: '/portfolio/ugc-hero-1.webp',
     source: { cloudflareId: '33a4063ee0e8dafe3379f0a97817036e' },
     approval,
@@ -34,7 +34,7 @@ export const HOME_HERO = [
     creatorId: 'cv-hero-2',
     industry: 'unclassified',
     languages: ['en'],
-    caption: 'Creator-led UGC ad example 2.',
+    caption: 'Creator Reel — Several Character Styles.', // the same Stream video and the same words as portfolio.js ugc-hero-2
     poster: '/portfolio/ugc-hero-2.webp',
     source: { cloudflareId: '63446474698139b4ac17c1f053212242' },
     approval,
@@ -58,7 +58,7 @@ export const HOME_HERO_ES = [
     creatorId: 'cv-home-hero',
     industry: 'unclassified',
     languages: ['es'],
-    caption: 'CONVRT UGC ad example.',
+    caption: 'Anuncio de CONVRT: un presentador en varias localizaciones.', // the Spanish-dubbed cut of the same ad as the English hero
     poster: '/portfolio/es-home-hero.webp',
     source: { cloudflareId: '005317a3b3da8192c22b29cc2647046d' },
     approval: { ...approval, approvedBy: 'CONVRT owner (2026-11-26: supplied SPANISH.mp4 as the Spanish hero video)', approvedOn: '2026-11-26' },
