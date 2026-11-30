@@ -55,9 +55,11 @@ test('the legally required operator details (LSSI art. 10) are in the Legal Noti
   assert.equal(LEGAL_NOTICE_DETAILS_APPROVED, true, 'the owner approved showing the tax ID and address (21 Nov 2026)')
   assert.ok(lines.includes(OPERATOR.taxId) && lines.includes(OPERATOR.address))
   assert.ok(!/\[OWNER TO CONFIRM/.test(lines))
-  // they appear on the Legal Notice and in the Privacy Policy's controller identity, and are kept off the Contact page
+  // they appear on the Legal Notice (no longer in the Privacy Policy's controller paragraph), and are kept off the Contact page
   assert.ok(page('legalNotice').includes(OPERATOR.taxId) && page('legalNotice').includes(OPERATOR.address))
-  assert.ok(page('privacy').includes('Operator: Mohamed Doukkali Azizi'))
+  // owner, 30 Nov 2026: the Privacy Policy names no individual and lists no personal details; the full operator details stay in the Legal Notice
+  assert.ok(!page('privacy').includes(OPERATOR.name) && !page('privacy').includes(OPERATOR.taxId) && !page('privacy').includes(OPERATOR.address))
+  assert.ok(page('privacy').includes('operated by a self-employed professional, trading as CONVRT Studio'))
   assert.ok(!contactText().includes(OPERATOR.taxId) && !contactText().includes('Almería'), 'Legal Notice stays distinct from Contact')
 })
 

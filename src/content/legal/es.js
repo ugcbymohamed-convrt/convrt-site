@@ -41,8 +41,7 @@ export default function LEGAL_ES(c) {
       {
         heading: 'Responsable del tratamiento',
         body: [
-          `El sitio web www.convrt.studio está operado por ${op.name}, ${structure}, que desarrolla su actividad bajo el nombre comercial ${op.tradingName} («CONVRT», «nosotros»). Determinamos cómo y para qué se utilizan los datos descritos a continuación; somos el responsable del tratamiento.`,
-          { list: operatorDetails },
+          `El sitio web www.convrt.studio está operado por un profesional autónomo, que desarrolla su actividad bajo el nombre comercial ${op.tradingName} («CONVRT», «nosotros»). Determinamos cómo y para qué se utilizan los datos descritos a continuación; somos el responsable del tratamiento.`,
           `Para cualquier cuestión sobre esta política o tus datos, escribe a ${mail}. Los datos completos del titular figuran en nuestro [[${noticeLabel}|${L.legalNotice}]].`,
         ],
       },

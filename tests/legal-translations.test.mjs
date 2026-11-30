@@ -57,7 +57,9 @@ test('identity and legal facts are preserved verbatim: operator name, NIF, posta
   for (const [l, build] of Object.entries(BUILDERS)) {
     const out = build(ctx)
     const notice = flat(out.legalNotice), privacy = flat(out.privacy), terms = flat(out.terms)
-    for (const t of [notice, privacy]) assert.ok(t.includes(OPERATOR.name) && t.includes(OPERATOR.taxId) && t.includes('Calle Gibraltar Español 9, 04007 Almería'), `${l}: operator identity, NIF and street address`)
+    assert.ok(notice.includes(OPERATOR.name) && notice.includes(OPERATOR.taxId) && notice.includes('Calle Gibraltar Español 9, 04007 Almería'), `${l}: operator identity, NIF and street address stay in the Legal Notice`)
+    // owner, 30 Nov 2026: the Privacy Policy names no individual and lists no personal details (the Legal Notice carries them)
+    assert.ok(!privacy.includes(OPERATOR.name) && !privacy.includes(OPERATOR.taxId) && !privacy.includes('Calle Gibraltar'), `${l}: no personal operator details in the Privacy Policy`)
     assert.ok(notice.includes('Ley 34/2002'), `${l}: the legal reference is kept`)
     assert.ok(privacy.includes('www.aepd.es') && privacy.includes('AEPD'), `${l}: complaint authority`)
     const date = { es: '27 de noviembre de 2026', fr: '27 novembre 2026', ar: '27 نوفمبر 2026' }[l]
