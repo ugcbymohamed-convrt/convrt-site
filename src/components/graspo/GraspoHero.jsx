@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import GraspoHeroScene from './GraspoHeroScene.jsx'
+import GraspoHeroScene, { GraspoPile } from './GraspoHeroScene.jsx'
 import { OFFER_PATHS } from '../../config.js'
 import { useTr, hrefFor } from '../../i18n/tr.js'
 import { currentLocale } from '../../i18n/locale.js'
@@ -9,7 +9,7 @@ import { heroCta } from '../caseStudies/cta.js'
 /* The paper scene is drawn and animated left to right (its JS offsets are in screen pixels). In Arabic it runs as a dir="ltr" island, exactly as in English: sheets are objects, not text, and must never mirror
    or cross into the heading. `contents` keeps the wrapper out of the layout. */
 /* Since Nov 2026 the Arabic page carries the same "Case Studies" header and switcher above the hero as English, so the scene's scroll sequence starts at the same point (the default offset); the Arabic-only shift is gone. */
-const Scene = (props) => (currentLocale() === 'ar' ? <div dir="ltr" className="contents"><GraspoHeroScene {...props} /></div> : <GraspoHeroScene {...props} />)
+const Island = ({ children }) => (currentLocale() === 'ar' ? <div dir="ltr" className="contents">{children}</div> : children)
 
 /* ─────────────────────────────────────────────
    GRASPO CASE STUDY — HERO
@@ -62,7 +62,8 @@ export default function GraspoHero() {
         style={{ background: ACCENT }}
       />
 
-      <Scene />
+      {/* The paper burst: two full-hero layers (far sheets behind the text, near sheets in front) fed by the stack below the buttons. */}
+      <Island><GraspoHeroScene /></Island>
 
       <div className="relative z-10 mx-auto max-w-5xl px-5 md:px-8 text-center">
         <FadeUp inView={inView} delay={0}>
@@ -117,7 +118,7 @@ export default function GraspoHero() {
           </div>
         </FadeUp>
 
-        <Scene mobile />
+        <Island><GraspoPile /></Island>
 
         <FadeUp inView={inView} delay={340} className="mt-10">
           <div className="rounded-3xl border border-hairline bg-surface-1/50 backdrop-blur-md px-6 py-7 md:px-10 md:py-8">

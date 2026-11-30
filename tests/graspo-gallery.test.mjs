@@ -43,9 +43,9 @@ test('the two clips the case study already used keep their Stream ids; the folde
 
 test('interface strings exist in es, fr and ar: the owner\'s heading and the four tab names', () => {
   const want = {
-    es: { '180 videos': '180 vídeos', 'for Graspo and counting.': 'para Graspo y seguimos sumando.', 'Millions of views': 'Millones de visualizaciones', 'Print quality & expertise': 'Calidad y técnica de impresión', 'Meet the team': 'El equipo', 'Sharjah Book Fair interviews': 'Entrevistas en la Feria del Libro de Sharjah' },
-    fr: { '180 videos': '180 vidéos', 'Millions of views': 'Des millions de vues', 'Print quality & expertise': 'Qualité et savoir-faire', 'Meet the team': 'L’équipe', 'Sharjah Book Fair interviews': 'Entretiens au Salon du livre de Sharjah' },
-    ar: { '180 videos': '180 فيديو', 'for Graspo and counting.': 'لغراسبو، والعدد في ازدياد.', 'Millions of views': 'ملايين المشاهدات', 'Print quality & expertise': 'جودة الطباعة وخبرتنا', 'Meet the team': 'فريق غراسبو', 'Sharjah Book Fair interviews': 'مقابلات في معرض الشارقة للكتاب' },
+    es: { '180 videos': '180 vídeos', 'for Graspo and counting.': 'para Graspo y seguimos sumando.', 'Millions of views': 'Millones de vistas', 'Print expertise': 'Calidad y técnica', 'Meet the team': 'El equipo', 'Sharjah Book Fair': 'Feria de Sharjah' },
+    fr: { '180 videos': '180 vidéos', 'Millions of views': 'Millions de vues', 'Print expertise': 'Savoir-faire', 'Meet the team': 'L’équipe', 'Sharjah Book Fair': 'Salon de Sharjah' },
+    ar: { '180 videos': '180 فيديو', 'for Graspo and counting.': 'لغراسبو، والعدد في ازدياد.', 'Millions of views': 'ملايين المشاهدات', 'Print expertise': 'جودة الطباعة وخبرتنا', 'Meet the team': 'فريق غراسبو', 'Sharjah Book Fair': 'معرض الشارقة للكتاب' },
   }
   for (const [loc, rows] of Object.entries(want)) for (const [k, v] of Object.entries(rows)) assert.equal(translate(loc, k).replace(/\u00a0/g, ' '), v.replace(/\u00a0/g, ' '), `${loc}: ${k}`)
   assert.match(translate('fr', 'We’ve created') + ' ' + translate('fr', '180 videos') + ' ' + translate('fr', 'for Graspo and counting.'), /Déjà/)

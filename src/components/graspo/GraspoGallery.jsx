@@ -14,9 +14,9 @@ export { formatViews } from '../gallery/GalleryCarousel.jsx'
 
 export function graspoCategoryLabel(tr, id) {
   if (id === 'million') return tr('Millions of views')
-  if (id === 'quality') return tr('Print quality & expertise')
+  if (id === 'quality') return tr('Print expertise')
   if (id === 'team') return tr('Meet the team')
-  return tr('Sharjah Book Fair interviews')
+  return tr('Sharjah Book Fair')
 }
 
 export default function GraspoGallery() {
