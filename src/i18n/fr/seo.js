@@ -37,12 +37,12 @@ export const FR_SEO = {
   '/about': {
     title: 'À propos de CONVRT | Studio de production vidéo créative',
     description:
-      'CONVRT est un studio créatif qui associe stratégie, créateurs de contenu et production vidéo pour créer des vidéos qui captent l’attention et servent les performances des marques.',
+      'CONVRT est un studio créatif qui associe stratégie, créateurs et production vidéo pour créer des vidéos qui captent l’attention et font progresser les marques.',
   },
   '/contact': {
     title: 'Contact | Parlons de votre projet | CONVRT',
     description:
-      'Parlez-nous de votre projet : vidéos UGC, vidéos spokesperson, contenu organique ou partenariat créatif sur le long terme. Envoyez votre demande ou écrivez-nous.',
+      'Parlez-nous de votre projet : vidéos UGC, spokesperson, contenu organique ou partenariat créatif durable. Envoyez votre demande ou écrivez-nous.',
   },
   '/privacy': {
     title: 'Politique de confidentialité | CONVRT',
@@ -50,14 +50,14 @@ export const FR_SEO = {
       'Comment CONVRT Studio collecte, utilise et protège les données personnelles sur convrt.studio, et comment gérer les cookies et vos données.',
   },
   '/terms': {
-    title: 'Conditions générales | CONVRT Studio',
+    title: 'Conditions générales | CONVRT',
     description:
       'Conditions d’utilisation du site de CONVRT Studio et de ses offres gratuites, et façon dont les services payants sont convenus. Pour les entreprises.',
   },
   '/legal-notice': {
-    title: 'Mentions légales | CONVRT Studio',
+    title: 'Mentions légales | CONVRT',
     description:
-      'Qui exploite convrt.studio : l’exploitant, le numéro d’identification fiscale, l’adresse postale et les coordonnées exigés par la loi espagnole, et les conditions d’utilisation du site.',
+      'Qui exploite convrt.studio : exploitant, numéro fiscal (NIF), adresse postale et coordonnées exigés par la loi espagnole, et conditions d’utilisation.',
   },
   '/': {
     title: 'Agence vidéo publicitaire et création de contenus | CONVRT',
@@ -70,55 +70,55 @@ export const FR_SEO = {
     title: 'Agence UGC : vidéos UGC pour vos publicités | CONVRT',
     // The "dès X/mois" price appears only while the EUR pricing is approved; the amounts are the owner-approved ones (src/i18n/fr/pricing.js).
     description: isPricingApproved('fr')
-      ? `Agence UGC : production de vidéos UGC pour vos publicités sur les réseaux sociaux, de la stratégie au montage. Offres dès ${formatPrice('fr', priceOf('fr', SPRINT.monthly))} HT/mois, avec ${USAGE_RIGHTS.includedMonths} mois de droits d’utilisation mondiaux inclus.`
-      : `Agence UGC : production de vidéos UGC pour vos publicités sur les réseaux sociaux, de la stratégie au montage. Offres mensuelles et ponctuelles, avec ${USAGE_RIGHTS.includedMonths} mois de droits d’utilisation mondiaux inclus.`,
+      ? `Agence UGC : vidéos UGC pour vos publicités sociales, de la stratégie au montage. Dès ${formatPrice('fr', priceOf('fr', SPRINT.monthly))} HT/mois, ${USAGE_RIGHTS.includedMonths} mois de droits d’utilisation inclus.`
+      : `Agence UGC : vidéos UGC pour vos publicités sur les réseaux sociaux, de la stratégie au montage. Offres mensuelles et ponctuelles, avec ${USAGE_RIGHTS.includedMonths} mois de droits d’utilisation mondiaux inclus.`,
     ogTitle: 'CONVRT : des publicités UGC pensées pour les réseaux sociaux payants',
     ogDescription: 'Des publicités UGC portées par de vrais créateurs, produites de A à Z, avec des tarifs et des droits d’utilisation transparents.',
   },
   '/spokesperson-video-production': {
     title: 'Vidéos avec présentateur – Spokesperson | CONVRT',
     description:
-      'Production de vidéos Spokesperson : de vrais porte-parole face caméra, en plusieurs langues, pour votre site, vos démos produit, vos applications et vos publicités. Du script au montage.',
+      'Vidéos Spokesperson : de vrais porte-parole face caméra, en plusieurs langues, pour votre site, vos démos et vos publicités. Du script au montage.',
     ogTitle: 'CONVRT : production de vidéos Spokesperson',
     ogDescription: 'Des vidéos Spokesperson portées par de vrais présentateurs, en plusieurs langues, pour votre site, vos démos produit, vos applications et vos publicités.',
   },
   '/saas-video-production': {
     title: 'Vidéos explicatives SaaS et démos produit | CONVRT',
     description:
-      'Production vidéo pour SaaS, logiciels et applications web ou mobiles : vidéos explicatives, démonstrations produit, vidéos animées et publicités, du concept à la livraison.',
+      'Production vidéo pour SaaS, logiciels et applications : vidéos explicatives, démonstrations produit, vidéos animées et publicités, du concept à la livraison.',
     ogTitle: 'CONVRT : production vidéo pour les éditeurs de SaaS, de logiciels et d’applications',
     ogDescription: 'Vidéos explicatives, démonstrations produit, vidéos animées et publicités pour les logiciels et les applications : stratégie, script, présentateurs, motion design et montage au même endroit.',
   },
   '/social-media-video-production': {
     title: 'Agence vidéo pour les réseaux sociaux | CONVRT',
     description:
-      'Production de vidéos organiques pour les réseaux sociaux : contenu court porté par des humains, de la stratégie à la publication et à l’animation de communauté sur Facebook, Instagram et TikTok.',
+      'Vidéos organiques pour Instagram, TikTok et Facebook : contenu court porté par des humains, de la stratégie à la publication et à l’animation de communauté.',
     ogTitle: 'CONVRT : production et gestion de vidéos organiques pour les réseaux sociaux',
     ogDescription: 'Des vidéos courtes portées par des humains pour vos réseaux sociaux, de la stratégie de contenu et du script au tournage, au montage, à la publication et à l’animation de communauté.',
   },
   '/pricing': {
     title: 'Tarifs UGC et production vidéo publicitaire | CONVRT',
     description:
-      'Les offres de production UGC, publicités vidéo et contenus pour les réseaux sociaux de CONVRT : prix en euros hors taxes, livrables, droits d’utilisation et politique de révisions.',
+      'Offres de production UGC, publicités vidéo et contenus pour les réseaux sociaux : prix en euros hors taxes, livrables, droits d’utilisation et révisions.',
   },
   '/creator-showcase': {
     title: 'Exemples de vidéos UGC de créateurs francophones | CONVRT',
     description:
-      'Découvrez des exemples de vidéos UGC réalisés par des créateurs francophones indépendants : produits, applications et services. Ce ne sont pas des productions CONVRT.',
+      'Exemples de vidéos UGC de créateurs francophones indépendants : produits, applications et services. Ce ne sont pas des productions CONVRT.',
     ogTitle: 'Creator Showcase CONVRT : exemples de vidéos UGC francophones',
     ogDescription: 'De vraies vidéos de créateurs francophones indépendants, pour comparer les styles et les approches créatives.',
   },
   '/case-studies/graspo': {
     title: 'Étude de cas Graspo : 10,7 M de vues organiques | CONVRT',
     description:
-      'Comment CONVRT a développé la présence organique de Graspo sur les marchés arabophones : 10,7 M de vues organiques, 3,4 M de comptes touchés et 75 prospects entrants, de janvier à juin 2026.',
+      'Comment CONVRT a développé la présence organique de Graspo en arabe : 10,7 M de vues, 3,4 M de comptes touchés et 75 prospects entrants (janvier à juin 2026).',
     ogTitle: 'Graspo × CONVRT : de l’expertise en impression à 10,7 M de vues organiques',
     ogDescription: 'Une étude de cas de gestion de contenu pour les réseaux sociaux : stratégie, production et suivi des demandes entrantes sur les marchés arabophones.',
   },
   '/case-studies/elyon': {
-    title: 'Étude de cas Elyon Dubai : publicités avec créateurs | CONVRT',
+    title: 'Étude de cas Elyon Dubai : annonces avec créateurs | CONVRT',
     description:
-      'Comment CONVRT a bâti un système de publicités avec créateurs pour Elyon Dubai : plus de 160 créations, des interviews de rue et une vidéo avec un ROAS de 5,28× déclaré par le client.',
+      'Comment CONVRT a bâti un système de publicités avec créateurs pour Elyon Dubai : plus de 160 créations, interviews de rue et une vidéo à 5,28× de ROAS déclaré.',
     ogTitle: 'Elyon Dubai × CONVRT : des créations publicitaires pour une marque de parfums de luxe',
     ogDescription: 'Des publicités avec créateurs, des interviews de rue et des tests créatifs continus, transformés en achats mesurables pour Elyon Dubai.',
   },

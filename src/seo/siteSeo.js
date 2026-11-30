@@ -42,7 +42,7 @@ export const SITE_SEO = {
     indexable: true,
   },
   '/pricing': {
-    title: 'UGC & Video Production Pricing | CONVRT Studio',
+    title: 'UGC & Video Production Pricing | CONVRT',
     description:
       "Explore CONVRT's UGC, video ad and social media production packages, with clear pricing, creative deliverables, usage rights and revision policies.",
     indexable: true,
@@ -76,7 +76,7 @@ export const SITE_SEO = {
     indexable: selectOrganicHero(ENGLISH_LIBRARY).length + selectOrganicGallery(ENGLISH_LIBRARY).length > 0,
   },
   [PATHS.saasVideoProduction]: {
-    title: 'SaaS & App Video Production Agency | Explainers, Demos & Ads | CONVRT',
+    title: 'SaaS & App Video Production | Explainers & Demos | CONVRT',
     description:
       'Video production for SaaS and app brands: human-led explainers, product demos, animated videos and performance-driven ads, from concept to delivery.',
     ogTitle: 'CONVRT: SaaS & App Video Production for Software and App Brands',
@@ -95,7 +95,7 @@ export const SITE_SEO = {
     indexable: selectOurWork(ENGLISH_LIBRARY).length > 0,
   },
   '/case-studies/graspo': {
-    title: 'Graspo Case Study: 10.7M Organic Views, Arabic-First Social | CONVRT',
+    title: 'Graspo Case Study: 10.7M Organic Views | CONVRT',
     description:
       'How CONVRT built Graspo’s Arabic-first organic social presence: 10.7M organic views, 3.4M accounts reached and 75 unique inbound leads, January to June 2026.',
     ogTitle: 'Graspo × CONVRT, From Printing Expertise to 10.7M Organic Views and Qualified MENA Demand',
@@ -104,7 +104,7 @@ export const SITE_SEO = {
     indexable: true,
   },
   '/case-studies/elyon': {
-    title: 'Elyon Dubai Case Study: Creator-Led Luxury Fragrance Ads | CONVRT',
+    title: 'Elyon Dubai Case Study: Creator-Led Fragrance Ads | CONVRT',
     description:
       'How CONVRT built a repeatable creator-led ad system for Elyon Dubai: 160+ creatives, street interviews, and one video with a client-reported 5.28x ROAS.',
     ogTitle: 'Elyon Dubai × CONVRT, Performance Creative for a Luxury Fragrance Brand',
@@ -154,7 +154,7 @@ export const SITE_SEO = {
   [ABOUT_PATH]: {
     title: 'About CONVRT | Creative Video Production Studio',
     description:
-      'Founder-led creative studio producing human-led UGC ads, SaaS and app videos, spokesperson videos and organic social content in English, Spanish, French and Arabic.',
+      'Founder-led creative studio producing UGC ads, SaaS and app videos, spokesperson videos and organic social content in English, Spanish, French and Arabic.',
     indexable: TRUST_PAGES_PUBLISHED,
   },
   [CONTACT_PATH]: {
@@ -170,13 +170,13 @@ export const SITE_SEO = {
     indexable: TRUST_PAGES_PUBLISHED,
   },
   [TERMS_PATH]: {
-    title: 'Terms and Conditions | CONVRT Studio',
+    title: 'Terms and Conditions | CONVRT',
     description: 'Terms for using the CONVRT Studio website and its free offers, the legal notice, and how paid services are agreed. For businesses.',
     ...(TRUST_PAGES_PUBLISHED ? {} : { robots: 'noindex, follow' }),
     indexable: TRUST_PAGES_PUBLISHED,
   },
   [LEGAL_NOTICE_PATH]: {
-    title: 'Legal Notice | CONVRT Studio',
+    title: 'Legal Notice | CONVRT',
     description: 'Who operates convrt.studio: the operator, tax ID, postal address and contact details required by Spanish law, plus how the website may be used.',
     ...(TRUST_PAGES_PUBLISHED ? {} : { robots: 'noindex, follow' }),
     indexable: TRUST_PAGES_PUBLISHED,

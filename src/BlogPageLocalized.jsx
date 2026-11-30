@@ -34,7 +34,7 @@ export default function BlogPageLocalized() {
       <ul className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
         {published.map((a) => (
           <li key={a.slug} className="min-w-0">
-            <ArticleCard item={articleToItem(a)} />
+            <ArticleCard item={articleToItem(a)} as="h2" />
           </li>
         ))}
       </ul>

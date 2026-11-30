@@ -104,7 +104,8 @@ export function ReelWord({ words: ROTATING, sizer, center = false, suffix = '.' 
       )}
       <span className={`ugc-reel-track ${rolling ? 'is-rolling' : ''}`}>
         <span>{`${ROTATING[cur]}${suffix}`}</span>
-        {rolling && <span aria-hidden="true">{`${ROTATING[next]}${suffix}`}</span>}
+        {/* The incoming word is drawn by CSS (::before reads data-w), not as text, so the heading's text is ONE word at every moment of the roll (never "convrt.resonate.") for crawlers and screen readers; the picture is identical. */}
+        {rolling && <span aria-hidden="true" className="ugc-reel-in" data-w={`${ROTATING[next]}${suffix}`} />}
       </span>
     </span>
   )
