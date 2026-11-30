@@ -21,12 +21,11 @@ import { PlayGlyph, useVideoHealth } from '../ugc/creatorVideo.jsx'
 const POSTER_SIZES = '(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 768px) 31vw, (min-width: 640px) 42vw, 66vw'
 const POSTER_CSS_PX = 290
 
-/* View counts written in full for the reader's language: 7,554,467 / 7.554.467 / 7 554 467 (narrow no-break space, U+202F) / ٧٬٥٥٤٬٤٦٧. Grouped by hand so the server render and every browser agree. */
-const SEPARATOR = { en: ',', es: '.', fr: '\u202f', ar: '\u066c' }
-const ARABIC_INDIC = '٠١٢٣٤٥٦٧٨٩'
+/* View counts written in full for the reader's language: 7,554,467 / 7.554.467 / 7 554 467 (narrow no-break space, U+202F). Arabic keeps Western digits 0123456789 like the rest of the Arabic site (owner, 30 Nov 2026:
+   "not Arabic numerals"), grouped with a comma. Grouped by hand so the server render and every browser agree. */
+const SEPARATOR = { en: ',', es: '.', fr: '\u202f', ar: ',' }
 export function formatViews(locale, n) {
-  const grouped = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, SEPARATOR[locale] ?? ',')
-  return locale === 'ar' ? grouped.replace(/\d/g, (d) => ARABIC_INDIC[d]) : grouped
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, SEPARATOR[locale] ?? ',')
 }
 
 /* The exact figure supplied for a video, on the card from the start. Stacked, so the longest line (Spanish) fits a 320 px phone. */

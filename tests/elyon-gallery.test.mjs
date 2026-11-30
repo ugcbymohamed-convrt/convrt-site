@@ -41,7 +41,7 @@ test('the heading uses the documented partnership total and unit in every langua
   const want = {
     es: ['Hemos producido', 'más de 160 creativos', 'para Elyon Dubai.'],
     fr: ['Nous avons produit', 'plus de 160 créas', 'pour Elyon Dubai.'],
-    ar: ['أنتجنا', 'أكثر من ١٦٠ مادة إعلانية', 'لإيليون دبي.'],
+    ar: ['أنتجنا', 'أكثر من 160 مادة إعلانية', 'لإيليون دبي.'],
   }
   assert.deepEqual(['We’ve produced', '160+ creatives', 'for Elyon Dubai.'].map((k) => translate('en', k)), ['We’ve produced', '160+ creatives', 'for Elyon Dubai.'])
   for (const [loc, parts] of Object.entries(want)) assert.deepEqual(['We’ve produced', '160+ creatives', 'for Elyon Dubai.'].map((k) => translate(loc, k).replace(/ /g, ' ')), parts, loc)
@@ -60,7 +60,7 @@ test('tab names are the owner\'s, in order, in four languages', () => {
 })
 
 test('the Elyon page in four languages opens on Lifestyle & social with its four posters, and no video, manifest or other category before a tap', () => {
-  const heads = { '/case-studies/elyon': ['Lifestyle &amp; social', '160+ creatives'], '/es/case-studies/elyon': ['Estilo de vida y redes sociales', 'más de 160 creativos'], '/fr/case-studies/elyon': ['Lifestyle et réseaux sociaux', 'plus de 160 créas'], '/ar/case-studies/elyon': ['لايف ستايل وسوشيال ميديا', 'أكثر من ١٦٠ مادة إعلانية'] }
+  const heads = { '/case-studies/elyon': ['Lifestyle &amp; social', '160+ creatives'], '/es/case-studies/elyon': ['Estilo de vida y redes sociales', 'más de 160 creativos'], '/fr/case-studies/elyon': ['Lifestyle et réseaux sociaux', 'plus de 160 créas'], '/ar/case-studies/elyon': ['لايف ستايل وسوشيال ميديا', 'أكثر من 160 مادة إعلانية'] }
   for (const [p, [tab, total]] of Object.entries(heads)) {
     const s = section(page(p), 'elyon-videos')
     assert.equal((s.match(/role="tab"/g) || []).length, 4, p)
@@ -76,10 +76,11 @@ test('the Elyon page in four languages opens on Lifestyle & social with its four
   }
 })
 
-test('the Graspo gallery keeps opening on Million+ with its four view counts', () => {
-  const s = section(page('/case-studies/graspo'), 'showcase')
-  assert.match(s, /id="graspo-tab-million" aria-selected="true"/)
-  assert.equal((s.match(/7,554,467|1,968,076|1,203,387|264,338/g) || []).length, 4)
+test('the Graspo gallery opens on the first tab of its language order (Million+ on Arabic, with its four view counts; "Meet the team" first on en/es/fr since 7026baa)', () => {
+  const ar = section(page('/ar/case-studies/graspo'), 'showcase')
+  assert.match(ar, /id="graspo-tab-million" aria-selected="true"/)
+  assert.equal((ar.match(/7,554,467|1,968,076|1,203,387|264,338/g) || []).length, 4, 'the four exact counts, Western digits')
+  for (const [p, first] of [['/case-studies/graspo', 'team'], ['/es/case-studies/graspo', 'team'], ['/fr/case-studies/graspo', 'team']]) assert.match(section(page(p), 'showcase'), new RegExp(`id="graspo-tab-${first}" aria-selected="true"`), p)
   assert.equal(GRASPO_GALLERY_CATEGORIES[0], 'million')
 })
 

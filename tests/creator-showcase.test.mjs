@@ -416,7 +416,7 @@ test('regression: structured data names CONVRT as producer only for a video expl
 })
 
 test('regression: production attribution is unknown unless confirmed, and a label appears only for a confirmed value', () => {
-  assert.ok(PORTFOLIO.filter((v) => !v.id.startsWith('ar-graspo')).every((v) => v.production === undefined), 'no entry claims who produced it yet (only the Arabic Graspo entries, which the published case study documents as CONVRT work)')
+  assert.ok(PORTFOLIO.filter((v) => !v.id.startsWith('ar-graspo') && !v.id.startsWith('ar-organic')).every((v) => v.production === undefined), 'no entry claims who produced it yet (only the Arabic Graspo entries, which the published case study documents as CONVRT work)')
   assert.ok(portfolioProblems(sample({ production: 'agency' })).length, 'only independent | convrt')
   assert.equal(productionLabel(sample()), '')
   assert.equal(productionLabel(sample({ production: 'independent' })), 'Independent creator')

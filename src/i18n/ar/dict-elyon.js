@@ -124,7 +124,7 @@ export default {
 "Next Case Study": "دراسة الحالة التالية",
   // Elyon Dubai gallery (src/components/elyon/ElyonGallery.jsx) and the Showcase's Long-term clients filter: heading in three pieces, tab names (owner copy, 30 Nov 2026), accessible names
   "We’ve produced": "أنتجنا",
-  "160+ creatives": "أكثر من ١٦٠ مادة إعلانية",
+  "160+ creatives": "أكثر من 160 مادة إعلانية",
   "for Elyon Dubai.": "لإيليون دبي.",
   "Lifestyle & social": "لايف ستايل وسوشيال ميديا",
   "Street interviews": "مقابلات الشارع",

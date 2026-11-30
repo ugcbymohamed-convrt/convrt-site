@@ -101,13 +101,13 @@ test('dictionary: complete for every literal tr() of the Arabic pages; figures a
     assert.ok(typeof v === 'string' && (v.trim() !== '' || k === 'answered.'), `empty Arabic value: ${k.slice(0, 60)}`)
     if (seen.has(k)) assert.equal(seen.get(k), v, `duplicate key "${k.slice(0, 50)}" disagrees (${part})`)
     seen.set(k, v)
-    assert.ok(k === '180 videos' /* the Graspo gallery heading, owner-supplied wording (30 Nov 2026: ١٨٠) */ || k === '160+ creatives' /* the Elyon gallery heading, owner-supplied wording (30 Nov 2026: ١٦٠) */ || !/[٠-٩]/.test(v), `Arabic-Indic digits are not used on the site: ${k.slice(0, 50)}`)
+    assert.ok(!/[٠-٩]/.test(v), `Arabic-Indic digits are not used on the site: ${k.slice(0, 50)}`)
     assert.ok(!/\$\s?\d/.test(v), `a dollar amount is typed in the Arabic dictionary (use {{price:key}}): ${k.slice(0, 60)}`)
     const es = ES_PARTS && Object.values(ES_PARTS).map((x) => x[k]).find((x) => x !== undefined)
     const tok = (s) => (s.match(/\{\{[^}]+\}\}/g) || []).sort().join('|')
     if (es !== undefined) assert.equal(tok(v), tok(es), `price tokens differ from the approved sentence: ${k.slice(0, 70)}`)
     // the owner's Elyon copy (2026-11-26) writes the snapshot ordinals as words: «النتائج الأولى» / «النتائج الثانية»; the weekly cadence as «سبعة فيديوهات»
-    if (/\d/.test(k) && !/^\[\[|https?:|mohamed@/.test(k) && !WORD_FOR_ONE.has(k) && !/^Performance Snapshot [12]$/.test(k) && k !== '7-video weekly creative cadence.' && k !== '180 videos' && k !== '160+ creatives' /* Elyon gallery heading likewise; Graspo gallery heading, owner-supplied Arabic-Indic digits */) { // (the owner writes «سبعة فيديوهات أسبوعيًا» with the number word)
+    if (/\d/.test(k) && !/^\[\[|https?:|mohamed@/.test(k) && !WORD_FOR_ONE.has(k) && !/^Performance Snapshot [12]$/.test(k) && k !== '7-video weekly creative cadence.') { // (the owner writes «سبعة فيديوهات أسبوعيًا» with the number word)
       const priced = /\{\{[^}]+\}\}/.test(v)
       // Arabic counts concepts with the number word (owner, 2026-11-26): «خمس كونسيبتات» for 5 and «عشر كونسيبتات» for 10, so those two digits are not expected in the translation
       const wordForm = /(خمس|عشر) كونسيبتات/.test(v)
@@ -178,7 +178,7 @@ test('Arabic creator videos: valid entries, real Stream ids, Arabic-only, approv
   // removed on the owner's instruction (2026-11-25): the left hero phone everywhere, and the two English-captioned clips that went to the English site
   for (const id of ['ar-ugc-hero-3', 'ar-ugc-11', 'ar-ugc-12']) assert.ok(!PORTFOLIO.some((v) => v.id === id), `${id} is gone`)
   assert.ok(!AR_ONLY().some((v) => ['7359123313ee51b95976e3ae6adc331e', '60c9247e04b35d3dde12aa6c918aa1d6', '7f68e3f6c92e70395cad4876fcb389a8'].includes(v.source.cloudflareId)), 'IMG_4545, IMG_7827 and the old hero-3 video are not on the Arabic site')
-  assert.equal(displayableFor('ar').length, 13 + 9, 'the 13 listed creator videos (ar-ugc-10 is in the English library since 2026-11-28) + the 9 revision videos (Mohamed, One Royal, Graspo)')
+  assert.equal(displayableFor('ar').length, 13 + 9 + 3, 'the 13 listed creator videos (ar-ugc-10 is in the English library since 2026-11-28) + the 9 revision videos (Mohamed, One Royal, Graspo) + the 3 Organic page hero videos (ar-organic-1..3, `serviceOnly`: not in the Creator Showcase library of 22)')
   // English and Spanish never see them
   const enIds = new Set(displayableFor('en').map((v) => v.id)); const esIds = new Set(displayableFor('es').map((v) => v.id))
   for (const v of AR_ONLY()) assert.ok(!enIds.has(v.id) && !esIds.has(v.id), v.id)
@@ -204,7 +204,7 @@ test('Arabic revision videos (owner brief 2026-11-23): Mohamed, One Royal and Gr
   // views: ONLY the Graspo videos, exactly the figures the English case study publishes for the same Stream ids; never summed, never on others
   const published = { c1379ace38f2fa19ef2a45de1bb5d4b1: '7.5M', '3616606e3ca6d1a85c8a57d7cc2f656f': '1.2M', '15dd5505109f6821ccdcb13fc3cdc1fd': '295K' }
   const showcaseSrc = read('src/caseStudies/data.js') // the published figures live in the case-study data
-  for (const v of by('ar-graspo')) { assert.equal(v.views, published[v.source.cloudflareId], v.id); assert.ok(showcaseSrc.includes(`id: '${v.source.cloudflareId}', views: '${v.views}'`), `${v.id}: the figure is the one the English case study publishes`); assert.equal(v.type, 'organic'); assert.equal(v.production, 'convrt'); assert.equal(v.placement, 'hero') }
+  for (const v of by('ar-graspo')) { assert.equal(v.views, published[v.source.cloudflareId], v.id); assert.ok(showcaseSrc.includes(`id: '${v.source.cloudflareId}', views: '${v.views}'`), `${v.id}: the figure is the one the English case study publishes`); assert.equal(v.type, 'organic'); assert.equal(v.production, 'convrt'); assert.equal(v.placement, 'gallery'); assert.equal(v.showcaseOnly, true) /* 30 Nov 2026: off the Organic page hero, still in the Showcase and the homepage panel */ }
   assert.ok(rev.filter((v) => !v.id.startsWith('ar-graspo')).every((v) => v.views === undefined), 'no view count on a video without a published figure')
   for (const v of by('ar-oneroyal')) { assert.equal(brandLabel(v), 'One Royal'); assert.equal(v.showcase, 'oneroyal') }
   for (const v of by('ar-mohamed')) assert.equal(creatorLabel(v), 'Mohamed')
@@ -220,11 +220,11 @@ test('Arabic placement (owner folder "Videos Placement/Arabic", 2026-11-25): fou
   assert.deepEqual(heroOf('ugc'), ['ar-ugc-8', 'ar-mohamed-clothing', 'ar-mohamed-bag'])
   assert.deepEqual(heroOf('spokesperson'), ['ar-ugc-hero-2', 'ar-ugc-1', 'ar-oneroyal-2'])
   assert.deepEqual(heroOf('saas'), ['ar-ugc-hero-1', 'ar-mohamed-zory', 'ar-ugc-6'])
-  assert.deepEqual(heroOf('organic'), ['ar-graspo-1', 'ar-graspo-3', 'ar-graspo-2'])
+  assert.deepEqual(heroOf('organic'), ['ar-organic-1', 'ar-organic-2', 'ar-organic-3'], 'owner 2026-11-30: the Arabic Organic page hero = million-2 (centre), quality-3 (right), team-4 (left)')
   const gallery = AR_ONLY().filter((v) => v.placement !== 'hero')
-  assert.ok(gallery.every((v) => v.type === 'ugc'), 'the Spokesperson, SaaS and Organic pages have no carousel: every one of their videos is in the hero')
+  assert.ok(gallery.every((v) => v.type === 'ugc' || v.showcaseOnly), 'the Spokesperson, SaaS and Organic pages have no carousel: every one of their videos is in the hero')
   assert.deepEqual(gallery.filter((v) => !v.showcaseOnly && !v.unlisted).map((v) => v.id), ['ar-ugc-5', 'ar-mohamed-clothing-2', 'ar-ugc-2', 'ar-mohamed-bottle'], 'UGC carousel: only positions 1 to 4 (chocolate, clothing, tea, bottle)')
-  assert.deepEqual(gallery.filter((v) => v.showcaseOnly).map((v) => v.id).sort(), ['ar-oneroyal-1', 'ar-oneroyal-3', 'ar-ugc-3', 'ar-ugc-4', 'ar-ugc-7', 'ar-ugc-9'], 'in the Creator Showcase, on no page')
+  assert.deepEqual(gallery.filter((v) => v.showcaseOnly).map((v) => v.id).sort(), ['ar-graspo-1', 'ar-graspo-2', 'ar-graspo-3', 'ar-oneroyal-1', 'ar-oneroyal-3', 'ar-ugc-3', 'ar-ugc-4', 'ar-ugc-7', 'ar-ugc-9'], 'in the Creator Showcase, on no page')
   assert.deepEqual(gallery.filter((v) => v.unlisted).map((v) => v.id), [], 'nothing is unlisted any more: ar-ugc-10 was published in the ENGLISH Creator Showcase on 2026-11-28 (it is an English-captioned clip) and stays out of the Arabic library so that no Milad video sits next to another')
   // the page selectors (run as the Arabic page) show exactly the carousel videos and the heroes
   const pages = asArabic(() => { const f = (l) => forPageLanguage(l).map((v) => v.id); return { ugcHero: f(selectHero()), ugcGallery: f(selectGallery()), spokeGallery: f(selectSpokespersonGallery()), saasGallery: f(selectSaasGallery()), organicGallery: f(selectOrganicGallery()) } })

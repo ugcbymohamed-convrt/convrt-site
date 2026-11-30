@@ -4,10 +4,10 @@
 Component `src/components/graspo/GraspoGallery.jsx`, data `src/content/graspoGallery.js`, copy in the existing dictionaries (`es/dict-casestudies.js`, `fr/dict-casestudies.js`, `ar/dict-graspo.js`), tests `tests/graspo-gallery.test.mjs`.
 
 ## Behaviour
-- One heading, four tabs (first selected on every fresh load), one carousel. No descriptions, eyebrow or creator badges. Same card, scroller, arrows and progress bar vocabulary as the Creator Showcase.
+- One heading, four tabs (the first tab of the language's order is selected on every fresh load: English, Spanish and French open on "Meet the team", then "Millions of views", "Print quality & expertise", "Sharjah Book Fair interviews"; Arabic keeps "Millions of views" first), one carousel. No descriptions, eyebrow or creator badges. Same card, scroller, arrows and progress bar vocabulary as the Creator Showcase.
 - Only the selected category is rendered, so the posters of the other three categories are never requested on load. Posters are responsive WebP (`-w270/-w405/-w540`, `scripts/optimize-images.py`, cached for a year under `/showcase/graspo-gallery/`).
 - Nothing about a video (no `<video>`, manifest or segment) exists until a visitor presses play. One player at a time: another card, another tab or leaving the page unmounts it and empties its source.
-- View badges (first category only) are the owner's exact integers, written in full per language (Arabic uses Arabic-Indic digits, matching the owner-supplied heading «١٨٠»; the rest of the Arabic site uses Western digits, `tests/arabic.test.mjs` has a one-key exception).
+- View badges (first category only) are the owner's exact integers, written in full per language (Arabic keeps Western digits 0123456789 everywhere in this section, owner decision 30 Nov 2026).
 
 ## Media (source of truth: the owner's Graspo.zip; the raw ZIP and MP4s are not in this repository)
 Videos are on Cloudflare Stream (account in `reference` memory; played from the customer hostname by `attachHls`). Two clips already existed on Stream (frame match verified, MSE 0.3): `million-1` = graspo-3, `million-3` = graspo-2. The other sixteen were uploaded on 30 Nov 2026.
@@ -34,3 +34,6 @@ Videos are on Cloudflare Stream (account in `reference` memory; played from the 
 | sharjah-4 | Sharjah book fair interview / 4 | `c65373f14d151cfabf72e13fa220cb89` |  |
 
 To replace or add a video: upload to Stream, put its uid in `graspoGallery.js`, run `python3 scripts/graspo-gallery-posters.py <unzipped folder>` (extend its LEAVES map) and `python3 scripts/optimize-images.py`, then update the counts in the test.
+
+## Arabic Organic Social page hero (30 Nov 2026)
+The three hero phones of `/ar/social-media-video-production` are now `ar-organic-1` (centre, = million-2, exact count 1,968,076), `ar-organic-2` (right, = quality-3) and `ar-organic-3` (left, = team-4) in `src/content/portfolio.js` (`serviceOnly`: on that page only). The three older Arabic Graspo videos (`ar-graspo-1..3`) are `showcaseOnly` now: still in the Arabic Creator Showcase and the homepage Graspo panel, no longer on the Organic page. To swap the centre video, reorder the three entries in the file.
