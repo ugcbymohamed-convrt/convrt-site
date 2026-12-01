@@ -418,7 +418,7 @@ test('structured data: one graph per Arabic page, inLanguage ar, the same Organi
 
 test('pricing page: USD amounts from the business data, Sprint / Sprint Plus / Organic Light / Organic Growth, contract terms and usage rights; no AED, SAR or exchange language', () => {
   const t = rootText(page('/ar/pricing')).join(' ')
-  for (const v of ['$3,000', '$5,000', '$3,500', '$6,000', '$937.50', '$1,500', '$2,625', '$1,687.50', '$2,700', '$4,725', '$250']) assert.ok(t.includes(v), `price ${v}`)
+  for (const v of ['$3,000', '$5,000', '$3,500', '$6,000', '$950', '$1,500', '$2,650', '$1,700', '$2,700', '$4,750', '$250']) assert.ok(t.includes(v), `price ${v}`)
   for (const name of [SPRINT.name, SPRINT_PLUS.name, ORGANIC.light.name, ORGANIC.growth.name]) assert.ok(t.includes(name), name)
   assert.ok(!/ضريبة|VAT|القيمة المضافة/.test(t), 'owner 2026-11-26: no VAT wording on the public Arabic pricing page'); assert.match(t, /6 أشهر/)
   assert.ok(!/AED|SAR|درهم|ريال|د\.إ|ر\.س/.test(t), 'no local currency')

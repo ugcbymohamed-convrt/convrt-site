@@ -12,14 +12,14 @@ Package deliverables, usage rights, commitments, turnaround, creator limits and 
 |---|---|---|---|---|
 | 1 | Creative Testing Sprint: monthly | Paid package | $3,000 | 2.750 € |
 | 2 | Creative Testing Sprint: one-off | Paid package | $3,500 | 3.250 € |
-| 3 | Creative Testing Sprint: usage-rights extension, 3 months (whole creative batch) | Usage-rights extension | $937.50 | 850 € |
+| 3 | Creative Testing Sprint: usage-rights extension, 3 months (whole creative batch) | Usage-rights extension | $950 | 850 € |
 | 4 | Creative Testing Sprint: usage-rights extension, 6 months (whole creative batch) | Usage-rights extension | $1,500 | 1.375 € |
-| 5 | Creative Testing Sprint: usage-rights extension, 12 months (whole creative batch) | Usage-rights extension | $2,625 | 2.400 € |
+| 5 | Creative Testing Sprint: usage-rights extension, 12 months (whole creative batch) | Usage-rights extension | $2,650 | 2.400 € |
 | 6 | Creative Testing Sprint Plus: monthly | Paid package | $5,000 | 4.600 € |
 | 7 | Creative Testing Sprint Plus: one-off | Paid package | $6,000 | 5.500 € |
-| 8 | Creative Testing Sprint Plus: usage-rights extension, 3 months (whole creative batch) | Usage-rights extension | $1,687.50 | 1.550 € |
+| 8 | Creative Testing Sprint Plus: usage-rights extension, 3 months (whole creative batch) | Usage-rights extension | $1,700 | 1.550 € |
 | 9 | Creative Testing Sprint Plus: usage-rights extension, 6 months (whole creative batch) | Usage-rights extension | $2,700 | 2.500 € |
-| 10 | Creative Testing Sprint Plus: usage-rights extension, 12 months (whole creative batch) | Usage-rights extension | $4,725 | 4.350 € |
+| 10 | Creative Testing Sprint Plus: usage-rights extension, 12 months (whole creative batch) | Usage-rights extension | $4,750 | 4.350 € |
 | 11 | Raw footage add-on: per creative concept | Add-on | $250 | 225 € |
 | 12 | Organic Light: monthly | Organic package | $1,500 | 1.400 € |
 | 13 | Organic Growth: monthly | Organic package | $2,500 | 2.300 € |
@@ -31,10 +31,11 @@ Derived per-variation figures (approved EUR total ÷ finished ad versions, round
 - sprintPlus.oneOff: $200 per variation in USD today → 183 € (EUR total ÷ 30, rounded)
 
 Notes:
+- **1 Dec 2026:** the USD extension fees on the English and Arabic sites became clean whole-dollar prices ($950 / $1,500 / $2,650 and $1,700 / $2,700 / $4,750). The euro amounts above were NOT changed; they are whole euros already and any change needs the owner's separate approval.
 - Extension prices cover the **entire** creative batch (as in English) and exclude VAT. Spanish keeps "sin IVA" / "no incluyen IVA".
 - **Per-variation figures** are not products: they are the approved EUR total divided by the finished ad versions (15 or 30), rounded to whole euros, shown on the pricing cards and in two FAQs.
 - **Custom** packages have no price in any language ("Hablemos").
-- Format: `2.750 €` and `937,50 €` (dot for thousands, comma for decimals, euro sign after the amount, joined by a non-breaking space).
+- Format: `2.750 €` and `1.375,50 €` (dot for thousands, comma for decimals, euro sign after the amount, joined by a non-breaking space).
 
 ## 2. Not converted, on purpose
 | Item | Why it stays as it is |

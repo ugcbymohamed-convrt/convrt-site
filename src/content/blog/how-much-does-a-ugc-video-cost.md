@@ -65,7 +65,7 @@ Compare what it will cost to run the ad for your intended campaign. Say you need
 
 Quote A looks $100 cheaper on the production line. Once you add the rights you need, Quote B costs $20 less. Before choosing, confirm both cover the same platforms, territories, and deliverables.
 
-Also ask what happens if the ad is still working when the licence expires. If you want to run ads through the creator’s account or use raw footage to make future edits, get the relevant permissions and fees written into the quote.
+Also ask what happens if the ad is still working when the licence expires. If you want to run ads through the creator’s account or use raw footage to make future edits, get the relevant permissions and fees written into the quote. Our guide to [UGC usage rights](/blog/ugc-usage-rights) explains licence types, renewals and creator whitelisting in more detail.
 
 ## What does CONVRT Studio charge for UGC ad production?
 

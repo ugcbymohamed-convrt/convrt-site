@@ -85,7 +85,7 @@ export function articleHead(a, translations = []) {
   const image = own || OG_IMAGE.url
   const alternates = articleAlternates(translations)
   return {
-    title: a.seoTitle || `${a.title} | ${locale === BLOG_DEFAULT_LOCALE ? 'CONVRT Studio Blog' : ui.indexName}`,
+    title: a.seoTitle || `${a.title} | ${locale === BLOG_DEFAULT_LOCALE ? 'CONVRT Studio' : ui.indexName}`,
     description: a.metaDescription || a.excerpt,
     url: articleUrl(a),
     image,
@@ -114,7 +114,7 @@ export function articleJsonLd(a) {
       description: a.metaDescription || a.excerpt,
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },
       url,
-      ...(locale === BLOG_DEFAULT_LOCALE ? {} : { inLanguage: LOCALES[locale].htmlLang }),
+      inLanguage: LOCALES[locale].htmlLang, // every language, English included ("en")
       datePublished: a.publishedAt,
       dateModified: a.updatedAt || a.publishedAt,
       author: a.authorType === 'organization' ? { ...ORGANIZATION, name: a.author } : { '@type': 'Person', name: a.author },
@@ -136,7 +136,7 @@ export function articleJsonLd(a) {
     graph.push({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      ...(locale === BLOG_DEFAULT_LOCALE ? {} : { inLanguage: LOCALES[locale].htmlLang }),
+      inLanguage: LOCALES[locale].htmlLang,
       mainEntity: a.faq.map((f) => ({
         '@type': 'Question',
         name: f.q,

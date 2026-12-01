@@ -161,6 +161,17 @@ test('markdown: callouts, tables, lists, quotes and code blocks', () => {
   assert.equal(c.children[0].inline[1].t, 'strong')
 })
 
+test('markdown: a list of "- [ ]" items is an editorial checklist (markers stripped); mixed lists stay plain lists', () => {
+  const [list] = parseMarkdown('- [ ] First item.\n- [ ] Second item with a [link](/pricing).\n').blocks
+  assert.equal(list.type, 'list')
+  assert.equal(list.checklist, true)
+  assert.equal(list.items.length, 2)
+  assert.equal(list.items[0][0].v, 'First item.')
+  const [mixed] = parseMarkdown('- [ ] One\n- Two\n').blocks
+  assert.equal(mixed.checklist, undefined)
+  assert.equal(mixed.items[0][0].v, '[ ] One')
+})
+
 test('markdown: images need alt text; videos need titles; unclosed callouts fail', () => {
   assert.throws(() => parseMarkdown('![](/x.webp)'), /alt text/)
   assert.throws(() => parseMarkdown('::video{src="/x.mp4"}'), /title/)
@@ -342,7 +353,7 @@ test('content folder: every article file is valid; the template is ignored; no p
   }
 })
 
-test('the supplied UGC cost article replaces its Coming-soon card (same slug) and is the only English article', () => {
+test('the supplied UGC cost article replaces its Coming-soon card (same slug) and the usage-rights guide is the second English article', () => {
   const { problems, analyzed } = loadBlogContent()
   assert.deepEqual(problems, [])
   const a = analyzed.find((x) => x.filename === 'how-much-does-a-ugc-video-cost')
@@ -351,7 +362,7 @@ test('the supplied UGC cost article replaces its Coming-soon card (same slug) an
   assert.equal(a.meta.authorType, 'organization')
   assert.equal(a.meta.category, 'ugc-video-ads')
   assert.match(a.meta.image, /^\/blog\/how-much-does-a-ugc-video-cost\/ugc-ad-production-pricing\.webp$/)
-  assert.deepEqual(analyzed.filter((x) => x.locale === 'en').map((x) => x.filename), ['how-much-does-a-ugc-video-cost'])
+  assert.deepEqual(analyzed.filter((x) => x.locale === 'en').map((x) => x.filename).sort(), ['how-much-does-a-ugc-video-cost', 'ugc-usage-rights'])
   const remaining = remainingPlanned(PLANNED_TOPICS, [a.meta])
   assert.ok(!remaining.some((t) => t.slug === 'how-much-does-a-ugc-video-cost'), 'its planned card retires automatically')
   assert.equal(remaining.length, PLANNED_TOPICS.length - 1)

@@ -59,6 +59,21 @@ function Block({ b }) {
     case 'paragraph':
       return <p className={`my-5 ${body}`}><Inline nodes={b.inline} /></p>
     case 'list': {
+      if (b.checklist) {
+        /* Editorial checklist: a real list (announced as "list, N items"); the box is decorative, so nothing pretends to be a form control. */
+        return (
+          <ul role="list" className={`my-6 space-y-3 rounded-2xl border border-hairline bg-surface-1 p-5 sm:p-6 ${body}`}>
+            {b.items.map((it, i) => (
+              <li key={i} className="flex items-start gap-3.5">
+                <span aria-hidden="true" className="mt-[0.32em] inline-flex h-[1.15em] w-[1.15em] shrink-0 items-center justify-center rounded-[5px] border border-lime/70 text-lime">
+                  <svg viewBox="0 0 12 12" className="h-[0.7em] w-[0.7em]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 6.5l2.5 2.5 4.5-5.5" /></svg>
+                </span>
+                <span className="min-w-0"><Inline nodes={it} /></span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
       const L = b.ordered ? 'ol' : 'ul'
       return (
         <L className={`my-5 space-y-2.5 pl-6 marker:text-lime ${b.ordered ? 'list-decimal' : 'list-disc'} ${body}`}>
