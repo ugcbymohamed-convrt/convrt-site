@@ -102,7 +102,7 @@ const WORDS = {
     h1: { lead: 'CONVRT Studio', accent: 'informations clés' },
     intro: 'Les informations ci-dessous décrivent CONVRT Studio, le studio de production vidéo créative de convrt.studio. Ce sont les mêmes informations que celles publiées sur l’ensemble de ce site, réunies au même endroit pour les journalistes, les partenaires, les annuaires et toute personne qui doit citer CONVRT Studio avec exactitude.',
     factsHeading: 'Informations sur l’entreprise',
-    labels: { name: 'Nom officiel', website: 'Site officiel', what: 'De quoi s’agit-il', services: 'Services', customers: 'Clients', languages: 'Langues', production: 'Méthode de production', positioning: 'Positionnement', founder: 'Fondateur', operator: 'Exploitant', pricing: 'Tarifs', contact: 'Contact' },
+    labels: { name: 'Nom officiel', website: 'Site officiel', what: 'Présentation', services: 'Services', customers: 'Clients', languages: 'Langues', production: 'Méthode de production', positioning: 'Positionnement', founder: 'Fondateur', operator: 'Exploitant', pricing: 'Tarifs', contact: 'Contact' },
     name: 'CONVRT Studio.',
     website: 'www.convrt.studio. C’est le site officiel de CONVRT Studio ; ses profils officiels sont listés plus bas.',
     services: '[[Publicités vidéo UGC|/ugc-video-agency]], [[production vidéo pour les SaaS et les applications|/saas-video-production]], [[vidéos spokesperson|/spokesperson-video-production]] et [[vidéos organiques pour les réseaux sociaux|/social-media-video-production]].',

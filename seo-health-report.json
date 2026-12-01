@@ -1,5 +1,17 @@
 [
  {
+  "level": "WARN",
+  "area": "head",
+  "url": "/referrals",
+  "msg": "title is 71 characters"
+ },
+ {
+  "level": "WARN",
+  "area": "head",
+  "url": "/scale",
+  "msg": "title is 72 characters"
+ },
+ {
   "level": "INFO",
   "area": "canonical",
   "url": "/ar/case-studies",

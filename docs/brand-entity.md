@@ -54,3 +54,7 @@ The Spanish, French and Arabic sentences added on 1 Dec 2026 were written from t
 * A new fact about the company: add it to `src/content/press.js` in all four languages and, if it belongs in the definition, to `ENTITY_DEFINITION` (then the three `dict-entity.js` files, or the build refuses the translated pages).
 * A new official profile: `src/config.js`, then `BRAND.socialProfiles` and the press profile list; see the sameAs rules above.
 * Run `node --test tests/brand-entity.test.mjs` (builds the site) and `npm run seo:audit`.
+
+## Released together with (1 Dec 2026)
+
+The owner's approved whole-dollar usage-rights extension fees (Sprint $950 / $1,500 / $2,650, Sprint Plus $1,700 / $2,700 / $4,750) were released in the same Production deployment. They live only in `src/seo/businessKnowledge.js` (see `docs/business-knowledge-and-structured-data.md`); the unpublished usage-rights blog article and its cover image were NOT part of this release.
