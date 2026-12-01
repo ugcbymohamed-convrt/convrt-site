@@ -12,6 +12,7 @@ import { forward } from '../../lib/rtl.js'
 import { Reveal } from '../roadmap/shared.jsx'
 import { Inline } from '../../TrustPage.jsx'
 import { Badge, Glow } from './aboutParts.jsx'
+import BrandText from '../BrandText.jsx'
 
 /* ABOUT PAGE LAYOUT (/about, /es/about, /fr/about, /ar/about): ONE premium layout for all four languages. It takes a normalized content object, so the words never live in the layout:
      English  → src/content/about/english.js (an adapter over TRUST_CONTENT.about in src/content/trustPages.js: the English words are unchanged)
@@ -90,7 +91,7 @@ export default function AboutLayout({ content: c, locale }) {
               <li key={label}>
                 <Reveal delay={(i % 3) * 90} className="h-full">
                   <div className="h-full rounded-3xl border border-hairline-strong bg-surface-1/70 p-6 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-lime/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                    <p className="about-label text-xs font-semibold uppercase tracking-[0.2em] text-lime">{t(label)}</p>
+                    <p className="about-label text-xs font-semibold uppercase tracking-[0.2em] text-lime"><BrandText>{t(label)}</BrandText></p>
                     <p className={`mt-3 text-[15px] text-ink-muted ${lh}`}>{text(body)}</p>
                   </div>
                 </Reveal>
@@ -136,7 +137,7 @@ export default function AboutLayout({ content: c, locale }) {
               <Reveal className="lg:col-span-5">
                 <div className="inline-flex items-center gap-2.5">
                   <span className="h-px w-8 bg-lime" aria-hidden="true" />
-                  <span className="text-xs font-semibold uppercase tracking-[0.22em] text-lime">{t(c.founder.badge)}</span>
+                  <span className="text-xs font-semibold uppercase tracking-[0.22em] text-lime"><BrandText>{t(c.founder.badge)}</BrandText></span>
                 </div>
                 <h2 id="about-founder" className={`mt-6 text-[1.9rem] sm:text-4xl md:text-[2.5rem] ${h2Class}`}>{t(c.founder.heading)}</h2>
               </Reveal>
@@ -179,7 +180,7 @@ export default function AboutLayout({ content: c, locale }) {
             <Reveal className="lg:col-span-5">
               <div className="inline-flex items-center gap-2.5">
                 <span className="h-px w-8 bg-lime" aria-hidden="true" />
-                <span className="text-xs font-semibold uppercase tracking-[0.22em] text-lime">{t(c.creators.badge)}</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.22em] text-lime"><BrandText>{t(c.creators.badge)}</BrandText></span>
               </div>
               <h2 id="about-creators" className={`mt-6 text-[2rem] sm:text-[2.6rem] md:text-5xl ${h2Class}`}>{t(c.creators.heading)}</h2>
             </Reveal>

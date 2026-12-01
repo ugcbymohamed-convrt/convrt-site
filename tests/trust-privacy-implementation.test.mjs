@@ -170,8 +170,8 @@ test('Privacy: marketing email consent is described exactly as implemented', () 
   // the wording quoted is the live wording, and the version named is the live version
   const src = read('src/content/marketingConsent.js')
   assert.ok(p.includes('Also email me occasional creative tips and offers from CONVRT Studio.'))
-  assert.match(src, /CURRENT_MARKETING_CONSENT_VERSION = 'v2'/)
-  assert.ok(p.includes('currently v2'))
+  assert.match(src, /CURRENT_MARKETING_CONSENT_VERSION = 'v3'/)
+  assert.ok(p.includes('currently v3'))
   // implementation facts the paragraph relies on
   const marketing = read('api/_lib/marketing.js')
   for (const key of ['marketing_consent_at', 'marketing_consent_version', 'marketing_consent_source']) assert.ok(marketing.includes(key), key)

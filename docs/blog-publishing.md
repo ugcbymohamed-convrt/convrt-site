@@ -114,3 +114,7 @@ The same system publishes articles in every site language. Nothing is created au
 - **Sitemap:** `sitemap-blog.xml` lists every published, non-`noindex` article of every language (plus each language index when `BLOG_INDEXABLE` is on and it has an article). `/blog` stays `noindex, follow` until you approve `BLOG_INDEXABLE`.
 - **Interface words** (breadcrumb, "By", "Updated", table of contents, FAQ heading, related articles, closing call to action, not-found text) are in `src/content/blogUi.js` (en, es, fr, ar).
 - **Navigation:** the Blog menu entries are unchanged (English only, French links to the English blog). Add the Blog to the Spanish or Arabic menu only after the first article in that language is approved (`src/i18n/menu.js`).
+
+
+## Brand name
+Always refer to the business as CONVRT Studio. Never shorten the brand name to CONVRT or change its capitalisation. This applies to every locale, all website content, metadata, structured data, blog articles and future marketing materials. In articles write "CONVRT Studio" (once per paragraph is enough; use "we" / "our" otherwise), in every language including Arabic (keep the Latin spelling). `tests/brand-consistency.test.mjs` fails on any article that does not. See `docs/brand-name.md`.

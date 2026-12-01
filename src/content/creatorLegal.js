@@ -24,8 +24,8 @@ export const LEGAL_STATUS = {
 }
 
 /* Internal revision ids (never rendered to creators). Bump when the wording changes. */
-export const AGREEMENT_REVISION = 'agreement-2026-11-r2'
-export const PRIVACY_REVISION = 'privacy-2026-11-r5'
+export const AGREEMENT_REVISION = 'agreement-2026-12-r3'
+export const PRIVACY_REVISION = 'privacy-2026-12-r6'
 // Names the rest of the code already uses for "the revision a creator accepted".
 export const AGREEMENT_VERSION = AGREEMENT_REVISION
 export const PRIVACY_VERSION = PRIVACY_REVISION

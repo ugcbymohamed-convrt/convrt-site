@@ -21,15 +21,20 @@
 export const MARKETING_CONSENT_VERSIONS = {
   v1: {
     introducedOn: 'before 2026-11-21 (free-hooks form only)',
-    text: 'Also send me occasional creative tips and offers from CONVRT Studio. (Optional)',
+    text: 'Also send me occasional creative tips and offers from CONVRT. (Optional)',
   },
   v2: {
     introducedOn: '2026-11-21 (all forms)',
+    text: 'Also email me occasional creative tips and offers from CONVRT. You can unsubscribe at any time. (Optional)',
+  },
+  // Brand standardisation: the business is always named "CONVRT Studio". v1 and v2 stay exactly as they were shown (they are immutable records of what earlier visitors read).
+  v3: {
+    introducedOn: '2026-12-01 (all forms; the brand name written in full)',
     text: 'Also email me occasional creative tips and offers from CONVRT Studio. You can unsubscribe at any time. (Optional)',
   },
 }
 
-export const CURRENT_MARKETING_CONSENT_VERSION = 'v2'
+export const CURRENT_MARKETING_CONSENT_VERSION = 'v3'
 
 /* Where the tick came from. Stored with the consent so each record says which form it was given on. */
 export const CONSENT_SOURCES = ['free-hooks-saas', 'free-hooks-ecommerce', 'risk-free-application', 'referral-application']

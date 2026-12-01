@@ -8,6 +8,7 @@ import FadeUp from '../caseStudies/shared/FadeUp.jsx'
 import ElyonHeroScene from './ElyonHeroScene.jsx'
 import { ACCENT, ACCENT_LIGHT } from './theme.js'
 import { elyonAr } from '../../i18n/ar/elyonScoped.js'
+import BrandText from '../BrandText.jsx'
 
 const PROJECT_INFO = [
   { label: 'Client', value: 'Elyon Dubai' },
@@ -81,7 +82,7 @@ export default function ElyonHero() {
           >
             <span className="h-1.5 w-1.5 rounded-full animate-pulse" style={{ background: ACCENT }} />
             <span className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: ACCENT_LIGHT }}>
-              {tr('Elyon Dubai × CONVRT Studio · Case Study')}
+              <BrandText>{tr('Elyon Dubai × CONVRT Studio · Case Study')}</BrandText>
             </span>
           </div>
         </FadeUp>

@@ -25,7 +25,7 @@ const SCOPE = section('What we provide, and what we do not')
 const CLOSING = section("Let's build your next great creative.")
 
 /* A fragment that followed a colon in the text version starts a card, so its first letter is capitalised (display only). */
-const cap = (s) => (/^[a-z]/.test(s) ? s[0].toUpperCase() + s.slice(1) : s)
+const cap = (s) => (/^[a-z]/.test(s) && !/^convrt\.studio/.test(s) ? s[0].toUpperCase() + s.slice(1) : s)
 /* "Label: text" → { label, text } (the label is everything before the first colon). */
 const splitLabel = (s) => { const i = s.indexOf(': '); return { label: s.slice(0, i), text: cap(s.slice(i + 2)) } }
 /* "Title. Rest of the paragraph." → { title, text } (the English card prints the title followed by its full stop, `mark`; the localized titles are printed as supplied). */

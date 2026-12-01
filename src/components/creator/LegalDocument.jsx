@@ -1,4 +1,5 @@
 import { LEGAL_STATUS, OWNER_FLAG, PRIVACY, longDate } from '../../content/creatorLegal.js'
+import BrandText from '../BrandText.jsx'
 
 /* Online versions of the two creator documents, in the site's dark style. They render the SAME structures that are
    stored with each acceptance (the personalised agreement document) or hashed with it (the privacy notice), so what a
@@ -69,7 +70,7 @@ export function AgreementView({ document: doc, signature = '', headingLevel = 2 
           <p className="mt-1 text-xs text-ink-subtle">Date</p>
         </div>
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.1em] text-ink">CONVRT Studio</p>
+          <p className="text-xs font-bold uppercase tracking-[0.1em] text-ink"><BrandText>CONVRT Studio</BrandText></p>
           <div className="mt-5 flex min-h-[28px] items-baseline justify-between gap-3 border-b border-hairline-strong pb-1 font-semibold text-ink">
             <span>{doc.convrt?.name || ''}</span>
             {doc.convrt?.taxId && <span className="text-xs">NIF: {doc.convrt.taxId}</span>}

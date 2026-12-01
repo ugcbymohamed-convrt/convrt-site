@@ -33,3 +33,7 @@ Rules
 
 - Sprint includes up to 3 creators or spokespeople, Sprint Plus up to 5 (`SPRINT.maxCreators`, `SPRINT_PLUS.maxCreators`). They are maximums, not a guaranteed allocation, and never change the agreed concepts or finished ad versions; requests beyond the limit need a custom quote.
 - `CREATOR_ALLOCATION` in `businessKnowledge.js` is the single source for the pricing FAQ "How are creators selected and allocated?" (visible accordion and FAQPage JSON-LD), the "Creators" row in the Production & extras panel, the sentence in the UGC FAQ, and (via `maxCreators`) the card lines and the package Service descriptions in JSON-LD.
+
+
+## Brand name
+Always refer to the business as CONVRT Studio. Never shorten the brand name to CONVRT or change its capitalisation. This applies to every locale, all website content, metadata, structured data, blog articles and future marketing materials. `BRAND.name` (= `BRAND_NAME` from `src/brand.js`) is the only name in structured data; `BRAND.shortName` and the Organization `alternateName` "CONVRT" were removed (Dec 2026). The Organization `@id` (`https://www.convrt.studio/#organization`) is the same in every locale. See `docs/brand-name.md`.
