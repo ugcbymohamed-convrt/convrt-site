@@ -29,9 +29,17 @@ export const ALLOW = [
     source: (file, ctx) => /(portfolio|structuredData)\.js$/.test(file) && /'convrt'/.test(ctx) },
   { id: 'download-filename', why: 'The signed-agreement download is named CONVRT-creator-agreement-<id>.html (a file name, not copy).',
     source: (file, ctx) => file.endsWith('api/_lib/creator/service.js') && /CONVRT-creator-agreement-/.test(ctx) },
+  { id: 'legacy-anchor-derivation', why: 'src/lib/blog/markdown.js derives the OLD heading fragment (the id a heading had with the short name) so links shared before the brand standardisation keep working; the short name is data there, never shown.',
+    source: (file, ctx) => file.endsWith('src/lib/blog/markdown.js') && /^'CONVRT'$/.test(ctx.trim()) },
   { id: 'immutable-consent-wording', why: 'Marketing-consent versions v1 and v2 are immutable records of the exact words earlier visitors saw (src/content/marketingConsent.js); v3, the current one, uses the full name.',
     source: (file, ctx) => file.endsWith('src/content/marketingConsent.js') && /from CONVRT[.]/.test(ctx) },
 ]
+
+/* VISUAL WORDMARKS are not text and are never scanned: public/convrt-logo.svg, public/favicon.svg, apple-touch-icon.png, public/og/*.png and the Logo component (an SVG of paths) keep
+   the artwork as designed (owner decision 2026-12-01: logo, favicon, share images and client video assets stay unchanged). URLs, e-mail addresses, handles, storage keys and slugs are technical
+   tokens (see below). The approved SLOGAN "Made to convrt." is an intentional play on "convert" and is exempt wherever it is written, not only in the rolling headline word. */
+export const NOT_SCANNED_ASSETS = ['public/convrt-logo.svg', 'public/favicon.svg', 'public/apple-touch-icon.png', 'public/og/*.png', 'src/components/Logo.jsx (SVG paths)', 'client video / poster artwork']
+export const SLOGAN = /\bMade to convrt(?!\w)/i
 
 /* ───────── detection ───────── */
 const WORD = /(?<![\w@./:\\-])(CONVRT|Convrt|convrt)(?!\w)/g
@@ -52,6 +60,7 @@ export function incorrectReferences(text) {
     if (form === 'convrt') {
       // glued to . _ - @ / : on either side = a technical token (domain, key, handle, slug)
       if (/^[._\-@/:]/.test(after) || /[._\-@/:]$/.test(before)) continue
+      if (/\bMade to $/i.test(before)) continue // the approved slogan "Made to convrt."; see SLOGAN
       found.push({ form, index: i, kind: /^\s+studio(?!\w)/i.test(after) ? 'wrong-case' : 'lowercase' })
       continue
     }

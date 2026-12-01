@@ -31,7 +31,7 @@ export default function LEGAL_FR(c) {
       {
         heading: 'Responsable du traitement de vos données',
         body: [
-          `Le site www.convrt.studio est exploité par un professionnel indépendant, exerçant sous le nom commercial ${o.tradingName} (« CONVRT Studio », « nous »). Nous déterminons les finalités et les modalités d'utilisation des données décrites ci-dessous : nous sommes le responsable du traitement.`,
+          `Le site www.convrt.studio est exploité par un professionnel indépendant, exerçant sous le nom commercial ${o.tradingName} (« nous »). Nous déterminons les finalités et les modalités d'utilisation des données décrites ci-dessous : nous sommes le responsable du traitement.`,
           `Pour toute question concernant cette politique ou vos données, écrivez à ${mail}. Les coordonnées complètes de l'exploitant figurent dans nos [[Mentions légales|${L.legalNotice}]].`,
         ],
       },

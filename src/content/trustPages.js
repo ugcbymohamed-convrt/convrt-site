@@ -140,7 +140,7 @@ export const TRUST_CONTENT = {
       {
         heading: 'Who is responsible for your information',
         body: [
-          `The website www.convrt.studio is operated by a self-employed professional, trading as ${OPERATOR.tradingName} ("CONVRT Studio", "we", "us"). We decide how and why the information described below is used (we are the "controller").`,
+          `The website www.convrt.studio is operated by a self-employed professional, trading as ${OPERATOR.tradingName} ("we", "us"). We decide how and why the information described below is used (we are the "controller").`,
           `For anything about this policy or your information, email ${mail}. The full operator details are in our [[Legal Notice|${LEGAL_NOTICE_PATH}]].`,
         ],
       },

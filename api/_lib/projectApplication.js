@@ -48,7 +48,7 @@ function commitmentText(sel) {
   return 'One production batch, no recurring commitment.'
 }
 
-/* The owner's email. Subject: "[CONVRT] New Project Application — Sprint One-time — Brand Name". */
+/* The owner's email. Subject: "[CONVRT Studio] New Project Application — Sprint One-time — Brand Name". */
 export function buildApplicationAlert(req, sel, { now }) {
   const f = req.fields
   const a = describeAnswers(f, sel, req.locale)

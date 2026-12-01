@@ -49,7 +49,7 @@ test('source: no public string, template, JSX text, blog article or index.html c
   const { problems, allowed } = scanSource()
   assert.deepEqual(problems, [], problems.map((p) => `${p.file}:${p.line} [${p.kind}] ${p.snippet}`).join('\n'))
   // the exceptions are exactly the documented ones and nothing else
-  assert.deepEqual([...new Set(allowed.map((a) => a.allow))].sort(), ['download-filename', 'immutable-consent-wording', 'production-flag', 'rolling-headline-word'])
+  assert.deepEqual([...new Set(allowed.map((a) => a.allow))].sort(), ['download-filename', 'immutable-consent-wording', 'legacy-anchor-derivation', 'production-flag', 'rolling-headline-word'])
 })
 
 test('the shared constant is the one name: BRAND_NAME, BRAND.name, and no short alias', () => {
@@ -140,5 +140,26 @@ test('canonical, hreflang and the sitemap are untouched by the rename (canonical
   for (const p of pagesOf()) {
     const c = (p.html.match(/<link rel="canonical" href="([^"]*)"/) || [])[1]
     if (c) assert.ok(c.startsWith('https://www.convrt.studio'), `${p.file}: ${c}`)
+  }
+})
+
+// ── owner decisions 2026-12-01 ──────────────────────────────────────────────────────────────
+test('dist: the pricing guide still answers to the OLD heading fragment as well as the new one', () => {
+  const page = pagesOf().find((p) => p.file === path.join('blog', 'how-much-does-a-ugc-video-cost', 'index.html'))
+  assert.ok(page, 'the English pricing guide is built')
+  assert.match(page.html, /<h2 id="what-does-convrt-studio-charge-for-ugc-ad-production"/, 'new id on the heading')
+  assert.match(page.html, /<span id="what-does-convrt-charge-for-ugc-ad-production"/, 'old id kept as an anchor')
+  const ids = [...page.html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])
+  assert.equal(new Set(ids).size, ids.length, 'ids stay unique')
+})
+
+test('dist: client names are never cut from case-study titles (Elyon Dubai in every locale)', () => {
+  const want = { 'case-studies/elyon': /Elyon Dubai/, 'es/case-studies/elyon': /Elyon Dubai/, 'fr/case-studies/elyon': /Elyon Dubai/, 'ar/case-studies/elyon': /إيليون دبي/ }
+  for (const [dir, re] of Object.entries(want)) {
+    const page = pagesOf().find((p) => p.file === path.join(...dir.split('/'), 'index.html'))
+    assert.ok(page, dir)
+    const title = (page.html.match(/<title>([^<]*)<\/title>/) || [])[1]
+    assert.match(title, re, `${dir}: ${title}`)
+    assert.match(title, / \| CONVRT Studio$/, `${dir}: full brand suffix`)
   }
 })
