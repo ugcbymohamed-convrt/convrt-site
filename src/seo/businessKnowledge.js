@@ -195,12 +195,12 @@ export const SPRINT = {
   turnaroundBusinessDays: 10,
   revisionRoundsPerConcept: 2,
   usageMonthsIncluded: USAGE_MONTHS_INCLUDED,
-  /* Extension prices are for the ENTIRE creative batch, not per video. Re-based (owner, Nov 2026) from the earlier 10-variation
-     batch to the current 15: each is 1.5 times the earlier figure ($625 / $1,000 / $1,750). */
+  /* Extension prices are for the ENTIRE creative batch, not per video. APPROVED BY THE OWNER ON 1 DEC 2026 as clean, whole-dollar fees; they replace both the
+     original list ($625 / $1,000 / $1,750) and the unrounded 1.5x re-base ($937.50 / $1,500 / $2,625) of Nov 2026. Never derive them by a multiplier. */
   usageExtensions: [
-    { months: 3, price: usd(937.5) },
+    { months: 3, price: usd(950) },
     { months: 6, price: usd(1500) },
-    { months: 12, price: usd(2625) },
+    { months: 12, price: usd(2650) },
   ],
 }
 
@@ -224,11 +224,12 @@ export const SPRINT_PLUS = {
   turnaroundBusinessDays: 15,
   revisionRoundsPerConcept: 2,
   usageMonthsIncluded: USAGE_MONTHS_INCLUDED,
-  /* Re-based (owner, Nov 2026) from the earlier 20-variation batch to the current 30: 1.5 times the earlier $1,125 / $1,800 / $3,150. */
+  /* APPROVED BY THE OWNER ON 1 DEC 2026 (clean, whole-dollar fees for the 30-version batch); they replace the original list ($1,125 / $1,800 / $3,150) and the
+     unrounded 1.5x re-base ($1,687.50 / $2,700 / $4,725) of Nov 2026. */
   usageExtensions: [
-    { months: 3, price: usd(1687.5) },
+    { months: 3, price: usd(1700) },
     { months: 6, price: usd(2700) },
-    { months: 12, price: usd(4725) },
+    { months: 12, price: usd(4750) },
   ],
 }
 

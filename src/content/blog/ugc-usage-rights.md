@@ -142,7 +142,7 @@ You can find more information in [Meta’s official guide to collaborating with 
 
 Spark Ads allow advertisers to promote eligible organic TikTok posts, including creator-produced content for which they have obtained authorisation.
 
-TikTok provides different authorisation mechanisms, including post-level codes and account-level permissions.
+TikTok’s post authorisation works through an authorisation code, and advertisers can customise how long that authorisation lasts.
 
 See [TikTok’s official Spark Ads documentation](https://ads.tiktok.com/resources/help/article/spark-ads?lang=en-GB) for the latest requirements.
 
@@ -276,9 +276,9 @@ Brands that want to continue advertising with their content can purchase additio
 
 | Additional usage period | Sprint — 15 ad versions | Sprint Plus — 30 ad versions |
 |---|---:|---:|
-| 3 months | $625 | $1,125 |
-| 6 months | $1,000 | $1,800 |
-| 12 months | $1,750 | $3,150 |
+| 3 months | $950 | $1,700 |
+| 6 months | $1,500 | $2,700 |
+| 12 months | $2,650 | $4,750 |
 
 These extension prices apply to the corresponding production batch.
 

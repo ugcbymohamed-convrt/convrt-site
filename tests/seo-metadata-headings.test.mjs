@@ -90,7 +90,9 @@ test('the rolling headline word is drawn by CSS, so the H1 holds one word at eve
   assert.ok(!/<span aria-hidden="true">\{`\$\{ROTATING\[next\]\}/.test(read('src/components/ugc/UgcHero.jsx')), 'the incoming word is no longer a text node')
 })
 
-test('the brand suffix is consistent: every title that ends with a brand ends with "| CONVRT" (never "CONVRT Studio")', () => {
-  // Exception: the usage-rights guide's SEO title was set by the owner (1 Dec 2026) with the full brand name; blog titles come from front matter, not siteSeo.js.
-  for (const p of pages.filter((x) => x.indexable && x.url !== '/blog/ugc-usage-rights')) assert.ok(!/\| CONVRT Studio$/.test(p.title), `${p.url}: ${p.title}`)
+// Brand suffix rules. Site pages (siteSeo.js, the locale seo.js files): "| CONVRT". Blog ARTICLES (front matter `seoTitle`, owner decision 1 Dec 2026): the full name, "| CONVRT Studio".
+const IS_BLOG_ARTICLE = /^(\/(es|fr|ar))?\/blog\/[^/]+$/
+test('the brand suffix is consistent: site pages end with "| CONVRT" (never "CONVRT Studio"); blog articles end with "| CONVRT Studio" (never the short "| CONVRT")', () => {
+  for (const p of pages.filter((x) => x.indexable && !IS_BLOG_ARTICLE.test(x.url))) assert.ok(!/\| CONVRT Studio$/.test(p.title), `${p.url}: ${p.title}`)
+  for (const p of pages.filter((x) => x.indexable && IS_BLOG_ARTICLE.test(x.url))) assert.ok(!/\| CONVRT$/.test(p.title), `${p.url}: ${p.title}`)
 })

@@ -121,12 +121,22 @@ test('usage rights: 6 months worldwide from delivery; expiry rules; not a copyri
   assert.ok(!/(copyright|ownership) (is|will be) transferred|you (own|will own) the (copyright|videos)/i.test(JSON.stringify(USAGE_RIGHTS) + PRICING_FAQ.map(faqAnswerText).join(' ')))
 })
 
+test('every USD price is a clean whole-dollar amount (the unrounded 1.5x re-base of Nov 2026 must not come back)', () => {
+  const all = [SPRINT.monthly, SPRINT.oneOff, SPRINT_PLUS.monthly, SPRINT_PLUS.oneOff, RAW_FOOTAGE.price, ORGANIC.light.monthly, ORGANIC.growth.monthly,
+    ...SPRINT.usageExtensions.map((e) => e.price), ...SPRINT_PLUS.usageExtensions.map((e) => e.price)]
+  for (const m of all) assert.ok(Number.isInteger(m.amount), `${m.amount} is not a whole number of dollars`)
+  for (const m of all) assert.ok(!/\.\d/.test(formatMoney(m)), `${formatMoney(m)} shows cents`)
+  // Owner-approved extension fees, 1 Dec 2026 (3 / 6 / 12 months): never derived by a multiplier.
+  assert.deepEqual(SPRINT.usageExtensions.map((e) => e.price.amount), [950, 1500, 2650])
+  assert.deepEqual(SPRINT_PLUS.usageExtensions.map((e) => e.price.amount), [1700, 2700, 4750])
+})
+
 test('usage-rights extensions (entire batch, excl. VAT): exact prices for both packages; perpetual is custom', () => {
   const table = (p) => p.usageExtensions.map((e) => [e.months, e.price.amount, e.price.currency])
-  assert.deepEqual(table(SPRINT), [[3, 937.5, 'USD'], [6, 1500, 'USD'], [12, 2625, 'USD']])
-  assert.deepEqual(table(SPRINT_PLUS), [[3, 1687.5, 'USD'], [6, 2700, 'USD'], [12, 4725, 'USD']])
+  assert.deepEqual(table(SPRINT), [[3, 950, 'USD'], [6, 1500, 'USD'], [12, 2650, 'USD']])
+  assert.deepEqual(table(SPRINT_PLUS), [[3, 1700, 'USD'], [6, 2700, 'USD'], [12, 4750, 'USD']])
   const a = faq('usage-rights-expiry-extension')
-  for (const p of ['$937.50', '$1,500', '$2,625', '$1,687.50', '$2,700', '$4,725']) assert.ok(a.includes(p), p)
+  for (const p of ['$950', '$1,500', '$2,650', '$1,700', '$2,700', '$4,750']) assert.ok(a.includes(p), p)
   assert.match(a, /entire creative batch/)
   assert.match(a, /exclude VAT/)
   assert.match(faq('perpetual-usage'), /subject to agreement with the featured creator or creators/)

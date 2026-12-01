@@ -115,7 +115,7 @@ test('head: localized article metadata, own canonical, hreflang, BlogPosting wit
   assert.equal(articleHead(es, []).alternates, undefined)
   const en = headParamsFor('/blog/fixture-guide', all)
   assert.deepEqual(en.alternates.map((a) => a.hreflang).sort(), ['en', 'es', 'x-default'])
-  assert.ok(!('inLanguage' in articleJsonLd(all.find((m) => m.locale === 'en'))[0]), 'English structured data is unchanged')
+  assert.equal(articleJsonLd(all.find((m) => m.locale === 'en'))[0].inLanguage, 'en', 'English BlogPosting declares its language too (1 Dec 2026)')
   assert.throws(() => headParamsFor('/fr/blog/guide-brouillon', all), /no published fr article/)
 })
 

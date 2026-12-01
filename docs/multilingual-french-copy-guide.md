@@ -58,7 +58,7 @@ Client names and client quotes are never translated.
 - Capitalise only the first word of a heading and proper nouns. Months and days are lower case.
 
 ## Prices and figures (CRITICAL)
-The English keys contain dollar amounts (for example `$3,500`, `$937.50`, `$250`). The French dictionary NEVER contains a currency amount typed by hand. Use these tokens exactly, in the
+The English keys contain dollar amounts (for example `$3,500`, `$950`, `$250`). The French dictionary NEVER contains a currency amount typed by hand. Use these tokens exactly, in the
 French sentence, where the English has the dollar amount (the Spanish dictionary in `src/i18n/es/dict-pricing.js` and `dict-services.js` shows each token in context; use it ONLY to see
 which token belongs to which dollar amount, never as a translation source):
 

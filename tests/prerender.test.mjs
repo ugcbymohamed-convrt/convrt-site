@@ -272,7 +272,7 @@ test('/pricing HTML: every confirmed price, term and policy is in the visible ma
     'The details.', 'Everything you need to know before getting started.', 'Usage rights', 'Extend your 6 months', 'How we work', 'Production & extras', '6 months of worldwide usage rights', 'date each video is delivered',
     'Your creative partner.', 'What are you looking to achieve?', 'Scale my ads', 'Grow my socials', 'Consistency. Content. Real connections.', 'Strategy', 'Publishing & engagement', 'Your next 5 winning ad concepts.', 'Ready to create something that converts?',
     'Organic partnerships begin with an initial six-month commitment', 'Why is there a six-month minimum commitment for organic social media?', 'Terms after the initial six-month period are set out in the applicable agreement.', 'Custom project terms are agreed individually.',
-    '$937.50', '$1,500', '$2,625', '$1,687.50', '$2,700', '$4,725', 'Perpetual usage',
+    '$950', '$1,500', '$2,650', '$1,700', '$2,700', '$4,750', 'Perpetual usage',
     'Paid advertising use must stop', 'Existing organic social media posts may remain published',
     'TikTok Spark Ads', 'Meta partnership ads', 'separate from the standard usage rights',
     '$250 per creative concept', '10 business days', '15 business days',
@@ -311,7 +311,7 @@ test('/pricing HTML: one h1, a logical heading order, extension prices in a real
   assert.ok(count(root, /<h2[\s>]/g) >= 8)
   const levels = [...root.matchAll(/<h([1-4])[\s>]/g)].map((m) => Number(m[1]))
   levels.forEach((l, i) => { if (i) assert.ok(l <= levels[i - 1] + 1, `heading level jumps from h${levels[i - 1]} to h${l}`) })
-  assert.match(root.replace(/<!-- -->/g, ''), /<table[\s\S]*Additional 3 months[\s\S]*\$937\.50[\s\S]*\$1,687\.50[\s\S]*<\/table>/)
+  assert.match(root.replace(/<!-- -->/g, ''), /<table[\s\S]*Additional 3 months[\s\S]*\$950[\s\S]*\$1,700[\s\S]*<\/table>/)
   assert.equal(count(root, /<th scope="col"/g), 3)
   assert.equal(count(root, /<table/g), 1)
 })
@@ -541,7 +541,7 @@ test('/pricing HTML: Section 3 "The details.": four panels, ALL CLOSED on load, 
     'Additional languages are available on request and may incur extra charges.', 'Custom scopes are agreed individually.',
     'Content strategy & planning', 'Concepts & scripting', 'Captions & post copy', 'Scheduling & publishing', 'Cross-platform distribution', 'Performance optimization', 'Community engagement', 'Facebook, Instagram and TikTok. Community management excludes customer support.',
     '6 months of worldwide usage included.', 'From the date each video is delivered.', 'Paid ads', 'Organic social', 'Website use',
-    '$937.50', '$1,500', '$2,625', '$1,687.50', '$2,700', '$4,725', '9 months in total', '12 months in total', '18 months in total', 'Custom quote, subject to agreement with the featured creators',
+    '$950', '$1,500', '$2,650', '$1,700', '$2,700', '$4,750', '9 months in total', '12 months in total', '18 months in total', 'Custom quote, subject to agreement with the featured creators',
     'Extensions apply to the entire creative batch. Prices exclude VAT.',
     'Existing organic posts and website placements may stay live. Paid advertising, resharing and republishing require an extension.',
     'Creator-account advertising, including Spark Ads and Meta partnership ads, is arranged and priced separately.',
