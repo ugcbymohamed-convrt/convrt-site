@@ -83,7 +83,7 @@ test('ONE WebSite: defined on every language\'s homepage with the same @id and c
   assert.equal(ref['@id'], WEBSITE_ID)
   assert.equal(ref.name, 'CONVRT Studio')
   assert.equal(ref.url, `${SITE_URL}/`)
-  assert.deepEqual(ref.alternateName, ['CONVRT'])
+  assert.equal(ref.alternateName, undefined, 'the only approved name is CONVRT Studio (docs/brand-name.md): no short-name alias')
   for (const l of LOCALES) assert.deepEqual(nodesOf(html(homePath(l))).find((n) => n['@type'] === 'WebSite'), ref, `${l}: the same WebSite`)
   for (const l of LOCALES) assert.ok(!nodesOf(html(`${prefix(l)}/about`)).some((n) => n['@type'] === 'WebSite'), `${l}/about only references it`)
 })

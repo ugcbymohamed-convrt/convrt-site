@@ -240,10 +240,10 @@ test('owner alert: sends one email to mohamed@convrt.studio with every answer an
 
 test('owner alert: NOTIFY_EMAIL_TO / NOTIFY_EMAIL_FROM override the defaults', async () => {
   const f = twoServiceFetch()
-  await run(valid(), f, { ...ENV, RESEND_API_KEY: 'k', NOTIFY_EMAIL_TO: 'team@convrt.studio', NOTIFY_EMAIL_FROM: 'CONVRT <apply@convrt.studio>' })
+  await run(valid(), f, { ...ENV, RESEND_API_KEY: 'k', NOTIFY_EMAIL_TO: 'team@convrt.studio', NOTIFY_EMAIL_FROM: 'CONVRT Studio <apply@convrt.studio>' })
   const { body } = resendCalls(f)[0]
   assert.deepEqual(body.to, ['team@convrt.studio'])
-  assert.equal(body.from, 'CONVRT <apply@convrt.studio>')
+  assert.equal(body.from, 'CONVRT Studio <apply@convrt.studio>')
 })
 
 test('owner alert: applicant text is HTML-escaped in the email body', async () => {

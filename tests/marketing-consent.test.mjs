@@ -88,16 +88,21 @@ const CONSENT = { marketingConsent: true, marketingConsentVersion: CURRENT_MARKE
 /* ───────── the wording and its version ───────── */
 
 test('wording is versioned, current version exists and every text is pinned (edit = new version)', () => {
-  assert.equal(CURRENT_MARKETING_CONSENT_VERSION, 'v2')
-  assert.deepEqual(Object.keys(MARKETING_CONSENT_VERSIONS), ['v1', 'v2'])
+  assert.equal(CURRENT_MARKETING_CONSENT_VERSION, 'v3')
+  assert.deepEqual(Object.keys(MARKETING_CONSENT_VERSIONS), ['v1', 'v2', 'v3'])
+  // v1 and v2 are immutable records of what earlier visitors read (they keep the short name they showed); v3 writes the brand in full.
   assert.equal(MARKETING_CONSENT_VERSIONS.v1.text, 'Also send me occasional creative tips and offers from CONVRT. (Optional)')
   assert.equal(
     MARKETING_CONSENT_VERSIONS.v2.text,
     'Also email me occasional creative tips and offers from CONVRT. You can unsubscribe at any time. (Optional)',
   )
-  assert.equal(marketingConsentText(), MARKETING_CONSENT_VERSIONS.v2.text)
-  assert.ok(isKnownConsentVersion('v1') && isKnownConsentVersion('v2'))
-  for (const bad of ['v3', '', undefined, null, 2, '__proto__', 'toString']) assert.equal(isKnownConsentVersion(bad), false, String(bad))
+  assert.equal(
+    MARKETING_CONSENT_VERSIONS.v3.text,
+    'Also email me occasional creative tips and offers from CONVRT Studio. You can unsubscribe at any time. (Optional)',
+  )
+  assert.equal(marketingConsentText(), MARKETING_CONSENT_VERSIONS.v3.text)
+  assert.ok(isKnownConsentVersion('v1') && isKnownConsentVersion('v2') && isKnownConsentVersion('v3'))
+  for (const bad of ['v4', '', undefined, null, 2, '__proto__', 'toString']) assert.equal(isKnownConsentVersion(bad), false, String(bad))
 })
 
 test('the wording is optional by its own words and never promises anything outside marketing', () => {
@@ -119,14 +124,14 @@ for (const [name, source, serviceGroup, go] of FORMS) {
     assert.deepEqual(sent.groups, [serviceGroup, MARKETING_GROUP])
     assert.equal(sent.fields[CONSENT_FIELD_KEYS.status], 'opted_in')
     assert.equal(sent.fields[CONSENT_FIELD_KEYS.at], AT)
-    assert.equal(sent.fields[CONSENT_FIELD_KEYS.version], 'v2')
+    assert.equal(sent.fields[CONSENT_FIELD_KEYS.version], 'v3')
     assert.equal(sent.fields[CONSENT_FIELD_KEYS.source], source)
     assert.equal('status' in sent, false, 'never sends status')
     assert.equal('resubscribe' in sent, false, 'never resubscribes')
     // the owner alert is the second, independent record
     const alert = f.alert()
     assert.ok(alert.text.includes('Marketing emails (optional box): YES'))
-    assert.ok(alert.text.includes(AT) && alert.text.includes('wording v2') && alert.text.includes(source))
+    assert.ok(alert.text.includes(AT) && alert.text.includes('wording v3') && alert.text.includes(source))
   })
 }
 

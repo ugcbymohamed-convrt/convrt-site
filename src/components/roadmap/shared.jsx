@@ -4,6 +4,7 @@ import { trackEvent } from '../../lib/analytics.js'
 import { scrollToApply } from '../../lib/roadmapForm.js'
 import { tr } from '../../i18n/tr.js'
 import { whenNear } from '../../lib/useReveal.js'
+import BrandText from '../BrandText.jsx'
 
 /* Scroll-reveal wrapper. Reduced-motion users get the final state immediately.
 
@@ -51,7 +52,7 @@ export function Eyebrow({ children, align = 'center' }) {
   return (
     <div className={`inline-flex items-center gap-2.5 ${align === 'center' ? '' : ''}`}>
       <span className="h-px w-8 bg-lime" aria-hidden="true" />
-      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-lime">{children}</span>
+      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-lime"><BrandText>{children}</BrandText></span>
       <span className="h-px w-8 bg-lime" aria-hidden="true" />
     </div>
   )

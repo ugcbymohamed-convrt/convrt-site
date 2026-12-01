@@ -6,7 +6,7 @@ Goal: search engines and AI assistants can identify **CONVRT Studio** as one ind
 
 | What | Where | Source of truth |
 |---|---|---|
-| Official name `CONVRT Studio` (short name `CONVRT`) | Organization / WebSite JSON-LD on every page, `og:site_name`, homepage and About titles, About H1, `/press` | `BRAND` in `src/seo/businessKnowledge.js` |
+| Official name `CONVRT Studio` (the only approved name: `docs/brand-name.md`; no short-name alias anywhere) | Organization / WebSite JSON-LD on every page, `og:site_name`, homepage and About titles, About H1, `/press` | `BRAND` in `src/seo/businessKnowledge.js` |
 | Canonical website `https://www.convrt.studio/` | `SITE_URL`, canonical tags, Organization `url`, WebSite `url`, apex → www 308 in `vercel.json` | `src/config.js` |
 | Organization identifier | `https://www.convrt.studio/#organization` on every page of every language (ONE entity; only `description` and `disambiguatingDescription` are in the page's language) | `ORG_ID` in `src/seo/structuredData.js` |
 | WebSite identifier | `https://www.convrt.studio/#website`, **defined on all four homepages** (identical), referenced by `@id` elsewhere | `webSiteNode()` |
@@ -44,8 +44,7 @@ The Spanish, French and Arabic sentences added on 1 Dec 2026 were written from t
 
 ## Decisions made here that the owner may reverse
 
-1. **Homepage and About titles now start with the brand** (`CONVRT Studio | …`) in four languages; they used to end with `| CONVRT`. Reverse in `src/seo/siteSeo.js`, `src/i18n/*/seo.js` and `index.html` (one test pins the home title).
-2. **`og:site_name` is `CONVRT Studio`** (was `CONVRT`).
+1. **Titles end `| CONVRT Studio`** (the owner's brand-name rule of 1 Dec 2026, `docs/brand-name.md`, merged into this branch from `brand-convrt-studio`); the homepage, About and `/press` titles all name the brand, and `og:site_name` is `CONVRT Studio`.
 3. **About now states the two entry prices** (paid social from the Creative Testing Sprint monthly price, organic from Organic Light), read from the business data. An earlier guard (GEO Work Package 1) kept prices off About to avoid a second Pricing page; the tests now allow exactly these two figures and nothing else. `/about` and `/press` therefore count as priced pages for the Spanish, French and Arabic release gates (`*_PRICED_PAGES`).
 4. **Brand-asset wording on `/press`** ("please use the name CONVRT Studio and link to www.convrt.studio") is a request, not a licence. The owner has not stated brand-usage rules.
 5. **"This is the official website of CONVRT Studio"** is stated on `/press`. It is true by construction, but it is an assertion the owner should be comfortable with.

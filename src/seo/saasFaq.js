@@ -18,12 +18,12 @@ export const SAAS_FAQ = [
     q: 'What is SaaS and app video production?',
     a: [
       'SaaS and app video production is the planning, scripting, filming, animation and editing of videos that explain and promote a software product, web application or mobile app. Typical formats are explainers, product demonstrations, app walkthroughs, launch and feature-announcement videos, and video ads.',
-      'CONVRT combines creative strategy, scripting, professional presenters, product demonstrations, motion graphics and editing, so a video is never limited to animation alone.',
+      'CONVRT Studio combines creative strategy, scripting, professional presenters, product demonstrations, motion graphics and editing, so a video is never limited to animation alone.',
     ],
   },
   {
     id: 'types-of-saas-video',
-    q: 'What types of SaaS and app videos does CONVRT produce?',
+    q: 'What types of SaaS and app videos does CONVRT Studio produce?',
     a: [
       'We produce explainer videos for software and apps, product demonstrations, app walkthroughs, animated product explainers, human-led software and app presentations, feature-announcement and product-launch videos, and SaaS and app advertising creatives for paid social.',
       'These are examples of the formats we make, not a list that every project or package includes. Which formats a project uses, and what is delivered, depends on your approved brief.',

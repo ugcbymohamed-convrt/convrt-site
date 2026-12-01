@@ -40,7 +40,7 @@ export default function RoadmapHero() {
               <span className="font-semibold text-ink">{tr('Stop guessing what ad to create next.')}</span>
               {!lean && currentLocale() !== 'es' && <>
               <br />
-              {tr('Get five personalized advertising concepts built around your brand, audience, and growth goals, presented in a free creative strategy session with CONVRT.')}
+              {tr('Get five personalized advertising concepts built around your brand, audience, and growth goals, presented in a free creative strategy session with CONVRT Studio.')}
               </>}
             </p>
 

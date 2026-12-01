@@ -62,7 +62,7 @@ after(async () => {
 // ── SEO manifest, head, sitemap ──────────────────────────────────────────────────────────
 test('head: approved title, price-driven description, self-canonical, indexable, in the sitemap', () => {
   const e = SITE_SEO[PATH]
-  assert.equal(e.title, 'UGC Agency | Human-Led UGC Ads for Paid Social | CONVRT')
+  assert.equal(e.title, 'UGC Agency | Human-Led Ads for Paid Social | CONVRT Studio')
   assert.ok(e.title.length <= 62, 'title length')
   assert.ok(e.description.length >= 120 && e.description.length <= 160, `description length ${e.description.length}`)
   assert.ok(e.description.includes(`${formatMoney(SPRINT.monthly)}/month`) && e.description.includes(`${USAGE_RIGHTS.includedMonths} months`), 'description is built from the business data')
@@ -73,7 +73,7 @@ test('head: approved title, price-driven description, self-canonical, indexable,
   assert.ok(!titles.includes(e.title), 'unique title')
   const html = page(PATH)
   const head = headOf(html)
-  assert.ok(head.includes('<title>UGC Agency | Human-Led UGC Ads for Paid Social | CONVRT</title>'))
+  assert.ok(head.includes('<title>UGC Agency | Human-Led Ads for Paid Social | CONVRT Studio</title>'))
   assert.ok(head.includes(`<link rel="canonical" href="${URL_}" />`))
   assert.equal((head.match(/rel="canonical"/g) || []).length, 1)
   assert.ok(!/name="robots"/.test(head), 'indexable: no robots tag')
@@ -135,7 +135,7 @@ test('human-created positioning: 100% human-created UGC, no AI-assisted or AI-ge
   assert.match(t, /100% human-created, featuring real human creators/)
   assert.match(t, /never present paid creators as genuine customers/)
   assert.ok(!/AI-assisted|AI assisted|AI tools|AI-generated|AI avatars?|synthetic/i.test(t + src.replace(/\/\*[\s\S]*?\*\//g, '')), 'no AI-assisted / AI-generated language in the UGC page')
-  assert.ok(!/never use AI|no AI\b|without AI|AI-free|we do not use AI|we don.t use AI/i.test(t), 'no claim that CONVRT never uses AI anywhere')
+  assert.ok(!/never use AI|no AI\b|without AI|AI-free|we do not use AI|we don.t use AI/i.test(t), 'no claim that CONVRT Studio never uses AI anywhere')
 })
 
 test('no unsupported claims: no rankings, superlatives or guarantees; every "guarantee" is a denial', () => {

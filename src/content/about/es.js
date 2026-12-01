@@ -6,7 +6,7 @@ import { CREATOR_FORM } from '../trustPages.js'
 import { pricingLine } from '../entityFacts.js'
 
 export default {
-  badge: "Sobre CONVRT",
+  badge: "Sobre CONVRT Studio",
   h1: { lead: "Sobre", accent: "CONVRT Studio" },
   intro: "CONVRT Studio es un estudio creativo dirigido por su fundador. Producimos anuncios UGC con personas reales, vídeos para SaaS y aplicaciones, vídeos con presentador y contenido orgánico para redes sociales. Reunimos estrategia creativa, guion, selección de creadores, rodaje y edición en un solo equipo, con un enfoque creativo orientado a resultados.",
   glance: {
@@ -20,7 +20,7 @@ export default {
       { label: "Idiomas", text: "Inglés, español, francés y árabe. Otros idiomas bajo petición, según la disponibilidad de los creadores." },
       { label: "Proyectos de clientes", text: "Graspo: 10,7 millones de visualizaciones orgánicas en Facebook e Instagram, de enero a junio de 2026 ([[caso de éxito|/case-studies/graspo]]). Elyon Dubai: más de 160 creatividades producidas, entre ellas un vídeo con creador que obtuvo un ROAS de 5,28x según el cliente ([[caso de éxito|/case-studies/elyon]]). Los resultados corresponden a cada cliente y periodo concretos; no representan resultados habituales ni están garantizados." },
       { label: "Packs y condiciones", text: pricingLine('es') },
-      { label: "Dónde encontrarnos", text: "Convrt.studio, [[CONVRT Studio en LinkedIn|" + COMPANY_LINKEDIN_URL + "]] e [[Instagram|" + INSTAGRAM_URL + "]] y el perfil del fundador en [[LinkedIn|" + FOUNDER_LINKEDIN_URL + "]]. Nombre oficial, sitio web y perfiles, reunidos en la página de [[datos de la empresa y prensa|/press]]." },
+      { label: "Dónde encontrarnos", text: "convrt.studio, [[CONVRT Studio en LinkedIn|" + COMPANY_LINKEDIN_URL + "]] e [[Instagram|" + INSTAGRAM_URL + "]] y el perfil del fundador en [[LinkedIn|" + FOUNDER_LINKEDIN_URL + "]]. Nombre oficial, sitio web y perfiles, reunidos en la página de [[datos de la empresa y prensa|/press]]." },
     ],
   },
   what: {
@@ -34,7 +34,7 @@ export default {
     ],
     outro: "Los precios y condiciones de los packs están disponibles en nuestra [[página de precios|/pricing]]. Trabajamos exclusivamente con empresas.",
   },
-  founder: { badge: "Detrás de CONVRT", heading: "Un estudio dirigido por su fundador", paragraphs: [
+  founder: { badge: "Detrás de CONVRT Studio", heading: "Un estudio dirigido por su fundador", paragraphs: [
     "CONVRT Studio está dirigido por su fundador, Mohamed Doukkali Azizi.",
     "Trabajas con un único estudio, sin tener que coordinar a varios proveedores.",
   ] },
@@ -45,11 +45,11 @@ export default {
     disclaimer: "Estas cifras reflejan la trayectoria profesional de nuestro fundador, incluidos los trabajos realizados a través de CONVRT Studio y sus proyectos anteriores de producción creativa.",
   },
   creators: { badge: "Personas reales ante la cámara", heading: "Cómo trabajamos con los creadores", paragraphs: [
-    "CONVRT colabora con talento propio y creadores independientes. Te recomendamos al creador o presentador que mejor encaje con tu marca y compartimos muestras de trabajos relevantes antes de producir. Si lo deseas, puedes participar en la selección.",
+    "CONVRT Studio colabora con talento propio y creadores independientes. Te recomendamos al creador o presentador que mejor encaje con tu marca y compartimos muestras de trabajos relevantes antes de producir. Si lo deseas, puedes participar en la selección.",
     "Seleccionamos a los creadores en función de los objetivos de tu campaña, tu público objetivo y los conceptos creativos aprobados. La participación de un creador concreto está sujeta a su disponibilidad.",
-    "Los creadores independientes interesados en colaborar con CONVRT pueden presentar su solicitud a través del [[formulario para creadores|" + CREATOR_FORM + "]]. CONVRT decide con quién colabora. Los vídeos solo se incorporan a nuestro escaparate de creadores con el consentimiento del creador y la aprobación de CONVRT.",
+    "Los creadores independientes interesados en colaborar con CONVRT Studio pueden presentar su solicitud a través del [[formulario para creadores|" + CREATOR_FORM + "]]. CONVRT Studio decide con quién colabora. Los vídeos solo se incorporan a nuestro escaparate de creadores con el consentimiento del creador y la aprobación de CONVRT Studio.",
     "Nuestros vídeos UGC y con presentador se realizan con dirección creativa y control de calidad a cargo de personas.",
-    "Los vídeos del [[escaparate de creadores|/creator-showcase]] son muestras de trabajos de creadores independientes. Ilustran distintos estilos y enfoques y no son necesariamente producciones de CONVRT.",
+    "Los vídeos del [[escaparate de creadores|/creator-showcase]] son muestras de trabajos de creadores independientes. Ilustran distintos estilos y enfoques y no son necesariamente producciones de CONVRT Studio.",
   ] },
   markets: { badge: "Sin fronteras", heading: "Mercados, producción e idiomas", paragraphs: [
     "Producimos en inglés, español, francés y árabe. Otros idiomas están disponibles bajo petición, según la disponibilidad de los creadores. CONVRT Studio está registrado en España.",

@@ -12,7 +12,7 @@ export function buildArPricing(priceItems) {
     locale: 'ar',
     currency: 'USD',
     status: 'approved', // the same figures the owner approved for the English site
-    approvedBy: 'CONVRT owner (Arabic site brief, 2026-11-23: existing approved English USD pricing)',
+    approvedBy: 'CONVRT Studio owner (Arabic site brief, 2026-11-23: existing approved English USD pricing)',
     approvedOn: '2026-11-23',
     placeholder: '[USD]',
     format: formatMoneyAr,

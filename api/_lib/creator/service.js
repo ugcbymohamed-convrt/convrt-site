@@ -458,7 +458,7 @@ export function createService(ctx) {
       if (ctx.notify) {
         // Best effort, and deliberately minimal: no legal name, no signature, no media.
         const alert = ctx.notify({
-          subject: `New CONVRT creator portfolio submission — ${record.profile.displayName}`,
+          subject: `New CONVRT Studio creator portfolio submission — ${record.profile.displayName}`,
           title: 'New creator portfolio submission',
           rows: [
             ['Display name', record.profile.displayName],
@@ -750,7 +750,7 @@ export function createService(ctx) {
     // Deletion failures are never silent: the owner is emailed the references (no personal data) every run until fixed.
     if (report.failures > 0 && ctx.notify) {
       await ctx.notify({
-        subject: 'CONVRT creator data: some files could not be deleted',
+        subject: 'CONVRT Studio creator data: some files could not be deleted',
         title: 'Retention clean-up: deletion failed',
         rows: [['Items still to delete', report.pendingDeletions.join(', ')], ['Next attempt', 'tomorrow’s daily run (or withdraw/delete them by hand in the review page)']],
         footer: 'The files and records were kept, not lost. Nothing was deleted without being verified.',

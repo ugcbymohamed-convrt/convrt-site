@@ -56,15 +56,15 @@ test('the modules hold the supplied copy: structure (9 fact cards, 4 services, 5
     assert.equal(c.founder.paragraphs.length, 2, l); assert.equal(c.markets.paragraphs.length, 2, l)
     assert.deepEqual(c.what.services.map((s) => s.href), ['/ugc-video-agency', '/saas-video-production', '/spokesperson-video-production', '/social-media-video-production'], l)
   }
-  assert.equal(ABOUT_ES.badge, 'Sobre CONVRT'); assert.deepEqual(ABOUT_ES.h1, { lead: 'Sobre', accent: 'CONVRT Studio' })
+  assert.equal(ABOUT_ES.badge, 'Sobre CONVRT Studio'); assert.deepEqual(ABOUT_ES.h1, { lead: 'Sobre', accent: 'CONVRT Studio' })
   assert.equal(ABOUT_ES.what.lead, 'Creamos contenido en vídeo diseñado para captar la atención, generar confianza e impulsar la acción.')
   assert.equal(ABOUT_ES.closing.heading, 'Demos forma a tu próxima gran creatividad'); assert.equal(ABOUT_ES.closing.primary, 'Consigue 5 conceptos publicitarios gratis'); assert.equal(ABOUT_ES.closing.secondary, 'Explora nuestros servicios')
   assert.equal(ABOUT_ES.experience.disclaimer, 'Estas cifras reflejan la trayectoria profesional de nuestro fundador, incluidos los trabajos realizados a través de CONVRT Studio y sus proyectos anteriores de producción creativa.')
-  assert.equal(ABOUT_FR.badge, 'À propos de CONVRT'); assert.deepEqual(ABOUT_FR.h1, { lead: 'À propos de', accent: 'CONVRT Studio' })
+  assert.equal(ABOUT_FR.badge, 'À propos de CONVRT Studio'); assert.deepEqual(ABOUT_FR.h1, { lead: 'À propos de', accent: 'CONVRT Studio' })
   assert.equal(ABOUT_FR.what.lead, "Nous créons des vidéos conçues pour capter l'attention, inspirer confiance et inciter à l'action.")
   assert.equal(ABOUT_FR.closing.heading, 'Créons votre prochaine grande créa'); assert.equal(ABOUT_FR.closing.primary, 'Obtenez 5 concepts publicitaires offerts'); assert.equal(ABOUT_FR.closing.secondary, 'Découvrez nos services')
   assert.equal(ABOUT_FR.experience.disclaimer, "Ces chiffres reflètent l'ensemble de l'expérience professionnelle de notre fondateur, y compris les projets réalisés au sein de CONVRT Studio et ses précédents projets de production créative.")
-  assert.equal(ABOUT_AR.badge, 'عن CONVRT'); assert.deepEqual(ABOUT_AR.h1, { lead: 'تعرّف على', accent: 'CONVRT Studio' })
+  assert.equal(ABOUT_AR.badge, 'عن CONVRT Studio'); assert.deepEqual(ABOUT_AR.h1, { lead: 'تعرّف على', accent: 'CONVRT Studio' })
   assert.equal(ABOUT_AR.what.lead, 'نصنع محتوى فيديو مصمّمًا لجذب الانتباه، وبناء الثقة، وتحفيز الجمهور على اتخاذ إجراء.')
   assert.equal(ABOUT_AR.closing.heading, 'لنصنع إعلانك الإبداعي القادم'); assert.equal(ABOUT_AR.closing.primary, 'احصل على 5 أفكار إعلانية مجانًا'); assert.equal(ABOUT_AR.closing.secondary, 'استكشف خدماتنا')
   assert.equal(ABOUT_AR.experience.disclaimer, 'تعكس هذه الأرقام مجمل الخبرة المهنية لمؤسسنا، بما في ذلك الأعمال المنفّذة من خلال CONVRT Studio ومشاريعه السابقة في الإنتاج الإبداعي.')
@@ -154,8 +154,8 @@ test('Call to action: the free Roadmap in the page language and the services sec
 
 test('About SEO and structured data are untouched: the approved titles, self-canonical, reciprocal hreflang in four languages, in the sitemap; one Organization and an AboutPage per language', () => {
   assert.equal(SITE_SEO['/about'].title, 'About CONVRT Studio | Creative Video Production Studio')
-  assert.equal(SEO_BY_LOCALE.es['/about'].title, 'Sobre CONVRT Studio | Estudio creativo de vídeo')
-  assert.equal(SEO_BY_LOCALE.fr['/about'].title, 'À propos de CONVRT Studio | Studio vidéo créatif')
+  assert.equal(SEO_BY_LOCALE.es['/about'].title, 'Sobre CONVRT Studio | Estudio de producción de vídeo')
+  assert.equal(SEO_BY_LOCALE.fr['/about'].title, 'À propos de CONVRT Studio | Production vidéo créative')
   assert.equal(SEO_BY_LOCALE.ar['/about'].title, 'عن CONVRT Studio | استوديو إبداعي لإنتاج الفيديوهات')
   // the page badge repeats the title's brand part in every language
   for (const [l, c] of Object.entries(CONTENT)) assert.ok(SEO_BY_LOCALE[l]['/about'].title.startsWith(c.badge), `${l}: the badge matches the title`)

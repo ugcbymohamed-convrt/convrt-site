@@ -63,3 +63,7 @@ physical-direction classes (`left/right`, `ml/mr`, `text-left`) in shared compon
 - `scripts/i18n-check.mjs` — dictionary completeness for literal `tr()` calls.
 - `scripts/i18n-english-parity.mjs` — proves English pages are unchanged between two builds.
 - Prerender is now UTF-8 safe (`src/entry-server.jsx` decodes the whole stream once and drops stray NUL bytes React can emit beside multi-byte characters; it was latent for English because it is ASCII).
+
+
+## Brand name in every locale
+Always refer to the business as CONVRT Studio. Never shorten the brand name to CONVRT or change its capitalisation. This applies to every locale, all website content, metadata, structured data, blog articles and future marketing materials. The name is never translated or transliterated (also not in Arabic): the Spanish, French and Arabic dictionaries keep the Latin "CONVRT Studio"; because dictionaries are keyed by the exact English sentence, an English sentence that names the brand is keyed with "CONVRT Studio" and its translations carry the same name. See `docs/brand-name.md`.

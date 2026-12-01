@@ -138,7 +138,7 @@ export default function IndustryShowcase() {
           )}
           <p className="mx-auto mt-4 max-w-md text-balance text-[15px] leading-relaxed text-ink-muted md:max-w-xl md:text-base">{fr ? fr.text : en ? FOUNDER_EXPERIENCE.captionShort : tr(FOUNDER_EXPERIENCE.captionShort)}</p>
           <p className="mt-3 text-sm md:text-[15px]">
-            <a href={hrefFor('/about')} className="font-medium text-ink underline decoration-lime/60 underline-offset-4 transition-colors hover:text-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime">{tr('About CONVRT and its founder')} <span aria-hidden="true">{forward()}</span></a>
+            <a href={hrefFor('/about')} className="font-medium text-ink underline decoration-lime/60 underline-offset-4 transition-colors hover:text-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime">{tr('About CONVRT Studio and its founder')} <span aria-hidden="true">{forward()}</span></a>
           </p>
         </div>
 

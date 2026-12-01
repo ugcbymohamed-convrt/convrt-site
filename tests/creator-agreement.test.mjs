@@ -155,14 +155,14 @@ test('the signed PDF and the online agreement carry the same terms', async () =>
 test('the terms: no AI training, cloning, avatars, advertising or redistribution; no unauthorised edits; free removal; no exclusivity; Fiverr stays', () => {
   const text = norm(agreementDocumentText(buildAgreementDocument({ creatorName: 'Test Creator', materials: [] })))
   for (const phrase of [
-    'CONVRT will not use the submitted materials for AI or machine-learning training, face or voice cloning, digital avatars, synthetic replicas, deepfakes, paid advertising, social media reposting, resale, redistribution or any additional commercial purpose',
-    'CONVRT will not materially alter the Creator’s image, voice, likeness, performance or message without prior written approval',
+    'CONVRT Studio will not use the submitted materials for AI or machine-learning training, face or voice cloning, digital avatars, synthetic replicas, deepfakes, paid advertising, social media reposting, resale, redistribution or any additional commercial purpose',
+    'CONVRT Studio will not materially alter the Creator’s image, voice, likeness, performance or message without prior written approval',
     'No material creative alterations are permitted without the Creator’s prior written approval',
     'without giving a reason or incurring a penalty, through Fiverr or by contacting mohamed@convrt.studio',
     'Withdrawal does not require repayment of the agreed showcase incentive',
     'This agreement creates no exclusivity, employment relationship or obligation to accept future projects. The Creator may freely accept or decline each opportunity',
     'The agreed $25 showcase incentive is paid through Fiverr',
-    'future communication, orders, payments and agreed bonuses with CONVRT remain on Fiverr',
+    'future communication, orders, payments and agreed bonuses with CONVRT Studio remain on Fiverr',
     'Future projects, deliverables and commercial usage rights require separate agreement',
     'The Creator retains all rights they hold in their submitted work, image, voice and likeness. No copyright or ownership is transferred',
     'Any other use requires the Creator’s separate prior written permission',
@@ -203,7 +203,7 @@ test('PDF layout: when the covered videos need room they go on a labelled supple
   for (const slot of [1, 2, 3]) assert.ok(drawn.includes(`${long} ${slot}`.slice(0, 40)))
 })
 
-test('signature block: the creator’s typed signature and server date appear; CONVRT’s side arrives pre-filled (name, NIF, typed signature, date)', async () => {
+test('signature block: the creator’s typed signature and server date appear; CONVRT Studio’s side arrives pre-filled (name, NIF, typed signature, date)', async () => {
   const t = await setup()
   const { record } = await submitAs(t, CREATORS[0].name, CREATORS[0].files)
   const entity = LEGAL_ENTITY.name
@@ -212,14 +212,14 @@ test('signature block: the creator’s typed signature and server date appear; C
   const trace = []
   await renderAgreementPdf(record, { trace })
   const drawn = norm(trace.join(' '))
-  assert.ok(drawn.includes('CREATOR') && drawn.includes('CONVRT STUDIO'))
+  assert.ok(drawn.includes('CREATOR') && drawn.includes('CONVRT Studio'))
   // Creator column: name row + signature row (same string), plus the server acceptance date and time.
   assert.equal(trace.filter((x) => x === record.acceptance.signature).length, 2)
   assert.ok(trace.some((x) => x === `${acceptDate}, ${new Date(record.acceptance.acceptedAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })} UTC`))
   // CONVRT column: legal name, NIF, typed signature (same name) and the date, all pre-filled.
-  assert.equal(trace.filter((x) => x === entity).length, 2, 'CONVRT name row + typed signature row')
+  assert.equal(trace.filter((x) => x === entity).length, 2, 'CONVRT Studio name row + typed signature row')
   assert.ok(trace.includes(`NIF: ${LEGAL_ENTITY.taxId}`))
-  assert.equal(trace.filter((x) => x === acceptDate).length, 1, 'CONVRT’s date (the acceptance date)')
+  assert.equal(trace.filter((x) => x === acceptDate).length, 1, 'CONVRT Studio’s date (the acceptance date)')
 
   // The same facts are inside the exact accepted text and its hash, so the signed copy, the stored record and the online agreement agree.
   const a = record.acceptance.agreement
@@ -228,14 +228,14 @@ test('signature block: the creator’s typed signature and server date appear; C
   assert.equal(a.sha256, sha256(a.text))
 })
 
-test('signature block: CONVRT’s side stays blank when the document carries no CONVRT signature; a recorded countersignature is shown instead', async () => {
+test('signature block: CONVRT Studio’s side stays blank when the document carries no CONVRT Studio signature; a recorded countersignature is shown instead', async () => {
   const t = await setup()
   const { record } = await submitAs(t, CREATORS[0].name, CREATORS[0].files)
   const blankDoc = { ...record.acceptance.agreement.document, convrt: null }
   const blank = { ...record, acceptance: { ...record.acceptance, agreement: { ...record.acceptance.agreement, document: blankDoc } } }
   const t1 = []
   await renderAgreementPdf(blank, { trace: t1 })
-  assert.equal(t1.filter((x) => x === LEGAL_ENTITY.name).length, 0, 'nothing is drawn as a CONVRT signer')
+  assert.equal(t1.filter((x) => x === LEGAL_ENTITY.name).length, 0, 'nothing is drawn as a CONVRT Studio signer')
   assert.ok(!t1.some((x) => x.startsWith('NIF')))
 
   const counter = { ...blank, acceptance: { ...blank.acceptance, countersignature: { name: LEGAL_ENTITY.name, signature: LEGAL_ENTITY.name, signedAt: '2026-11-20T10:00:00.000Z' } } }
@@ -344,7 +344,7 @@ test('privacy notice: what is (not) published, marketing, Fiverr, and the verifi
   assert.ok(text.includes('currently on servers in Frankfurt, Germany') && text.includes('hosted in Frankfurt, Germany'), 'verified processing locations are disclosed')
   assert.ok(text.includes('Calle Gibraltar Español 9, 04007 Almería, Spain'), 'the controller address the owner supplied')
   assert.ok(text.includes('Resend stores its data in the United States'))
-  assert.ok(text.includes('CONVRT does not request automatic captions, transcription or any other AI analysis of your videos'))
+  assert.ok(text.includes('CONVRT Studio does not request automatic captions, transcription or any other AI analysis of your videos'))
   assert.ok(!/GDPR-compliant|certified|ISO ?27001|SOC ?2|guarantee|routine backups/i.test(text), 'no invented certifications, guarantees or backup claims')
   assert.ok(!/\b(?!90 |14 |30 )\d+ (days|months|years)\b/.test(text), 'only the owner-chosen retention periods appear')
 })
@@ -407,11 +407,11 @@ test('the agreement and the privacy notice make the same commitments', () => {
   both('remain on fiverr', 'stay on fiverr')                                                                       // Fiverr stays
 })
 
-test('CONVRT’s identity is the one the owner supplied; the NIF appears only in the signature block, the accepted text and the controller line', () => {
+test('CONVRT Studio’s identity is the one the owner supplied; the NIF appears only in the signature block, the accepted text and the controller line', () => {
   assert.equal(LEGAL_ENTITY.name, 'Mohamed Doukkali Azizi')
   assert.equal(LEGAL_ENTITY.taxId, 'Y6755743J')
   assert.equal(LEGAL_ENTITY.confirmed, true, 'confirmed by the owner')
   const generic = buildAgreementDocument({ creatorName: 'X Y', materials: [] })
   assert.equal(generic.convrt.signedAt, null, 'the date is only known at acceptance')
-  assert.ok(!generic.parties.includes('Y6755743J'), 'the parties sentence names CONVRT but does not repeat the tax id')
+  assert.ok(!generic.parties.includes('Y6755743J'), 'the parties sentence names CONVRT Studio but does not repeat the tax id')
 })

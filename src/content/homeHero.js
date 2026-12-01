@@ -6,7 +6,7 @@
    Kept in its own file so the homepage does not depend on the UGC page's portfolio data. Hero 1 and Hero 2 are the same two Cloudflare
    Stream videos as the first two phones of the UGC page hero; the centre video is the one the homepage has always shown. */
 
-const approval = { status: 'approved', portfolioUse: true, creatorConsent: true, approvedBy: 'CONVRT owner (confirmed in chat)', approvedOn: '2026-11-19' }
+const approval = { status: 'approved', portfolioUse: true, creatorConsent: true, approvedBy: 'CONVRT Studio owner (confirmed in chat)', approvedOn: '2026-11-19' }
 
 export const HOME_HERO = [
   {
@@ -14,7 +14,7 @@ export const HOME_HERO = [
     creatorId: 'cv-home-hero',
     industry: 'unclassified',
     languages: ['en'],
-    caption: 'CONVRT’s Own Ad — Why Boring Creative Gets Ignored.', // the ad's spoken message (on-device transcript): brands lose money on ads nobody watches, boring creative is ignored, native human content wins; one presenter in a hotel room, on a terrace, in a street and in a car
+    caption: 'CONVRT Studio’s Own Ad — Why Boring Creative Gets Ignored.', // the ad's spoken message (on-device transcript): brands lose money on ads nobody watches, boring creative is ignored, native human content wins; one presenter in a hotel room, on a terrace, in a street and in a car
     poster: '/portfolio/home-hero.webp',
     source: { cloudflareId: '20c642c760e1937953fc33e98f3d859f' },
     approval,
@@ -58,10 +58,10 @@ export const HOME_HERO_ES = [
     creatorId: 'cv-home-hero',
     industry: 'unclassified',
     languages: ['es'],
-    caption: 'Anuncio de CONVRT: un presentador en varias localizaciones.', // the Spanish-dubbed cut of the same ad as the English hero
+    caption: 'Anuncio de CONVRT Studio: un presentador en varias localizaciones.', // the Spanish-dubbed cut of the same ad as the English hero
     poster: '/portfolio/es-home-hero.webp',
     source: { cloudflareId: '005317a3b3da8192c22b29cc2647046d' },
-    approval: { ...approval, approvedBy: 'CONVRT owner (2026-11-26: supplied SPANISH.mp4 as the Spanish hero video)', approvedOn: '2026-11-26' },
+    approval: { ...approval, approvedBy: 'CONVRT Studio owner (2026-11-26: supplied SPANISH.mp4 as the Spanish hero video)', approvedOn: '2026-11-26' },
   },
   {
     id: 'home-hero-es-left',
@@ -100,7 +100,7 @@ export const HOME_HERO_AR = [
     caption: 'مقدّم يتحدث أمام الكاميرا في أماكن مختلفة، مع عناوين عربية مكتوبة على الشاشة.',
     poster: '/portfolio/ar-hero-gulf.webp',
     source: { cloudflareId: '3431182e01b2bfd16e7734c2f9e3e99f' },
-    approval: { ...approval, approvedBy: 'CONVRT owner (2026-11-26: supplied ARABIC.mp4 as the Arabic hero video)', approvedOn: '2026-11-26' },
+    approval: { ...approval, approvedBy: 'CONVRT Studio owner (2026-11-26: supplied ARABIC.mp4 as the Arabic hero video)', approvedOn: '2026-11-26' },
   },
   {
     id: 'home-hero-ar-right',
@@ -110,7 +110,7 @@ export const HOME_HERO_AR = [
     caption: 'صانع محتوى يشرح خدمة رقمية أمام الكاميرا.',
     poster: '/portfolio/ar-ugc-hero-1.webp',
     source: { cloudflareId: '442dfb5fe6a49dffd032ecd920414512' },
-    approval: { ...approval, approvedBy: 'CONVRT owner (2026-11-25, Videos Placement folder: Home Page - Hero, right)', approvedOn: '2026-11-25' },
+    approval: { ...approval, approvedBy: 'CONVRT Studio owner (2026-11-25, Videos Placement folder: Home Page - Hero, right)', approvedOn: '2026-11-25' },
   },
   {
     id: 'home-hero-ar-left',
@@ -120,7 +120,7 @@ export const HOME_HERO_AR = [
     caption: 'عرض منتجات شوكولاتة في الهواء الطلق.',
     poster: '/portfolio/ar-ugc-5.webp',
     source: { cloudflareId: '10c436de7f9b0c5bfbdee723aff56659' },
-    approval: { ...approval, approvedBy: 'CONVRT owner (2026-11-25, Videos Placement folder: Home Page - Hero, left)', approvedOn: '2026-11-25' },
+    approval: { ...approval, approvedBy: 'CONVRT Studio owner (2026-11-25, Videos Placement folder: Home Page - Hero, left)', approvedOn: '2026-11-25' },
   },
 ]
 
@@ -132,7 +132,7 @@ export const HOME_HERO_AR = [
    English and Spanish keep their own heroes. */
 const frApproval = { ...approval, approvedOn: '2026-11-23' }
 export const HOME_HERO_FR = [
-  { id: 'home-hero-fr-main', creatorId: 'cv-home-hero', industry: 'unclassified', languages: ['fr'], caption: 'Publicité CONVRT, version française.', poster: '/portfolio/fr-home-hero.webp', source: { cloudflareId: 'dc221b5a412f48ab937b60f5fbc7ade1' }, approval: { ...approval, approvedBy: 'CONVRT owner (2026-11-26: supplied FRENCH.mp4 as the French hero video)', approvedOn: '2026-11-26' } },
+  { id: 'home-hero-fr-main', creatorId: 'cv-home-hero', industry: 'unclassified', languages: ['fr'], caption: 'Publicité CONVRT Studio, version française.', poster: '/portfolio/fr-home-hero.webp', source: { cloudflareId: 'dc221b5a412f48ab937b60f5fbc7ade1' }, approval: { ...approval, approvedBy: 'CONVRT Studio owner (2026-11-26: supplied FRENCH.mp4 as the French hero video)', approvedOn: '2026-11-26' } },
   { id: 'home-hero-fr-right', creatorId: 'fr-c01', industry: 'unclassified', languages: ['fr'], caption: 'Présentation d’un complément alimentaire.', poster: '/portfolio/fr-ugc-hero-1.webp', source: { cloudflareId: 'c1dd083d5550608a139f656670bd77a5' }, approval: frApproval },
   { id: 'home-hero-fr-left', creatorId: 'fr-c02', industry: 'unclassified', languages: ['fr'], caption: 'Présentation d’une entreprise de toiture.', poster: '/portfolio/fr-ugc-1.webp', source: { cloudflareId: '7c681c012def2539e7c32c99889d8662' }, approval: frApproval },
 ]

@@ -59,7 +59,7 @@ ul{padding-left:20px;margin:6px 0}
 <h2>Submitted materials covered by this acceptance</h2><ul>${videos}${photo}</ul>
 <h2>Agreement text accepted</h2>
 <div class="box">${textToHtml(a.agreement.text)}</div>
-<p><small>Your submission was received for review. Nothing is published until CONVRT approves it, and you can ask for removal at any time.</small></p>
+<p><small>Your submission was received for review. Nothing is published until CONVRT Studio approves it, and you can ask for removal at any time.</small></p>
 </body></html>`
 }
 
@@ -96,7 +96,7 @@ ${videos}
 <div><strong>CREATOR</strong><div class="line" style="margin-top:14px"><strong>${esc(a.legalName)}</strong></div><div class="lab">Full legal name</div>
 <div class="line sig">${esc(a.signature)}</div><div class="lab">Signature (typed electronic signature)</div>
 <div class="line">${esc(date(a.acceptedAt))}, ${esc(time(a.acceptedAt))}</div><div class="lab">Date</div></div>
-<div><strong>CONVRT STUDIO</strong><div class="line" style="margin-top:14px">${counter ? `<strong>${esc(counter.name)}</strong>${counter.taxId ? ` <span style="float:right"><strong>NIF: ${esc(counter.taxId)}</strong></span>` : ''}` : ''}</div><div class="lab">Full legal name</div>
+<div><strong>CONVRT Studio</strong><div class="line" style="margin-top:14px">${counter ? `<strong>${esc(counter.name)}</strong>${counter.taxId ? ` <span style="float:right"><strong>NIF: ${esc(counter.taxId)}</strong></span>` : ''}` : ''}</div><div class="lab">Full legal name</div>
 <div class="line sig">${counter ? esc(counter.signature || counter.name) : ''}</div><div class="lab">Signature</div>
 <div class="line">${counter ? esc(date(counter.signedAt)) : ''}</div><div class="lab">Date</div></div>
 </div>

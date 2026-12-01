@@ -16,7 +16,7 @@ import { isReleased } from './release.js'
 import { translate } from './tr.js'
 
 export const TRUST_NAMES = {
-  en: { about: 'About CONVRT', press: 'Press & company facts', contact: 'Contact', privacy: 'Privacy Policy', terms: 'Terms and Conditions', legalNotice: 'Legal Notice' },
+  en: { about: 'About CONVRT Studio', press: 'Press & company facts', contact: 'Contact', privacy: 'Privacy Policy', terms: 'Terms and Conditions', legalNotice: 'Legal Notice' },
   es: { about: 'Sobre nosotros', press: 'Prensa y datos de la empresa', contact: 'Contacto', privacy: 'Política de privacidad', terms: 'Términos y condiciones', legalNotice: 'Aviso legal' },
   fr: { about: 'À propos', press: 'Presse et informations', contact: 'Contact', privacy: 'Politique de confidentialité', terms: 'Conditions générales', legalNotice: 'Mentions légales' },
   ar: { about: 'من نحن', press: 'الصحافة وبيانات الشركة', contact: 'تواصل معنا', privacy: 'سياسة الخصوصية', terms: 'الشروط والأحكام', legalNotice: 'الإشعار القانوني' },

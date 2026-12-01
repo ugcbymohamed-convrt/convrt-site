@@ -18,7 +18,7 @@ export const FR_TYPE_LABELS = {
   interview: 'Micro-trottoir', social: 'Social organique', ad: 'Publicité',
 }
 
-export const FR_PRODUCTION_LABELS = { independent: 'Créateur indépendant', convrt: 'Produit par CONVRT' }
+export const FR_PRODUCTION_LABELS = { independent: 'Créateur indépendant', convrt: 'Produit par CONVRT Studio' }
 
 export const FR_CATEGORY_LABELS = { all: 'Toutes les réalisations', ecommerce: 'E-commerce', saas: 'SaaS', services: 'Services', other: 'Autres', spokesperson: 'Porte-parole' }
 
@@ -26,7 +26,7 @@ export const FR_ORGANIC_STYLE_LABELS = { educational: 'Pédagogique', entertaini
 export const FR_SAAS_FORMAT_LABELS = { explainer: 'Vidéos explicatives', demo: 'Démos produit', presenter: 'Spokesperson', animated: 'Animées', ad: 'Publicités' }
 
 const CAPTION_PATTERNS = [
-  [/^CONVRT UGC ad example\.?$/, () => 'Exemple de publicité UGC CONVRT.'],
+  [/^CONVRT UGC ad example\.?$/, () => 'Exemple de publicité UGC CONVRT Studio.'],
   [/^Creator-led UGC ad example (\d+)\.?$/, (n) => `Exemple de publicité UGC portée par un créateur n° ${n}.`],
   [/^UGC ad example (\d+)\.?$/, (n) => `Exemple de publicité UGC n° ${n}.`],
   [/^Spokesperson video example (\d+)\.?$/, (n) => `Exemple de vidéo Spokesperson n° ${n}.`],

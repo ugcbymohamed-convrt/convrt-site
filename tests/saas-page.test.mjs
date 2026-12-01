@@ -74,7 +74,7 @@ test('route: /saas-video-production is a public path (the approved keyword-to-pa
 
 test('head: approved title and description, unique, self-canonical (never the UGC or Spokesperson page), robots and sitemap follow the video gate', () => {
   const e = SITE_SEO[PATH]
-  assert.equal(e.title, 'SaaS & App Video Production | Explainers & Demos | CONVRT')
+  assert.equal(e.title, 'SaaS & App Video Production | Explainers | CONVRT Studio')
   assert.equal(e.description, 'Video production for SaaS and app brands: human-led explainers, product demos, animated videos and performance-driven ads, from concept to delivery.')
   assert.ok(e.description.length >= 120 && e.description.length <= 160, `description length ${e.description.length}`)
   assert.equal(e.canonicalPath, undefined, 'a canonical of its own, not a duplicate of another page')
@@ -85,7 +85,7 @@ test('head: approved title and description, unique, self-canonical (never the UG
   assert.equal(sitemapRoutes().includes(PATH), e.indexable)
   const html = page(PATH)
   const head = headOf(html)
-  assert.ok(head.includes('<title>SaaS &amp; App Video Production | Explainers &amp; Demos | CONVRT</title>'))
+  assert.ok(head.includes('<title>SaaS &amp; App Video Production | Explainers | CONVRT Studio</title>'))
   assert.ok(head.includes(`<link rel="canonical" href="${URL_}" />`))
   assert.equal((head.match(/rel="canonical"/g) || []).length, 1)
   assert.ok(!head.includes('href="https://www.convrt.studio/ugc-video-agency"') && !head.includes('href="https://www.convrt.studio/spokesperson-video-production"'), 'never canonicalised to another service page')
@@ -118,7 +118,7 @@ test('headline: one fixed sentence on two lines with no rolling word (owner copy
 test('empty hero: with no approved SaaS videos the three phones stay empty (no stand-in portraits, no video, no UGC imagery) and the live HTML starts no stream', () => {
   const hero = renderToStaticMarkup(createElement(Hero.default, { items: [], config: SAAS_HERO }))
   assert.ok(/aspect-\[9\/19\.5\]/.test(hero), 'the three-phone stage is there')
-  assert.ok(!/<video|<source/.test(hero) && !/<img (?![^>]*convrt-logo\.svg)/.test(hero), 'no video and no image other than the CONVRT logo watermark in the empty phones')
+  assert.ok(!/<video|<source/.test(hero) && !/<img (?![^>]*convrt-logo\.svg)/.test(hero), 'no video and no image other than the CONVRT Studio logo watermark in the empty phones')
   assert.ok(!/Previous video|Play video/.test(hero))
   assert.equal(SAAS_HERO.previewPortraits, false, 'the empty phones stay empty on preview hosts too')
   const html = rootOf(page(PATH))

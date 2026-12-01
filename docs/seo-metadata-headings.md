@@ -14,7 +14,7 @@ How titles, descriptions and headings are produced on convrt.studio, the targets
 The server-rendered HTML and the browser's head updates both read these files, so a direct load, an in-app navigation and a language switch give the same head.
 
 ## Targets (editorial, not search-engine rules)
-- **Title** about 45 to 60 characters, ending in `| CONVRT` (never `| CONVRT Studio`).
+- **Title** about 45 to 60 characters, ending in `| CONVRT Studio` (never the short `| CONVRT`: the brand is always written in full, `docs/brand-name.md`). The 16-character suffix leaves about 44 characters for the descriptive part, so keep that part short and keep the primary keyword first.
 - **Description** about 120 to 160 characters, specific to the page, in the page's own language.
 - Google publishes **no** fixed length for either: the result is cut to the device width. Bing's own Site Scan thresholds could not be confirmed from Microsoft's documentation, so
   160 characters is used as a prudent working limit. These numbers are reported as **warnings** and never fail the build; a natural, good description may exceed them.
@@ -51,3 +51,7 @@ node scripts/seo-audit.mjs --json out.json --csv out.csv --dist other/dist   # m
 - Left as they are on purpose: the homepage section headline "Worked with 500+ clients" (the owner's headline phrase), hidden tab content on `/pricing` (tabs), the two
   "Custom" package headings, the creator and admin utility pages' screen-reader H1.
 - Not implemented on the site: IndexNow.
+
+
+## Brand name
+Always refer to the business as CONVRT Studio. Never shorten the brand name to CONVRT or change its capitalisation. This applies to every locale, all website content, metadata, structured data, blog articles and future marketing materials. Titles, descriptions, `og:site_name`, Twitter cards, Organization.name and WebSite.name all read "CONVRT Studio" (`src/brand.js`); the Organization has no standalone "CONVRT" alias. See `docs/brand-name.md`.

@@ -73,7 +73,7 @@ test('blog: only PUBLISHED articles get a route (drafts and future-dated stay 40
 test('404.html: noindex, own title, no canonical, throws if the shell changes shape', () => {
   const shell = read('index.html')
   const html = notFoundHtml(shell)
-  assert.match(html, /<title>Page not found \| CONVRT<\/title>/)
+  assert.match(html, /<title>Page not found \| CONVRT Studio<\/title>/)
   assert.match(html, /<meta name="robots" content="noindex, follow" \/>/)
   assert.ok(!/<link[^>]+rel="canonical"/i.test(html))
   assert.ok(html.includes('<div id="root"></div>'), 'the 404 page stays an empty shell that boots the app')
@@ -244,7 +244,7 @@ test('HTTP: unknown URLs get a genuine 404 (and the 404 page is noindex, not the
     const r = await get(p)
     assert.equal(r.status, 404, p)
     const body = await r.text()
-    assert.match(body, /<title>Page not found \| CONVRT<\/title>/, p)
+    assert.match(body, /<title>Page not found \| CONVRT Studio<\/title>/, p)
     assert.match(body, /name="robots" content="noindex, follow"/, p)
     assert.ok(!/Performance Creative Studio for Paid Social/.test(body.replace(/<!--[\s\S]*?-->/g, '').match(/<title>[\s\S]*?<\/title>/)[0]), `${p} serves the homepage title`)
   }

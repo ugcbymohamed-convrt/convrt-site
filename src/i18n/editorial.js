@@ -14,13 +14,13 @@ export const EDITORIAL = {
   es: {
     languageLabels: ES.ES_LANGUAGE_LABELS, industryLabels: ES.ES_INDUSTRY_LABELS, typeLabels: ES.ES_TYPE_LABELS, productionLabels: ES.ES_PRODUCTION_LABELS,
     caption: ES.captionEs, faqTitles: ES.ES_FAQ_TITLES, stageTitles: ES.ES_STAGE_TITLES, finalCta: ES.ES_FINAL_CTA, sectionIntros: ES.ES_SECTION_INTROS,
-    testimonialsNote: null, formatMoney: formatMoneyEs, homeLabel: 'CONVRT — inicio', quoteLang: 'en',
+    testimonialsNote: null, formatMoney: formatMoneyEs, homeLabel: 'CONVRT Studio — inicio', quoteLang: 'en',
     turnaround: (a, b) => `${a.days} días laborables para ${a.name} y ${b.days} para ${b.name}, a partir de la aprobación de los conceptos y guiones, no desde el pago.`,
   },
   fr: {
     languageLabels: FR.FR_LANGUAGE_LABELS, industryLabels: FR.FR_INDUSTRY_LABELS, typeLabels: FR.FR_TYPE_LABELS, productionLabels: FR.FR_PRODUCTION_LABELS,
     caption: FR.captionFr, faqTitles: FR.FR_FAQ_TITLES, stageTitles: FR.FR_STAGE_TITLES, finalCta: FR.FR_FINAL_CTA, sectionIntros: FR.FR_SECTION_INTROS,
-    testimonialsNote: null, formatMoney: formatMoneyFr, homeLabel: 'CONVRT — accueil', quoteLang: 'en',
+    testimonialsNote: null, formatMoney: formatMoneyFr, homeLabel: 'CONVRT Studio — accueil', quoteLang: 'en',
     fallbackNote: 'en anglais',
     hideFounderOnCards: true, // the founder's videos carry no name line on the cards (the « N of these videos are by the founder » note under the filters was removed, owner 2026-11-24; the attribution stays in the data)
     headingBreak: true, // the Creator Showcase H1 breaks after « Explorez notre » (second segment on its own line from sm up)
@@ -45,7 +45,7 @@ export const EDITORIAL = {
   },
   // Arabic: its own components carry the Arabic vocabulary; only the intros are shared editorial data. No "originally written in English" line: the Arabic reviews are shown as approved Arabic text (owner, 2026-11-25).
   ar: {
-    sectionIntros: AR_SECTION_INTROS, faqTitles: {}, stageTitles: {}, testimonialsNote: null, homeLabel: 'CONVRT — الرئيسية', quoteLang: 'en',
+    sectionIntros: AR_SECTION_INTROS, faqTitles: {}, stageTitles: {}, testimonialsNote: null, homeLabel: 'CONVRT Studio — الرئيسية', quoteLang: 'en',
     /* Arabic: same structure as English; owner-written Modern Standard Arabic (2026-11-26). Both case-study phrases link their Arabic study (Graspo = organic, Elyon Dubai = paid advertising). */
     showcaseGuide: {
       heading: 'ماذا ستجد في مكتبة صناع المحتوى؟',

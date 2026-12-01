@@ -2,6 +2,7 @@ import { trackEvent } from '../../lib/analytics.js'
 import { scrollToApply } from '../../lib/roadmapForm.js'
 import { Arrow, ScrollCta, goToSection } from './shared.jsx'
 import { useTr } from '../../i18n/tr.js'
+import BrandText from '../BrandText.jsx'
 
 /* ─────────────────────────────────────────────
    HERO — one headline, one sentence, two CTAs, one trust line and a lightweight CSS + SVG
@@ -70,7 +71,7 @@ export default function ReferralHero() {
             <div className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-hairline bg-surface-1/60 px-3.5 py-1.5 backdrop-blur sm:rounded-full">
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-lime" aria-hidden="true" />
               <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-ink-muted min-[400px]:text-[11px] min-[400px]:tracking-[0.16em] sm:text-xs sm:tracking-[0.18em]">
-                {tr('CONVRT Referral Partner Program')}
+                <BrandText>{tr('CONVRT Studio Referral Partner Program')}</BrandText>
               </span>
             </div>
 
@@ -82,7 +83,7 @@ export default function ReferralHero() {
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-muted max-lg:mx-auto md:text-lg">
-              {tr('Introduce SaaS and e-commerce brands to CONVRT. Get rewarded when they become clients.')}
+              {tr('Introduce SaaS and e-commerce brands to CONVRT Studio. Get rewarded when they become clients.')}
             </p>
 
             <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">

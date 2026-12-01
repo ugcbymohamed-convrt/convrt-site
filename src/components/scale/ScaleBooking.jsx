@@ -24,7 +24,7 @@ export default function ScaleBooking() {
 
         <FadeUp show={visible} delay={100}>
           <p className="mt-5 text-base md:text-lg text-ink-muted leading-relaxed max-w-xl mx-auto">
-            We'll look at where you are now, what you're currently testing, and whether CONVRT is
+            We'll look at where you are now, what you're currently testing, and whether CONVRT Studio is
             the right creative partner to help you scale.
           </p>
         </FadeUp>

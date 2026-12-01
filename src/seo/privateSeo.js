@@ -9,19 +9,19 @@ const ROBOTS = 'noindex, nofollow, noarchive'
 
 const ENTRIES = {
   [PRIVATE_PATHS.creatorOnboarding]: {
-    title: 'Creator Network | CONVRT',
-    description: 'Private invitation for CONVRT freelance creators to submit a portfolio.',
+    title: 'Creator Network | CONVRT Studio',
+    description: 'Private invitation for CONVRT Studio freelance creators to submit a portfolio.',
   },
   [PRIVATE_PATHS.creatorAgreement]: {
-    title: 'Creator Portfolio Agreement | CONVRT',
+    title: 'Creator Portfolio Agreement | CONVRT Studio',
     description: 'The CONVRT Studio Creator Portfolio Agreement.',
   },
   [PRIVATE_PATHS.creatorPrivacy]: {
-    title: 'Creator Privacy Notice | CONVRT',
+    title: 'Creator Privacy Notice | CONVRT Studio',
     description: 'How CONVRT Studio handles information submitted by freelance creators.',
   },
   [PRIVATE_PATHS.creatorAdmin]: {
-    title: 'Creator review | CONVRT',
+    title: 'Creator review | CONVRT Studio',
     description: 'Private review area.',
   },
 }

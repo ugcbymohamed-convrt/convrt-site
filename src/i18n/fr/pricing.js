@@ -13,7 +13,7 @@ export const FR_PRICING = {
   locale: 'fr',
   currency: 'EUR',
   status: 'approved', // the EUR amounts are the owner-approved Spanish-market table (2026-11-21), reused for France by the owner's decision (Nov 2026)
-  approvedBy: 'CONVRT owner', // approved the EUR table on 2026-11-21 and confirmed in the French brief (2026-11-23) that France reuses it
+  approvedBy: 'CONVRT Studio owner', // approved the EUR table on 2026-11-21 and confirmed in the French brief (2026-11-23) that France reuses it
   approvedOn: '2026-11-23',
   placeholder: '[€ à confirmer]',
   format: formatMoneyFr,

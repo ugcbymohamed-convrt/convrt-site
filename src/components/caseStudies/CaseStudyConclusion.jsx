@@ -6,6 +6,7 @@ import { currentLocale } from '../../i18n/locale.js'
 import { stat } from './format.js'
 import { statNode } from '../graspo/GraspoMetrics.jsx'
 import { whenNear } from '../../lib/useReveal.js'
+import BrandText from '../BrandText.jsx'
 
 /* The closing section of a case study: ONE shared layout, two visual themes (owner brief, 2026-11-26).
      lime → the CONVRT brand (Graspo)          gold → the Elyon Dubai luxury palette (champagne gold on near-black)
@@ -82,7 +83,7 @@ export default function CaseStudyConclusion({ id, theme = 'lime', copy, figures,
             <Reveal state={state}>
               <div className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 backdrop-blur" style={{ borderColor: rgba(0.35), background: rgba(0.08) }}>
                 <span className="h-1.5 w-1.5 rounded-full animate-pulse" style={{ background: t.accent }} />
-                <span className={`text-xs font-medium uppercase tracking-[0.18em] ${theme === 'gold' ? '' : 'text-ink-muted'}`} style={theme === 'gold' ? { color: t.light } : undefined}>{copy.badge}</span>
+                <span className={`text-xs font-medium uppercase tracking-[0.18em] ${theme === 'gold' ? '' : 'text-ink-muted'}`} style={theme === 'gold' ? { color: t.light } : undefined}><BrandText>{copy.badge}</BrandText></span>
               </div>
             </Reveal>
 

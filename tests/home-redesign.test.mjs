@@ -54,7 +54,7 @@ test('founder statement: "Worked with 500+ clients" with the owner-approved foun
   // the approved reference carries only the eyebrow, the heading and a short disclosure: none of the former client copy is drawn any more
   const drawn = textOf(s.replace(/<nav aria-label="Client case studies[\s\S]*?<\/nav>/, ''))
   for (const gone of ["Long-form creatives that can't be skipped", 'Aesthetic transitions', 'Explore SaaS video production', 'Full case studies:', '100+ creatives tested', '6 million views']) assert.ok(!drawn.includes(gone), gone)
-  assert.ok(!/(500\+ clients (served|of CONVRT)|CONVRT.{0,20}500\+)/i.test(textOf(s)), 'never implies the 500+ clients were all CONVRT clients')
+  assert.ok(!/(500\+ clients (served|of CONVRT Studio)|CONVRT Studio.{0,20}500\+)/i.test(textOf(s)), 'never implies the 500+ clients were all CONVRT Studio clients')
   assert.ok(h.indexOf('id="showcase"') > h.indexOf('id="clients"'))
   const between = h.slice(h.indexOf('</section>', h.indexOf('id="clients"')), h.indexOf('id="showcase"'))
   assert.ok(!/linear-gradient\(to right, transparent 0%/.test(between), 'no SectionDivider between the logos and the founder statement')
@@ -294,7 +294,7 @@ test('creator carousel: eight approved, English-confirmed, distinct videos in th
   assert.equal((s.match(/<li class="w-\[66%\]/g) || []).length, 8)
   assert.match(textOf(s), /Real creators\. Real presence\. Ready for your brand\./)
   assert.ok(textOf(s).includes('Explore the people and creative styles behind our videos.'))
-  assert.ok(!textOf(s).includes('not necessarily productions by CONVRT'), 'the repeated disclaimer under the carousel is gone (owner, Nov 2026)')
+  assert.ok(!textOf(s).includes('not necessarily productions by CONVRT Studio'), 'the repeated disclaimer under the carousel is gone (owner, Nov 2026)')
   assert.ok(!/<video/.test(s), 'poster first: no video element or stream until a tap')
   assert.match(s, new RegExp(`<a href="${CREATOR_SHOWCASE_PATH}"[^>]*>\\s*Explore All Creators`))
   // all selected videos live in portfolio.js and stay valid for the Creator Showcase
@@ -401,7 +401,7 @@ test('Spanish homepage (Spanish review 3, Nov 2026): the same composition as Eng
   assert.ok(!/Proyectos que hablan|Quiero anuncios como estos|Read full review|Worked with|Real creators|showcase-tab-ecommerce|showcase-tab-saas/.test(h))
   const t = textOf(h)
   assert.match(t, /Más de\s+500\s+clientes\s*\.\s*\n?\s*Una experiencia que marca la diferencia\./)
-  assert.ok(t.includes('Experiencia acumulada del fundador en CONVRT y otros proyectos creativos.'))
+  assert.ok(t.includes('Experiencia acumulada del fundador en CONVRT Studio y otros proyectos creativos.'))
   // exactly two groups, three videos each, one front video; the mixed group is labelled as a portfolio selection, not a client
   assert.equal((h.match(/role="tab"[^>]*id="showcase-tab-/g) ?? []).length, 2)
   assert.ok(t.includes('E-commerce / UGC') && t.includes('Elyon Dubai · Perfumería de lujo · E-commerce'))

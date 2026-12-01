@@ -17,20 +17,20 @@ import { useTr } from '../../i18n/tr.js'
 
 export const TERMS = [
   'Rewards apply only to eligible new clients.',
-  'Participation requires CONVRT’s approval. Agency & Strategic Partners always need explicit approval.',
-  'CONVRT must confirm referral attribution and eligibility.',
-  'Prospects who were already active with CONVRT may be excluded.',
+  'Participation requires CONVRT Studio’s approval. Agency & Strategic Partners always need explicit approval.',
+  'CONVRT Studio must confirm referral attribution and eligibility.',
+  'Prospects who were already active with CONVRT Studio may be excluded.',
   'No self-referrals.',
   'No fraudulent or misleading submissions.',
-  'No unsolicited bulk outreach on CONVRT’s behalf.',
+  'No unsolicited bulk outreach on CONVRT Studio’s behalf.',
   'One reward structure per qualifying referral. The $150 reward and the 10% commission can’t be combined.',
   'Rewards are payable only after the referred client’s first qualifying payment clears and remains non-refundable. Payment method and timing are agreed with the partner.',
   'The 10% commission is capped at $500 per referred client and excludes taxes, refunds, and third-party pass-through costs.',
   'Refunded or cancelled projects may not qualify for a reward.',
-  'Production credit applies to eligible CONVRT services only. Its conditions are confirmed with the partner.',
+  'Production credit applies to eligible CONVRT Studio services only. Its conditions are confirmed with the partner.',
   'The FREE Creative Upgrade applies to the first qualifying paid video project: two additional edit-based variations made from approved project assets, not exchangeable for cash. It is separate from the Free Creative Growth Roadmap, Free Video Production Trial and 10 Free Ad Hooks, and doesn’t automatically combine with the free production trial. Eligibility and specifications are confirmed before purchase.',
   'Partners should disclose their financial incentive when making a referral, where required.',
-  'CONVRT may change or end the program going forward. Rewards already earned under confirmed terms are not removed retroactively.',
+  'CONVRT Studio may change or end the program going forward. Rewards already earned under confirmed terms are not removed retroactively.',
 ]
 
 export default function ReferralTerms() {
@@ -63,7 +63,7 @@ export default function ReferralTerms() {
                   {tr('Simple, Transparent Rewards.')}
                 </h2>
                 <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-muted max-md:mx-auto">
-                  {tr('Rewards apply to eligible new clients once their first qualifying payment clears. All referrals are reviewed and confirmed by CONVRT.')}
+                  {tr('Rewards apply to eligible new clients once their first qualifying payment clears. All referrals are reviewed and confirmed by CONVRT Studio.')}
                 </p>
               </div>
               <button

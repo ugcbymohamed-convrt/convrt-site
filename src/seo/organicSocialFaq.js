@@ -23,7 +23,7 @@ export const ORGANIC_SOCIAL_FAQ = [
     q: 'What is organic social media video production?',
     a: [
       'It is the planning, scripting, filming and editing of short-form videos that you publish on your own social media accounts, without paying to promote them. The aim is to give your audience a reason to follow, watch and engage, consistently over time.',
-      `CONVRT also publishes the content on your accounts and manages the community around it, according to the package you choose. Our organic packages cover ${PLATFORMS}.`,
+      `CONVRT Studio also publishes the content on your accounts and manages the community around it, according to the package you choose. Our organic packages cover ${PLATFORMS}.`,
     ],
   },
   {
@@ -37,7 +37,7 @@ export const ORGANIC_SOCIAL_FAQ = [
   },
   {
     id: 'types-of-social-video',
-    q: 'What types of social media videos can CONVRT create?',
+    q: 'What types of social media videos can CONVRT Studio create?',
     a: [
       'Short-form videos for your feed: educational Reels, creator-led stories, entertaining videos, product-focused videos and founder-led content are typical examples. We choose the mix with you during content planning, based on your brand and audience.',
       'Every video is professionally edited, and each post comes with a caption and post copy. Which formats a project includes depends on your package or custom brief.',

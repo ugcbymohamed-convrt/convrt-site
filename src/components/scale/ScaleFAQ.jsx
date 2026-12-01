@@ -9,8 +9,8 @@ import { useReveal } from '../../lib/useReveal.js'
 
 const FAQS = [
   {
-    q: 'How does CONVRT work with our existing media buyers or growth team?',
-    a: 'We don’t replace them. CONVRT owns creative strategy and production, the concepts, hooks and executions that get tested, and hands them to your media buyers or in-house team to launch. We’re the creative engine feeding their testing pipeline, not a replacement for it.',
+    q: 'How does CONVRT Studio work with our existing media buyers or growth team?',
+    a: 'We don’t replace them. CONVRT Studio owns creative strategy and production, the concepts, hooks and executions that get tested, and hands them to your media buyers or in-house team to launch. We’re the creative engine feeding their testing pipeline, not a replacement for it.',
   },
   {
     q: 'How do you decide which creative ideas to test?',
@@ -38,7 +38,7 @@ const FAQS = [
   },
   {
     q: 'What happens in the Roadmap strategy session?',
-    a: 'We look at your business, current paid acquisition and where creative is, or isn’t, holding you back, then figure out honestly whether CONVRT can help. If there’s a fit, we’ll talk next steps.',
+    a: 'We look at your business, current paid acquisition and where creative is, or isn’t, holding you back, then figure out honestly whether CONVRT Studio can help. If there’s a fit, we’ll talk next steps.',
   },
 ]
 

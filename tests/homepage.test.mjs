@@ -19,14 +19,14 @@ const graph = () => homeGraph(SITE_SEO['/'])['@graph']
 
 test('homepage title and description: approved wording, within search-result lengths, unique among pages', () => {
   const e = SITE_SEO['/']
-  assert.equal(e.title, 'CONVRT Studio | Performance Creative Agency')
+  assert.equal(e.title, 'Performance Creative Agency | CONVRT Studio')
   assert.equal(e.description, 'CONVRT Studio (convrt.studio) is a founder-led creative studio producing human-led UGC ads, spokesperson videos, SaaS and app videos and organic social video.')
   assert.ok(e.title.length <= 60 && e.description.length <= 160)
   for (const [p, o] of Object.entries(SITE_SEO)) if (p !== '/' && o.title) assert.ok(o.title !== e.title && o.description !== e.description, p)
   assert.equal(pageHead('/').url, `${SITE_URL}/`)
   assert.equal(pageHead('/').noindex, false)
   const html = read('index.html')
-  assert.ok(html.includes('<title>CONVRT Studio | Performance Creative Agency</title>'))
+  assert.ok(html.includes('<title>Performance Creative Agency | CONVRT Studio</title>'))
   assert.ok(!/Performance Creative Studio for Paid Social/.test(html + read('src/seo/siteSeo.js')))
 })
 
@@ -50,9 +50,9 @@ test('homepage FAQ: the approved questions and wording; no unverified claims; no
   const all = HOME_FAQ.map(homeFaqText).join(' ')
   assert.ok(!/significantly better results/i.test(all), 'unsubstantiated retainer claim removed')
   assert.ok(!/personally approved by the founder/i.test(all), 'founder-approval claim removed')
-  const diff = homeFaqText(faq('What makes CONVRT different'))
+  const diff = homeFaqText(faq('What makes CONVRT Studio different'))
   assert.match(diff, /Every project goes through our internal creative quality review\./)
-  assert.match(diff, /CONVRT is a founder-led creative studio/)
+  assert.match(diff, /CONVRT Studio is a founder-led creative studio/)
   assert.ok(!/prolific|personally produced|deeply understands/i.test(all), 'unsubstantiated founder claim replaced by a neutral, published description')
   assert.ok(!/guarantee|rich result|AI citation|rank/i.test(all))
 })
@@ -144,8 +144,8 @@ test('How It Works timeline: free-roadmap journey, approved copy, accurate claim
   // four stages, in order, with the approved title / primary / secondary / badge
   const stages = [
     ['Discovery', 'Free Creative Growth Roadmap', 'We learn about your brand, audience and goals, then develop five personalized ad concepts for you.', 'We walk through the ideas together, exploring creative angles and opportunities tailored to your business.', '5 free ad concepts'],
-    ['Your Decision', 'Like the Direction? Let’s Work Together.', 'Review your creative roadmap and decide whether you’d like CONVRT to bring those ideas to life.', 'If we’re a good fit, we agree on the project scope, deliverables and next steps before production begins.', 'No obligation'],
-    ['Production', 'From Concepts to Creatives', 'Once approved, we turn the creative direction into scripts, select the right talent, and handle filming and editing.', 'Strategy, scripting, creator casting, production and post-production — all managed by CONVRT.', 'End-to-end production'],
+    ['Your Decision', 'Like the Direction? Let’s Work Together.', 'Review your creative roadmap and decide whether you’d like CONVRT Studio to bring those ideas to life.', 'If we’re a good fit, we agree on the project scope, deliverables and next steps before production begins.', 'No obligation'],
+    ['Production', 'From Concepts to Creatives', 'Once approved, we turn the creative direction into scripts, select the right talent, and handle filming and editing.', 'Strategy, scripting, creator casting, production and post-production — all managed by CONVRT Studio.', 'End-to-end production'],
     ['Delivery', 'Review, Refine & Launch', 'Review your videos, request revisions within the agreed scope, and receive approved creatives ready for your channels.', 'Your finished videos are delivered in the agreed formats, ready for your team to publish or use in campaigns.', 'Ready-to-use videos'],
   ]
   let at = -1
@@ -163,7 +163,7 @@ test('How It Works timeline: free-roadmap journey, approved copy, accurate claim
   // one CTA, lime button style, existing roadmap URL, qualified and not a produced-video promise
   assert.equal((src.match(/<a\b/g) || []).length, 1, 'a single link in the section')
   assert.match(src, /<a\s+href=\{action\.href\}[\s\S]*?className="cta-gradient[^"]*"[^>]*>\s*\{locale === 'en' \? 'Get Your 5 Free Ad Concepts'/)
-  assert.ok(src.includes('For qualifying brands.') && src.includes('no obligation to hire CONVRT'))
+  assert.ok(src.includes('For qualifying brands.') && src.includes('no obligation to hire CONVRT Studio'))
   // no invented guarantees, timelines or ad-account management; no extra H1
   assert.ok(!/guarantee|within \d+|business days|manage[sd]? your (paid|ad)|ad account|<h1/i.test(src))
   assert.ok(!/five (free )?(fully )?produced videos|5 free videos/i.test(src))

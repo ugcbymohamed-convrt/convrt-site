@@ -98,7 +98,7 @@ test('head: localized article metadata, own canonical, hreflang, BlogPosting wit
   assert.equal(head.url, 'https://www.convrt.studio/es/blog/guia-de-prueba')
   assert.equal(head.lang, 'es')
   assert.equal(head.robots, 'index, follow')
-  assert.ok(head.title.endsWith('Blog de CONVRT'))
+  assert.ok(head.title.endsWith('Blog de CONVRT Studio'))
   assert.deepEqual(head.alternates.map((a) => a.hreflang).sort(), ['en', 'es', 'x-default'])
   const posting = head.jsonLd.find((n) => n['@type'] === 'BlogPosting')
   assert.equal(posting.inLanguage, 'es')

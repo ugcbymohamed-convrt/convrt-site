@@ -5,6 +5,7 @@ import { useTr, hrefFor } from '../../i18n/tr.js'
 import { currentLocale } from '../../i18n/locale.js'
 import { isEnglish } from '../caseStudies/format.js'
 import { heroCta } from '../caseStudies/cta.js'
+import BrandText from '../BrandText.jsx'
 
 /* The paper scene is drawn and animated left to right (its JS offsets are in screen pixels). In Arabic it runs as a dir="ltr" island, exactly as in English: sheets are objects, not text, and must never mirror
    or cross into the heading. `contents` keeps the wrapper out of the layout. */
@@ -73,7 +74,7 @@ export default function GraspoHero() {
           >
             <span className="h-1.5 w-1.5 rounded-full animate-pulse" style={{ background: ACCENT }} />
             <span className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: ACCENT }}>
-              {tr('Graspo × CONVRT, Case Study')}
+              <BrandText>{tr('Graspo × CONVRT Studio, Case Study')}</BrandText>
             </span>
           </div>
         </FadeUp>
@@ -93,7 +94,7 @@ export default function GraspoHero() {
 
         <FadeUp inView={inView} delay={180}>
           <p className="mt-7 text-base md:text-lg text-ink-muted leading-relaxed max-w-3xl mx-auto">
-            {tr('Graspo is an established European printing company. CONVRT built its Arabic-first social presence, turning printing expertise into millions of views and real MENA inquiries.')}
+            {tr('Graspo is an established European printing company. CONVRT Studio built its Arabic-first social presence, turning printing expertise into millions of views and real MENA inquiries.')}
           </p>
         </FadeUp>
 

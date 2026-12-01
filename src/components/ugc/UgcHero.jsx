@@ -54,7 +54,7 @@ export const UGC_HERO = {
   lead: ['to'],
   words: ['convrt', 'resonate', 'sell', 'connect'],
   sizer: 'resonate.',
-  description: 'CONVRT is an international, multilingual UGC agency and creative production studio. We script, film and edit human-created UGC ads with real creators, built for paid social.',
+  description: 'CONVRT Studio is an international, multilingual UGC agency and creative production studio. We script, film and edit human-created UGC ads with real creators, built for paid social.',
   primary: { label: 'Get 5 Free Ad Concepts', href: OFFER_PATHS.roadmap },
   secondary: { label: 'Explore Videos', href: CREATOR_SHOWCASE_PATH },
   track: { cta: 'ugc_page_cta_click', work: 'ugc_see_our_work_click' },

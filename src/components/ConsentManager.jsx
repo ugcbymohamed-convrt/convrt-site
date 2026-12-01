@@ -77,7 +77,7 @@ function Preferences({ initial, onSave, onClose }) {
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="consent-prefs-heading" className="max-h-[92svh] w-full max-w-lg overflow-y-auto rounded-3xl border border-hairline-strong bg-surface-1 p-5 shadow-2xl md:p-7">
         <h2 id="consent-prefs-heading" ref={headingRef} tabIndex={-1} className="font-display text-xl font-bold text-ink outline-none md:text-2xl">{tr('Cookie preferences')}</h2>
         <p className="mt-2 text-[14px] leading-relaxed text-ink-muted">
-          {tr('Choose which optional cookies CONVRT may use. You can change this at any time from “Cookie settings” in the footer.')}<PrivacyLink />
+          {tr('Choose which optional cookies CONVRT Studio may use. You can change this at any time from “Cookie settings” in the footer.')}<PrivacyLink />
         </p>
         <div className="mt-5 space-y-3">
           <Switch id="consent-necessary" checked disabled label={tr('Necessary')} description={tr('Remembers your choice here and keeps the site and forms working. Always on.')} onChange={() => {}} />
@@ -112,7 +112,7 @@ export default function ConsentManager() {
       {banner && !prefs && (
         <div role="region" aria-label={tr('Cookie consent')} className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-3xl rounded-2xl border border-hairline-strong bg-surface-1/95 p-4 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-md md:p-5">
           <p className="text-[14px] leading-relaxed text-ink-muted">
-            <span className="font-semibold text-ink">{tr('Cookies on CONVRT.')}</span> {tr('We would like to use analytics cookies to see which pages lead to enquiries. They stay off unless you accept.')}<PrivacyLink />
+            <span className="font-semibold text-ink">{tr('Cookies on CONVRT Studio.')}</span> {tr('We would like to use analytics cookies to see which pages lead to enquiries. They stay off unless you accept.')}<PrivacyLink />
           </p>
           <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
             <button type="button" className={`${btnPrimary} sm:min-w-[140px]`} onClick={() => save(GRANTED_CHOICE)}>{tr('Accept all')}</button>

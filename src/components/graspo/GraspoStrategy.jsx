@@ -53,7 +53,7 @@ export default function GraspoStrategy() {
             {tr('to social content.')}
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-balance text-[15px] md:text-base text-ink-muted leading-relaxed">
-            {tr("CONVRT ran Graspo's content as a system, not a posting schedule, strategy, production, localization and inbound handling working together so that attention had somewhere to go.")}
+            {tr("CONVRT Studio ran Graspo's content as a system, not a posting schedule, strategy, production, localization and inbound handling working together so that attention had somewhere to go.")}
           </p>
         </div>
 

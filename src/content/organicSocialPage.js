@@ -48,7 +48,7 @@ export const ORGANIC_HERO = {
 export const ORGANIC_PAGE_STAGES = [
   { id: 'strategy', title: 'Strategy & Content Planning', text: 'We study the brand, audience and communication goals, then develop relevant content ideas and an organized production plan.' },
   { id: 'scripts', title: 'Scripts & Creators', text: 'We develop the scripts, select appropriate creators or presenters, and prepare the content for production.' },
-  { id: 'filming', title: 'Filming & Editing', text: 'Our creators produce the footage, and CONVRT edits it into polished social media videos.' },
+  { id: 'filming', title: 'Filming & Editing', text: 'Our creators produce the footage, and CONVRT Studio edits it into polished social media videos.' },
   { id: 'publishing', title: 'Publishing & Community', text: 'Approved content is prepared for publishing, with posting and community management according to the selected package.' },
 ]
 
@@ -110,7 +110,7 @@ export const ORGANIC_PROOF = {
         { value: '3.4M', label: 'accounts reached' },
         { value: '75', label: 'unique inbound leads' },
       ],
-      context: 'CONVRT built an Arabic-first organic social presence for Graspo, a European printing company. Facebook and Instagram, 1 January to 19 June 2026.',
+      context: 'CONVRT Studio built an Arabic-first organic social presence for Graspo, a European printing company. Facebook and Instagram, 1 January to 19 June 2026.',
       disclaimer: 'Views and reach: Meta Business Suite. Leads: Graspo’s inbound tracker across Meta, email and WhatsApp. Results are specific to this client and period; they are not typical and not guaranteed.',
       href: '/case-studies/graspo',
     },

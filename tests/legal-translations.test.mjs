@@ -50,7 +50,7 @@ test('the approved page names are the h1 of each document, and the footer/nav na
     assert.deepEqual([TRUST_NAMES[l].privacy, TRUST_NAMES[l].terms, TRUST_NAMES[l].legalNotice], names, `${l} navigation names`)
   }
   assert.deepEqual([TRUST_NAMES.es.about, TRUST_NAMES.es.contact, TRUST_NAMES.fr.about, TRUST_NAMES.fr.contact, TRUST_NAMES.ar.about, TRUST_NAMES.ar.contact], ['Sobre nosotros', 'Contacto', 'À propos', 'Contact', 'من نحن', 'تواصل معنا'])
-  assert.deepEqual(Object.values(TRUST_NAMES.en), ['About CONVRT', 'Press & company facts', 'Contact', 'Privacy Policy', 'Terms and Conditions', 'Legal Notice'])
+  assert.deepEqual(Object.values(TRUST_NAMES.en), ['About CONVRT Studio', 'Press & company facts', 'Contact', 'Privacy Policy', 'Terms and Conditions', 'Legal Notice'])
 })
 
 test('identity and legal facts are preserved verbatim: operator name, NIF, postal address, email, tax disclosure; effective date kept, not replaced by today', () => {

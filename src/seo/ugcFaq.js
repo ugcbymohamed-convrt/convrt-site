@@ -150,7 +150,7 @@ export const UGC_FAQ = [
     id: 'best-suited',
     q: 'Which brands is this best suited to, and how many ads should we test?',
     a: [
-      'CONVRT works best with brands that run paid social and want to test several creative angles rather than rely on a single video. We work with brands across industries, including but not limited to SaaS, e-commerce, apps, technology and consumer products. When a project does not fit a standard package, we tailor one.',
+      'CONVRT Studio works best with brands that run paid social and want to test several creative angles rather than rely on a single video. We work with brands across industries, including but not limited to SaaS, e-commerce, apps, technology and consumer products. When a project does not fit a standard package, we tailor one.',
       `There is no universal number of creatives to test: it depends on your budget, audience, niche and conversion volume. We size a batch for learning, with ${SPRINT.concepts} or ${SPRINT_PLUS.concepts} concepts, include testing recommendations, and never guarantee specific results.`,
     ],
     links: [

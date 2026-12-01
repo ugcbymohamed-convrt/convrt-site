@@ -9,7 +9,7 @@ import { tr } from '../../i18n/tr.js'
 const FAQS = [
   {
     q: 'Is the Creative Growth Roadmap really free?',
-    a: 'Yes. For qualifying brands, we develop five tailored advertising concepts and present them during a complimentary creative strategy session. There’s no obligation to hire CONVRT.',
+    a: 'Yes. For qualifying brands, we develop five tailored advertising concepts and present them during a complimentary creative strategy session. There’s no obligation to hire CONVRT Studio.',
   },
   {
     q: 'Will you produce the five ads for free?',

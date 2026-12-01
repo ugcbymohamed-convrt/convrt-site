@@ -48,6 +48,6 @@ export default {
   "In the meantime, explore new creative directions with our free library of 10 advertising hooks.": "En attendant, explorez de nouvelles directions créatives avec notre bibliothèque gratuite de 10 hooks publicitaires.",
   "Get 10 Free Ad Hooks": "Recevoir 10 hooks offerts",
   "Looking for a Different Kind of Collaboration?": "Vous cherchez un autre type de collaboration ?",
-  "Our Creative Growth Roadmap is designed for brands preparing to produce and test their own video ads. If you’re a marketing agency, or you’d like to explore another type of collaboration with CONVRT, we’d still love to hear from you.": "Notre stratégie créative s’adresse aux marques qui se préparent à produire et à tester leurs propres vidéos publicitaires. Si vous êtes une agence marketing, ou si vous souhaitez explorer un autre type de collaboration avec CONVRT, nous serons ravis de vous lire.",
-  "Contact CONVRT": "Contacter CONVRT",
+  "Our Creative Growth Roadmap is designed for brands preparing to produce and test their own video ads. If you’re a marketing agency, or you’d like to explore another type of collaboration with CONVRT Studio, we’d still love to hear from you.": "Notre stratégie créative s’adresse aux marques qui se préparent à produire et à tester leurs propres vidéos publicitaires. Si vous êtes une agence marketing, ou si vous souhaitez explorer un autre type de collaboration avec CONVRT Studio, nous serons ravis de vous lire.",
+  "Contact CONVRT Studio": "Contacter CONVRT Studio",
 }

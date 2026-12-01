@@ -32,7 +32,7 @@ export default function ScaleFit() {
             <span className="h-px w-8 bg-lime" />
           </div>
           <h2 className="text-balance font-display font-bold text-ink tracking-display leading-[1.15] text-3xl md:text-[40px]">
-            Is CONVRT the right creative partner?
+            Is CONVRT Studio the right creative partner?
           </h2>
         </FadeUp>
 

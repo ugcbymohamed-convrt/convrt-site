@@ -268,14 +268,14 @@ export default function ScaleHero() {
 
             <FadeIn show={entered} delay={170}>
               <p className="text-balance mt-5 text-base md:text-lg text-ink-muted leading-relaxed max-w-lg mx-auto">
-                CONVRT develops, produces and iterates paid-social creative built to find what
+                CONVRT Studio develops, produces and iterates paid-social creative built to find what
                 converts, then makes more of it.
               </p>
             </FadeIn>
 
             <FadeIn show={entered} delay={240}>
               <p className="mt-7 text-sm font-medium text-ink-subtle">
-                A message from CONVRT's founder.
+                A message from CONVRT Studio's founder.
               </p>
             </FadeIn>
           </div>
@@ -316,7 +316,7 @@ export default function ScaleHero() {
                       />
                       <div className="pointer-events-none absolute top-3 left-3 md:top-5 md:left-5 flex items-center gap-2 rounded-full bg-black/50 backdrop-blur-md px-3.5 py-2">
                         <span className="h-1.5 w-1.5 rounded-full bg-lime" />
-                        <span className="text-[12px] font-medium text-white/85">Mohamed — Founder, CONVRT</span>
+                        <span className="text-[12px] font-medium text-white/85">Mohamed — Founder, CONVRT Studio</span>
                       </div>
                     </>
                   )}
@@ -371,7 +371,7 @@ export default function ScaleHero() {
                 <button
                   type="button"
                   onClick={handlePlay}
-                  aria-label="Play the CONVRT founder video"
+                  aria-label="Play the CONVRT Studio founder video"
                   className={`group absolute inset-x-0 flex items-center justify-center ${playing ? 'top-16 bottom-20' : 'top-0 bottom-14 md:bottom-16'}`}
                 >
                   <span className="relative flex h-20 w-20 md:h-24 md:w-24 items-center justify-center rounded-full transition-transform duration-300 ease-out group-hover:scale-[1.06] group-active:scale-95">
@@ -426,7 +426,7 @@ function FounderPlaceholderArt() {
         <span className="text-[10px] md:text-[11px] font-bold uppercase tracking-[0.28em] text-lime">
           Founder Briefing
         </span>
-        <span className="text-[12px] md:text-[13px] text-white/55">Mohamed — Founder, CONVRT</span>
+        <span className="text-[12px] md:text-[13px] text-white/55">Mohamed — Founder, CONVRT Studio</span>
       </div>
     </div>
   )

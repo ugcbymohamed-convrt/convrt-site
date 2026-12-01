@@ -59,7 +59,6 @@ export function organizationNode(locale = 'en') {
     '@type': 'Organization',
     '@id': ORG_ID,
     name: BRAND.name,
-    alternateName: BRAND.shortName,
     url: `${SITE_URL}/`,
     description: ORG_DESCRIPTION[locale] ?? BRAND.description,
     // One sentence that says which entity this is and where its official website is (docs/brand-entity.md). The same @id, so every page and language describes the SAME organization.
@@ -86,8 +85,6 @@ export function webSiteNode() {
     '@id': WEBSITE_ID,
     url: `${SITE_URL}/`,
     name: BRAND.name,
-    // The short form people and search engines also use for the site (Google's site-name guidance reads WebSite.name and alternateName).
-    alternateName: [BRAND.shortName],
     description: BRAND.description,
     publisher: { '@id': ORG_ID },
     // ONE WebSite for all four language versions of www.convrt.studio, identical wherever it is emitted.
@@ -520,7 +517,7 @@ export function ourWorkGraph({ title, description }) {
    beyond what the page text says. */
 /* Trails for the trust pages live apart from BREADCRUMB_TRAILS (which the service-page tests pin key by key). */
 const TRUST_TRAILS = {
-  [PATHS.about]: [{ name: 'Home', path: '/' }, { name: 'About CONVRT', path: PATHS.about }],
+  [PATHS.about]: [{ name: 'Home', path: '/' }, { name: 'About CONVRT Studio', path: PATHS.about }],
   [PATHS.press]: [{ name: 'Home', path: '/' }, { name: 'Company facts & press', path: PATHS.press }],
   [PATHS.contact]: [{ name: 'Home', path: '/' }, { name: 'Contact', path: PATHS.contact }],
   [PATHS.privacy]: [{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: PATHS.privacy }],

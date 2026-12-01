@@ -91,7 +91,7 @@ export function buildApplicationAlert(req, sel, { now }) {
     ['Submission id', req.submissionId],
   )
   return {
-    subject: `[CONVRT] New Project Application — ${shortName} ${billingLabel} — ${f.company}`,
+    subject: `[CONVRT Studio] New Project Application — ${shortName} ${billingLabel} — ${f.company}`,
     title: 'New project application (purchase intent). Review it and decide the next step; no calendar link was shared with the applicant.',
     rows,
     footer: 'Reply to this email to reach the applicant. Nothing was sent to the applicant automatically.',

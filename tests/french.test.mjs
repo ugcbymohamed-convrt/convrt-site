@@ -64,7 +64,7 @@ test('French copy rules: no banned filler, no straight apostrophes, no hand-type
   const DOLLAR = /\$\d[\d,]*(?:\.\d+)?/g
   const nums = (s) => (s.replace(/\{\{[^}]*\}\}/g, ' ').match(/\d+/g) ?? [])
   // owner-reviewed departures: the 10-free-hooks library is never promoted in French (its flow is English-only), the bracket options are client-supplied dollar bands
-  const OMIT = /free library of 10 ad hooks|^1 video( produced by CONVRT)?$|^2 bonus hook variations$|10 Free Ad Hooks|^5 winning ad concepts\.$|^Under \$5,000$|^\$5,000–\$20,000$|^\$20,000\+$|^10\+ videos$/
+  const OMIT = /free library of 10 ad hooks|^1 video( produced by CONVRT Studio)?$|^2 bonus hook variations$|10 Free Ad Hooks|^5 winning ad concepts\.$|^Under \$5,000$|^\$5,000–\$20,000$|^\$20,000\+$|^10\+ videos$/
   for (const [k, v] of Object.entries(DICTIONARIES.fr)) {
     for (const re of BANNED) assert.ok(!re.test(v), `banned phrase in: ${v.slice(0, 80)}`)
     assert.ok(!/'/.test(v), `straight apostrophe (use ’): ${v.slice(0, 80)}`)
@@ -184,7 +184,7 @@ test('French creator videos: nine valid French-only gallery videos (five of two 
   const founder = all.filter((v) => v.creatorId === 'fr-c03' && !v.showcase)
   assert.equal(founder.length, 4)
   for (const v of founder) {
-    assert.deepEqual(portfolioProblems(v), [], v.id); assert.equal(v.creator.displayName, 'Mohamed, fondateur de CONVRT'); assert.equal(v.creator.showName, true)
+    assert.deepEqual(portfolioProblems(v), [], v.id); assert.equal(v.creator.displayName, 'Mohamed, fondateur de CONVRT Studio'); assert.equal(v.creator.showName, true)
     assert.equal(v.brand, undefined); assert.equal(v.productionCredit, undefined); assert.equal(v.uploadDate, undefined); assert.equal(v.production, undefined); assert.ok(isDisplayable(v)); assert.ok(['gallery', 'hero'].includes(v.placement))
     assert.match(v.source.cloudflareId, /^[0-9a-f]{32}$/); assert.ok(fs.existsSync(path.join(ROOT, 'public', v.poster)), v.poster)
   }
@@ -267,7 +267,7 @@ test('French pages use the French share image with a French alt text', () => {
   for (const p of FR_URLS) {
     const h = headOf(page(p))
     assert.match(h, /property="og:image" content="https:\/\/www\.convrt\.studio\/og\/convrt-og-fr\.png"/, p)
-    assert.match(h, /og:image:alt" content="CONVRT : des vidéos publicitaires/, p)
+    assert.match(h, /og:image:alt" content="CONVRT Studio : des vidéos publicitaires/, p)
   }
 })
 
@@ -375,7 +375,7 @@ test('internal links: translated targets stay in French, every other target is a
   }
 })
 
-test('French pages: no VideoObject, no invented claims; CONVRT presents no French office or local team; founder figures stay attributed', () => {
+test('French pages: no VideoObject, no invented claims; CONVRT Studio presents no French office or local team; founder figures stay attributed', () => {
   for (const p of FR_URLS) {
     const t = textOf(page(p)).join(' ')
     assert.ok(!/bureau à (Paris|Lyon)|notre bureau|notre équipe (parisienne|française)|basés? (à|en) (Paris|France)|garantie? (de )?(ROAS|conversions|ventes)/i.test(t), p)
@@ -384,8 +384,8 @@ test('French pages: no VideoObject, no invented claims; CONVRT presents no Frenc
   // Revision 3: the stage is the founder-experience section (500+ clients), not a case study; the figures stay attributed to the founder's combined experience, once, concisely.
   assert.match(home, /Expérience du fondateur/i)
   assert.match(home, /Plus de 500 clients accompagnés/)
-  assert.match(home, /Une expérience acquise chez CONVRT et au fil de collaborations dans la production créative\./)
-  assert.match(home, /Expérience cumulée du fondateur, chez CONVRT et au fil de ses précédentes collaborations\./, 'the figures that remain are attributed to the founder’s combined experience')
+  assert.match(home, /Une expérience acquise chez CONVRT Studio et au fil de collaborations dans la production créative\./)
+  assert.match(home, /Expérience cumulée du fondateur, chez CONVRT Studio et au fil de ses précédentes collaborations\./, 'the figures that remain are attributed to the founder’s combined experience')
   assert.ok(!/Un premier projet|Cas client/i.test(home), 'no longer an individual case study')
 })
 

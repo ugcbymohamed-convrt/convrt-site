@@ -14,7 +14,7 @@
 ───────────────────────────────────────────── */
 
 export const PARTNER_TYPES = [
-  'Existing CONVRT client',
+  'Existing CONVRT Studio client',
   'Marketing agency',
   'Consultant',
   'UGC creator / video professional',

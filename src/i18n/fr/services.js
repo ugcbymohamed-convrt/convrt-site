@@ -6,7 +6,7 @@ export const FR_CORE_SERVICES = {
   },
   spokesperson: {
     name: 'Publicité vidéo Spokesperson',
-    description: 'Des vidéos Spokesperson qui présentent une offre clairement et inspirent confiance, produites de A à Z par CONVRT.',
+    description: 'Des vidéos Spokesperson qui présentent une offre clairement et inspirent confiance, produites de A à Z par CONVRT Studio.',
   },
   organic: {
     name: 'Production et gestion de contenus organiques pour les réseaux sociaux',
@@ -14,7 +14,7 @@ export const FR_CORE_SERVICES = {
   },
   saas: {
     name: 'Production vidéo pour SaaS et applications',
-    description: 'Production vidéo pour les éditeurs de SaaS, de logiciels et d’applications : vidéos explicatives, démonstrations produit, présentations pas à pas de l’application, vidéos explicatives animées, présentations de logiciels et d’applications portées par des humains et publicités vidéo, produites de A à Z par CONVRT.',
+    description: 'Production vidéo pour les éditeurs de SaaS, de logiciels et d’applications : vidéos explicatives, démonstrations produit, présentations pas à pas de l’application, vidéos explicatives animées, présentations de logiciels et d’applications portées par des humains et publicités vidéo, produites de A à Z par CONVRT Studio.',
   },
 }
 

@@ -264,7 +264,7 @@ export default function HooksSignupCard() {
               <p className="mt-3 text-center text-sm text-ink-muted">Delivered straight to your inbox.</p>
 
               <p className="mt-3 text-xs leading-relaxed text-ink-subtle">
-                By submitting, you ask CONVRT to email you this resource through our email provider, MailerLite. You may be
+                By submitting, you ask CONVRT Studio to email you this resource through our email provider, MailerLite. You may be
                 asked to confirm your email first. You get marketing emails only if you tick the box above.
                 {PRIVACY_POLICY_URL && (
                   <>

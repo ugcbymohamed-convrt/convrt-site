@@ -229,7 +229,7 @@ export default function ReferralForm({ preselect }) {
 
                     <div className="space-y-5 border-t border-hairline pt-7">
                       <CheckboxField name="consent" checked={values.consent} error={errors.consent} disabled={submitting} onChange={set('consent')}>
-                        {tr('I agree that CONVRT may store the details I’ve entered and use them to review this application and contact me about it.')}
+                        {tr('I agree that CONVRT Studio may store the details I’ve entered and use them to review this application and contact me about it.')}
                         {PRIVACY_POLICY_URL && (
                           <>
                             {' '}{tr('See the')}{' '}
@@ -315,7 +315,7 @@ function Received({ headingRef }) {
         <Check className="h-6 w-6" />
       </div>
       <h3 ref={headingRef} tabIndex={-1} className="mt-6 font-display text-2xl font-bold leading-tight tracking-display text-ink outline-none sm:text-3xl">
-        {tr('You’re One Step Closer to Becoming a CONVRT Partner.')}
+        {tr('You’re One Step Closer to Becoming a CONVRT Studio Partner.')}
       </h3>
       <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-ink-muted">
         {tr('Thanks for your interest! We’ve received your details and will review your application. If approved, we’ll send you everything you need to start referring.')}

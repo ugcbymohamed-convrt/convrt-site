@@ -16,7 +16,7 @@ import { useTr } from '../../i18n/tr.js'
 export const FAQS = [
   {
     q: 'Who can join?',
-    a: 'Clients, founders, creators, consultants, agencies and other professionals. CONVRT reviews and approves every application.',
+    a: 'Clients, founders, creators, consultants, agencies and other professionals. CONVRT Studio reviews and approves every application.',
   },
   {
     q: 'How much do I earn?',
@@ -28,23 +28,23 @@ export const FAQS = [
   },
   {
     q: 'When do I get paid?',
-    a: 'After the client’s first qualifying payment clears and stays non-refundable, and CONVRT confirms eligibility. Introductions, sign-ups and calls alone don’t earn a reward. Payment method and timing are agreed with you.',
+    a: 'After the client’s first qualifying payment clears and stays non-refundable, and CONVRT Studio confirms eligibility. Introductions, sign-ups and calls alone don’t earn a reward. Payment method and timing are agreed with you.',
   },
   {
     q: 'Can I become a strategic partner?',
-    a: 'Yes. Agencies and consultants can apply. Strategic partners need CONVRT’s approval first.',
+    a: 'Yes. Agencies and consultants can apply. Strategic partners need CONVRT Studio’s approval first.',
   },
   {
-    q: 'What if the company already contacted CONVRT?',
-    a: 'Previously active prospects may be excluded. CONVRT confirms attribution.',
+    q: 'What if the company already contacted CONVRT Studio?',
+    a: 'Previously active prospects may be excluded. CONVRT Studio confirms attribution.',
   },
   {
-    q: 'Do I need to sell CONVRT’s services?',
+    q: 'Do I need to sell CONVRT Studio’s services?',
     a: 'No. Make the introduction and we handle the conversation.',
   },
   {
     q: 'Can I track my referrals?',
-    a: 'Ask CONVRT for a status update any time. There’s no self-service dashboard at launch.',
+    a: 'Ask CONVRT Studio for a status update any time. There’s no self-service dashboard at launch.',
   },
 ]
 

@@ -109,7 +109,7 @@ test('pricing: headline, subtitle, renamed service, FAQ tabs on one row on deskt
   const html = page('pricing')
   const t = text(html)
   assert.match(h1('pricing'), /Tu aliado creativo\. A tu medida\./)
-  assert.match(t, /Desde vídeos publicitarios UGC hasta contenido orgánico para redes sociales\. Elige cómo quieres trabajar con CONVRT\./)
+  assert.match(t, /Desde vídeos publicitarios UGC hasta contenido orgánico para redes sociales\. Elige cómo quieres trabajar con CONVRT Studio\./)
   assert.match(t, /Montaje de vídeos/)
   assert.ok(!/Edición de vídeo corto/.test(t))
   for (const tab of ['Planes y precios', 'Producción y entrega', 'Derechos y extras', 'Redes sociales']) assert.ok(t.includes(tab), tab)
@@ -301,7 +301,7 @@ test('homepage copy (Spanish review 3): hero subtitle and offer line, services, 
     'Las buenas marcas', 'merecen mejores', 'anuncios.', 'Tanto si necesitas creativos para campañas en redes sociales, vídeos UGC, anuncios con spokesperson o un aliado creativo a largo plazo, creamos contenido diseñado para captar la atención del público actual.', 'Escríbenos',
     'Lo que suelen preguntarnos', 'las marcas.', 'Producción, plazos, precios y derechos de uso. Todo lo que necesitas saber antes de trabajar con nosotros.',
     '¿Cómo trabajáis con las marcas?', '¿Producís vídeos en varios idiomas?', '¿Creáis contenido para anuncios y redes sociales?', '¿Hacéis vídeos explicativos y demos para SaaS y aplicaciones?', '¿Con qué tipo de marcas trabajáis?',
-    '¿También os encargáis de las ideas y los guiones?', '¿Cuáles son vuestros plazos de entrega?', '¿Ofrecéis paquetes mensuales?', '¿Por qué trabajar con CONVRT?', '¿En qué se diferencia un influencer de un creador UGC?',
+    '¿También os encargáis de las ideas y los guiones?', '¿Cuáles son vuestros plazos de entrega?', '¿Ofrecéis paquetes mensuales?', '¿Por qué trabajar con CONVRT Studio?', '¿En qué se diferencia un influencer de un creador UGC?',
     '¿Te queda alguna duda?', 'Cuéntanos qué necesitas y te ayudamos a encontrar la mejor opción para tu marca.', 'Contacta con nosotros',
     // footer
     'Estudio creativo especializado en anuncios UGC, vídeos Spokesperson, contenido para redes sociales y estrategia creativa para marcas que quieren destacar.',
@@ -310,7 +310,7 @@ test('homepage copy (Spanish review 3): hero subtitle and offer line, services, 
   for (const s of ['Creativos en vídeo para', 'Las buenas marcas merecen mejores creativos', 'Lo que las marcas quieren saber', 'Un estudio creativo de alto rendimiento', 'Ha trabajado con', 'Ver nuestros trabajos']) assert.ok(!t.includes(s), `old wording gone: ${s}`)
   // the creator carousel: no generic "UGC · Español" labels, a short independent-creators note instead of the long disclaimer
   assert.ok(!/· Español/i.test(t) && !/CREATOR · /i.test(t), 'no language suffix on the Spanish creator cards')
-  assert.ok(!t.includes('No son necesariamente producciones realizadas por CONVRT') && !t.includes('Ejemplos de creadores independientes'), 'the repeated independent-creators line is gone')
+  assert.ok(!t.includes('No son necesariamente producciones realizadas por CONVRT Studio') && !t.includes('Ejemplos de creadores independientes'), 'the repeated independent-creators line is gone')
   // each service card links to its Spanish page
   for (const href of ['/es/ugc-video-agency', '/es/saas-video-production', '/es/spokesperson-video-production', '/es/social-media-video-production']) assert.ok(html.includes(`href="${href}"`), href)
 })

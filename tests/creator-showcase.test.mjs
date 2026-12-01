@@ -71,7 +71,7 @@ test('route: /creator-showcase is a public path, and CREATOR_SHOWCASE_PATH (used
 
 test('head: approved title, description from the actual portfolio, self-canonical, indexable only with approved videos, in the sitemap accordingly', () => {
   const e = SITE_SEO[PATH]
-  assert.equal(e.title, 'Creator Showcase | UGC Video Examples | CONVRT')
+  assert.equal(e.title, 'Creator Showcase | UGC Video Examples | CONVRT Studio')
   assert.ok(e.title.length <= 62)
   assert.ok(e.description.length >= 120 && e.description.length <= 160, `description length ${e.description.length}`)
   assert.ok(!/\d/.test(e.description), 'no counts or figures in the description')
@@ -82,7 +82,7 @@ test('head: approved title, description from the actual portfolio, self-canonica
   assert.ok(!titles.includes(e.title), 'unique title')
   const html = page(PATH)
   const head = headOf(html)
-  assert.ok(head.includes('<title>Creator Showcase | UGC Video Examples | CONVRT</title>'))
+  assert.ok(head.includes('<title>Creator Showcase | UGC Video Examples | CONVRT Studio</title>'))
   assert.ok(head.includes(`<link rel="canonical" href="${URL_}" />`))
   assert.equal((head.match(/rel="canonical"/g) || []).length, 1)
   assert.equal(/name="robots"/.test(head), !e.indexable)
@@ -98,7 +98,7 @@ test('static HTML: breadcrumb, one H1, the approved intro, two sections, the fir
   assert.ok(t.includes("See what's possible."))
   assert.ok(t.includes('Explore real creator videos across e-commerce, SaaS, services and more.'))
   assert.ok(!t.includes(CREATOR_EXAMPLES_NOTE), 'the repeated independent-creators disclaimer is not shown in the hero (owner, Nov 2026; provenance stays in the data, the About page and the legal pages)')
-  assert.ok(!/produced by CONVRT|CONVRT produced|our work|we produced/i.test(t.replace(CREATOR_EXAMPLES_NOTE, '')), 'no CONVRT-production claim beyond the disclaimer')
+  assert.ok(!/produced by CONVRT Studio|CONVRT Studio produced|our work|we produced/i.test(t.replace(CREATOR_EXAMPLES_NOTE, '')), 'no CONVRT-production claim beyond the disclaimer')
   assert.equal((html.match(/<section[\s>]/g) || []).length, 3, 'three sections: the hero, the library and the "what you will find" guide (Batch 2)')
   const shown = Math.min(selectOurWork().length, 12)
   assert.equal((html.match(/Play video:/g) || []).length, shown, 'the first page of approved videos is in the HTML (crawlable without the filter script)')
@@ -363,7 +363,7 @@ test('rename: canonical, og:url, sitemap and structured data all use /creator-sh
   assert.ok(!/our-work/.test(head + html.match(/<script type="application\/ld\+json"[\s\S]*?<\/script>/)?.[0]))
   const ld = JSON.stringify(jsonLdFor(PATH, SITE_SEO[PATH]))
   assert.ok(ld.includes(`${SITE_URL}/creator-showcase`) && !ld.includes('our-work'))
-  assert.equal(SITE_SEO[PATH].title, 'Creator Showcase | UGC Video Examples | CONVRT', 'the approved title is unchanged')
+  assert.equal(SITE_SEO[PATH].title, 'Creator Showcase | UGC Video Examples | CONVRT Studio', 'the approved title is unchanged')
   assert.deepEqual(CATEGORIES.map((c) => c.label).slice(0, 4), ['E-commerce', 'SaaS', 'Services', 'Organic Social'], 'the four approved filters, unchanged and in order (the Spokesperson filter follows them)')
   assert.ok(textOf(html).includes("See what's possible."))
 })
@@ -385,9 +385,9 @@ test('independence: the Showcase and the Spokesperson page each have their own U
 })
 
 // ── Creator Showcase positioning: independent creators, not CONVRT productions ──────────────────────
-const CLAIMS = /our productions?|client projects?|videos we (created|made|produced)|our campaign results?|CONVRT[- ]produced (ads|advertisements|videos)|produced by CONVRT for|our work\b/i
+const CLAIMS = /our productions?|client projects?|videos we (created|made|produced)|our campaign results?|CONVRT Studio[- ]produced (ads|advertisements|videos)|produced by CONVRT Studio for|our work\b/i
 
-test('regression: the page and its metadata never present the creator videos as CONVRT productions', () => {
+test('regression: the page and its metadata never present the creator videos as CONVRT Studio productions', () => {
   const html = page(PATH)
   const e = SITE_SEO[PATH]
   const visible = textOf(html)
@@ -399,28 +399,28 @@ test('regression: the page and its metadata never present the creator videos as 
   for (const f of ['VideoCard', 'VideoLightbox', 'PortfolioLibrary', 'OurWorkHero']) assert.ok(!CLAIMS.test(read(`src/components/ourwork/${f}.jsx`)), `${f}: copy`)
 })
 
-test('regression: structured data names CONVRT as producer only for a video explicitly marked production "convrt"', () => {
+test('regression: structured data names CONVRT Studio as producer only for a video explicitly marked production "convrt"', () => {
   const base = { uploadDate: '2026-02-03', source: { cloudflareId: 'abc123' } }
   const independent = videoObjectNode(sample({ ...base, production: 'independent' }))
   const unknown = videoObjectNode(sample({ ...base }))
   const convrt = videoObjectNode(sample({ ...base, production: 'convrt' }))
   for (const v of [independent, unknown]) {
     assert.ok(!('producer' in v) && !('publisher' in v) && !('creator' in v) && !('author' in v), 'no producer, publisher, creator or author is invented')
-    assert.ok(!JSON.stringify(v).includes('#organization'), 'CONVRT is not referenced')
+    assert.ok(!JSON.stringify(v).includes('#organization'), 'CONVRT Studio is not referenced')
   }
   assert.deepEqual(convrt.producer, { '@id': `${SITE_URL}/#organization` })
   // the page graph: CONVRT is the page's publisher (it runs the page), and no other video relationship exists
   const g = ourWorkGraph({ title: 't', description: 'd' })['@graph']
   assert.deepEqual(g.find((n) => n['@type'] === 'CollectionPage').publisher, { '@id': `${SITE_URL}/#organization` })
-  assert.ok(!g.some((n) => n['@type'] === 'VideoObject' && n.producer), 'no shipped video is declared as produced by CONVRT')
+  assert.ok(!g.some((n) => n['@type'] === 'VideoObject' && n.producer), 'no shipped video is declared as produced by CONVRT Studio')
 })
 
 test('regression: production attribution is unknown unless confirmed, and a label appears only for a confirmed value', () => {
-  assert.ok(PORTFOLIO.filter((v) => !v.id.startsWith('ar-graspo') && !v.id.startsWith('ar-organic')).every((v) => v.production === undefined), 'no entry claims who produced it yet (only the Arabic Graspo entries, which the published case study documents as CONVRT work)')
+  assert.ok(PORTFOLIO.filter((v) => !v.id.startsWith('ar-graspo') && !v.id.startsWith('ar-organic')).every((v) => v.production === undefined), 'no entry claims who produced it yet (only the Arabic Graspo entries, which the published case study documents as CONVRT Studio work)')
   assert.ok(portfolioProblems(sample({ production: 'agency' })).length, 'only independent | convrt')
   assert.equal(productionLabel(sample()), '')
   assert.equal(productionLabel(sample({ production: 'independent' })), 'Independent creator')
-  assert.equal(productionLabel(sample({ production: 'convrt' })), 'Produced by CONVRT')
+  assert.equal(productionLabel(sample({ production: 'convrt' })), 'Produced by CONVRT Studio')
   const lb = read('src/components/ourwork/VideoLightbox.jsx')
   assert.ok(/productionLabel\(item\)/.test(lb) && /\.filter\(Boolean\)/.test(lb), 'the player mentions production only when known')
 })
@@ -459,7 +459,7 @@ test('regression: the 11 original portfolio entries are intact (ids, media, perm
     '33a4063ee0e8dafe3379f0a97817036e', '63446474698139b4ac17c1f053212242', '1fc1374cdfe428d10bfc40ad4eff9693', 'c8914f7a0db3ac9f5ffd0721115dbe20',
     'b73842a409de5f4f6ae9d72733ea1152', '79b1cd5d22e9f13587ab547e438e29ef', '1188b4341860779830fa7365b1442959', '3a41e0f797a707576ff9af9fb9fb6a81',
     '749e2ad503f5db79d69086a47c59edd0', 'ff256a4643515d29b61c1f210c06476d', '8b15247d9a422614898b8bbb54591025'])
-  for (const v of original) assert.deepEqual(v.approval, { status: 'approved', portfolioUse: true, creatorConsent: true, approvedBy: 'CONVRT owner (confirmed in chat)', approvedOn: '2026-11-19' }, `${v.id}: permission record untouched`)
+  for (const v of original) assert.deepEqual(v.approval, { status: 'approved', portfolioUse: true, creatorConsent: true, approvedBy: 'CONVRT Studio owner (confirmed in chat)', approvedOn: '2026-11-19' }, `${v.id}: permission record untouched`)
   const ecommerce = ['ugc-hero-3', 'ugc-gal-1', 'ugc-gal-8', 'ugc-gal-3', 'ugc-gal-7'] // byte-identical to files in the Creator Showcase "E-commerce" folder
   for (const v of original) {
     if (ecommerce.includes(v.id)) assert.equal(v.industry, 'ecommerce', `${v.id}: classified by its folder`)

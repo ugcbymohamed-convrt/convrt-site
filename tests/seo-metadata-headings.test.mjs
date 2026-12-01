@@ -18,7 +18,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8')
 
 // ── the checker itself, on synthetic pages ────────────────────────────────────────────────────────
-const shell = ({ lang = 'en', title = '<title>A fine page title for a test | CONVRT</title>', desc = '<meta name="description" content="A description long enough to be a sensible one for this synthetic test page, no more." />', body = '<h1>Main</h1>', robots = '' } = {}) =>
+const shell = ({ lang = 'en', title = '<title>A fine page title for a test | CONVRT Studio</title>', desc = '<meta name="description" content="A description long enough to be a sensible one for this synthetic test page, no more." />', body = '<h1>Main</h1>', robots = '' } = {}) =>
   `<!doctype html><html lang="${lang}"><head>${title}${desc}${robots}<link rel="canonical" href="https://www.convrt.studio/x" /></head><body><div id="root">${body}</div></body></html>`
 const codes = (html, url = '/x') => problems([auditHtml(url, html)]).filter((i) => i.level === 'ERROR').map((i) => i.code)
 
@@ -90,6 +90,7 @@ test('the rolling headline word is drawn by CSS, so the H1 holds one word at eve
   assert.ok(!/<span aria-hidden="true">\{`\$\{ROTATING\[next\]\}/.test(read('src/components/ugc/UgcHero.jsx')), 'the incoming word is no longer a text node')
 })
 
-test('the brand suffix is consistent: every title that ends with a brand ends with "| CONVRT" (never "CONVRT Studio")', () => {
-  for (const p of pages.filter((x) => x.indexable)) assert.ok(!/\| CONVRT Studio$/.test(p.title), `${p.url}: ${p.title}`)
+test('the brand suffix is consistent: every title that ends with a brand ends with "| CONVRT Studio" (never the short "| CONVRT")', () => {
+  for (const p of pages) assert.ok(!/\| CONVRT$/.test(p.title), `${p.url}: ${p.title}`)
+  assert.ok(pages.filter((x) => x.indexable && /\| CONVRT Studio$/.test(x.title)).length >= 40, 'the approved suffix is on the indexable pages')
 })

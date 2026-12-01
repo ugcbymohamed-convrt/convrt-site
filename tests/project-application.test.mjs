@@ -121,7 +121,7 @@ test('server: the price, currency and commitment come from the pricing configura
   const mail = f.calls[0].body
   assert.match(mail.text, /Current package price: \$3,500 USD/)
   assert.match(mail.text, /Currency: USD/); assert.doesNotMatch(mail.text, /JPY/)
-  assert.equal(mail.subject, '[CONVRT] New Project Application — Sprint One-time — Brand')
+  assert.equal(mail.subject, '[CONVRT Studio] New Project Application — Sprint One-time — Brand')
   assert.equal(mail.reply_to, 'ana@example.com')
   assert.equal(f.calls[0].init.headers['Idempotency-Key'], 'convrt-project-application-abcd1234-abcd-4abc-8abc-abcdef123456')
   for (const l of ['es', 'fr']) {
@@ -139,7 +139,7 @@ test('server: the notification names every qualifying field and says it is a pur
     'Type of production required: Organic social videos, SaaS and app videos', 'Estimated project budget (USD): $6,000–$12,000', 'Production languages: Spanish, Other: Catalan', 'Desired start date: 2026-12-01', 'Pricing acknowledgement: Yes: understands that pricing will be determined',
     'Submitted: 2026-11-26T20:00:00.000Z', 'Website locale: en (English)', 'Source page: pricing', 'Landing page: /pricing', 'Campaign attribution: utm_source=google']) assert.ok(t.includes(must), must)
   assert.doesNotMatch(t, /Monthly advertising spend/, 'no paid-ads question for organic'); assert.doesNotMatch(t, /foo=/, 'only utm_* attribution is kept')
-  const subj = f.calls[0].body.subject; assert.match(subj, /^\[CONVRT\] New Project Application — Custom organic content production Custom proposal — Brand$/)
+  const subj = f.calls[0].body.subject; assert.match(subj, /^\[CONVRT Studio\] New Project Application — Custom organic content production Custom proposal — Brand$/)
 })
 
 test('server: euro ranges for Spanish and French, dollar ranges for English and Arabic (qualification ranges, not conversions)', () => {
@@ -296,7 +296,7 @@ test('delivery is identical for all four locales: one Resend call, owner recipie
     assert.equal(c.url, 'https://api.resend.com/emails')
     assert.deepEqual(c.body.to, ['mohamed@convrt.studio'], `${locale}: owner recipient`)
     assert.equal(c.body.reply_to, 'ana@example.com')
-    assert.match(c.body.subject, /^\[CONVRT\] New Project Application — /)
+    assert.match(c.body.subject, /^\[CONVRT Studio\] New Project Application — /)
     assert.match(c.body.text, new RegExp(`Website locale: ${locale} `), `${locale}: the owner can see the language`)
     assert.equal(c.init.headers['Idempotency-Key'], 'convrt-project-application-abcd1234-abcd-4abc-8abc-abcdef123456', 'the same submission id is the same email')
   }
