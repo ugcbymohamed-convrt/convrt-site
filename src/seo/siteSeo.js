@@ -116,7 +116,7 @@ export const SITE_SEO = {
   '/case-studies': { canonicalPath: '/case-studies/graspo', indexable: true },
   // Paid-acquisition landing page, intentionally outside organic search (see ScalePage.jsx).
   '/scale': {
-    title: 'Free Creative Growth Roadmap | CONVRT Studio Performance Creative Studio',
+    title: 'Free Creative Growth Roadmap | CONVRT Studio',
     description:
       'CONVRT Studio is a performance creative partner for growth teams running paid social. Founder-led, agency-grade, built around testing. Start with a free Creative Growth Roadmap.',
     robots: 'noindex, follow',

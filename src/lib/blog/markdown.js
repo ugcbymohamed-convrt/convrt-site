@@ -27,6 +27,15 @@ export function slugifyHeading(text) {
     .replace(/^-+|-+$/g, '') || 'section'
 }
 
+/* BACKWARD-COMPATIBLE ANCHORS. Before the brand standardisation a heading such as "What does CONVRT charge …?" had the id `what-does-convrt-charge-…`; with the full name the id is
+   `what-does-convrt-studio-charge-…`. A link shared with the old fragment must still land on the section, so a heading that names the brand also exposes the id it would have had
+   with the shortened name (docs/brand-name.md, "Old anchors"). Returns [] when the heading does not name the brand. */
+export function legacyHeadingIds(text, taken = new Set()) {
+  if (!/CONVRT Studio/.test(text)) return []
+  const old = slugifyHeading(text.replace(/CONVRT Studio/g, 'CONVRT'))
+  return old !== slugifyHeading(text) && !taken.has(old) ? [old] : []
+}
+
 /* Only these URL shapes are ever turned into href/src. Everything else is dropped. */
 export function safeUrl(url) {
   const u = String(url).trim()
@@ -191,7 +200,9 @@ export function parseMarkdown(source) {
         if (level === 1) fail('use ## for sections: the article title is the page H1')
         if (level > 3) fail('use only ## and ### headings')
         const inline = parseInline(h[2])
-        blocks.push({ type: 'heading', level, id: uniqueId(inlineText(inline)), inline })
+        const headingText = inlineText(inline)
+        const id = uniqueId(headingText)
+        blocks.push({ type: 'heading', level, id, legacyIds: legacyHeadingIds(headingText, new Set(ids.keys())), inline })
         i++
         continue
       }

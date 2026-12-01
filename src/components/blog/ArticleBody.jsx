@@ -48,7 +48,13 @@ function Block({ b }) {
         b.level === 2
           ? 'mb-4 mt-14 scroll-mt-28 font-display text-[1.65rem] font-bold leading-[1.15] tracking-display text-ink first:mt-0 md:scroll-mt-32 md:text-[2rem]'
           : 'mb-3 mt-9 scroll-mt-28 font-display text-xl font-bold leading-snug tracking-snug text-ink md:scroll-mt-32 md:text-2xl'
-      return <H id={b.id} className={cls}><Inline nodes={b.inline} /></H>
+      return (
+        <>
+          {/* old (pre-brand-standardisation) fragment ids keep landing on the section; same scroll offset as the heading */}
+          {(b.legacyIds || []).map((old) => <span key={old} id={old} aria-hidden="true" className="block h-0 scroll-mt-28 md:scroll-mt-32" />)}
+          <H id={b.id} className={cls}><Inline nodes={b.inline} /></H>
+        </>
+      )
     }
     case 'paragraph':
       return <p className={`my-5 ${body}`}><Inline nodes={b.inline} /></p>
