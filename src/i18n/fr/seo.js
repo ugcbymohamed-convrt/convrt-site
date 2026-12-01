@@ -34,10 +34,15 @@ export const FR_PRIMARY_KEYWORDS = {
 }
 
 export const FR_SEO = {
-  '/about': {
-    title: 'À propos de CONVRT | Studio de production vidéo créative',
+  '/press': {
+    title: 'CONVRT Studio | Informations sur l’entreprise et presse',
     description:
-      'CONVRT est un studio créatif qui associe stratégie, créateurs et production vidéo pour créer des vidéos qui captent l’attention et font progresser les marques.',
+      'Nom officiel, site web, services, langues, fondateur et profils vérifiés de CONVRT Studio, un studio de production vidéo créative dirigé par son fondateur.',
+  },
+  '/about': {
+    title: 'À propos de CONVRT Studio | Studio vidéo créatif',
+    description:
+      'CONVRT Studio est un studio créatif qui associe stratégie, créateurs et production vidéo pour créer des vidéos qui captent l’attention des marques.',
   },
   '/contact': {
     title: 'Contact | Parlons de votre projet | CONVRT',
@@ -60,9 +65,9 @@ export const FR_SEO = {
       'Qui exploite convrt.studio : exploitant, numéro fiscal (NIF), adresse postale et coordonnées exigés par la loi espagnole, et conditions d’utilisation.',
   },
   '/': {
-    title: 'Agence vidéo publicitaire et création de contenus | CONVRT',
+    title: 'CONVRT Studio | Agence vidéo publicitaire et contenus',
     description:
-      'CONVRT crée des publicités vidéo, des contenus UGC et des vidéos SaaS. Une stratégie créative et une production pensées pour la performance.',
+      'CONVRT Studio crée des publicités vidéo, des contenus UGC et des vidéos SaaS. Une stratégie créative et une production pensées pour la performance.',
     ogTitle: 'CONVRT : des vidéos publicitaires pensées pour capter l’attention',
     ogDescription: 'Publicités UGC, vidéos Spokesperson, contenus pour les réseaux sociaux et stratégie créative, pour des campagnes qui se démarquent.',
   },

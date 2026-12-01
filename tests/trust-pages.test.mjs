@@ -151,7 +151,7 @@ test('share tags: og:image (+ size and alt), twitter:image and a large card; no 
   assert.equal(meta('og:image:alt'), OG_IMAGE.alt); assert.equal(meta('twitter:image:alt'), OG_IMAGE.alt)
   assert.equal(meta('twitter:card'), 'summary_large_image')
   assert.equal(meta('og:url'), `${SITE_URL}/pricing`)
-  assert.equal(meta('og:site_name'), 'CONVRT')
+  assert.equal(meta('og:site_name'), 'CONVRT Studio')
   const bare = buildHeadSpec({ title: 't', description: 'd', url: `${SITE_URL}/x` })
   assert.equal(bare.metas.find((m) => m.key === 'twitter:card').content, 'summary')
   assert.ok(!bare.metas.some((m) => m.key === 'og:image'))

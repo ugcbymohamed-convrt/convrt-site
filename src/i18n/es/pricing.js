@@ -34,4 +34,5 @@ export const ES_PRICING = {
 }
 
 /* The Spanish pages that show a price. If the config were ever set back to 'pending' these pages would be launch-blocked again. (A test builds every Spanish page and fails if one outside this list renders the placeholder.) */
-export const ES_PRICED_PAGES = ['/pricing', '/ugc-video-agency', '/spokesperson-video-production', '/social-media-video-production']
+/* '/about' and '/press' show the two entry prices (src/content/entityFacts.js pricingLine), so they are priced pages too. */
+export const ES_PRICED_PAGES = ['/pricing', '/ugc-video-agency', '/spokesperson-video-production', '/social-media-video-production', '/about', '/press']

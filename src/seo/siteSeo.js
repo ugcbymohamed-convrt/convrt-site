@@ -20,7 +20,7 @@
 import {
   SITE_URL, OG_IMAGE, OFFER_PATHS, PROJECT_APPLICATION_PATH, REFERRALS_PATH,
   ROADMAP_INDEXABLE, FREE_HOOKS_INDEXABLE, RISK_FREE_INDEXABLE, REFERRALS_INDEXABLE,
-  ABOUT_PATH, CONTACT_PATH, PRIVACY_PATH, TERMS_PATH, LEGAL_NOTICE_PATH, TRUST_PAGES_PUBLISHED,
+  ABOUT_PATH, PRESS_PATH, CONTACT_PATH, PRIVACY_PATH, TERMS_PATH, LEGAL_NOTICE_PATH, TRUST_PAGES_PUBLISHED,
 } from '../config.js'
 import { jsonLdFor } from './structuredData.js'
 import { PATHS } from '../routes.js'
@@ -33,9 +33,9 @@ import { selectOurWork, selectSpokespersonHero, selectSpokespersonGallery, selec
 
 export const SITE_SEO = {
   '/': {
-    title: 'Performance Creative Agency | CONVRT',
+    title: 'CONVRT Studio | Performance Creative Agency',
     description:
-      'CONVRT is a performance creative agency producing human-led UGC ads, spokesperson videos, SaaS videos and social content for brands ready to scale.',
+      'CONVRT Studio (convrt.studio) is a founder-led creative studio producing human-led UGC ads, spokesperson videos, SaaS and app videos and organic social video.',
     ogTitle: 'CONVRT — Performance creatives that convert.',
     ogDescription:
       'UGC ads, spokesperson videos, organic social content, and creative strategy — built to stop the scroll and drive action.',
@@ -152,9 +152,16 @@ export const SITE_SEO = {
   // approval is that all four are public and indexable (self-referencing canonical, sitemap, footer links), so one flag controls all four; there is no
   // separate permanent noindex for Privacy and Terms any more.
   [ABOUT_PATH]: {
-    title: 'About CONVRT | Creative Video Production Studio',
+    title: 'About CONVRT Studio | Creative Video Production Studio',
     description:
-      'Founder-led creative studio producing UGC ads, SaaS and app videos, spokesperson videos and organic social content in English, Spanish, French and Arabic.',
+      'CONVRT Studio is a founder-led creative studio producing UGC, SaaS and app, spokesperson and organic social videos in English, Spanish, French and Arabic.',
+    indexable: TRUST_PAGES_PUBLISHED,
+  },
+  // Company facts and press information (docs/brand-entity.md): the one place that states who CONVRT Studio is and which website and profiles are official. Indexable with the other trust pages.
+  [PRESS_PATH]: {
+    title: 'CONVRT Studio | Company Facts & Press Information',
+    description:
+      'Official name, website, services, languages, founder and verified profiles of CONVRT Studio, a founder-led creative video production studio at convrt.studio.',
     indexable: TRUST_PAGES_PUBLISHED,
   },
   [CONTACT_PATH]: {

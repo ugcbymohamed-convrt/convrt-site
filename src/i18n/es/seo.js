@@ -29,9 +29,14 @@ export const ES_OG_IMAGE_ALT = 'CONVRT: creativos de alto rendimiento diseñados
 
 export const ES_SEO = {
   '/about': {
-    title: 'Sobre CONVRT | Estudio creativo de producción de vídeo',
+    title: 'Sobre CONVRT Studio | Estudio creativo de vídeo',
     description:
-      'CONVRT es un estudio creativo que une estrategia, creadores y producción de vídeo para crear contenido que capta la atención y mejora los resultados.',
+      'CONVRT Studio es un estudio creativo que une estrategia, creadores y producción de vídeo para crear contenido que capta la atención y mejora los resultados.',
+  },
+  '/press': {
+    title: 'CONVRT Studio | Datos de la empresa e información de prensa',
+    description:
+      'Nombre oficial, sitio web, servicios, idiomas, fundador y perfiles verificados de CONVRT Studio, estudio de producción de vídeo dirigido por su fundador.',
   },
   '/contact': {
     title: 'Contacto | Cuéntanos tu proyecto | CONVRT',
@@ -54,9 +59,9 @@ export const ES_SEO = {
       'Quién gestiona convrt.studio: el titular, el NIF, la dirección postal y los datos de contacto que exige la ley española, y cómo puede utilizarse el sitio web.',
   },
   '/': {
-    title: 'Agencia de vídeos publicitarios para marcas | CONVRT',
+    title: 'CONVRT Studio | Agencia de vídeos publicitarios para marcas',
     description:
-      'Creamos vídeos publicitarios, anuncios UGC y contenido para redes sociales. Estrategia creativa y producción de vídeo para marcas que quieren crecer.',
+      'CONVRT Studio crea vídeos publicitarios, anuncios UGC y contenido para redes sociales. Estrategia creativa y producción de vídeo para marcas que quieren crecer.',
     ogTitle: 'CONVRT: creativos de alto rendimiento que convierten',
     ogDescription: 'Anuncios UGC, vídeos Spokesperson, contenido orgánico y estrategia creativa, pensados para frenar el scroll y generar acción.',
   },

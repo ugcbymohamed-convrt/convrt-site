@@ -4,6 +4,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { TRUST_CONTENT } from '../src/content/trustPages.js'
+import { pricingLine } from '../src/content/entityFacts.js'
 import { HOME_FAQ, homeFaqText } from '../src/seo/homeFaq.js'
 import { UGC_FAQ, ugcFaqText } from '../src/seo/ugcFaq.js'
 import { SPOKESPERSON_FAQ } from '../src/seo/spokespersonFaq.js'
@@ -38,9 +39,11 @@ test('About at a glance: services, who we serve, production model, founder, lang
   assert.ok(g.includes(BRAND.founder.name) && g.includes('convrt.studio'))
   const links = JSON.stringify(section('CONVRT Studio at a glance'))
   for (const href of ['/ugc-video-agency', '/saas-video-production', '/spokesperson-video-production', '/social-media-video-production', '/pricing', '/case-studies/graspo', '/case-studies/elyon']) assert.ok(links.includes(`|${href}]]`), href)
-  assert.ok(links.includes('linkedin.com/company/123164137') && links.includes('instagram.com/convrtcreativestudio') && links.includes('linkedin.com/in/'), 'the three existing public profiles')
-  // not a second Pricing page: no prices, quantities, revisions, turnaround or commitments
-  assert.ok(!/\$\s?\d|business days|rounds of revisions|month commitment|six-month|finished ad versions|per month|a month/i.test(g), 'no package terms in the glance')
+  assert.ok(links.includes('linkedin.com/company/convrtstudio') && links.includes('instagram.com/convrtcreativestudio') && links.includes('linkedin.com/in/'), 'the three existing public profiles')
+  // not a second Pricing page: only the two entry prices (read from the business data by pricingLine, docs/brand-entity.md), no quantities, revisions, turnaround or commitments
+  const rest = g.replace(pricingLine('en').replace(/\[\[([^\]|]+)\|[^\]]+\]\]/g, '$1'), '')
+  assert.ok(g.includes('Paid social packages start at $3,000 per month') && g.includes('organic social packages at $1,500 per month'), 'the glance states the two entry prices')
+  assert.ok(!/\$\s?\d|business days|rounds of revisions|month commitment|six-month|finished ad versions|per month|a month/i.test(rest), 'no other package terms in the glance')
   assert.ok(g.length < 2200, `concise (${g.length} characters)`)
 })
 
@@ -86,8 +89,9 @@ test('About scope section: the four distinctions, the existing sentences kept ve
   assert.ok(!/\b(he|she|his|her|him)\b/i.test(aboutText), 'no pronouns assumed for the founder')
 })
 
-test('Pricing figures are not duplicated on About and still equal the approved data on the Pricing source', () => {
-  assert.ok(!/\$3,000|\$3,500|\$5,000|\$6,000|\$1,500|\$2,500|\$250/.test(aboutText))
+test('About shows only the two entry prices (read from the business data) and they still equal the approved data on the Pricing source', () => {
+  assert.ok(!/\$3,500|\$5,000|\$6,000|\$2,500|\$250/.test(aboutText), 'no other package price on About')
+  assert.ok(aboutText.includes('$' + SPRINT.monthly.amount.toLocaleString('en-US')) && aboutText.includes('$' + ORGANIC.light.monthly.amount.toLocaleString('en-US')))
   assert.deepEqual([SPRINT.monthly.amount, SPRINT.oneOff.amount, SPRINT_PLUS.monthly.amount, SPRINT_PLUS.oneOff.amount, ORGANIC.light.monthly.amount, ORGANIC.growth.monthly.amount], [3000, 3500, 5000, 6000, 1500, 2500])
   assert.equal(SPRINT.variations, 15); assert.equal(SPRINT_PLUS.variations, 30)
   assert.equal(SPRINT.turnaroundBusinessDays, 10); assert.equal(SPRINT_PLUS.turnaroundBusinessDays, 15)
@@ -106,7 +110,7 @@ test('shared language wording: "subject to creator availability" in every langua
 })
 
 test('Home FAQ production answer: concise, covers remote, on-location in Spain and other countries by approval; not remote-only; no new FAQ entry', () => {
-  assert.equal(HOME_FAQ.length, 12, 'no FAQ entry was added')
+  assert.equal(HOME_FAQ.length, 13, 'only the "What is CONVRT Studio?" entry (docs/brand-entity.md) was added to the original twelve')
   const f = HOME_FAQ.find((x) => /other languages and for other markets/.test(x.q))
   assert.equal(f.a.length, 3)
   assert.equal(f.a[1], `${PRODUCTION_MODEL.text} ${PRODUCTION_MODEL.scope}`)

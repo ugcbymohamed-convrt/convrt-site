@@ -33,7 +33,7 @@ import { money } from '../src/i18n/money.js'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8')
-const FR_PAGES = ['/', '/ugc-video-agency', '/spokesperson-video-production', '/social-media-video-production', '/saas-video-production', '/pricing', '/creator-showcase', '/case-studies', '/case-studies/graspo', '/case-studies/elyon', '/creative-growth-roadmap', '/risk-free-trial', '/project-application', '/referrals', '/about', '/contact', '/privacy', '/terms', '/legal-notice']
+const FR_PAGES = ['/', '/ugc-video-agency', '/spokesperson-video-production', '/social-media-video-production', '/saas-video-production', '/pricing', '/creator-showcase', '/case-studies', '/case-studies/graspo', '/case-studies/elyon', '/creative-growth-roadmap', '/risk-free-trial', '/project-application', '/referrals', '/about', '/press', '/contact', '/privacy', '/terms', '/legal-notice']
 const LEGAL = ['/privacy', '/terms', '/legal-notice']
 const FR_INDEXABLE = FR_PAGES.filter((bp) => isReleased('fr', bp) && SITE_SEO[bp].indexable !== false)
 
@@ -43,8 +43,8 @@ test('French is live as fr-FR with exactly the approved pages; the four service 
   assert.equal(LOCALES.fr.htmlLang, 'fr-FR'); assert.equal(LOCALES.fr.ogLocale, 'fr_FR'); assert.equal(LOCALES.fr.dir, 'ltr'); assert.equal(LOCALES.fr.prefix, '/fr')
   assert.deepEqual(TRANSLATED_PATHS.fr, FR_PAGES)
   for (const bp of ['/blog']) assert.ok(!hasTranslation('fr', bp), `${bp} must not exist in French`)
-  for (const bp of ['/about', '/contact', ...LEGAL]) assert.ok(hasTranslation('fr', bp), `${bp} exists in French (Nov 2026: About, Contact and the three legal documents)`)
-  assert.deepEqual(allLocalizedPaths(['fr']), ['/fr', '/fr/ugc-video-agency', '/fr/spokesperson-video-production', '/fr/social-media-video-production', '/fr/saas-video-production', '/fr/pricing', '/fr/creator-showcase', '/fr/case-studies', '/fr/case-studies/graspo', '/fr/case-studies/elyon', '/fr/creative-growth-roadmap', '/fr/risk-free-trial', '/fr/project-application', '/fr/referrals', '/fr/about', '/fr/contact', '/fr/privacy', '/fr/terms', '/fr/legal-notice'])
+  for (const bp of ['/about', '/press', '/contact', ...LEGAL]) assert.ok(hasTranslation('fr', bp), `${bp} exists in French (Nov 2026: About, Contact and the three legal documents)`)
+  assert.deepEqual(allLocalizedPaths(['fr']), ['/fr', '/fr/ugc-video-agency', '/fr/spokesperson-video-production', '/fr/social-media-video-production', '/fr/saas-video-production', '/fr/pricing', '/fr/creator-showcase', '/fr/case-studies', '/fr/case-studies/graspo', '/fr/case-studies/elyon', '/fr/creative-growth-roadmap', '/fr/risk-free-trial', '/fr/project-application', '/fr/referrals', '/fr/about', '/fr/press', '/fr/contact', '/fr/privacy', '/fr/terms', '/fr/legal-notice'])
   assert.equal(localizedPath('fr', '/'), '/fr/')
 })
 
@@ -139,7 +139,7 @@ test('language selector: French offered, equivalent page when it exists, otherwi
 
 test('sitemap: the released, indexable French pages are listed with their own canonical URLs; the noindex Roadmap and held free-video page are not', () => {
   const fr = localizedSitemapPaths().filter((p) => p.startsWith('/fr'))
-  assert.deepEqual(fr, ['/fr/', '/fr/ugc-video-agency', '/fr/spokesperson-video-production', '/fr/social-media-video-production', '/fr/saas-video-production', '/fr/pricing', '/fr/creator-showcase', '/fr/case-studies/graspo', '/fr/case-studies/elyon', '/fr/about', '/fr/contact', '/fr/privacy', '/fr/terms', '/fr/legal-notice'])
+  assert.deepEqual(fr, ['/fr/', '/fr/ugc-video-agency', '/fr/spokesperson-video-production', '/fr/social-media-video-production', '/fr/saas-video-production', '/fr/pricing', '/fr/creator-showcase', '/fr/case-studies/graspo', '/fr/case-studies/elyon', '/fr/about', '/fr/press', '/fr/contact', '/fr/privacy', '/fr/terms', '/fr/legal-notice'])
   const xml = buildSitemap()
   for (const p of fr) assert.ok(xml.includes(`<loc>${SITE_URL}${p}</loc>`), p)
   assert.ok(!xml.includes('/fr/creative-growth-roadmap') && !xml.includes('/fr/risk-free-trial'))
@@ -359,7 +359,7 @@ test('client reviews: French text only (no translation label, no English origina
 })
 
 test('internal links: translated targets stay in French, every other target is an existing English page and says so (« en anglais »)', () => {
-  const known = new Set(['/', '/pricing', '/ugc-video-agency', '/spokesperson-video-production', '/social-media-video-production', '/saas-video-production', '/creator-showcase', '/about', '/contact', '/privacy', '/terms', '/legal-notice', '/case-studies', '/case-studies/graspo', '/case-studies/elyon', '/creative-growth-roadmap', '/risk-free-trial', '/project-application', '/es', '/free-hooks', '/referrals', '/blog'])
+  const known = new Set(['/', '/pricing', '/ugc-video-agency', '/spokesperson-video-production', '/social-media-video-production', '/saas-video-production', '/creator-showcase', '/about', '/press', '/contact', '/privacy', '/terms', '/legal-notice', '/case-studies', '/case-studies/graspo', '/case-studies/elyon', '/creative-growth-roadmap', '/risk-free-trial', '/project-application', '/es', '/free-hooks', '/referrals', '/blog'])
   for (const p of FR_URLS) {
     const html = bodyOf(page(p))
     for (const m of html.matchAll(/<a ([^>]*)href="(\/[^"#?]*)(?:[#?][^"]*)?"([^>]*)>([\s\S]*?)<\/a>/g)) {

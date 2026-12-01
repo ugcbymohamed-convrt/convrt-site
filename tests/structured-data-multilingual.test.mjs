@@ -1,5 +1,5 @@
 /* Multilingual structured data and metadata regression (Phase 5, audit F2-3, F2-4, F2-6, F2-9). Runs on a REAL production build, so what is checked is the prerendered HTML a crawler receives
-   (no JavaScript involved): all 56 canonical sitemap pages in English, Spanish, French and Arabic. */
+   (no JavaScript involved): all 60 canonical sitemap pages in English, Spanish, French and Arabic. */
 import test, { before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -56,9 +56,9 @@ before(async () => {
 after(() => { if (tmp) fs.rmSync(tmp, { recursive: true, force: true }) })
 const unesc = (s) => s?.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
 
-test('the audit covers all 56 canonical sitemap pages (14 per language) and every one carries JSON-LD in its static HTML', () => {
-  assert.equal(pages.length, 56)
-  for (const l of LOCALES) assert.equal(pages.filter((x) => x.locale === l).length, 14, l)
+test('the audit covers all 60 canonical sitemap pages (15 per language) and every one carries JSON-LD in its static HTML', () => {
+  assert.equal(pages.length, 60)
+  for (const l of LOCALES) assert.equal(pages.filter((x) => x.locale === l).length, 15, l)
   for (const x of pages) assert.ok(x.nodes.length >= 2, `${x.p}: JSON-LD is in the prerendered HTML`)
 })
 
@@ -67,12 +67,13 @@ test('one Organization entity in every language: same @id, name, url (trailing s
   const ref = orgs.find(([x]) => x.p === '/')[1]
   assert.equal(ref['@id'], ORG_ID)
   assert.equal(ref.url, `${SITE}/`)
-  const { description: _d, ...refRest } = ref
+  const { description: _d, disambiguatingDescription: _dd, ...refRest } = ref
   const descriptions = new Map()
   for (const [x, org] of orgs) {
     assert.ok(org, x.p)
-    const { description, ...rest } = org
+    const { description, disambiguatingDescription, ...rest } = org
     assert.deepEqual(rest, refRest, `${x.p}: same Organization entity`)
+    assert.ok(/convrt\.studio/.test(disambiguatingDescription), `${x.p}: the disambiguating sentence names the official website`)
     descriptions.set(x.locale, description)
     if (x.locale === 'ar') assert.match(description, /[؀-ۿ]/, `${x.p}: Arabic description`)
     else assert.equal(description === ref.description, x.locale === 'en', `${x.p}: description language`)
@@ -99,7 +100,9 @@ test('every page: WebPage url = canonical, name = SEO title, description = meta 
       const pricing = `${SITE}${x.locale === 'en' ? '' : `/${x.locale}`}/pricing#service-`
       if (keys.length === 1 && keys[0] === '@id') assert.ok(defined.has(n['@id']) || n['@id'] === ORG_ID || n['@id'] === WEBSITE_ID || n['@id'].startsWith(pricing) || SERVICE_PAGES.some((s) => n['@id'] === `${SITE}${x.locale === 'en' ? '' : `/${x.locale}`}${s}#service`), `${x.p}: ${n['@id']} is defined on the page, is a stable entity id, or is a Service of the same language's pricing or service pages`)
     }
-    for (const n of x.nodes.filter((n) => n.inLanguage)) assert.equal(n.inLanguage, HTML_LANG[x.locale], `${x.p}: ${n['@type']} inLanguage`)
+    for (const n of x.nodes.filter((n) => n.inLanguage && n['@type'] !== 'WebSite')) assert.equal(n.inLanguage, HTML_LANG[x.locale], `${x.p}: ${n['@type']} inLanguage`)
+    // ONE WebSite for the four language versions: defined on every homepage, identical in every language (docs/brand-entity.md)
+    for (const n of x.nodes.filter((n) => n['@type'] === 'WebSite')) assert.deepEqual(n.inLanguage, ['en', 'es', 'fr-FR', 'ar'], `${x.p}: WebSite inLanguage`)
     for (const n of x.nodes.filter((n) => n['@id'] && !n['@id'].startsWith(SITE + '/#') && n['@type'] !== 'Service')) assert.ok(n['@id'].startsWith(x.canonical.split('#')[0]) || n['@id'].startsWith(x.canonical), `${x.p}: ${n['@id']} belongs to the page`)
   }
 })
@@ -176,9 +179,9 @@ test('hreflang, canonical and Open Graph locale (audit F2-6): reciprocal en / es
   for (const p of ['/project-application', '/blog', '/scale']) { const h = fs.readFileSync(fileOf(p), 'utf8'); assert.ok(!/og:locale/.test(h), `${p}: no og:locale`) }
 })
 
-test('unchanged: 56 sitemap URLs, the same canonical set, noindex pages stay out of the sitemap', () => {
+test('unchanged: 60 sitemap URLs, the same canonical set, noindex pages stay out of the sitemap', () => {
   const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8')
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 56)
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 60)
   for (const p of ['/project-application', '/es/project-application', '/blog', '/scale', '/referrals', '/creative-growth-roadmap']) assert.ok(!sitemap.includes(`${SITE}${p}<`), p)
   for (const x of pages) assert.ok(!/name="robots" content="noindex/.test(x.head), `${x.p}: indexable`)
 })

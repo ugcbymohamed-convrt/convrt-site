@@ -80,7 +80,7 @@ test('exclusively B2B: stated on the About, Terms and Privacy pages', () => {
 /* ───────── LinkedIn: company page versus founder profile ───────── */
 
 test('company LinkedIn is the confirmed page; the founder profile is a different URL', () => {
-  assert.equal(COMPANY_LINKEDIN_URL, 'https://www.linkedin.com/company/123164137/')
+  assert.equal(COMPANY_LINKEDIN_URL, 'https://www.linkedin.com/company/convrtstudio/')
   assert.match(FOUNDER_LINKEDIN_URL, /linkedin\.com\/in\//)
   assert.notEqual(COMPANY_LINKEDIN_URL, FOUNDER_LINKEDIN_URL)
   assert.equal(BRAND.founder.linkedin, FOUNDER_LINKEDIN_URL)
@@ -296,7 +296,7 @@ test('every form and the cookie preferences link the Privacy Policy, and the foo
   }
   const footer = read('src/components/Footer.jsx')
   // About, Privacy Policy, Terms and Conditions and Legal Notice come from useTrustLinks (src/i18n/trustLinks.js: the visitor's language once approved, else the English document); Contact is a menu link.
-  assert.ok(footer.includes("['about', 'privacy', 'terms', 'legalNotice']") && footer.includes('useTrustLinks'), 'the four trust links')
+  assert.ok(footer.includes("['about', 'press', 'privacy', 'terms', 'legalNotice']") && footer.includes('useTrustLinks'), 'the four trust links')
   assert.ok(footer.includes('L(CONTACT_PATH,'), 'CONTACT_PATH')
 })
 

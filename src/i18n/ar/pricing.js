@@ -21,4 +21,4 @@ export function buildArPricing(priceItems) {
 }
 
 /* The Arabic pages that show a price. If the config were ever invalid these pages would be launch-blocked (noindex, no sitemap, no hreflang). The homepage shows no price. */
-export const AR_PRICED_PAGES = ['/pricing', '/ugc-video-agency']
+export const AR_PRICED_PAGES = ['/pricing', '/ugc-video-agency', '/about', '/press']

@@ -129,7 +129,7 @@ test('the unconfirmed review claim and the founder portfolio figures appear on n
 })
 
 test('LinkedIn: the company URL is unchanged until its identity with the vanity page is established (owner rule D5)', () => {
-  assert.equal(COMPANY_LINKEDIN_URL, 'https://www.linkedin.com/company/123164137/')
+  assert.equal(COMPANY_LINKEDIN_URL, 'https://www.linkedin.com/company/convrtstudio/')
 })
 
 test('hero posters: real alt text from the owner-written caption, no duplicate name on the muted video; the homepage has no empty or missing alt', () => {

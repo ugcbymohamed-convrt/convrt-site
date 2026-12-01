@@ -10,9 +10,10 @@
 
    Inline links: write [[label|/path]] and the template turns it into an anchor. Marker text must not contain a closing square bracket. */
 
-import { CONTACT_EMAIL, CONTACT_PATH, OFFER_PATHS, CREATOR_SHOWCASE_PATH, PRIVACY_PATH, TERMS_PATH, LEGAL_NOTICE_PATH, COMPANY_LINKEDIN_URL, INSTAGRAM_URL, LEGAL_NOTICE_DETAILS_APPROVED } from '../config.js'
+import { CONTACT_EMAIL, CONTACT_PATH, PRESS_PATH, OFFER_PATHS, CREATOR_SHOWCASE_PATH, PRIVACY_PATH, TERMS_PATH, LEGAL_NOTICE_PATH, COMPANY_LINKEDIN_URL, INSTAGRAM_URL, LEGAL_NOTICE_DETAILS_APPROVED } from '../config.js'
 import { BRAND, CREATOR_ALLOCATION, PRODUCTION_LANGUAGES, PRODUCTION_MODEL, INTERNATIONAL_CLIENTS, TALENT, USAGE_RIGHTS, TAX } from '../seo/businessKnowledge.js'
 import { ELYON_PROOF } from './ugcProof.js'
+import { pricingLine } from './entityFacts.js'
 import { CONVRT_STATS } from '../lib/siteStats.js'
 import { ORGANIC_PROOF } from './organicSocialPage.js'
 import { OPERATOR } from './operator.js'
@@ -66,8 +67,8 @@ export const TRUST_CONTENT = {
             `Founder: CONVRT Studio is run by its founder, ${founder.name}, and operated as ${OPERATOR.structure}.`,
             `Languages: ${LANGS}. ${PRODUCTION_LANGUAGES.other}`,
             `Client work: Graspo, ${GRASPO.metric} ${GRASPO.metricLabel} on Facebook and Instagram, January to June 2026 ([[case study|${GRASPO.href}]]). Elyon Dubai, ${ELYON_PROOF.creativesProduced} creatives produced, including one creator-led video with a client-reported ${ELYON_PROOF.roas} ROAS ([[case study|${ELYON_PROOF.caseStudyHref}]]). Results are specific to each client and period; they are not typical and not guaranteed.`,
-            'Packages and terms: see the [[Pricing page|/pricing]].',
-            `Find us: convrt.studio, [[CONVRT Studio on LinkedIn|${COMPANY_LINKEDIN_URL}]], [[Instagram|${INSTAGRAM_URL}]] and the founder on [[LinkedIn|${founder.linkedin}]].`,
+            `Packages and terms: ${pricingLine('en')}`,
+            `Find us: convrt.studio, [[CONVRT Studio on LinkedIn|${COMPANY_LINKEDIN_URL}]], [[Instagram|${INSTAGRAM_URL}]] and the founder on [[LinkedIn|${founder.linkedin}]]. Official name, website and profiles are collected on our [[company facts and press page|${PRESS_PATH}]].`,
           ] },
         ],
       },

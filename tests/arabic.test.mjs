@@ -50,10 +50,10 @@ test('Arabic is one shared language variant: ar, right-to-left, live, no country
 })
 
 test('Arabic page map: homepage, the FOUR service pages, the two case studies (Graspo, Elyon Dubai), pricing, the Showcase and the two application flows (About, Contact and the legal documents too)', () => {
-  const ALL = ['/', '/ugc-video-agency', '/spokesperson-video-production', '/social-media-video-production', '/saas-video-production', '/case-studies', '/case-studies/graspo', '/case-studies/elyon', '/pricing', '/creator-showcase', '/creative-growth-roadmap', '/risk-free-trial', '/project-application', '/referrals', '/about', '/contact', '/privacy', '/terms', '/legal-notice', '/blog']
+  const ALL = ['/', '/ugc-video-agency', '/spokesperson-video-production', '/social-media-video-production', '/saas-video-production', '/case-studies', '/case-studies/graspo', '/case-studies/elyon', '/pricing', '/creator-showcase', '/creative-growth-roadmap', '/risk-free-trial', '/project-application', '/referrals', '/about', '/press', '/contact', '/privacy', '/terms', '/legal-notice', '/blog']
   assert.deepEqual(TRANSLATED_PATHS.ar, ALL)
   assert.deepEqual(AR_PAGES, ALL.map((p) => (p === '/' ? '/ar' : `/ar${p}`)))
-  for (const p of ['/about', '/contact', '/privacy', '/terms', '/legal-notice']) assert.ok(hasTranslation('ar', p), `${p} has an Arabic page (Nov 2026)`)
+  for (const p of ['/about', '/press', '/contact', '/privacy', '/terms', '/legal-notice']) assert.ok(hasTranslation('ar', p), `${p} has an Arabic page (Nov 2026)`)
   // one Arabic route per service, mirroring the English route (no invented structure) and no country pages
   for (const p of ['/ugc-video-agency', '/spokesperson-video-production', '/social-media-video-production', '/saas-video-production']) assert.ok(AR_PAGES.includes(`/ar${p}`), p)
 })
@@ -359,7 +359,7 @@ test('hreflang: one reciprocal set (en, es, ar, x-default = English) on the Engl
   assert.equal(gset(page('/ar/case-studies/graspo')), gset(page('/case-studies/graspo')))
   assert.match(gset(page('/ar/case-studies/graspo')), /^en [^|]+\|(es [^|]+\|)?(fr-FR [^|]+\|)?ar [^|]+\|x-default /)
   for (const bp of ['/privacy', '/terms', '/legal-notice']) assert.match(page(bp), /hreflang="ar" href="[^"]+\/ar\/(privacy|terms|legal-notice)"/, `${bp}: reciprocal Arabic annotation (the legal translations are published)`)
-  for (const bp of ['/about', '/contact']) assert.match(page(bp), /hreflang="ar"/, `${bp}: reciprocal Arabic annotation`)
+  for (const bp of ['/about', '/press', '/contact']) assert.match(page(bp), /hreflang="ar"/, `${bp}: reciprocal Arabic annotation`)
   assert.equal(gset(page('/ar/case-studies/elyon')), gset(page('/case-studies/elyon')), 'the Elyon study carries the identical reciprocal set')
   assert.match(gset(page('/ar/case-studies/elyon')), /^en [^|]+\|es [^|]+\|fr-FR [^|]+\|ar [^|]+\|x-default /)
   assert.ok(!/hreflang/.test(page('/ar/case-studies')), '/ar/case-studies is the Graspo duplicate: no hreflang of its own (as in English)')
@@ -388,7 +388,7 @@ test('Arabic Graspo case study (editorial pass, 2026-11-26): the client is «غ�
 test('sitemap: the indexable Arabic URLs (home, four services, the two case studies, pricing, Showcase, About, Contact, the three legal documents), nothing else Arabic', () => {
   const xml = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8')
   const ar = [...xml.matchAll(/<loc>([^<]+\/ar[^<]*)<\/loc>/g)].map((m) => m[1].replace(SITE_URL, ''))
-  assert.deepEqual(ar.slice().sort(), ['/ar/', '/ar/ugc-video-agency', '/ar/spokesperson-video-production', '/ar/social-media-video-production', '/ar/saas-video-production', '/ar/case-studies/graspo', '/ar/case-studies/elyon', '/ar/pricing', '/ar/creator-showcase', '/ar/about', '/ar/contact', '/ar/privacy', '/ar/terms', '/ar/legal-notice'].sort())
+  assert.deepEqual(ar.slice().sort(), ['/ar/', '/ar/ugc-video-agency', '/ar/spokesperson-video-production', '/ar/social-media-video-production', '/ar/saas-video-production', '/ar/case-studies/graspo', '/ar/case-studies/elyon', '/ar/pricing', '/ar/creator-showcase', '/ar/about', '/ar/press', '/ar/contact', '/ar/privacy', '/ar/terms', '/ar/legal-notice'].sort())
   assert.deepEqual(localizedSitemapPaths().filter((p) => p.startsWith('/ar')).sort(), ar.slice().sort())
   assert.ok(buildSitemap().includes(`${SITE_URL}/ar/ugc-video-agency`))
 })

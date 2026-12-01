@@ -47,7 +47,7 @@ const INDEXABLE = ['/', '/pricing', '/ugc-video-agency', '/spokesperson-video-pr
 // ── the nine indexable URLs are unchanged ────────────────────────────────────────────────
 test('the nine indexable URLs stay indexable, self-canonical and in the sitemap; /case-studies still canonicalises to Graspo', () => {
   // The trust pages were published on main (5bf3b50) after Batch 2 began, so the sitemap also lists them; Batch 2 adds no URL of its own.
-  const trust = [PATHS.about, PATHS.contact, PATHS.privacy, PATHS.terms, PATHS.legalNotice].filter((p) => p && sitemapRoutes().includes(p))
+  const trust = [PATHS.about, PATHS.press, PATHS.contact, PATHS.privacy, PATHS.terms, PATHS.legalNotice].filter((p) => p && sitemapRoutes().includes(p))
   assert.deepEqual(sitemapRoutes().sort(), [...INDEXABLE, ...trust].sort())
   for (const p of INDEXABLE) {
     const h = page(p)

@@ -9,6 +9,7 @@ import HowItWorks from './components/HowItWorks.jsx'
 import Testimonials from './components/Testimonials.jsx'
 import FreeVideoOffer from './components/FreeVideoOffer.jsx'
 import IndustryShowcase from './components/home/IndustryShowcase.jsx'
+import CompanyDefinition from './components/home/CompanyDefinition.jsx'
 import ClientReviews from './components/home/ClientReviews.jsx'
 import FAQ from './components/FAQ.jsx'
 import FinalCTA from './components/FinalCTA.jsx'
@@ -43,6 +44,7 @@ const ReferralsPage = lazy(() => import('./ReferralsPage.jsx'))
 const BlogPage = lazy(() => import('./BlogPage.jsx'))
 const TrustPage = lazy(() => import('./TrustPage.jsx'))
 const AboutPage = lazy(() => import('./AboutPage.jsx'))
+const PressPage = lazy(() => import('./PressPage.jsx'))
 const ContactPage = lazy(() => import('./components/contact/ContactPage.jsx'))
 const BlogArticlePage = lazy(() => import('./BlogArticlePage.jsx'))
 const NotFoundPage = lazy(() => import('./NotFoundPage.jsx'))
@@ -83,6 +85,8 @@ const ROUTES = {
   // About (English: the text page in src/content/trustPages.js; Spanish, French, Arabic: the premium page in src/AboutPage.jsx) and Contact (one redesigned page for all four languages, src/components/contact/ContactPage.jsx).
   // Privacy Policy, Terms and Conditions and Legal Notice: one reading template (src/TrustPage.jsx), English text in src/content/trustPages.js and the Spanish/French/Arabic translations in src/content/legal/.
   [PATHS.about]: AboutPage,
+  // Company facts and press information, in all four languages (docs/brand-entity.md).
+  [PATHS.press]: PressPage,
   [PATHS.contact]: ContactPage,
   [PATHS.privacy]: TrustPage,
   [PATHS.terms]: TrustPage,
@@ -119,6 +123,9 @@ function HomePage() {
       <Credibility />
       {/* English, Spanish and French share the same client-work composition (founder experience + rotary stage); Spanish and French feed it their own videos (src/content/homeShowcase.js, src/i18n/fr/showcase.js). */}
       {full ? <IndustryShowcase /> : (<><SectionDivider /><CaseStudies /></>)}
+      <SectionDivider />
+      {/* "What is CONVRT Studio?": the plain-HTML company definition (docs/brand-entity.md), every language. */}
+      <CompanyDefinition />
       <SectionDivider />
       <Services />
       <SectionDivider />

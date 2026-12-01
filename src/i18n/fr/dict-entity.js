@@ -1,0 +1,9 @@
+/* FR dictionary: the company definition and the "What is CONVRT Studio?" FAQ (docs/brand-entity.md). Keys are the exact English sentences of src/content/entityFacts.js and the FAQ/link labels; the build refuses a
+   translated page whose lookup misses. First written 1 Dec 2026: have it read by a native speaker before the next copy review. */
+export default {
+  "What is CONVRT Studio?": "Qu’est-ce que CONVRT Studio ?",
+  "CONVRT Studio (convrt.studio) is a founder-led creative video production studio. We produce human-led UGC ads, SaaS and app videos, spokesperson videos and organic social video for businesses, with creative strategy, scripting, creator casting, filming and editing handled in one place.": "CONVRT Studio (convrt.studio) est un studio de production vidéo créative dirigé par son fondateur. Nous produisons, pour les entreprises, des publicités UGC avec de vraies personnes, des vidéos pour les SaaS et les applications, des vidéos Spokesperson et des vidéos organiques pour les réseaux sociaux, avec stratégie créative, scripts, casting de créateurs, tournage et montage réunis au même endroit.",
+  "We work with businesses only, in English, Spanish, French and Arabic. CONVRT Studio is run by its founder, Mohamed Doukkali Azizi, and operated as a self-employed professional (autónomo) registered in Spain. Its official website is convrt.studio.": "Nous travaillons exclusivement avec des entreprises, en anglais, en espagnol, en français et en arabe. CONVRT Studio est dirigé par son fondateur, Mohamed Doukkali Azizi, et l’activité est exercée en tant que professionnel indépendant (autónomo) immatriculé en Espagne. Son site officiel est convrt.studio.",
+  "About CONVRT Studio": "À propos de CONVRT Studio",
+  "CONVRT Studio company facts and official profiles": "Informations sur l’entreprise et profils officiels de CONVRT Studio",
+}

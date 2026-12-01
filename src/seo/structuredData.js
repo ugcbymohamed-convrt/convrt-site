@@ -12,7 +12,7 @@
    • Services are marked up as Service + Offer. Product markup is deliberately not used.
    • Blog articles keep their own helpers (src/lib/blog/seo.js), which reference the Organization defined here. */
 
-import { ORG_DESCRIPTION } from '../i18n/orgDescription.js'
+import { ORG_DESCRIPTION, ORG_DISAMBIGUATION } from '../i18n/orgDescription.js'
 import { SITE_URL, TRUST_PAGES_PUBLISHED } from '../config.js'
 import {
   adVersions, BRAND, CORE_SERVICES, PRODUCTION_LANGUAGES, SPRINT, SPRINT_PLUS, ORGANIC, COMMITMENT, ORGANIC_COMMITMENT,
@@ -62,11 +62,15 @@ export function organizationNode(locale = 'en') {
     alternateName: BRAND.shortName,
     url: `${SITE_URL}/`,
     description: ORG_DESCRIPTION[locale] ?? BRAND.description,
+    // One sentence that says which entity this is and where its official website is (docs/brand-entity.md). The same @id, so every page and language describes the SAME organization.
+    disambiguatingDescription: ORG_DISAMBIGUATION[locale] ?? ORG_DISAMBIGUATION.en,
     slogan: BRAND.motto,
     logo: { '@type': 'ImageObject', url: `${SITE_URL}${BRAND.logoPath}` },
     email: BRAND.contactEmail,
     sameAs: BRAND.socialProfiles,
     knowsLanguage: PRODUCTION_LANGUAGES.coreCodes,
+    // What the studio produces: the four core services' own service types, already published on the service pages. Not a claim about expertise levels, awards or results.
+    knowsAbout: CORE_SERVICES.map((s) => s.serviceType),
     // The public enquiry address already shown in the footer and on the Contact page.
     contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: BRAND.contactEmail },
     // The founder and the country of registration are described only once the About page that shows the same facts is published (markup must match visible content).
@@ -82,9 +86,12 @@ export function webSiteNode() {
     '@id': WEBSITE_ID,
     url: `${SITE_URL}/`,
     name: BRAND.name,
+    // The short form people and search engines also use for the site (Google's site-name guidance reads WebSite.name and alternateName).
+    alternateName: [BRAND.shortName],
     description: BRAND.description,
     publisher: { '@id': ORG_ID },
-    inLanguage: 'en',
+    // ONE WebSite for all four language versions of www.convrt.studio, identical wherever it is emitted.
+    inLanguage: ['en', 'es', 'fr-FR', 'ar'],
   }
 }
 
@@ -514,12 +521,15 @@ export function ourWorkGraph({ title, description }) {
 /* Trails for the trust pages live apart from BREADCRUMB_TRAILS (which the service-page tests pin key by key). */
 const TRUST_TRAILS = {
   [PATHS.about]: [{ name: 'Home', path: '/' }, { name: 'About CONVRT', path: PATHS.about }],
+  [PATHS.press]: [{ name: 'Home', path: '/' }, { name: 'Company facts & press', path: PATHS.press }],
   [PATHS.contact]: [{ name: 'Home', path: '/' }, { name: 'Contact', path: PATHS.contact }],
   [PATHS.privacy]: [{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: PATHS.privacy }],
   [PATHS.terms]: [{ name: 'Home', path: '/' }, { name: 'Terms and Conditions', path: PATHS.terms }],
   [PATHS.legalNotice]: [{ name: 'Home', path: '/' }, { name: 'Legal Notice', path: PATHS.legalNotice }],
 }
 const TRUST_PAGE_TYPE = { [PATHS.about]: 'AboutPage', [PATHS.contact]: 'ContactPage' }
+/* Pages whose WebPage is `about` the Organization: About, and the company-facts page (docs/brand-entity.md). */
+const ABOUT_THE_ORG = new Set([PATHS.about, PATHS.press])
 /* About and Contact show no visible breadcrumb trail, so they carry no BreadcrumbList (Phase 5 revision); the legal pages keep theirs because the trail is on the page. */
 const TRUST_PAGES_WITH_TRAIL = new Set([PATHS.privacy, PATHS.terms, PATHS.legalNotice])
 export function trustGraph(path, { title, description }) {
@@ -534,7 +544,7 @@ export function trustGraph(path, { title, description }) {
       name: title,
       description,
       isPartOf: { '@id': WEBSITE_ID },
-      ...(path === PATHS.about ? { about: { '@id': ORG_ID } } : {}),
+      ...(ABOUT_THE_ORG.has(path) ? { about: { '@id': ORG_ID } } : {}),
       ...(hasTrail ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
       inLanguage: 'en',
     },
@@ -552,6 +562,6 @@ export function jsonLdFor(path, seo = {}) {
   if (path === PATHS.saasVideoProduction) return saasGraph(seo)
   if (path === PATHS.showcase) return ourWorkGraph(seo)
   if (CASE_STUDY_SCHEMA[path]) return caseStudyGraph(path, seo)
-  if ([PATHS.about, PATHS.contact, PATHS.privacy, PATHS.terms, PATHS.legalNotice].includes(path)) return trustGraph(path, seo)
+  if ([PATHS.about, PATHS.press, PATHS.contact, PATHS.privacy, PATHS.terms, PATHS.legalNotice].includes(path)) return trustGraph(path, seo)
   return undefined
 }

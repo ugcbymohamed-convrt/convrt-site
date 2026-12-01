@@ -19,7 +19,7 @@ export function buildHeadSpec({ title, description, url, noindex = false, robots
   add('property', 'og:description', ogDescription ?? description)
   add('property', 'og:type', type)
   if (url) add('property', 'og:url', url)
-  add('property', 'og:site_name', 'CONVRT')
+  add('property', 'og:site_name', 'CONVRT Studio')
   // Language metadata exists only on translated pages (and on English pages that HAVE a translation); pages without it are byte-identical to before.
   // A page that HAS a translation states its own language (English included: en_US, what consumers assumed anyway) and lists the other languages it exists in (og:locale:alternate), straight
   // from its hreflang set, so the two can never disagree. Pages without a translation are byte-identical to before.

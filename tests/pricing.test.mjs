@@ -353,7 +353,7 @@ test('Organization: verified facts only (name, url, description, logo, Instagram
   assert.equal(org.slogan, BRAND.motto)
   assert.equal(org.logo.url, `${SITE_URL}/convrt-logo.svg`)
   assert.ok(fs.existsSync(path.join(ROOT, 'public', 'convrt-logo.svg')), 'logo file exists')
-  assert.deepEqual(org.sameAs, ['https://www.instagram.com/convrtcreativestudio/', 'https://www.linkedin.com/company/123164137/'])
+  assert.deepEqual(org.sameAs, ['https://www.instagram.com/convrtcreativestudio/', 'https://www.linkedin.com/company/convrtstudio/'])
   assert.deepEqual(org.knowsLanguage, ['en', 'es', 'fr', 'ar'])
   assert.ok(!org.sameAs.some((u) => /linkedin\.com\/in\//.test(u)), "a founder's personal profile is not the organisation's profile")
   assert.equal(org.sameAs.filter((u) => /linkedin\.com/.test(u)).length, 1, 'exactly one LinkedIn: the official company page')

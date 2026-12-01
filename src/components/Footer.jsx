@@ -91,7 +91,7 @@ export default function Footer() {
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
             {/* About, Contact and the legal documents in the visitor's own language (src/i18n/trustLinks.js). A translated legal document is linked only once it is approved
                 (LEGAL_TRANSLATIONS_APPROVED, src/config.js); until then the link goes to the English document and says so ("(in English)", lang="en"). */}
-            {TRUST_PAGES_PUBLISHED && ['about', 'privacy', 'terms', 'legalNotice'].map((k) => {
+            {TRUST_PAGES_PUBLISHED && ['about', 'press', 'privacy', 'terms', 'legalNotice'].map((k) => {
               const l = trust(k)
               return <a key={k} className="underline-offset-4 transition-colors hover:text-ink hover:underline" href={l.href} {...(l.lang ? { lang: l.lang } : {})}>{l.label}</a>
             })}

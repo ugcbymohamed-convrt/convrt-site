@@ -150,7 +150,7 @@ export const ES_PRICED_PAGES = ${JSON.stringify(ES_PRICED_PAGES)}
   const page = (p) => fs.readFileSync(path.join(dist, p.replace(/^\/|\/$/g, ''), 'index.html'), 'utf8')
   const sm = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8')
   const withPlaceholder = []
-  for (const p of ['/es', '/es/pricing', '/es/ugc-video-agency', '/es/spokesperson-video-production', '/es/social-media-video-production', '/es/saas-video-production', '/es/about', '/es/contact', '/es/creative-growth-roadmap']) {
+  for (const p of ['/es', '/es/pricing', '/es/ugc-video-agency', '/es/spokesperson-video-production', '/es/social-media-video-production', '/es/saas-video-production', '/es/about', '/es/press', '/es/contact', '/es/creative-growth-roadmap']) {
     const h = page(p)
     if (textOf(h).includes(ES_PRICING.placeholder)) withPlaceholder.push(p.replace('/es', '') || '/')
     assert.ok(!/"price":\d/.test(h), `${p}: no price Offer while pending`)
@@ -163,5 +163,5 @@ export const ES_PRICED_PAGES = ${JSON.stringify(ES_PRICED_PAGES)}
     assert.ok(!sm.includes(`/es${bp}`) && !/hreflang="es"/.test(page(bp)), `${bp}: no sitemap entry, no hreflang`)
   }
   assert.ok(!/desde/.test(page('/es/ugc-video-agency').match(/<meta name="description" content="[^"]*"/)[0]), 'no price claim in the description')
-  assert.ok(sm.includes('/es/about'), 'unrelated pages stay released')
+  assert.ok(sm.includes('/es/contact'), 'unrelated pages stay released') // /es/about and /es/press show the entry prices, so they are launch-blocked with the other priced pages
 })

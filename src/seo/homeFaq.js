@@ -12,8 +12,18 @@
    • An answer is an array of paragraphs. `link` adds a final text link under the answer and `moreLinks` any further ones (neither is part of the structured-data text). */
 
 import { PRODUCTION_LANGUAGES, PRODUCTION_MODEL } from './businessKnowledge.js'
+import { ENTITY_DEFINITION, ENTITY_FAQ_DETAIL } from '../content/entityFacts.js'
+import { ABOUT_PATH, PRESS_PATH } from '../config.js'
 
 export const HOME_FAQ = [
+  /* First on purpose (1 Dec 2026, docs/brand-entity.md): the question a person or an AI assistant asks about the company itself. The answer states what CONVRT Studio is, who it serves, in which languages, who runs it
+     and where its official website is, and links to the About page and the company-facts page. No statistics (the founder-experience figures are never part of a company definition) and no other company is named. */
+  {
+    q: 'What is CONVRT Studio?',
+    a: [ENTITY_DEFINITION, ENTITY_FAQ_DETAIL],
+    link: { label: 'About CONVRT Studio', href: ABOUT_PATH },
+    moreLinks: [{ label: 'CONVRT Studio company facts and official profiles', href: PRESS_PATH }],
+  },
   {
     q: 'What is a video marketing agency, and what does CONVRT do?',
     a: [

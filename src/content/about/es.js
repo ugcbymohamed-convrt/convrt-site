@@ -3,6 +3,7 @@
 // Internal targets are localized at render time (hrefFor); external ones come from src/config.js. Shape: see src/components/about/AboutLayout.jsx.
 import { COMPANY_LINKEDIN_URL, FOUNDER_LINKEDIN_URL, INSTAGRAM_URL } from '../../config.js'
 import { CREATOR_FORM } from '../trustPages.js'
+import { pricingLine } from '../entityFacts.js'
 
 export default {
   badge: "Sobre CONVRT",
@@ -18,8 +19,8 @@ export default {
       { label: "Fundador", text: "CONVRT Studio está dirigido por su fundador, Mohamed Doukkali Azizi, profesional autónomo registrado en España bajo cuyo nombre se desarrolla la actividad." },
       { label: "Idiomas", text: "Inglés, español, francés y árabe. Otros idiomas bajo petición, según la disponibilidad de los creadores." },
       { label: "Proyectos de clientes", text: "Graspo: 10,7 millones de visualizaciones orgánicas en Facebook e Instagram, de enero a junio de 2026 ([[caso de éxito|/case-studies/graspo]]). Elyon Dubai: más de 160 creatividades producidas, entre ellas un vídeo con creador que obtuvo un ROAS de 5,28x según el cliente ([[caso de éxito|/case-studies/elyon]]). Los resultados corresponden a cada cliente y periodo concretos; no representan resultados habituales ni están garantizados." },
-      { label: "Packs y condiciones", text: "Consulta la [[página de precios|/pricing]]." },
-      { label: "Dónde encontrarnos", text: "Convrt.studio, [[CONVRT Studio en LinkedIn|" + COMPANY_LINKEDIN_URL + "]] e [[Instagram|" + INSTAGRAM_URL + "]] y el perfil del fundador en [[LinkedIn|" + FOUNDER_LINKEDIN_URL + "]]." },
+      { label: "Packs y condiciones", text: pricingLine('es') },
+      { label: "Dónde encontrarnos", text: "Convrt.studio, [[CONVRT Studio en LinkedIn|" + COMPANY_LINKEDIN_URL + "]] e [[Instagram|" + INSTAGRAM_URL + "]] y el perfil del fundador en [[LinkedIn|" + FOUNDER_LINKEDIN_URL + "]]. Nombre oficial, sitio web y perfiles, reunidos en la página de [[datos de la empresa y prensa|/press]]." },
     ],
   },
   what: {

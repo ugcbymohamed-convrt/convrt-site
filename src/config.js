@@ -8,7 +8,9 @@ export const CONTACT_EMAIL = 'mohamed@convrt.studio'
 // Public profiles. The COMPANY page and the founder's PERSONAL profile are different accounts and are never interchangeable: the footer, the Contact
 // page, the About page and the Organization structured data use the company page; only the About page, the Contact page and the founder's Person
 // structured data use the founder's profile.
-export const COMPANY_LINKEDIN_URL = 'https://www.linkedin.com/company/123164137/'
+export const COMPANY_LINKEDIN_URL = 'https://www.linkedin.com/company/convrtstudio/'
+// Identity proof (1 Dec 2026): the page at linkedin.com/company/convrtstudio is titled "CONVRT Studio | LinkedIn" and its HTML carries `urn:li:organization:123164137`, the numeric id the site used before, so the
+// vanity URL and the numeric one are the SAME company page. The vanity URL is the one a person (and a crawler) can open without signing in; the numeric one only redirects to the LinkedIn login.
 export const FOUNDER_LINKEDIN_URL = 'https://www.linkedin.com/in/mohameddoukkaliazizi/'
 export const INSTAGRAM_URL = 'https://www.instagram.com/convrtcreativestudio/'
 
@@ -59,6 +61,8 @@ export const CONTACT_PATH = '/contact'
 export const PRIVACY_PATH = '/privacy'
 export const TERMS_PATH = '/terms'
 export const LEGAL_NOTICE_PATH = '/legal-notice'
+// Company facts and press information (docs/brand-entity.md): the one page that states, in one place, who CONVRT Studio is, which website and profiles are official and what the founder's experience is (and is not).
+export const PRESS_PATH = '/press'
 export const TRUST_PAGES_PUBLISHED = true
 
 // The operator's tax ID (NIF) and postal address are legally required in a Spanish commercial website's legal information (LSSI art. 10) but are

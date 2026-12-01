@@ -7,7 +7,7 @@
      in each language without the unapproved translation being linked on the live site. */
 
 import { usePreviewHost } from '../lib/previewHost.js'
-import { PRIVACY_PATH, TERMS_PATH, LEGAL_NOTICE_PATH, ABOUT_PATH, CONTACT_PATH } from '../config.js'
+import { PRIVACY_PATH, TERMS_PATH, LEGAL_NOTICE_PATH, ABOUT_PATH, PRESS_PATH, CONTACT_PATH } from '../config.js'
 import { currentLocale } from './locale.js'
 import { DEFAULT_LOCALE } from './locales.js'
 import { localizedPath } from './paths.js'
@@ -16,12 +16,12 @@ import { isReleased } from './release.js'
 import { translate } from './tr.js'
 
 export const TRUST_NAMES = {
-  en: { about: 'About CONVRT', contact: 'Contact', privacy: 'Privacy Policy', terms: 'Terms and Conditions', legalNotice: 'Legal Notice' },
-  es: { about: 'Sobre nosotros', contact: 'Contacto', privacy: 'Política de privacidad', terms: 'Términos y condiciones', legalNotice: 'Aviso legal' },
-  fr: { about: 'À propos', contact: 'Contact', privacy: 'Politique de confidentialité', terms: 'Conditions générales', legalNotice: 'Mentions légales' },
-  ar: { about: 'من نحن', contact: 'تواصل معنا', privacy: 'سياسة الخصوصية', terms: 'الشروط والأحكام', legalNotice: 'الإشعار القانوني' },
+  en: { about: 'About CONVRT', press: 'Press & company facts', contact: 'Contact', privacy: 'Privacy Policy', terms: 'Terms and Conditions', legalNotice: 'Legal Notice' },
+  es: { about: 'Sobre nosotros', press: 'Prensa y datos de la empresa', contact: 'Contacto', privacy: 'Política de privacidad', terms: 'Términos y condiciones', legalNotice: 'Aviso legal' },
+  fr: { about: 'À propos', press: 'Presse et informations', contact: 'Contact', privacy: 'Politique de confidentialité', terms: 'Conditions générales', legalNotice: 'Mentions légales' },
+  ar: { about: 'من نحن', press: 'الصحافة وبيانات الشركة', contact: 'تواصل معنا', privacy: 'سياسة الخصوصية', terms: 'الشروط والأحكام', legalNotice: 'الإشعار القانوني' },
 }
-export const TRUST_KEY_PATH = { about: ABOUT_PATH, contact: CONTACT_PATH, privacy: PRIVACY_PATH, terms: TERMS_PATH, legalNotice: LEGAL_NOTICE_PATH }
+export const TRUST_KEY_PATH = { about: ABOUT_PATH, press: PRESS_PATH, contact: CONTACT_PATH, privacy: PRIVACY_PATH, terms: TERMS_PATH, legalNotice: LEGAL_NOTICE_PATH }
 export const LEGAL_KEYS = ['privacy', 'terms', 'legalNotice']
 
 /* { href, label, lang } for one trust page seen from `locale`. `reviewPreview` = show the final localized state although the legal translation is still held (preview deployments). */

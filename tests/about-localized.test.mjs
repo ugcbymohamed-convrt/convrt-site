@@ -108,7 +108,7 @@ test('every internal link in the About content points to the page\'s own languag
     for (const href of hrefs.filter((x) => x.startsWith('/'))) assert.ok(href === `/${l}` || href.startsWith(`/${l}/`), `${p}: ${href} is not localized`)
     for (const want of ['/ugc-video-agency', '/saas-video-production', '/spokesperson-video-production', '/social-media-video-production', '/case-studies/graspo', '/case-studies/elyon', '/pricing', '/creator-showcase', '/contact', '/creative-growth-roadmap'])
       assert.ok(hrefs.includes(`/${l}${want}`), `${p}: link to ${want}`)
-    for (const want of ['https://www.linkedin.com/company/123164137/', 'https://www.instagram.com/convrtcreativestudio/', 'https://www.linkedin.com/in/mohameddoukkaliazizi/', 'https://forms.gle/Bg8ubU2tnmMj88m7A']) assert.ok(hrefs.includes(want), `${p}: ${want}`)
+    for (const want of ['https://www.linkedin.com/company/convrtstudio/', 'https://www.instagram.com/convrtcreativestudio/', 'https://www.linkedin.com/in/mohameddoukkaliazizi/', 'https://forms.gle/Bg8ubU2tnmMj88m7A']) assert.ok(hrefs.includes(want), `${p}: ${want}`)
     assert.ok(hrefs.includes(`/${l}/#services`), `${p}: services button`)
     assert.ok(!/calendly/i.test(h), p)
   }
@@ -153,10 +153,10 @@ test('Call to action: the free Roadmap in the page language and the services sec
 })
 
 test('About SEO and structured data are untouched: the approved titles, self-canonical, reciprocal hreflang in four languages, in the sitemap; one Organization and an AboutPage per language', () => {
-  assert.equal(SITE_SEO['/about'].title, 'About CONVRT | Creative Video Production Studio')
-  assert.equal(SEO_BY_LOCALE.es['/about'].title, 'Sobre CONVRT | Estudio creativo de producción de vídeo')
-  assert.equal(SEO_BY_LOCALE.fr['/about'].title, 'À propos de CONVRT | Studio de production vidéo créative')
-  assert.equal(SEO_BY_LOCALE.ar['/about'].title, 'عن CONVRT | استوديو إبداعي لإنتاج الفيديوهات')
+  assert.equal(SITE_SEO['/about'].title, 'About CONVRT Studio | Creative Video Production Studio')
+  assert.equal(SEO_BY_LOCALE.es['/about'].title, 'Sobre CONVRT Studio | Estudio creativo de vídeo')
+  assert.equal(SEO_BY_LOCALE.fr['/about'].title, 'À propos de CONVRT Studio | Studio vidéo créatif')
+  assert.equal(SEO_BY_LOCALE.ar['/about'].title, 'عن CONVRT Studio | استوديو إبداعي لإنتاج الفيديوهات')
   // the page badge repeats the title's brand part in every language
   for (const [l, c] of Object.entries(CONTENT)) assert.ok(SEO_BY_LOCALE[l]['/about'].title.startsWith(c.badge), `${l}: the badge matches the title`)
   const sm = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8')

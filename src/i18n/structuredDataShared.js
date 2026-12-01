@@ -10,7 +10,7 @@
    • the FAQPage generated from the FAQ the page shows.
    No ratings, reviews, dates, addresses, areas served or claims beyond the visible page. */
 
-import { organizationNode, ORG_ID, WEBSITE_ID, breadcrumbNode, CASE_STUDY_SCHEMA, SERVICE_PATHS } from '../seo/structuredData.js'
+import { organizationNode, webSiteNode, ORG_ID, WEBSITE_ID, breadcrumbNode, CASE_STUDY_SCHEMA, SERVICE_PATHS } from '../seo/structuredData.js'
 import { absoluteUrl } from './seo.js'
 import { homeFaqFor } from './content.js'
 import { LOCALES } from './locales.js'
@@ -21,7 +21,7 @@ export const graph = (nodes) => ({ '@context': CONTEXT, '@graph': nodes })
 /* Pages with no structured data (noindex conversion utilities), like their English twins. */
 const NO_JSONLD = new Set(['/creative-growth-roadmap', '/risk-free-trial', '/project-application'])
 /* Pages that show no breadcrumb trail, so carry no BreadcrumbList (Phase 5 revision): structured data describes what the visitor can see. */
-export const NO_VISIBLE_TRAIL = new Set(['/about', '/contact', '/pricing', '/referrals'])
+export const NO_VISIBLE_TRAIL = new Set(['/about', '/press', '/contact', '/pricing', '/referrals'])
 const PAGE_TYPE = { '/about': 'AboutPage', '/contact': 'ContactPage', '/creator-showcase': 'CollectionPage' }
 
 export const faqNodeFor = (locale, faqText) => (items, id) => ({
@@ -68,6 +68,8 @@ export function buildLocalizedJsonLd(cfg, basePath, seo = {}) {
   const faq = isHome ? homeFaqFor(locale) : pageFaq[basePath]
   return graph([
     org,
+    // The WebSite is defined on every language's homepage too (it was only on the English one, so a Spanish, French or Arabic page pointed at an entity it did not define): the same @id and content in every language.
+    ...(isHome ? [webSiteNode()] : []),
     {
       '@type': PAGE_TYPE[basePath] ?? 'WebPage',
       '@id': `${url}#webpage`,
@@ -75,7 +77,7 @@ export function buildLocalizedJsonLd(cfg, basePath, seo = {}) {
       name: title,
       description,
       isPartOf: { '@id': WEBSITE_ID },
-      ...(isHome || basePath === '/about' ? { about: { '@id': ORG_ID } } : {}),
+      ...(isHome || basePath === '/about' || basePath === '/press' ? { about: { '@id': ORG_ID } } : {}),
       ...(extras.about ? { about: extras.about } : {}),
       ...(trail ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
       inLanguage,

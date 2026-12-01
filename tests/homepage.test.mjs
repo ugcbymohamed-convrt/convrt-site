@@ -19,19 +19,19 @@ const graph = () => homeGraph(SITE_SEO['/'])['@graph']
 
 test('homepage title and description: approved wording, within search-result lengths, unique among pages', () => {
   const e = SITE_SEO['/']
-  assert.equal(e.title, 'Performance Creative Agency | CONVRT')
-  assert.equal(e.description, 'CONVRT is a performance creative agency producing human-led UGC ads, spokesperson videos, SaaS videos and social content for brands ready to scale.')
+  assert.equal(e.title, 'CONVRT Studio | Performance Creative Agency')
+  assert.equal(e.description, 'CONVRT Studio (convrt.studio) is a founder-led creative studio producing human-led UGC ads, spokesperson videos, SaaS and app videos and organic social video.')
   assert.ok(e.title.length <= 60 && e.description.length <= 160)
   for (const [p, o] of Object.entries(SITE_SEO)) if (p !== '/' && o.title) assert.ok(o.title !== e.title && o.description !== e.description, p)
   assert.equal(pageHead('/').url, `${SITE_URL}/`)
   assert.equal(pageHead('/').noindex, false)
   const html = read('index.html')
-  assert.ok(html.includes('<title>Performance Creative Agency | CONVRT</title>'))
+  assert.ok(html.includes('<title>CONVRT Studio | Performance Creative Agency</title>'))
   assert.ok(!/Performance Creative Studio for Paid Social/.test(html + read('src/seo/siteSeo.js')))
 })
 
 test('homepage FAQ: the approved questions and wording; no unverified claims; no promised results', () => {
-  assert.equal(HOME_FAQ.length, 12)
+  assert.equal(HOME_FAQ.length, 13) // 12 + "What is CONVRT Studio?" (docs/brand-entity.md), first in the list
   assert.equal(new Set(HOME_FAQ.map((f) => f.q)).size, HOME_FAQ.length)
   for (const f of HOME_FAQ) assert.ok(f.q.endsWith('?') && homeFaqText(f).length > 40, f.q)
   assert.match(homeFaqText(faq('What is a video marketing agency')), /performance creative agency: a creative strategy and production partner/)
@@ -135,7 +135,7 @@ test('hero subtitle: general positioning only; industries and language lists liv
   // the specific capabilities are still published where they belong
   assert.match(homeFaqText(HOME_FAQ.find((f) => f.q.includes('other languages'))), /English, Spanish, French and Arabic/)
   // metadata is a separate decision and is unchanged
-  assert.equal(SITE_SEO['/'].description, 'CONVRT is a performance creative agency producing human-led UGC ads, spokesperson videos, SaaS videos and social content for brands ready to scale.')
+  assert.equal(SITE_SEO['/'].description, 'CONVRT Studio (convrt.studio) is a founder-led creative studio producing human-led UGC ads, spokesperson videos, SaaS and app videos and organic social video.')
 })
 
 test('How It Works timeline: free-roadmap journey, approved copy, accurate claims, one CTA to the roadmap', () => {

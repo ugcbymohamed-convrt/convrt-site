@@ -3,6 +3,7 @@
 // Internal targets are localized at render time (hrefFor); external ones come from src/config.js. Shape: see src/components/about/AboutLayout.jsx.
 import { COMPANY_LINKEDIN_URL, FOUNDER_LINKEDIN_URL, INSTAGRAM_URL } from '../../config.js'
 import { CREATOR_FORM } from '../trustPages.js'
+import { pricingLine } from '../entityFacts.js'
 
 export default {
   badge: "عن CONVRT",
@@ -18,8 +19,8 @@ export default {
       { label: "المؤسس", text: "يدير CONVRT Studio مؤسسه Mohamed Doukkali Azizi، وتُمارس أنشطته بصفته مهنيًا مستقلًا (autónomo) مسجلًا في إسبانيا." },
       { label: "اللغات", text: "الإنجليزية والإسبانية والفرنسية والعربية. تتوفر لغات أخرى عند الطلب، بحسب توفر صنّاع المحتوى." },
       { label: "أعمالنا مع العملاء", text: "Graspo: ‏10.7 مليون مشاهدة عضوية على فيسبوك وإنستغرام، من يناير إلى يونيو 2026 ([[دراسة حالة|/case-studies/graspo]]). Elyon Dubai: أكثر من 160 مادة إعلانية إبداعية تم إنتاجها، من بينها فيديو يقدمه صانع محتوى حقق عائدًا على الإنفاق الإعلاني (ROAS) بلغ 5.28 أضعاف، وفقًا لما أفاد به العميل ([[دراسة حالة|/case-studies/elyon]]). هذه النتائج خاصة بكل عميل وبالفترة المعنية، ولا تمثل النتائج المعتادة ولا نضمن تكرارها." },
-      { label: "الباقات والشروط", text: "اطّلع على [[صفحة الأسعار|/pricing]]." },
-      { label: "أين تجدنا؟", text: "Convrt.studio، وحسابات [[CONVRT Studio على لينكدإن|" + COMPANY_LINKEDIN_URL + "]] و[[إنستغرام|" + INSTAGRAM_URL + "]]، و[[صفحة المؤسس الشخصية على لينكدإن|" + FOUNDER_LINKEDIN_URL + "]]." },
+      { label: "الباقات والشروط", text: pricingLine('ar') },
+      { label: "أين تجدنا؟", text: "Convrt.studio، وحسابات [[CONVRT Studio على لينكدإن|" + COMPANY_LINKEDIN_URL + "]] و[[إنستغرام|" + INSTAGRAM_URL + "]]، و[[صفحة المؤسس الشخصية على لينكدإن|" + FOUNDER_LINKEDIN_URL + "]]. تجد الاسم الرسمي والموقع والحسابات في صفحة [[معلومات الشركة والصحافة|/press]]." },
     ],
   },
   what: {

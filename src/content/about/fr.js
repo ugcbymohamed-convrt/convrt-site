@@ -3,6 +3,7 @@
 // Internal targets are localized at render time (hrefFor); external ones come from src/config.js. Shape: see src/components/about/AboutLayout.jsx.
 import { COMPANY_LINKEDIN_URL, FOUNDER_LINKEDIN_URL, INSTAGRAM_URL } from '../../config.js'
 import { CREATOR_FORM } from '../trustPages.js'
+import { pricingLine } from '../entityFacts.js'
 
 export default {
   badge: "À propos de CONVRT",
@@ -18,8 +19,8 @@ export default {
       { label: "Fondateur", text: "CONVRT Studio est dirigé par son fondateur, Mohamed Doukkali Azizi, professionnel indépendant (autónomo) immatriculé en Espagne, sous le statut duquel l'activité est exercée." },
       { label: "Langues", text: "Anglais, espagnol, français et arabe. D'autres langues sont disponibles sur demande, selon la disponibilité des créateurs." },
       { label: "Réalisations clients", text: "Graspo : 10,7 millions de vues organiques sur Facebook et Instagram, de janvier à juin 2026 ([[étude de cas|/case-studies/graspo]]). Elyon Dubai : plus de 160 créas produites, dont une vidéo incarnée par un créateur ayant obtenu un ROAS de 5,28x, selon le client ([[étude de cas|/case-studies/elyon]]). Ces résultats sont propres à chaque client et à la période concernée ; ils ne sont ni représentatifs des résultats habituels ni garantis." },
-      { label: "Offres et conditions", text: "Consultez notre [[page Tarifs|/pricing]]." },
-      { label: "Retrouvez-nous", text: "Convrt.studio, [[CONVRT Studio sur LinkedIn|" + COMPANY_LINKEDIN_URL + "]] et [[Instagram|" + INSTAGRAM_URL + "]], ainsi que le profil [[LinkedIn|" + FOUNDER_LINKEDIN_URL + "]] de notre fondateur." },
+      { label: "Offres et conditions", text: pricingLine('fr') },
+      { label: "Retrouvez-nous", text: "Convrt.studio, [[CONVRT Studio sur LinkedIn|" + COMPANY_LINKEDIN_URL + "]] et [[Instagram|" + INSTAGRAM_URL + "]], ainsi que le profil [[LinkedIn|" + FOUNDER_LINKEDIN_URL + "]] de notre fondateur. Nom officiel, site web et profils sont réunis sur la page [[informations sur l'entreprise et presse|/press]]." },
     ],
   },
   what: {

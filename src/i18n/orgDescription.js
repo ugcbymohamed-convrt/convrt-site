@@ -5,3 +5,12 @@ export const ORG_DESCRIPTION = {
   fr: 'CONVRT est un studio de marketing vidéo créatif spécialisé dans la publicité UGC portée par des humains, la production vidéo pour SaaS, les vidéos Spokesperson et les contenus organiques pour les réseaux sociaux. Nous associons stratégie créative, talents internes et freelances, et production vidéo complète pour aider les marques à créer des contenus authentiques, réguliers et orientés performance.',
   ar: 'CONVRT استوديو إبداعي للتسويق بالفيديو متخصص في إعلانات UGC بصناع محتوى حقيقيين، وإنتاج فيديوهات برامج SaaS والتطبيقات، وفيديوهات Spokesperson، ومحتوى السوشيال ميديا العضوي للعلامات التجارية. نجمع بين الاستراتيجية الإبداعية والمواهب الداخلية والمستقلين وإنتاج الفيديو المتكامل لمساعدة العلامات التجارية على صناعة محتوى أصيل ومنتظم يركّز على الأداء.',
 }
+
+/* schema.org `disambiguatingDescription` of the Organization, one sentence in each language: it says what this entity is and where its official website is (docs/brand-entity.md). Nothing else is claimed, and no
+   other company is named. English is the source text; the others state the same sentence. */
+export const ORG_DISAMBIGUATION = {
+  en: 'CONVRT Studio is the founder-led creative video production studio whose official website is convrt.studio.',
+  es: 'CONVRT Studio es el estudio de producción de vídeo creativo dirigido por su fundador cuyo sitio web oficial es convrt.studio.',
+  fr: 'CONVRT Studio est le studio de production vidéo créative dirigé par son fondateur dont le site officiel est convrt.studio.',
+  ar: 'CONVRT Studio هو الاستوديو الإبداعي لإنتاج الفيديو الذي يديره مؤسسه، وموقعه الرسمي هو convrt.studio.',
+}

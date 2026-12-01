@@ -54,8 +54,8 @@ test('locales: English, Spanish, French and Arabic are registered; Arabic is rig
   assert.deepEqual(BUILT_LOCALES, ['en', 'es', 'fr', 'ar'])
   assert.ok(isLive('es') && isLive('fr') && isLive('ar'))
   assert.equal(LOCALES.fr.htmlLang, 'fr-FR')
-  assert.deepEqual(TRANSLATED_PATHS.fr, ['/', '/ugc-video-agency', '/spokesperson-video-production', '/social-media-video-production', '/saas-video-production', '/pricing', '/creator-showcase', '/case-studies', '/case-studies/graspo', '/case-studies/elyon', '/creative-growth-roadmap', '/risk-free-trial', '/project-application', '/referrals', '/about', '/contact', '/privacy', '/terms', '/legal-notice'])
-  assert.deepEqual(TRANSLATED_PATHS.ar, ['/', '/ugc-video-agency', '/spokesperson-video-production', '/social-media-video-production', '/saas-video-production', '/case-studies', '/case-studies/graspo', '/case-studies/elyon', '/pricing', '/creator-showcase', '/creative-growth-roadmap', '/risk-free-trial', '/project-application', '/referrals', '/about', '/contact', '/privacy', '/terms', '/legal-notice', '/blog'], 'the Arabic pages: the four service pages, the two case studies, pricing, the Showcase, the two flows, the referral page, About, Contact, the three legal documents (held) and the Arabic blog index')
+  assert.deepEqual(TRANSLATED_PATHS.fr, ['/', '/ugc-video-agency', '/spokesperson-video-production', '/social-media-video-production', '/saas-video-production', '/pricing', '/creator-showcase', '/case-studies', '/case-studies/graspo', '/case-studies/elyon', '/creative-growth-roadmap', '/risk-free-trial', '/project-application', '/referrals', '/about', '/press', '/contact', '/privacy', '/terms', '/legal-notice'])
+  assert.deepEqual(TRANSLATED_PATHS.ar, ['/', '/ugc-video-agency', '/spokesperson-video-production', '/social-media-video-production', '/saas-video-production', '/case-studies', '/case-studies/graspo', '/case-studies/elyon', '/pricing', '/creator-showcase', '/creative-growth-roadmap', '/risk-free-trial', '/project-application', '/referrals', '/about', '/press', '/contact', '/privacy', '/terms', '/legal-notice', '/blog'], 'the Arabic pages: the four service pages, the two case studies, pricing, the Showcase, the two flows, the referral page, About, Contact, the three legal documents (held) and the Arabic blog index')
 })
 
 test('paths: English URLs never change; other languages live under their prefix with the same slugs', () => {
@@ -71,7 +71,7 @@ test('paths: English URLs never change; other languages live under their prefix 
   assert.deepEqual(parsePath('/'), { locale: 'en', basePath: '/' })
   assert.deepEqual(parsePath('/blog/some-article'), { locale: 'en', basePath: '/blog/some-article' })
   assert.deepEqual(parsePath('/escape'), { locale: 'en', basePath: '/escape' }, 'only an exact language segment is a locale')
-  assert.deepEqual(allLocalizedPaths(['es']), ['/es', '/es/ugc-video-agency', '/es/spokesperson-video-production', '/es/social-media-video-production', '/es/saas-video-production', '/es/pricing', '/es/creator-showcase', '/es/about', '/es/contact', '/es/privacy', '/es/terms', '/es/legal-notice', '/es/case-studies', '/es/case-studies/graspo', '/es/case-studies/elyon', '/es/creative-growth-roadmap', '/es/risk-free-trial', '/es/project-application', '/es/referrals'])
+  assert.deepEqual(allLocalizedPaths(['es']), ['/es', '/es/ugc-video-agency', '/es/spokesperson-video-production', '/es/social-media-video-production', '/es/saas-video-production', '/es/pricing', '/es/creator-showcase', '/es/about', '/es/press', '/es/contact', '/es/privacy', '/es/terms', '/es/legal-notice', '/es/case-studies', '/es/case-studies/graspo', '/es/case-studies/elyon', '/es/creative-growth-roadmap', '/es/risk-free-trial', '/es/project-application', '/es/referrals'])
 })
 
 test('every translated path is a real English page with SEO data and a Spanish title/description/OG copy', () => {
@@ -140,7 +140,7 @@ test('sitemap: English entries are unchanged; Spanish canonical URLs are added f
   assert.ok(all.filter((p) => p.startsWith('/fr')).every((p) => p === '/fr/' || p.startsWith('/fr/')), 'French canonicals are listed (tests/french.test.mjs checks them)')
   const INDEXABLE_AR = TRANSLATED_PATHS.ar.filter((bp) => isReleased('ar', bp) && SITE_SEO[bp]?.indexable !== false && !SITE_SEO[bp]?.canonicalPath) // a duplicate (/case-studies) is never in the sitemap
   assert.deepEqual(all.filter((p) => p.startsWith('/ar')), INDEXABLE_AR.map((bp) => localizedPath('ar', bp)))
-  assert.deepEqual(INDEXABLE_AR, ['/', '/ugc-video-agency', '/spokesperson-video-production', '/social-media-video-production', '/saas-video-production', '/case-studies/graspo', '/case-studies/elyon', '/pricing', '/creator-showcase', '/about', '/contact', '/privacy', '/terms', '/legal-notice'], 'Arabic sitemap: home, the four services, the two case studies, pricing, the Showcase, About, Contact and the three published legal documents; the noindex application pages, the held free-video page and the empty blog index are out')
+  assert.deepEqual(INDEXABLE_AR, ['/', '/ugc-video-agency', '/spokesperson-video-production', '/social-media-video-production', '/saas-video-production', '/case-studies/graspo', '/case-studies/elyon', '/pricing', '/creator-showcase', '/about', '/press', '/contact', '/privacy', '/terms', '/legal-notice'], 'Arabic sitemap: home, the four services, the two case studies, pricing, the Showcase, About, Contact and the three published legal documents; the noindex application pages, the held free-video page and the empty blog index are out')
   assert.ok(!es.includes('/es/creative-growth-roadmap'), 'the noindex Roadmap is never in the sitemap')
   assert.ok(!es.includes('/es/creator-showcase') || displayableFor('es').length > 0, 'the Spanish Showcase is listed only once Spanish-language videos exist')
   for (const p of es) assert.ok(xml.includes(`<loc>${SITE_URL}${p}</loc>`), p)
@@ -300,7 +300,7 @@ test('English pages keep their canonical, robots and sitemap entries (the Spanis
     assert.match(h, /^<!doctype html>\s*<html lang="en">/i, p)
   }
   const sm = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8')
-  for (const p of ['/', '/pricing', '/ugc-video-agency', '/spokesperson-video-production', '/social-media-video-production', '/saas-video-production', '/creator-showcase', '/about', '/contact', '/privacy', '/terms', '/legal-notice']) assert.ok(sm.includes(`<loc>${SITE_URL}${p === '/' ? '/' : p}</loc>`), p)
+  for (const p of ['/', '/pricing', '/ugc-video-agency', '/spokesperson-video-production', '/social-media-video-production', '/saas-video-production', '/creator-showcase', '/about', '/press', '/contact', '/privacy', '/terms', '/legal-notice']) assert.ok(sm.includes(`<loc>${SITE_URL}${p === '/' ? '/' : p}</loc>`), p)
 })
 
 test('French exists in the build as its listed pages and Arabic as its own full site; no page links to a nonexistent one', () => {
@@ -403,14 +403,15 @@ test('JSON-LD: one stable Organization @id across languages; Spanish WebPage/FAQ
     if (!jsonLd(page(p)).length) { assert.ok(['/es/creative-growth-roadmap', '/es/risk-free-trial', '/es/project-application'].includes(p), `${p}: only the noindex Roadmap, free-video and project-application pages have no JSON-LD (as in English)`); continue }
     const g = jsonLd(page(p))[0]['@graph']
     const org = g.find((n) => n['@type'] === 'Organization')
-    const { description: dEs, ...orgRest } = org, { description: dEn, ...orgEnRest } = orgEn
+    const { description: dEs, disambiguatingDescription: _ddEs, ...orgRest } = org, { description: dEn, disambiguatingDescription: _ddEn, ...orgEnRest } = orgEn // description and disambiguatingDescription are the two localized fields
     assert.deepEqual(orgRest, orgEnRest, `${p}: the Organization node is identical in every language except its description`)
     assert.notEqual(dEs, dEn, `${p}: the Organization description is in Spanish`)
     const web = g.find((n) => /Page$/.test(n['@type']))
     assert.equal(web.inLanguage, 'es', p)
     assert.equal(web.url, `${SITE_URL}${p === '/es' ? '/es/' : p === '/es/case-studies' ? '/es/case-studies/graspo' : p}`)
     assert.deepEqual(web.isPartOf, { '@id': `${SITE_URL}/#website` }, p)
-    assert.ok(!g.some((n) => n['@type'] === 'WebSite'), `${p}: the WebSite is referenced by @id, not redefined`)
+    // docs/brand-entity.md: the ONE WebSite is defined on every language's homepage (so the page resolves its own @id) and only referenced elsewhere
+    assert.equal(g.some((n) => n['@type'] === 'WebSite'), p === '/es', `${p}: the WebSite is defined on the homepage and referenced by @id elsewhere`)
     assert.ok(!JSON.stringify(g.filter((n) => n['@type'] !== 'Organization')).match(/aggregateRating|review"|"rating|address|geo|areaServed/), `${p}: nothing invented (the Organization node, incl. its country-only address, is asserted identical to English above)`)
     const faq = g.find((n) => n['@type'] === 'FAQPage')
     if (faq) {

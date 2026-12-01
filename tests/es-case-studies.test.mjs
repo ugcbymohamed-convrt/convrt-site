@@ -77,7 +77,7 @@ test('JSON-LD: Spanish WebPage + two-level breadcrumb + Service, same Organizati
   const org = (h) => ld(h)[0]['@graph'].find((n) => n['@type'] === 'Organization')
   for (const bp of ['/case-studies/graspo', '/case-studies/elyon']) {
     const h = page('/es' + bp), g = ld(h)[0]['@graph']
-    const strip = ({ description, ...rest }) => rest
+    const strip = ({ description, disambiguatingDescription, ...rest }) => rest // both are written in the page's language (docs/brand-entity.md)
     assert.deepEqual(strip(org(h)), strip(org(page(bp))), `${bp}: Organization identical to English (the description is in Spanish)`)
     const web = g.find((n) => n['@type'] === 'WebPage')
     assert.equal(web.inLanguage, 'es')
