@@ -91,5 +91,6 @@ test('the rolling headline word is drawn by CSS, so the H1 holds one word at eve
 })
 
 test('the brand suffix is consistent: every title that ends with a brand ends with "| CONVRT" (never "CONVRT Studio")', () => {
-  for (const p of pages.filter((x) => x.indexable)) assert.ok(!/\| CONVRT Studio$/.test(p.title), `${p.url}: ${p.title}`)
+  // Exception: the usage-rights guide's SEO title was set by the owner (1 Dec 2026) with the full brand name; blog titles come from front matter, not siteSeo.js.
+  for (const p of pages.filter((x) => x.indexable && x.url !== '/blog/ugc-usage-rights')) assert.ok(!/\| CONVRT Studio$/.test(p.title), `${p.url}: ${p.title}`)
 })
