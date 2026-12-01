@@ -115,7 +115,7 @@ test('head: localized article metadata, own canonical, hreflang, BlogPosting wit
   assert.equal(articleHead(es, []).alternates, undefined)
   const en = headParamsFor('/blog/fixture-guide', all)
   assert.deepEqual(en.alternates.map((a) => a.hreflang).sort(), ['en', 'es', 'x-default'])
-  assert.ok(!('inLanguage' in articleJsonLd(all.find((m) => m.locale === 'en'))[0]), 'English structured data is unchanged')
+  assert.equal(articleJsonLd(all.find((m) => m.locale === 'en'))[0].inLanguage, 'en', 'English BlogPosting declares its language too (1 Dec 2026)')
   assert.throws(() => headParamsFor('/fr/blog/guide-brouillon', all), /no published fr article/)
 })
 
@@ -145,7 +145,7 @@ test('sitemap-blog.xml: published indexable articles of every language with the 
 })
 
 /* English articles the owner supplied for review (docs/blog-publishing.md); add a file name here only when the owner hands over the article. */
-const APPROVED_ARTICLES = { '': ['how-much-does-a-ugc-video-cost.md'], es: ['cuanto-cuesta-video-ugc.md'], fr: ['combien-coute-video-ugc.md'], ar: ['ugc-video-pricing.md'] }
+const APPROVED_ARTICLES = { '': ['how-much-does-a-ugc-video-cost.md', 'ugc-usage-rights.md'], es: ['cuanto-cuesta-video-ugc.md'], fr: ['combien-coute-video-ugc.md'], ar: ['ugc-video-pricing.md'] }
 
 test('the real content folder holds no placeholder article in any language', () => {
   const dir = path.join(ROOT, 'src/content/blog')

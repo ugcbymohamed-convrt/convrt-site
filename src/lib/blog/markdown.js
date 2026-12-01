@@ -5,7 +5,7 @@
 
    Supported blocks
      ## H2 / ### H3 (a body `# H1` is an error: the article title is the H1)
-     paragraphs, - / * bullet lists, 1. numbered lists, > blockquotes, ``` code ```,
+     paragraphs, - / * bullet lists (a list of "- [ ] item" lines is an editorial checklist), 1. numbered lists, > blockquotes, ``` code ```,
      --- rules, | pipe | tables |, standalone images:
        ![alt text](/blog/slug/pic.webp "Optional caption"){width=1200 height=675}
      :::callout Optional title          ← highlighted note; body is normal Markdown
@@ -285,7 +285,10 @@ export function parseMarkdown(source) {
             i++
           } else break
         }
-        blocks.push({ type: 'list', ordered, items: items.map((it) => parseInline(it.join(' '))) })
+        // A list whose every item starts with "[ ] " is an editorial checklist (static, not interactive): the markers are stripped and the block is flagged.
+        const isChecklist = !ordered && items.length > 0 && items.every((it) => /^\[ \]\s+/.test(it[0]))
+        if (isChecklist) for (const it of items) it[0] = it[0].replace(/^\[ \]\s+/, '')
+        blocks.push({ type: 'list', ordered, ...(isChecklist ? { checklist: true } : {}), items: items.map((it) => parseInline(it.join(' '))) })
         continue
       }
 
