@@ -32,7 +32,7 @@ const splitLabel = (s) => { const i = s.indexOf(': '); return { label: s.slice(0
 const splitTitle = (s) => { const i = s.indexOf('. '); return { title: s.slice(0, i), mark: '.', text: s.slice(i + 2) } }
 
 export default {
-  badge: 'About CONVRT',
+  badge: 'About CONVRT Studio',
   h1: { lead: 'About', accent: 'CONVRT Studio' },
   intro: about.intro,
   glance: { heading: GLANCE.heading, items: list(GLANCE).map(splitLabel) },
@@ -42,7 +42,7 @@ export default {
     services: list(WHAT).map((li) => { const m = li.match(/^\[\[([^\]|]+)\|([^\]]+)\]\]: (.*)$/); return { name: m[1], href: m[2], text: cap(m[3]) } }),
     outro: strings(WHAT)[1],
   },
-  founder: { badge: 'Behind CONVRT', heading: FOUNDER.heading, paragraphs: strings(FOUNDER) },
+  founder: { badge: 'Behind CONVRT Studio', heading: FOUNDER.heading, paragraphs: strings(FOUNDER) },
   experience: {
     heading: EXPERIENCE.heading,
     labels: { videos: 'videos produced', views: 'views generated', clients: 'clients served', returningClients: 'returning clients' },

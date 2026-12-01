@@ -7,16 +7,16 @@
    Nothing here is sent automatically.
 ───────────────────────────────────────────── */
 
-export const KIT_EMAIL_SUBJECT = 'Quick introduction — CONVRT'
+export const KIT_EMAIL_SUBJECT = 'Quick introduction — CONVRT Studio'
 
 export const KIT_EMAIL_PARAGRAPHS = [
   'Hey [Name],',
   'I thought of you because I know you’re working on growing your brand.',
-  'I know a creative studio called CONVRT that produces UGC and spokesperson videos for paid ads, SaaS demos, and social content.',
+  'I know a creative studio called CONVRT Studio that produces UGC and spokesperson videos for paid ads, SaaS demos, and social content.',
   'They also offer a Free Creative Growth Roadmap to help brands identify ad concepts worth testing.',
   'If you decide to work with them on a qualifying video project, there’s also an exclusive Creative Upgrade available through my referral.',
   'Happy to introduce you if you’re interested.',
-  'Full disclosure: I may receive a referral reward from CONVRT if you become a client.',
+  'Full disclosure: I may receive a referral reward from CONVRT Studio if you become a client.',
 ]
 
 export const KIT_SHORT_MESSAGE =
@@ -27,7 +27,7 @@ export const KIT_ITEMS = [
   'Ready-to-send introduction message',
   'Short LinkedIn / WhatsApp message',
   'FREE Creative Upgrade explainer',
-  'Relevant CONVRT video examples',
+  'Relevant CONVRT Studio video examples',
   'Simple referral instructions',
   'Qualification and reward guide',
 ]

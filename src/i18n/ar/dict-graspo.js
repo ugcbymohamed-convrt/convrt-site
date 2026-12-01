@@ -8,10 +8,10 @@
    Platform names are written in Arabic (فيسبوك، إنستغرام، تيك توك، واتساب) like the rest of the Arabic site; the product name «Meta» and «Meta Business Suite» stay Latin. */
 export default {
   // hero
-"Graspo × CONVRT, Case Study": "دراسة حالة: غراسبو × CONVRT",
+"Graspo × CONVRT Studio, Case Study": "دراسة حالة: غراسبو × CONVRT Studio",
 "6 months": "خلال أقل من 6 أشهر",
 "10.7M views. 75 inbound leads.": "10.7 مليون مشاهدة و75 عميلًا محتملًا",
-"Graspo is an established European printing company. CONVRT built its Arabic-first social presence, turning printing expertise into millions of views and real MENA inquiries.": "غراسبو شركة أوروبية متخصصة في الطباعة. تولّت CONVRT بناء حضورها الرقمي باللغة العربية على منصات التواصل الاجتماعي، وحوّلت خبرتها في الطباعة إلى محتوى حقق ملايين المشاهدات واستفسارات تجارية حقيقية من أسواق المنطقة.",
+"Graspo is an established European printing company. CONVRT Studio built its Arabic-first social presence, turning printing expertise into millions of views and real MENA inquiries.": "غراسبو شركة أوروبية متخصصة في الطباعة. تولّت CONVRT Studio بناء حضورها الرقمي باللغة العربية على منصات التواصل الاجتماعي، وحوّلت خبرتها في الطباعة إلى محتوى حقق ملايين المشاهدات واستفسارات تجارية حقيقية من أسواق المنطقة.",
 "See the page": "زيارة صفحة غراسبو على إنستغرام",
 "Client": "العميل",
 "Industry": "القطاع",
@@ -48,7 +48,7 @@ export default {
 "The Strategy": "الاستراتيجية",
 "From industrial expertise": "حوّلنا خبرة الطباعة",
 "to social content.": "إلى محتوى يستحق المتابعة.",
-"CONVRT ran Graspo's content as a system, not a posting schedule, strategy, production, localization and inbound handling working together so that attention had somewhere to go.": "أدارت CONVRT محتوى غراسبو كمنظومة متكاملة لا كجدول نشر: تخطيط وإنتاج وتخصيص للجمهور العربي ومتابعة للاستفسارات، تعمل معًا ليجد الاهتمام الذي يحققه المحتوى مسارًا واضحًا نحو فريق المبيعات.",
+"CONVRT Studio ran Graspo's content as a system, not a posting schedule, strategy, production, localization and inbound handling working together so that attention had somewhere to go.": "أدارت CONVRT Studio محتوى غراسبو كمنظومة متكاملة لا كجدول نشر: تخطيط وإنتاج وتخصيص للجمهور العربي ومتابعة للاستفسارات، تعمل معًا ليجد الاهتمام الذي يحققه المحتوى مسارًا واضحًا نحو فريق المبيعات.",
 "EDUCATE": "الشرح", "DEMONSTRATE": "العرض", "LOCALIZE": "التخصيص", "CONVERT": "التحويل",
 "Printing knowledge people actually wanted": "محتوى يشرح الطباعة بوضوح",
 "Materials, finishing techniques, machine capability and production know-how, turned into content that teaches instead of just showing off.": "حوّلنا الخامات وتقنيات التشطيب وقدرات الماكينات وخبرة الإنتاج إلى محتوى يشرح ويفيد، بدلًا من الاكتفاء بالاستعراض.",

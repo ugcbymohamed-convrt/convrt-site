@@ -18,7 +18,7 @@
 
 export const RESEND_ENDPOINT = 'https://api.resend.com/emails'
 export const DEFAULT_NOTIFY_TO = 'mohamed@convrt.studio'
-export const DEFAULT_NOTIFY_FROM = 'CONVRT Site <onboarding@resend.dev>'
+export const DEFAULT_NOTIFY_FROM = 'CONVRT Studio Site <onboarding@resend.dev>'
 const NOTIFY_TIMEOUT_MS = 4000
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])

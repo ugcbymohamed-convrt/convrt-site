@@ -1,4 +1,4 @@
-# CONVRT Referral Partner Kit
+# CONVRT Studio Referral Partner Kit
 
 Sent **by hand, by email, after you have approved a partner**. Nothing here is sent automatically, and the
 registration form never emails the partner. The kit is previewed on `/referrals`; the preview text comes from
@@ -12,11 +12,11 @@ registration form never emails the partner. The kit is previewed on `/referrals`
 
 ## A. Approval email (send manually, one per approved partner)
 
-**Subject:** Welcome to the CONVRT Referral Partner Program
+**Subject:** Welcome to the CONVRT Studio Referral Partner Program
 
 > Hi [First name],
 >
-> Thanks for applying to the CONVRT Referral Partner Program. We'd be glad to have you on board.
+> Thanks for applying to the CONVRT Studio Referral Partner Program. We'd be glad to have you on board.
 >
 > Below is your partner kit: a ready-to-send introduction, a short LinkedIn / WhatsApp message, an explanation of
 > the Creative Upgrade your referrals can receive, and simple instructions for making an introduction.
@@ -24,7 +24,7 @@ registration form never emails the partner. The kit is previewed on `/referrals`
 > Before you start, here is what we've agreed:
 > - Program: [Standard Referral Partner: $150 cash or production credit per eligible referral | Agency & Strategic Partner: 10% of the first qualifying project payment, up to $500 per referred client]
 > - Payment method and timing: [agreed with the partner]
-> - Referrals are confirmed as eligible by CONVRT, and a reward is earned only when the referred brand becomes a paying client and its first qualifying payment clears and remains non-refundable.
+> - Referrals are confirmed as eligible by CONVRT Studio, and a reward is earned only when the referred brand becomes a paying client and its first qualifying payment clears and remains non-refundable.
 >
 > If anything is unclear, just reply to this email.
 >
@@ -37,13 +37,13 @@ one and written it down for that partner.)
 
 ## B. Email introduction template (partner sends this to a brand)
 
-**Subject:** Quick introduction — CONVRT
+**Subject:** Quick introduction — CONVRT Studio
 
 > Hey [Name],
 >
 > I thought of you because I know you’re working on growing your brand.
 >
-> I know a creative studio called CONVRT that produces UGC and spokesperson videos for paid ads, SaaS demos, and social content.
+> I know a creative studio called CONVRT Studio that produces UGC and spokesperson videos for paid ads, SaaS demos, and social content.
 >
 > They also offer a Free Creative Growth Roadmap to help brands identify ad concepts worth testing.
 >
@@ -51,7 +51,7 @@ one and written it down for that partner.)
 >
 > Happy to introduce you if you’re interested.
 >
-> Full disclosure: I may receive a referral reward from CONVRT if you become a client.
+> Full disclosure: I may receive a referral reward from CONVRT Studio if you become a client.
 
 ## C. LinkedIn / WhatsApp version
 
@@ -64,7 +64,7 @@ The disclosure is part of both templates. Partners should keep it (or something 
 ## D. What the Creative Upgrade is (and isn't): for partners
 
 **Your Connection Gets More Creative. You Get Rewarded.**
-When someone you refer becomes a CONVRT client, you earn a referral reward, and they receive two additional video
+When someone you refer becomes a CONVRT Studio client, you earn a referral reward, and they receive two additional video
 ad variations at no extra cost.
 
 - **What they get:** two additional ready-to-test video ad variations on their **first qualifying paid video project**.
@@ -77,12 +77,12 @@ ad variations at no extra cost.
   Variations that are already part of the package don't count as the bonus.
 - **Not exchangeable for cash**, and it doesn't automatically stack with the Free Video Production Trial. It is separate
   from the Free Creative Growth Roadmap and the 10 Free Ad Hooks.
-- **Confirmed before purchase:** CONVRT confirms eligibility and delivery specifications with the brand before it buys.
+- **Confirmed before purchase:** CONVRT Studio confirms eligibility and delivery specifications with the brand before it buys.
 - **No promises about results.** Never tell a prospect the upgrade will improve their ad performance.
 
 ## E. Who to introduce (referral qualification guide)
 
-CONVRT is looking for:
+CONVRT Studio is looking for:
 
 - SaaS and AI SaaS companies.
 - E-commerce and DTC brands.
@@ -90,7 +90,7 @@ CONVRT is looking for:
 - Brands with a genuine need for recurring creative production.
 - Teams looking for professional video ads or social content.
 
-Industry alone doesn't make a referral eligible. CONVRT reviews every introduction and confirms eligibility and
+Industry alone doesn't make a referral eligible. CONVRT Studio reviews every introduction and confirms eligibility and
 attribution. Quality beats quantity: please introduce brands you actually know, not lists.
 
 ## F. How to make a referral
@@ -100,18 +100,18 @@ Approved methods:
 1. **Warm email introduction**: send template B to the brand (disclosure included), then email
    `mohamed@convrt.studio` with the brand's company name and website. Copy the brand's contact only if they have agreed
    to be introduced.
-2. **LinkedIn introduction**: send template C, then email CONVRT the company name and website.
-3. **Direct introduction to CONVRT**: an email introducing both sides, once the brand has said yes.
+2. **LinkedIn introduction**: send template C, then email CONVRT Studio the company name and website.
+3. **Direct introduction to CONVRT Studio**: an email introducing both sides, once the brand has said yes.
 4. **Referral submission form, when appropriate**: there is no public referral form yet, so use the email route.
 
-Please don't send CONVRT contact details (email addresses, phone numbers) for people who haven't agreed to be
-contacted, and don't do unsolicited bulk outreach on CONVRT's behalf. Self-referrals and misleading submissions aren't
-eligible. If the company has already been in touch with CONVRT, tell us. Previously active prospects may be excluded
-and CONVRT confirms attribution.
+Please don't send CONVRT Studio contact details (email addresses, phone numbers) for people who haven't agreed to be
+contacted, and don't do unsolicited bulk outreach on CONVRT Studio's behalf. Self-referrals and misleading submissions aren't
+eligible. If the company has already been in touch with CONVRT Studio, tell us. Previously active prospects may be excluded
+and CONVRT Studio confirms attribution.
 
 ## G. Reward and qualification conditions (summary)
 
-- A reward is earned only when: the introduction is properly attributed to the partner, CONVRT accepts it as eligible,
+- A reward is earned only when: the introduction is properly attributed to the partner, CONVRT Studio accepts it as eligible,
   the brand becomes a paying client, and its first qualifying payment clears and remains non-refundable.
 - Registering, submitting a company name or booking a call doesn't trigger a reward.
 - Standard partners: $150 per eligible referral, as cash or production credit. Agency & Strategic Partners: 10% of the
@@ -119,4 +119,4 @@ and CONVRT confirms attribution.
   pass-through costs. One-time, not recurring.
   The two can't automatically be combined.
 - Payment method and timing are agreed with the partner. There is no self-service dashboard at launch: partners can
-  ask CONVRT for a status update.
+  ask CONVRT Studio for a status update.

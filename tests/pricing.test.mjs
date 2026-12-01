@@ -184,9 +184,9 @@ test('revisions: 2 rounds per concept, explicitly not unlimited and not per vari
   assert.match(faq('revisions'), /not two separate rounds for every individual variation/)
 })
 
-test('reshoots: CONVRT covers its own failures; client-driven reshoots are charged; never "all free"', () => {
+test('reshoots: CONVRT Studio covers its own failures; client-driven reshoots are charged; never "all free"', () => {
   assert.match(RESHOOTS.weCover, /examples of each creator.s work before production/)
-  assert.match(RESHOOTS.weCover, /CONVRT covers the corrective production or reshoot/)
+  assert.match(RESHOOTS.weCover, /CONVRT Studio covers the corrective production or reshoot/)
   assert.match(RESHOOTS.clientPays, /charged in full/)
   assert.match(RESHOOTS.clientPays, /consistent with the approved examples and the agreed brief/)
   assert.match(RESHOOTS.clientPays, /separately paid production/)
@@ -258,7 +258,7 @@ test('brand + talent + languages: verbatim confirmed information, nothing invent
   assert.equal(BRAND.name, 'CONVRT Studio')
   assert.equal(BRAND.url, 'https://www.convrt.studio')
   assert.equal(BRAND.motto, 'Real creators. Authentic delivery. Performance-driven creative.')
-  assert.match(BRAND.description, /^CONVRT is a creative video marketing studio specializing in human-led UGC advertising, SaaS video production, spokesperson videos and organic social media content for brands\./)
+  assert.match(BRAND.description, /^CONVRT Studio is a creative video marketing studio specializing in human-led UGC advertising, SaaS video production, spokesperson videos and organic social media content for brands\./)
   assert.deepEqual(PRODUCTION_LANGUAGES.core, ['English', 'Spanish', 'French', 'Arabic'])
   assert.ok(!/\b\d+\s*(creators|offices|countries)\b/i.test(JSON.stringify(BRAND)), 'no invented counts')
 })
@@ -438,8 +438,8 @@ test('blog JSON-LD references the shared Organization; drafts/placeholders produ
 // ── metadata ────────────────────────────────────────────────────────────────────────────
 test('pricing metadata: new title/description, canonical, indexable', () => {
   const h = pageHead('/pricing')
-  assert.equal(h.title, 'UGC & Video Production Pricing | CONVRT')
-  assert.equal(h.description, "Explore CONVRT's UGC, video ad and social media production packages, with clear pricing, creative deliverables, usage rights and revision policies.")
+  assert.equal(h.title, 'UGC & Video Production Pricing | CONVRT Studio')
+  assert.equal(h.description, "Explore CONVRT Studio's UGC, video ad and social media production packages, with clear pricing, creative deliverables, usage rights and revision policies.")
   assert.equal(h.url, `${SITE_URL}/pricing`)
   assert.equal(h.noindex, false)
   assert.ok(h.description.length <= 160 && h.title.length <= 60)
@@ -772,7 +772,7 @@ test('FAQ categories: four, every question belongs to one, nothing dropped, stru
   assert.match(src, /role="tablist"/); assert.match(src, /hidden=\{c\.id !== category\}/); assert.match(src, /ArrowRight[\s\S]*Home[\s\S]*End/)
   assert.match(src, /aria-expanded=\{open\}/); assert.ok(!/fetch\(|import\(/.test(src))
   assert.match(faq('production-requirements'), /dedicated demo or dummy account/)
-  assert.match(faq('reshoots'), /CONVRT covers the corrective production or reshoot/)
+  assert.match(faq('reshoots'), /CONVRT Studio covers the corrective production or reshoot/)
 })
 
 test('internal owner-review flags are never rendered', () => {

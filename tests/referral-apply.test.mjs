@@ -63,7 +63,7 @@ test('only name, email, partner type, program and consent are required (and the 
 
 test('V2 partner types and program names are exactly the ones on the page', () => {
   assert.deepEqual(PARTNER_TYPES, [
-    'Existing CONVRT client', 'Marketing agency', 'Consultant', 'UGC creator / video professional', 'Founder / entrepreneur', 'Other',
+    'Existing CONVRT Studio client', 'Marketing agency', 'Consultant', 'UGC creator / video professional', 'Founder / entrepreneur', 'Other',
   ])
   assert.deepEqual(PROGRAM_OPTIONS, ['Standard Referral Partner', 'Agency & Strategic Partner'])
 })
@@ -314,10 +314,10 @@ test('the owner email carries no referral fields (registrations only)', async ()
 
 test('NOTIFY_EMAIL_TO / NOTIFY_EMAIL_FROM override the defaults', async () => {
   const f = fakeFetch()
-  await run(valid(), f, { ...ENV, RESEND_API_KEY: 'k', NOTIFY_EMAIL_TO: 'team@convrt.studio', NOTIFY_EMAIL_FROM: 'CONVRT <apply@convrt.studio>' })
+  await run(valid(), f, { ...ENV, RESEND_API_KEY: 'k', NOTIFY_EMAIL_TO: 'team@convrt.studio', NOTIFY_EMAIL_FROM: 'CONVRT Studio <apply@convrt.studio>' })
   const { body } = f.resend()[0]
   assert.deepEqual(body.to, ['team@convrt.studio'])
-  assert.equal(body.from, 'CONVRT <apply@convrt.studio>')
+  assert.equal(body.from, 'CONVRT Studio <apply@convrt.studio>')
 })
 
 test('partner-supplied text is HTML-escaped in the email body', async () => {
@@ -511,8 +511,8 @@ test('the FAQ is concise (eight questions) and keeps every key fact', () => {
     'What does the referred brand get?',
     'When do I get paid?',
     'Can I become a strategic partner?',
-    'What if the company already contacted CONVRT?',
-    'Do I need to sell CONVRT’s services?',
+    'What if the company already contacted CONVRT Studio?',
+    'Do I need to sell CONVRT Studio’s services?',
     'Can I track my referrals?',
   ])
   const answers = [...SRC.faq.matchAll(/a: '([^']+)'/g)].map((m) => m[1])
@@ -541,7 +541,7 @@ test('the form is bot-protected, labelled, and shows the specified CTA and confi
   assert.match(SRC.form, /tabIndex=\{-1\}/)
   assert.match(SRC.form, /Join the Referral Program/)
   assert.match(SRC.form, /Let’s Become <span className="text-lime">Partners\.<\/span>/)
-  assert.match(SRC.form, /You’re One Step Closer to Becoming a CONVRT Partner\./)
+  assert.match(SRC.form, /You’re One Step Closer to Becoming a CONVRT Studio Partner\./)
   assert.match(SRC.form, /If approved, we’ll send\s+you everything you need to start referring\./)
   assert.match(SRC.form, /role="alert"/)
   assert.match(SRC.form, /role="status"/)
@@ -576,7 +576,7 @@ test('press feedback and reduced motion: buttons give visible feedback and anima
 
 test('copy: headline, offer figures and the Creative Upgrade match the brief', () => {
   assert.match(SRC.hero, /Know a Brand That Needs <span className="text-lime">Better Video Ads\?<\/span>/)
-  assert.match(SRC.hero, /Introduce SaaS and e-commerce brands to CONVRT\. Get rewarded when they become clients\./)
+  assert.match(SRC.hero, /Introduce SaaS and e-commerce brands to CONVRT Studio\. Get rewarded when they become clients\./)
   assert.match(SRC.hero, /Simple introductions\. No selling required\./)
   for (const t of ['You refer', 'We create', 'You earn']) assert.ok(SRC.hero.includes(`title: '${t}'`), t)
   assert.match(SRC.hero, /Your referral gets 2 FREE ad variations\./)
@@ -586,7 +586,7 @@ test('copy: headline, offer figures and the Creative Upgrade match the brief', (
   assert.match(SRC.rewards, /amount: '\$150'/)
   assert.match(SRC.rewards, /amount: '10%'/)
   assert.match(SRC.rewards, /Earn \$150 cash or production credit for every successful referral\./)
-  assert.match(SRC.rewards, /Earn 10% of the first qualifying project when you refer a client to CONVRT\./)
+  assert.match(SRC.rewards, /Earn 10% of the first qualifying project when you refer a client to CONVRT Studio\./)
   assert.match(SRC.rewards, /Start Referring/)
   assert.match(SRC.rewards, /cta: 'Become a Partner'/)
   assert.match(SRC.rewards, /FREE Creative Upgrade/)
@@ -594,13 +594,13 @@ test('copy: headline, offer figures and the Creative Upgrade match the brief', (
   assert.match(SRC.rewards, /we’ll create two additional ad\s+variations at no extra cost\./)
   assert.match(SRC.rewards, /Made from existing project footage and assets\. No additional filming required\./)
   assert.match(SRC.how, /Three Steps\. That’s It\./)
-  assert.match(SRC.how, /Know a brand that needs better video ads\? Connect them with CONVRT\./)
+  assert.match(SRC.how, /Know a brand that needs better video ads\? Connect them with CONVRT Studio\./)
   assert.match(SRC.how, /You get rewarded\. Your referral gets a FREE Creative Upgrade\./)
   assert.match(SRC.terms, /Simple, Transparent Rewards\./)
   assert.match(SRC.terms, /Read Full Program Terms/)
   assert.match(SRC.kit, /We Make Referring Easy\./)
-  assert.match(SRC.page, /CONVRT Referral Partner Program \| Earn Rewards for Introductions/)
-  assert.match(SRC.page, /Refer SaaS and e-commerce brands to CONVRT, earn rewards for successful introductions, and give your connections an exclusive creative upgrade\./)
+  assert.match(SRC.page, /CONVRT Studio Referral Partner Program \| Earn Rewards for Introductions/)
+  assert.match(SRC.page, /Refer SaaS and e-commerce brands to CONVRT Studio, earn rewards for successful introductions, and give your connections an exclusive creative upgrade\./)
   assert.match(SRC.page, /\$\{SITE_URL\}\$\{REFERRALS_PATH\}/)
 })
 

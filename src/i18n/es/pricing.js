@@ -12,7 +12,7 @@ export const ES_PRICING = {
   locale: 'es',
   currency: 'EUR',
   status: 'approved', // owner-approved EUR table (final commercial approval, 2026-11-21)
-  approvedBy: 'CONVRT owner', // confirmed in chat on the owner's final EUR pricing approval
+  approvedBy: 'CONVRT Studio owner', // confirmed in chat on the owner's final EUR pricing approval
   approvedOn: '2026-11-21',
   placeholder: '[€ pendiente]',
   format: formatMoneyEs,

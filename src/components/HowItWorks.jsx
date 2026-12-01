@@ -30,7 +30,7 @@ const STEPS = [
     phase: 'Phase Two',
     label: 'Your Decision',
     title: 'Like the Direction? Let’s Work Together.',
-    description: 'Review your creative roadmap and decide whether you’d like CONVRT to bring those ideas to life.',
+    description: 'Review your creative roadmap and decide whether you’d like CONVRT Studio to bring those ideas to life.',
     detail: 'If we’re a good fit, we agree on the project scope, deliverables and next steps before production begins.',
     badge: 'No obligation',
     accent: '#d5ff40',
@@ -45,7 +45,7 @@ const STEPS = [
     label: 'Production',
     title: 'From Concepts to Creatives',
     description: 'Once approved, we turn the creative direction into scripts, select the right talent, and handle filming and editing.',
-    detail: 'Strategy, scripting, creator casting, production and post-production — all managed by CONVRT.',
+    detail: 'Strategy, scripting, creator casting, production and post-production — all managed by CONVRT Studio.',
     badge: 'End-to-end production',
     accent: '#ff6a4d',
     accentSoft: 'rgba(255,106,77,0.14)',
@@ -391,7 +391,7 @@ export default function HowItWorks() {
             <p className="mt-1.5 text-sm text-ink-muted">
               {locale !== 'en' && action.kind === 'booking'
                 ? tr('The online Roadmap application is not available in this language yet. Book a free 20-minute strategy call (subject to a short fit check, no obligation) and we explain how to get your five ad concepts.')
-                : tr('For qualifying brands. We present five tailored ad concepts in a complimentary strategy session, with no obligation to hire CONVRT.')}
+                : tr('For qualifying brands. We present five tailored ad concepts in a complimentary strategy session, with no obligation to hire CONVRT Studio.')}
             </p>
           </div>
           <a

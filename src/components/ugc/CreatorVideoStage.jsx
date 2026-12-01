@@ -155,7 +155,7 @@ export function PhoneShowcaseFallback({ portraits = false }) {
                   ) : (
                     <>
                       <div className="absolute inset-0 transition-[background] duration-700 motion-reduce:transition-none" style={{ background: `radial-gradient(120% 70% at 50% 18%, ${tone}, transparent 70%), linear-gradient(180deg, #17171b 0%, #0b0b0d 100%)` }} />
-                      <Img src="/convrt-logo.svg" decorative="faint CONVRT watermark on a layout-preview phone" width="120" height="47" className="absolute left-1/2 top-[44%] w-[44%] -translate-x-1/2 -translate-y-1/2 opacity-30" style={{ filter: 'brightness(0) invert(1)' }} draggable="false" />
+                      <Img src="/convrt-logo.svg" decorative="faint CONVRT Studio watermark on a layout-preview phone" width="120" height="47" className="absolute left-1/2 top-[44%] w-[44%] -translate-x-1/2 -translate-y-1/2 opacity-30" style={{ filter: 'brightness(0) invert(1)' }} draggable="false" />
                     </>
                   )}
                   {/* short-form video chrome, drawn as quiet skeletons */}

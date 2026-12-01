@@ -12,9 +12,9 @@ import { blogUi } from '../../content/blogUi.js'
 import { organizationRef, websiteRef } from '../../seo/structuredData.js'
 import { LOCALES } from '../../i18n/locales.js'
 
-export const BLOG_TITLE = 'CONVRT Blog | Video Ads, UGC & Creative Strategy'
+export const BLOG_TITLE = 'CONVRT Studio Blog | Video Ads, UGC & Creative Strategy'
 export const BLOG_DESCRIPTION =
-  'Explore CONVRT Insights for practical guides on UGC video ads, SaaS marketing, e-commerce creative, and performance-focused video strategy.'
+  'Explore CONVRT Studio Insights for practical guides on UGC video ads, SaaS marketing, e-commerce creative, and performance-focused video strategy.'
 
 export const BLOG_URL = `${SITE_URL}${BLOG_PATH}`
 
@@ -43,7 +43,7 @@ export function blogIndexJsonLd(published = []) {
   const page = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'CONVRT Blog',
+    name: 'CONVRT Studio Blog',
     description: BLOG_DESCRIPTION,
     url: BLOG_URL,
     isPartOf: websiteRef(),
@@ -85,7 +85,7 @@ export function articleHead(a, translations = []) {
   const image = own || OG_IMAGE.url
   const alternates = articleAlternates(translations)
   return {
-    title: a.seoTitle || `${a.title} | ${locale === BLOG_DEFAULT_LOCALE ? 'CONVRT Blog' : ui.indexName}`,
+    title: a.seoTitle || `${a.title} | ${locale === BLOG_DEFAULT_LOCALE ? 'CONVRT Studio Blog' : ui.indexName}`,
     description: a.metaDescription || a.excerpt,
     url: articleUrl(a),
     image,

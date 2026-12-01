@@ -81,7 +81,7 @@ export default function ElyonHero() {
           >
             <span className="h-1.5 w-1.5 rounded-full animate-pulse" style={{ background: ACCENT }} />
             <span className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: ACCENT_LIGHT }}>
-              {tr('Elyon Dubai × CONVRT · Case Study')}
+              {tr('Elyon Dubai × CONVRT Studio · Case Study')}
             </span>
           </div>
         </FadeUp>
@@ -94,7 +94,7 @@ export default function ElyonHero() {
 
         <FadeUp inView={inView} delay={170}>
           <p className="mt-6 text-base md:text-lg text-ink-muted leading-relaxed max-w-3xl mx-auto">
-            {tr('Elyon needed creative that could do more than make luxury fragrance look good. It needed content capable of turning attention into purchases, so CONVRT built a repeatable mix of creator-led ads, street interviews and performance-focused concepts across multiple locations.')}
+            {tr('Elyon needed creative that could do more than make luxury fragrance look good. It needed content capable of turning attention into purchases, so CONVRT Studio built a repeatable mix of creator-led ads, street interviews and performance-focused concepts across multiple locations.')}
           </p>
         </FadeUp>
 

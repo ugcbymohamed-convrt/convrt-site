@@ -235,8 +235,8 @@ export default function RiskFreeApplication() {
 
                     <p className="text-xs leading-relaxed text-ink-subtle">
                       {en
-                        ? 'Your details are sent to CONVRT through our email provider, MailerLite, and used only to review your application and contact you about it. We send marketing emails only if you tick the box above.'
-                        : tr('Your details are sent to CONVRT through our email provider, MailerLite, and used only to review your application and contact you about it. We send no marketing emails.')}
+                        ? 'Your details are sent to CONVRT Studio through our email provider, MailerLite, and used only to review your application and contact you about it. We send marketing emails only if you tick the box above.'
+                        : tr('Your details are sent to CONVRT Studio through our email provider, MailerLite, and used only to review your application and contact you about it. We send no marketing emails.')}
                       {PRIVACY_POLICY_URL && (
                         <>
                           {' '}{currentLocale() === 'es' ? tr('See how we handle your application data in our') : tr('See our')}{' '}

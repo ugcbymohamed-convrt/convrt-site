@@ -301,7 +301,7 @@ test('submit: owner email has the right subject and fields and nothing sensitive
   assert.equal(t.emails.length, 1)
   const mail = t.emails[0]
   assert.deepEqual(mail.to, ['mohamed@convrt.studio'])
-  assert.equal(mail.subject, 'New CONVRT creator portfolio submission — Testy')
+  assert.equal(mail.subject, 'New CONVRT Studio creator portfolio submission — Testy')
   assert.match(mail.text, /Languages: English, Arabic/)
   assert.match(mail.text, /Specialization: UGC videos/)
   assert.ok(mail.text.includes(t.ref))

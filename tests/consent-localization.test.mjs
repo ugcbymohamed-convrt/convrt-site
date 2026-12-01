@@ -14,8 +14,8 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const src = fs.readFileSync(path.join(ROOT, 'src/components/ConsentManager.jsx'), 'utf8')
 
 const KEYS = [
-  'Cookie consent', 'Cookies on CONVRT.', 'We would like to use analytics cookies to see which pages lead to enquiries. They stay off unless you accept.', 'Privacy policy',
-  'Accept all', 'Reject all', 'Preferences', 'Cookie preferences', 'Choose which optional cookies CONVRT may use. You can change this at any time from “Cookie settings” in the footer.',
+  'Cookie consent', 'Cookies on CONVRT Studio.', 'We would like to use analytics cookies to see which pages lead to enquiries. They stay off unless you accept.', 'Privacy policy',
+  'Accept all', 'Reject all', 'Preferences', 'Cookie preferences', 'Choose which optional cookies CONVRT Studio may use. You can change this at any time from “Cookie settings” in the footer.',
   'Necessary', 'Remembers your choice here and keeps the site and forms working. Always on.', 'Analytics',
   'Helps us understand which pages are visited and which lead to enquiries (Google Analytics through Google Tag Manager).', 'Marketing',
   'Allows advertising and measurement cookies if we ever run ads. Off unless you turn it on; the site does not set advertising cookies today. This is about cookies only: marketing emails are a separate choice on our forms.',

@@ -78,7 +78,7 @@ test('UGC page: the two new buyer-decision FAQs are visible, identical to the FA
     const words = ugcFaqText(f).split(/\s+/).length
     assert.ok(words < 170, `${id} is concise (${words} words)`)
     assert.ok(!/\b(guarantee|best|top|#1|leading|proven|always|never fails)\b/i.test(ugcFaqText(f)), `${id}: no superlative or guarantee`)
-    assert.ok(!/employ|our (own )?staff|in-house team of creators/i.test(ugcFaqText(f)), `${id}: does not imply CONVRT employs every creator`)
+    assert.ok(!/employ|our (own )?staff|in-house team of creators/i.test(ugcFaqText(f)), `${id}: does not imply CONVRT Studio employs every creator`)
   }
   const evaluate = ugcFaqText(UGC_FAQ.find((f) => f.id === 'how-to-evaluate-a-ugc-agency'))
   assert.ok(evaluate.includes(`${REVISIONS.roundsPerConcept} rounds of revisions`) && evaluate.includes(`${USAGE_RIGHTS.includedMonths} months of worldwide usage rights`), 'the figures come from the business data')
@@ -176,8 +176,8 @@ test('Creator Showcase: a factual guide below the library, links to the four ser
   assert.ok(t.includes('What you’ll find in the Creator Showcase'))
   assert.ok(h.indexOf('id="showcase-guide"') > h.indexOf('id="library"') || h.indexOf('id="showcase-guide"') > h.indexOf('Play video:'), 'the guide sits after the library')
   for (const href of [PATHS.ugcVideoAgency, PATHS.spokespersonVideoProduction, PATHS.saasVideoProduction, PATHS.socialMediaVideoProduction, PATHS.caseStudyGraspo, PATHS.caseStudyElyon]) assert.ok(rootOf(h).includes(`href="${href}"`), href)
-  assert.ok(t.includes('independent creators') && t.includes('For documented CONVRT projects, read our'), 'the guide keeps the factual intro and the case-study links; the repeated disclaimer is gone')
-  assert.ok(!/we produced|produced by CONVRT|our productions/i.test(t.replace(/not necessarily (productions by )?CONVRT productions/g, '')))
+  assert.ok(t.includes('independent creators') && t.includes('For documented CONVRT Studio projects, read our'), 'the guide keeps the factual intro and the case-study links; the repeated disclaimer is gone')
+  assert.ok(!/we produced|produced by CONVRT Studio|our productions/i.test(t.replace(/not necessarily (productions by )?CONVRT Studio productions/g, '')))
   assert.ok(!/VideoObject/.test(h))
   assert.equal((rootOf(h).match(/<h1[\s>]/g) || []).length, 1)
 })

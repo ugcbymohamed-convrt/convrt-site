@@ -64,7 +64,7 @@ test('homepage: "clients" not "brands", founder attribution in the headline and 
   assert.match(h, /500\+ clients/)
 })
 
-test('pricing: the three founder figures are marked and explained once; the languages count (a CONVRT fact) is not', () => {
+test('pricing: the three founder figures are marked and explained once; the languages count (a CONVRT Studio fact) is not', () => {
   const h = unesc(page('/pricing')).replace(/<!-- -->/g, '')
   for (const label of ['Views generated', 'Videos produced', 'Clients served']) assert.ok(h.includes(`${label}<span aria-hidden="true">*</span>`), label)
   assert.ok(h.includes('Core production languages</p>') && !h.includes('Core production languages<span'))
@@ -99,7 +99,7 @@ test('claims register: the confirmed scope is recorded for all four figures; the
   for (const id of ['stat-clients', 'stat-videos', 'stat-views', 'stat-returning']) {
     assert.ok(byId(id).source.includes("founder's combined professional experience"), id)
     assert.equal(byId(id).status, 'owner-confirmed', id)
-    assert.ok(!/CONVRT overall|Trusted by/.test(JSON.stringify(byId(id))), id)
+    assert.ok(!/CONVRT Studio overall|Trusted by/.test(JSON.stringify(byId(id))), id)
   }
   assert.match(byId('stat-returning').note, /not reinterpreted/)
   assert.equal(byId('hundreds-of-creatives').claim, "After producing hundreds of creatives, we've developed a strong understanding of what captures attention")
@@ -144,7 +144,7 @@ test('hero posters: real alt text from the owner-written caption, no duplicate n
   const decorative = (i) => /width="(405|64)"/.test(i)
   assert.deepEqual(imgs.filter((i) => /\balt=""/.test(i) && !decorative(i)), [], 'no empty alt on the homepage')
   assert.ok(imgs.filter((i) => /\balt=""/.test(i)).every(decorative))
-  for (const c of ['CONVRT’s Own Ad — Why Boring Creative Gets Ignored.', 'Moving-Planner App Ad — Presenter With Captions.', 'Creator Reel — Several Character Styles.']) assert.ok(page('/').includes(`alt="${c}"`), c)
+  for (const c of ['CONVRT Studio’s Own Ad — Why Boring Creative Gets Ignored.', 'Moving-Planner App Ad — Presenter With Captions.', 'Creator Reel — Several Character Styles.']) assert.ok(page('/').includes(`alt="${c}"`), c)
 })
 
 test('favicon.ico and apple-touch-icon exist (real files from the existing mark) and every page links them beside the SVG icon', () => {

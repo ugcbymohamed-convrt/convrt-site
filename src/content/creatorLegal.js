@@ -20,7 +20,7 @@ import { CONTACT_EMAIL } from '../config.js'
 export const LEGAL_STATUS = {
   approved: true,
   approvedOn: '2026-11-17',
-  note: 'Some legal and privacy details are still being confirmed by CONVRT.', // shown only while approved is false
+  note: 'Some legal and privacy details are still being confirmed by CONVRT Studio.', // shown only while approved is false
 }
 
 /* Internal revision ids (never rendered to creators). Bump when the wording changes. */
@@ -75,9 +75,9 @@ export const OWNER_APPROVAL_ITEMS = [
   { id: 'A8', where: 'privacy', kind: 'policy', match: '90 days after the decision', statement: 'Rejected submissions’ media is deleted after 90 days; never-submitted uploads 14 days after the invitation expires; withdrawn media promptly.', evidence: 'Implemented and tested in the daily clean-up.', needs: 'Your policy decision (already made).' },
   { id: 'A9', where: 'privacy', kind: 'policy', match: 'for six years after a submission is rejected or withdrawn', statement: 'Signed agreement and consent records are kept six years after rejection/withdrawal.', evidence: 'Your proposal; implemented. Not claimed to be a legal requirement.', needs: 'Your decision; legal confirmation optional.' },
   { id: 'A10', where: 'privacy', kind: 'factual', match: 'Upstash and Cloudflare do not publish a fixed period', statement: 'Provider backups: Upstash snapshots, Resend logs 30 days, Upstash/Cloudflare periods unpublished.', evidence: 'Upstash compliance page and DPA §11.1; Resend docs (single page); absence of a published period in the documents reviewed.', needs: 'Nothing; deletion from provider backups is stated as not immediate.' },
-  { id: 'A11', where: 'privacy', kind: 'factual', match: 'CONVRT does not request automatic captions', statement: 'CONVRT never requests captions, transcription or AI analysis of videos.', evidence: 'The code only creates uploads, reads/deletes videos, mints tokens and requests MP4 downloads.', needs: 'Optional: confirm no AI/caption feature is on in your Cloudflare account.' },
+  { id: 'A11', where: 'privacy', kind: 'factual', match: 'CONVRT Studio does not request automatic captions', statement: 'CONVRT Studio never requests captions, transcription or AI analysis of videos.', evidence: 'The code only creates uploads, reads/deletes videos, mints tokens and requests MP4 downloads.', needs: 'Optional: confirm no AI/caption feature is on in your Cloudflare account.' },
   { id: 'A12', where: 'privacy', kind: 'commitment', match: 'without undue delay and stop using them', statement: 'You will remove approved material from display and stop using it without undue delay after a removal request.', evidence: 'Admin “Record a removal request” deletes the files at once.', needs: 'You commit to act on requests promptly.' },
-  { id: 'G1', where: 'agreement', kind: 'legal', match: 'Signed for CONVRT Studio', statement: 'CONVRT’s side is pre-signed (legal name, NIF, typed signature, acceptance date) on every agreement.', evidence: 'Your instruction of 16 Nov 2026.', needs: 'Your standing authorisation; can be switched off (CONVRT_PRESIGN).' },
+  { id: 'G1', where: 'agreement', kind: 'legal', match: 'Signed for CONVRT Studio', statement: 'CONVRT Studio’s side is pre-signed (legal name, NIF, typed signature, acceptance date) on every agreement.', evidence: 'Your instruction of 16 Nov 2026.', needs: 'Your standing authorisation; can be switched off (CONVRT_PRESIGN).' },
   { id: 'G2', where: 'agreement', kind: 'factual', match: '$25 showcase incentive is paid through Fiverr', statement: 'The agreed showcase incentive is $25, paid through Fiverr.', evidence: 'Your brief.', needs: 'Confirm the amount and the arrangement.' },
   { id: 'G3', where: 'agreement', kind: 'legal', match: 'subject to applicable data-processing arrangements', statement: 'Technical providers process files under data-processing arrangements.', evidence: 'See A2.', needs: 'Same as A2.' },
   { id: 'G4', where: 'agreement', kind: 'commitment', match: 'without giving a reason or incurring a penalty', statement: 'Creators can request removal at any time without penalty or repaying the incentive.', evidence: 'Your brief.', needs: 'You commit to honour it.' },
@@ -95,7 +95,7 @@ export const AGREEMENT_SECTIONS = [
     heading: 'Purpose and permitted use',
     paragraphs: [
       'The Creator grants CONVRT Studio a limited, non-exclusive and revocable permission to display the three approved edited portfolio videos, together with any separately approved public display name or profile image, solely as examples of the Creator’s work on www.convrt.studio.',
-      'CONVRT may host, encode, compress, resize and generate thumbnails only as necessary for this website display. No material creative alterations are permitted without the Creator’s prior written approval.',
+      'CONVRT Studio may host, encode, compress, resize and generate thumbnails only as necessary for this website display. No material creative alterations are permitted without the Creator’s prior written approval.',
     ],
   },
   {
@@ -104,15 +104,15 @@ export const AGREEMENT_SECTIONS = [
     paragraphs: [
       'The Creator retains all rights they hold in their submitted work, image, voice and likeness. No copyright or ownership is transferred.',
       'The Creator confirms that they have the necessary rights and any required third-party permissions for the agreed website display.',
-      'CONVRT will identify the work as independent freelance creator portfolio examples and will not falsely present previously created work as productions commissioned or produced by CONVRT.',
+      'CONVRT Studio will identify the work as independent freelance creator portfolio examples and will not falsely present previously created work as productions commissioned or produced by CONVRT Studio.',
     ],
   },
   {
     n: '03',
     heading: 'Prohibited uses',
     paragraphs: [
-      'CONVRT will not use the submitted materials for AI or machine-learning training, face or voice cloning, digital avatars, synthetic replicas, deepfakes, paid advertising, social media reposting, resale, redistribution or any additional commercial purpose beyond the agreed website showcase.',
-      'CONVRT will not materially alter the Creator’s image, voice, likeness, performance or message without prior written approval.',
+      'CONVRT Studio will not use the submitted materials for AI or machine-learning training, face or voice cloning, digital avatars, synthetic replicas, deepfakes, paid advertising, social media reposting, resale, redistribution or any additional commercial purpose beyond the agreed website showcase.',
+      'CONVRT Studio will not materially alter the Creator’s image, voice, likeness, performance or message without prior written approval.',
       'Authorized technical providers may process the files only as necessary to deliver the agreed hosting and display services, subject to applicable data-processing arrangements.',
       'Any other use requires the Creator’s separate prior written permission.',
     ],
@@ -122,7 +122,7 @@ export const AGREEMENT_SECTIONS = [
     heading: 'Removal and withdrawal',
     paragraphs: [
       `The Creator may request removal of any or all submitted materials at any time, without giving a reason or incurring a penalty, through Fiverr or by contacting ${CONTACT_EMAIL}.`,
-      'CONVRT will promptly remove the relevant content from public display, discontinue further authorized use, and handle stored media copies according to the applicable privacy notice and legal obligations.',
+      'CONVRT Studio will promptly remove the relevant content from public display, discontinue further authorized use, and handle stored media copies according to the applicable privacy notice and legal obligations.',
       'Withdrawal does not require repayment of the agreed showcase incentive.',
     ],
   },
@@ -131,7 +131,7 @@ export const AGREEMENT_SECTIONS = [
     heading: 'Compensation and future work',
     paragraphs: [
       'The agreed $25 showcase incentive is paid through Fiverr.',
-      'For Fiverr-originated collaborations, future communication, orders, payments and agreed bonuses with CONVRT remain on Fiverr.',
+      'For Fiverr-originated collaborations, future communication, orders, payments and agreed bonuses with CONVRT Studio remain on Fiverr.',
       'This agreement creates no exclusivity, employment relationship or obligation to accept future projects. The Creator may freely accept or decline each opportunity.',
       'Future projects, deliverables and commercial usage rights require separate agreement.',
     ],
@@ -230,7 +230,7 @@ export const PRIVACY = {
       heading: 'You can request removal at any time',
       panel: true,
       paragraphs: [
-        'Ask us to remove any approved video, image or profile information from CONVRT’s website whenever you like, without giving a reason. Contact us through Fiverr or at ' + CONTACT_EMAIL + '.',
+        'Ask us to remove any approved video, image or profile information from CONVRT Studio’s website whenever you like, without giving a reason. Contact us through Fiverr or at ' + CONTACT_EMAIL + '.',
         'We will remove the materials from public display without undue delay and stop using them for the agreed showcase. Stored copies and necessary legal records are handled as described under “How long we keep it”.',
         'Removing your materials never results in a penalty or repayment of the showcase incentive.',
       ],
@@ -282,11 +282,11 @@ export const PRIVACY = {
         'Cloudflare Stream hosts, encodes and plays back your videos. Videos are private: playback needs a short-lived signed link until they are reviewed.',
         'Vercel hosts the website and runs the submission service, currently on servers in Frankfurt, Germany.',
         'Upstash (a Redis database, through the Vercel integration) stores submission records and profile photos. It is hosted in Frankfurt, Germany.',
-        'Resend emails CONVRT a notification with your display name, languages, specializations and submission reference. It contains no videos and not your legal name.',
+        'Resend emails CONVRT Studio a notification with your display name, languages, specializations and submission reference. It contains no videos and not your legal name.',
         'Fiverr is where orders, payments and communication stay for creators introduced through Fiverr.',
       ],
       after: [
-        'CONVRT does not request automatic captions, transcription or any other AI analysis of your videos. We have data-processing agreements with Cloudflare, Upstash and Resend.',
+        'CONVRT Studio does not request automatic captions, transcription or any other AI analysis of your videos. We have data-processing agreements with Cloudflare, Upstash and Resend.',
       ],
     },
     {

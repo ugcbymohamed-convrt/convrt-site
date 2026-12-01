@@ -102,9 +102,9 @@ export const TRUST_CONTENT = {
         body: [
           `${TALENT.model} We recommend the creator or presenter who best fits your brand and share relevant work samples before production, and you can take part in the selection when you want to.`,
           `${CREATOR_ALLOCATION.answer[0]} Specific creators are subject to availability.`,
-          `Freelance creators who would like to work with CONVRT can apply through the [[creator form|${CREATOR_FORM}]]. CONVRT decides which creators it works with. A creator’s video appears in our Creator Showcase only when that creator has agreed and CONVRT has approved it.`,
+          `Freelance creators who would like to work with CONVRT Studio can apply through the [[creator form|${CREATOR_FORM}]]. CONVRT Studio decides which creators it works with. A creator’s video appears in our Creator Showcase only when that creator has agreed and CONVRT Studio has approved it.`,
           'Our UGC and spokesperson videos are made with human creative direction and quality control.',
-          `The videos in our [[Creator Showcase|${CREATOR_SHOWCASE_PATH}]] are examples from independent creators. They illustrate styles and approaches and are not necessarily productions by CONVRT.`,
+          `The videos in our [[Creator Showcase|${CREATOR_SHOWCASE_PATH}]] are examples from independent creators. They illustrate styles and approaches and are not necessarily productions by CONVRT Studio.`,
         ],
       },
       {
@@ -139,7 +139,7 @@ export const TRUST_CONTENT = {
       {
         heading: 'Who is responsible for your information',
         body: [
-          `The website www.convrt.studio is operated by a self-employed professional, trading as ${OPERATOR.tradingName} ("CONVRT", "we", "us"). We decide how and why the information described below is used (we are the "controller").`,
+          `The website www.convrt.studio is operated by a self-employed professional, trading as ${OPERATOR.tradingName} ("CONVRT Studio", "we", "us"). We decide how and why the information described below is used (we are the "controller").`,
           `For anything about this policy or your information, email ${mail}. The full operator details are in our [[Legal Notice|${LEGAL_NOTICE_PATH}]].`,
         ],
       },
@@ -286,7 +286,7 @@ export const TRUST_CONTENT = {
       {
         heading: 'Free creative concepts offer',
         body: [
-          'The free Creative Growth Roadmap gives five personalised ad concepts, presented on a call, for businesses that are a good fit. It does not include producing the ads, there is no obligation to hire CONVRT, and the concepts are provided for your evaluation.',
+          'The free Creative Growth Roadmap gives five personalised ad concepts, presented on a call, for businesses that are a good fit. It does not include producing the ads, there is no obligation to hire CONVRT Studio, and the concepts are provided for your evaluation.',
         ],
       },
       {
@@ -334,7 +334,7 @@ export const TRUST_CONTENT = {
             'feedback and approvals;',
             'confirmation that the materials you supply and your advertising claims may lawfully be used.',
           ] },
-          'Production timelines for Creative Testing packages begin once the required payment has been received, the necessary materials and products are available, and the relevant concepts and scripts have been approved. Delays in receiving products, information, feedback or approvals may extend production and delivery timelines, and CONVRT is not responsible for delivery delays caused by a failure to provide necessary materials or approvals on time.',
+          'Production timelines for Creative Testing packages begin once the required payment has been received, the necessary materials and products are available, and the relevant concepts and scripts have been approved. Delays in receiving products, information, feedback or approvals may extend production and delivery timelines, and CONVRT Studio is not responsible for delivery delays caused by a failure to provide necessary materials or approvals on time.',
           'Any additional costs resulting from significant client-requested changes or delays will be communicated to you and agreed before they are incurred.',
         ],
       },
@@ -342,12 +342,12 @@ export const TRUST_CONTENT = {
         heading: 'Revisions',
         body: [
           'Each Creative Testing package includes two revision rounds per concept, as stated on the pricing page. Included revisions cover reasonable adjustments within the originally agreed brief. Additional revisions are available at an extra cost, agreed with you before the additional work begins.',
-          'Changes to approved concepts, scripts, creative direction or project scope that require substantial additional production or reshooting may be quoted separately. Corrections needed because CONVRT did not follow the agreed brief do not count towards your included revisions.',
+          'Changes to approved concepts, scripts, creative direction or project scope that require substantial additional production or reshooting may be quoted separately. Corrections needed because CONVRT Studio did not follow the agreed brief do not count towards your included revisions.',
         ],
       },
       {
         heading: 'Creator Showcase',
-        body: ['Videos in the Creator Showcase and in service-page galleries are examples from independent creators. They are shown to illustrate styles and approaches and are not necessarily productions by CONVRT.'],
+        body: ['Videos in the Creator Showcase and in service-page galleries are examples from independent creators. They are shown to illustrate styles and approaches and are not necessarily productions by CONVRT Studio.'],
       },
       {
         heading: 'Usage rights',
@@ -358,7 +358,7 @@ export const TRUST_CONTENT = {
       {
         heading: 'Website content and intellectual property',
         body: [
-          'The text, design, logo, trademarks and original media on this site belong to CONVRT or the people who made them and may not be copied, reused or adapted without permission, except as the law allows. Videos shown on the site remain the property of their owners and are shown with their permission. Links to third-party services are provided for convenience; we are not responsible for their content or practices.',
+          'The text, design, logo, trademarks and original media on this site belong to CONVRT Studio or the people who made them and may not be copied, reused or adapted without permission, except as the law allows. Videos shown on the site remain the property of their owners and are shown with their permission. Links to third-party services are provided for convenience; we are not responsible for their content or practices.',
         ],
       },
       {
@@ -368,12 +368,12 @@ export const TRUST_CONTENT = {
       {
         heading: 'Liability',
         body: [
-          'The website and its content are provided as they are. To the extent the law allows, CONVRT is not liable for indirect or consequential loss, or for loss of profit, revenue or data, arising from the use of the website or from reliance on its content, and its total liability for the use of the website is limited to direct damage. Nothing in these terms limits liability that cannot be limited by law.',
+          'The website and its content are provided as they are. To the extent the law allows, CONVRT Studio is not liable for indirect or consequential loss, or for loss of profit, revenue or data, arising from the use of the website or from reliance on its content, and its total liability for the use of the website is limited to direct damage. Nothing in these terms limits liability that cannot be limited by law.',
         ],
       },
       {
         heading: 'Governing law and disputes',
-        body: ['These terms are governed by Spanish law. Disputes between CONVRT and a business user are submitted to the competent Spanish courts.'],
+        body: ['These terms are governed by Spanish law. Disputes between CONVRT Studio and a business user are submitted to the competent Spanish courts.'],
       },
       {
         heading: 'Website terms and signed client agreements',
@@ -409,7 +409,7 @@ export const TRUST_CONTENT = {
       {
         heading: 'Intellectual property',
         body: [
-          'The text, design, logo, trademarks and original media on this website belong to CONVRT or the people who made them and may not be copied, reused or adapted without permission, except as the law allows. Videos shown in the Creator Showcase are examples from independent creators and remain the property of their owners.',
+          'The text, design, logo, trademarks and original media on this website belong to CONVRT Studio or the people who made them and may not be copied, reused or adapted without permission, except as the law allows. Videos shown in the Creator Showcase are examples from independent creators and remain the property of their owners.',
         ],
       },
       {
@@ -424,7 +424,7 @@ export const TRUST_CONTENT = {
       },
       {
         heading: 'Terms, applicable law and jurisdiction',
-        body: [`The use of the website and the free offers is governed by our [[Terms and Conditions|${TERMS_PATH}]]. Spanish law applies, and disputes between CONVRT and a business user are submitted to the competent Spanish courts.`],
+        body: [`The use of the website and the free offers is governed by our [[Terms and Conditions|${TERMS_PATH}]]. Spanish law applies, and disputes between CONVRT Studio and a business user are submitted to the competent Spanish courts.`],
       },
     ],
   },

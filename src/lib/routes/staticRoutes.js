@@ -24,7 +24,7 @@ export function allRoutePaths(published = []) {
    React app, which sees the unknown path and renders NotFoundPage, so people get the branded page
    while crawlers and browsers get the 404 status. */
 export function notFoundHtml(indexHtml) {
-  const title = 'Page not found | CONVRT'
+  const title = 'Page not found | CONVRT Studio'
   let html = indexHtml.replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
   html = html.replace(
     /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,

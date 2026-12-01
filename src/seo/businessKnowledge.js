@@ -16,6 +16,7 @@
      claims on it (see OWNER_REVIEW_FLAGS at the bottom). */
 
 import { SITE_URL, CONTACT_EMAIL, INSTAGRAM_URL, COMPANY_LINKEDIN_URL, FOUNDER_LINKEDIN_URL } from '../config.js'
+import { BRAND_NAME } from '../brand.js'
 import { OPERATOR } from '../content/operator.js'
 import { CONVRT_STATS, FOUNDER_EXPERIENCE } from '../lib/siteStats.js'
 
@@ -58,18 +59,17 @@ export const packageEquation = (pkg) => `${pkg.concepts} concepts × ${pkg.varia
    (filming, editing, captions, B-roll, motion graphics) and the PRODUCTION_STAGES. It does NOT imply media buying or ad-account management. */
 export const END_TO_END = {
   title: 'End-to-end creative production',
-  text: 'Strategy, scripts, creator casting, filming and editing. All handled by CONVRT.',
+  text: 'Strategy, scripts, creator casting, filming and editing. All handled by CONVRT Studio.',
   checklistItem: 'Filming, editing, captions & final delivery',
 }
 
 /* ── brand ────────────────────────────────────────────────────────────────────────────── */
 export const BRAND = {
-  name: 'CONVRT Studio',
-  shortName: 'CONVRT',
+  name: BRAND_NAME,
   url: SITE_URL,
   motto: 'Real creators. Authentic delivery. Performance-driven creative.',
   description:
-    'CONVRT is a creative video marketing studio specializing in human-led UGC advertising, SaaS video production, spokesperson videos and organic social media content for brands. We combine creative strategy, in-house and freelance talent, and full-service video production to help brands create authentic, consistent and performance-driven creative.',
+    'CONVRT Studio is a creative video marketing studio specializing in human-led UGC advertising, SaaS video production, spokesperson videos and organic social media content for brands. We combine creative strategy, in-house and freelance talent, and full-service video production to help brands create authentic, consistent and performance-driven creative.',
   logoPath: '/convrt-logo.svg',
   contactEmail: CONTACT_EMAIL,
   /* Country of the operator's registration (About page: "registered in Spain"). Country only: no street address belongs in structured data. */
@@ -106,14 +106,14 @@ export const CORE_SERVICES = [
     name: 'SaaS & app video production',
     serviceType: 'SaaS and app video production',
     description:
-      'Video production for SaaS, software and app companies: explainer videos, product demonstrations, app walkthroughs, animated product explainers, human-led software and app presentations and video advertising creatives, produced end to end by CONVRT.',
+      'Video production for SaaS, software and app companies: explainer videos, product demonstrations, app walkthroughs, animated product explainers, human-led software and app presentations and video advertising creatives, produced end to end by CONVRT Studio.',
   },
   {
     id: 'spokesperson',
     name: 'Spokesperson video production',
     serviceType: 'Spokesperson video production',
     description:
-      'Spokesperson-led video ads that explain an offer clearly and build trust, produced end to end by CONVRT. Spokesperson videos feature real human presenters and can be produced in several languages.',
+      'Spokesperson-led video ads that explain an offer clearly and build trust, produced end to end by CONVRT Studio. Spokesperson videos feature real human presenters and can be produced in several languages.',
   },
   {
     id: 'organic',
@@ -150,7 +150,7 @@ export const PRODUCTION_LANGUAGES = {
    on-location shoots in other countries. It maintains no permanent offices or local production teams outside Spain and none may be implied. Read by the About page and the Home FAQ so the
    sentence cannot drift. */
 export const PRODUCTION_MODEL = {
-  text: 'CONVRT offers remote video production through its creator network, as well as on-location filming in Spain. On-location shoots in other countries may be arranged subject to project requirements, availability and approval.',
+  text: 'CONVRT Studio offers remote video production through its creator network, as well as on-location filming in Spain. On-location shoots in other countries may be arranged subject to project requirements, availability and approval.',
   /* On-location filming is NOT part of the standard packages automatically (owner, 2026-11-21). */
   scope: 'On-location filming is subject to project scope, availability and quotation where applicable.',
   /* The short form for places that already point to the full wording. */
@@ -164,9 +164,9 @@ export const INTERNATIONAL_CLIENTS = {
 }
 
 export const TALENT = {
-  model: 'CONVRT works with both in-house talent and freelance creators.',
+  model: 'CONVRT Studio works with both in-house talent and freelance creators.',
   points: [
-    'CONVRT can recommend and select the most suitable creator for your brand.',
+    'CONVRT Studio can recommend and select the most suitable creator for your brand.',
     'You can take part in creator selection when you want to.',
     'Relevant work samples from each creator are shared before production.',
     'You can request the same creator for future projects, subject to availability.',
@@ -316,7 +316,7 @@ export const GOALS = [
 
 export const SINGLE_VIDEOS = {
   sold: false,
-  statement: 'CONVRT does not sell individual paid videos as a standard service.',
+  statement: 'CONVRT Studio does not sell individual paid videos as a standard service.',
 }
 
 export const TAX = {
@@ -427,7 +427,7 @@ export const USAGE_RIGHTS = {
   creatorAccountAds: {
     title: 'Creator-account advertising',
     summary:
-      'CONVRT can arrange creator-account advertising permissions, such as TikTok Spark Ads and Meta partnership ads, where available.',
+      'CONVRT Studio can arrange creator-account advertising permissions, such as TikTok Spark Ads and Meta partnership ads, where available.',
     notIncluded:
       'These permissions are separate from the standard usage rights for the finished video assets, are not included automatically in every package, and are not granted indefinitely. Pricing varies and is confirmed individually.',
   },
@@ -443,7 +443,7 @@ export const RAW_FOOTAGE = {
   /* Every CONVRT video is a professionally edited, finished video. There is NO raw-only package, NO raw-instead-of-edited
      option and NO raw-vs-edited selector: raw footage exists only as this optional add-on. */
   policy:
-    'Every video CONVRT produces and delivers is a professionally edited, finished video. We do not offer raw-only production packages or raw footage in place of edited deliverables.',
+    'Every video CONVRT Studio produces and delivers is a professionally edited, finished video. We do not offer raw-only production packages or raw footage in place of edited deliverables.',
   /* Short form shown in the page's details list. */
   summary: 'Raw footage is only available alongside finished, professionally edited videos. It cannot replace them.',
   shortNote: 'Optional add-on to finished videos.',
@@ -459,7 +459,7 @@ export const PRODUCTION_PROCESS = [
   { title: 'Creator selection', description: 'We recommend the right creator and share relevant work samples before production.' },
   { title: 'Script development', description: 'Every concept gets a complete script, written around the approved angle.' },
   { title: 'Client approval', description: 'You approve the concepts and scripts. Production time starts from this approval.' },
-  { title: 'Filming and editing', description: 'Creators film natively for each format, then CONVRT edits, captions and finishes.' },
+  { title: 'Filming and editing', description: 'Creators film natively for each format, then CONVRT Studio edits, captions and finishes.' },
   { title: 'Delivery and revisions', description: 'You receive organized, platform-ready videos, with revisions included in the package.' },
 ]
 
@@ -489,7 +489,7 @@ export const REVISIONS = {
 
 export const RESHOOTS = {
   weCover:
-    'You see relevant examples of each creator’s work before production. If CONVRT fails to deliver the agreed scope, CONVRT covers the corrective production or reshoot.',
+    'You see relevant examples of each creator’s work before production. If CONVRT Studio fails to deliver the agreed scope, CONVRT Studio covers the corrective production or reshoot.',
   clientPays:
     'If you ask for a reshoot because you are unhappy with an approved creator’s performance, and what was delivered is consistent with the approved examples and the agreed brief, the reshoot is charged in full. Changes to creative direction or requirements after approval may also need separately paid production.',
 }
@@ -596,13 +596,13 @@ export const PUBLIC_CLAIMS = [
   { id: 'stat-returning', claim: `${CONVRT_STATS.returningClients} of clients return for more`, appears: 'homepage final CTA strip', source: `owner-confirmed 2026-11-21 (supporting business records exist; calculation basis unchanged); scope: ${FOUNDER_EXPERIENCE.scope}`, status: 'owner-confirmed', note: 'The percentage keeps its existing verified basis; it is not reinterpreted. Founder combined experience, not CONVRT Studio alone.' },
   { id: 'arabic-dialects', claim: PRODUCTION_LANGUAGES.arabicDialects, appears: 'home, UGC and Spokesperson FAQs (not the Organic FAQ)', source: 'owner-confirmed 2026-11-21 (Gulf Arabic and Moroccan Darija)', status: 'owner-confirmed',
     note: 'Dialect-specific messaging is reserved for the future Arabic-language site; the English site keeps this one clause.' },
-  { id: 'quality-review', claim: 'Every project goes through our internal creative quality review.', appears: 'home FAQ "What makes CONVRT different?" and UGC FAQ "revisions-and-performance"', source: 'owner-confirmed 2026-11-21: an actual process (kept as published)', status: 'owner-confirmed' },
+  { id: 'quality-review', claim: 'Every project goes through our internal creative quality review.', appears: 'home FAQ "What makes CONVRT Studio different?" and UGC FAQ "revisions-and-performance"', source: 'owner-confirmed 2026-11-21: an actual process (kept as published)', status: 'owner-confirmed' },
   { id: 'hundreds-of-creatives', claim: "After producing hundreds of creatives, we've developed a strong understanding of what captures attention", appears: 'home FAQ "Do you help with concepts and scripting?"', source: 'owner-confirmed 2026-11-21: accurate and substantiable (kept as published)', status: 'owner-confirmed',
     note: 'Scope (CONVRT Studio or the founder\'s wider work) not separately confirmed: left unchanged on purpose (owner, 2026-11-22). Ask before building on it.' },
   { id: 'international-clients', claim: INTERNATIONAL_CLIENTS.text, appears: 'About page ("at a glance" and "Markets, production and languages")', source: 'owner-confirmed 2026-11-21', status: 'owner-confirmed',
     note: 'States clients, not presence: it implies no offices or local legal entities in Europe, the UK, the Middle East or the United States. SEO acquisition priorities remain Europe, the UK, Spain and the Middle East; US businesses are not excluded.' },
   { id: 'production-model', claim: PRODUCTION_MODEL.text, appears: 'About page; Home FAQ "other languages and for other markets"', source: 'owner-confirmed 2026-11-21 (approved wording, verbatim)', status: 'owner-confirmed',
-    note: 'CONVRT is not remote-only. Implies no permanent offices or local production teams outside Spain. On-location filming is not presented as part of standard packages: PRODUCTION_MODEL.scope says it is subject to project scope, availability and quotation where applicable.' },
+    note: 'CONVRT Studio is not remote-only. Implies no permanent offices or local production teams outside Spain. On-location filming is not presented as part of standard packages: PRODUCTION_MODEL.scope says it is subject to project scope, availability and quotation where applicable.' },
   { id: 'human-created-ugc', claim: 'UGC videos are 100% human-created, featuring real human creators', appears: 'UGC FAQ, structured data', source: 'owner-confirmed Nov 2026 (scoped to the UGC service)', status: 'owner-confirmed' },
   { id: 'client-logos', claim: '13 client logos: TikTok, inDrive, Airalo, Ria, Expert Option, Promova, FIXD, Adscale, Toluna, WPX, Elyon, Coursiv, Graspo', appears: 'homepage credibility strip', source: 'owner-confirmed 2026-11-21: all 13 are verified relationships authorised for display', status: 'owner-confirmed' },
   { id: 'elyon-roas', claim: '5.28x ROAS, 9 purchases, $3,421.25 reported revenue (one video)', appears: 'UGC page proof, Elyon case study, Elyon page title/description', source: 'client-reported, early learning phase (src/content/ugcProof.js)', status: 'published-client-reported',

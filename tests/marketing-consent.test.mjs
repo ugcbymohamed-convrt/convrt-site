@@ -90,10 +90,10 @@ const CONSENT = { marketingConsent: true, marketingConsentVersion: CURRENT_MARKE
 test('wording is versioned, current version exists and every text is pinned (edit = new version)', () => {
   assert.equal(CURRENT_MARKETING_CONSENT_VERSION, 'v2')
   assert.deepEqual(Object.keys(MARKETING_CONSENT_VERSIONS), ['v1', 'v2'])
-  assert.equal(MARKETING_CONSENT_VERSIONS.v1.text, 'Also send me occasional creative tips and offers from CONVRT. (Optional)')
+  assert.equal(MARKETING_CONSENT_VERSIONS.v1.text, 'Also send me occasional creative tips and offers from CONVRT Studio. (Optional)')
   assert.equal(
     MARKETING_CONSENT_VERSIONS.v2.text,
-    'Also email me occasional creative tips and offers from CONVRT. You can unsubscribe at any time. (Optional)',
+    'Also email me occasional creative tips and offers from CONVRT Studio. You can unsubscribe at any time. (Optional)',
   )
   assert.equal(marketingConsentText(), MARKETING_CONSENT_VERSIONS.v2.text)
   assert.ok(isKnownConsentVersion('v1') && isKnownConsentVersion('v2'))

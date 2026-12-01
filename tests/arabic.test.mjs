@@ -87,7 +87,7 @@ test('contract terms are the English data: Sprint 3 months, Organic 6 months; on
 /* Strings where the figure is spelled as a word or an Arabic grammatical form (dual «هوكان», singular «فيديو»), or where the owner's concise rewrite (2026-11-25) deliberately leaves a figure/abbreviation to the neighbouring text. The figures themselves stay in the figure cards, prices and tables. */
 // Pricing copy (owner, 2026-11-26): Arabic duals and number words («منشوران»، «جولتا»، «خمسة كونسيبتات و15 فيديو») and the split headline «5 أفكار إعلانية لعلامتك التجارية. | مجانًا.» deliberately differ from the English digits.
 const PRICING_WORD_FORMS = ['2 posts per week, approximately 9 original posts per month', '2 revision rounds per creative concept', 'Standard Sprint shown. Sprint Plus includes 10 concepts and 30 finished ad versions.', '5 winning ad concepts.', '2 rounds per creative concept.', 'Organic Light: 2 posts per week, approximately 9 original posts per month. Organic Growth: 3 posts per week, 13 original posts per month.']
-const WORD_FOR_ONE = new Set([...PRICING_WORD_FORMS, '1 video', 'Your next 5 ad concepts. Tailored to your brand.', 'Let’s Find Your Next 5 Ad Concepts.', '1 video produced by CONVRT', '2 bonus hook variations',
+const WORD_FOR_ONE = new Set([...PRICING_WORD_FORMS, '1 video', 'Your next 5 ad concepts. Tailored to your brand.', 'Let’s Find Your Next 5 Ad Concepts.', '1 video produced by CONVRT Studio', '2 bonus hook variations',
   '10.7M views. 75 inbound leads.', 'B2B cooperation', 'B2B cooperation / agency / samples', 'Printing is a complex, spec-driven B2B service. There is no obvious "content" in paper weight, binding methods or offset color matching, until someone makes it interesting.'])
 test('dictionary: complete for every literal tr() of the Arabic pages; figures and price tokens survive; no empty values; consistent duplicates', () => {
   assert.deepEqual(missingFor('ar'), [])
@@ -400,7 +400,7 @@ test('structured data: one graph per Arabic page, inLanguage ar, the same Organi
     assert.equal(g.length, 1, p)
     const nodes = g[0]['@graph']
     const org = nodes.find((n) => n['@type'] === 'Organization')
-    assert.equal(org['@id'], en['@id'], `${p}: one CONVRT entity across languages`)
+    assert.equal(org['@id'], en['@id'], `${p}: one CONVRT Studio entity across languages`)
     assert.equal(nodes.find((n) => /WebPage|CollectionPage/.test(n['@type']))?.inLanguage, 'ar', p)
     const s = JSON.stringify(g)
     assert.ok(!/aggregateRating|"review"|Review|award|foundingDate|numberOfEmployees|"Place"|addressLocality|AED|SAR/.test(s.replace(/"address":\{[^}]*\}/, '')), `${p}: nothing invented`)

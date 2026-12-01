@@ -1,7 +1,7 @@
 /* French dictionary: interface states a static render cannot reach (404 page, players, calendar gate, closed panels, process scenes). Keys are the exact English strings. */
 export default {
   // Page not found
-  "Page not found | CONVRT": "Page introuvable | CONVRT",
+  "Page not found | CONVRT Studio": "Page introuvable | CONVRT Studio",
   "This page could not be found.": "Cette page est introuvable.",
   "Error 404": "Erreur 404",
   "This page": "Cette page",

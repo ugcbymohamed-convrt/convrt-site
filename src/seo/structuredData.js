@@ -59,7 +59,6 @@ export function organizationNode(locale = 'en') {
     '@type': 'Organization',
     '@id': ORG_ID,
     name: BRAND.name,
-    alternateName: BRAND.shortName,
     url: `${SITE_URL}/`,
     description: ORG_DESCRIPTION[locale] ?? BRAND.description,
     slogan: BRAND.motto,
@@ -513,7 +512,7 @@ export function ourWorkGraph({ title, description }) {
    beyond what the page text says. */
 /* Trails for the trust pages live apart from BREADCRUMB_TRAILS (which the service-page tests pin key by key). */
 const TRUST_TRAILS = {
-  [PATHS.about]: [{ name: 'Home', path: '/' }, { name: 'About CONVRT', path: PATHS.about }],
+  [PATHS.about]: [{ name: 'Home', path: '/' }, { name: 'About CONVRT Studio', path: PATHS.about }],
   [PATHS.contact]: [{ name: 'Home', path: '/' }, { name: 'Contact', path: PATHS.contact }],
   [PATHS.privacy]: [{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: PATHS.privacy }],
   [PATHS.terms]: [{ name: 'Home', path: '/' }, { name: 'Terms and Conditions', path: PATHS.terms }],

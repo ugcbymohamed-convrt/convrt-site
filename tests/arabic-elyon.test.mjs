@@ -73,7 +73,7 @@ test('/ar/case-studies is the Graspo duplicate (canonical to Graspo, no hreflang
 
 test('Arabic copy: the client is «إيليون دبي», figures come from the data module (ROAS with a Latin x, as in the owner copy), the two ROAS figures are never merged, MSA only', () => {
   const t = text(page(ELYON))
-  const body = t.slice(t.indexOf('إيليون دبي × CONVRT · دراسة حالة'))
+  const body = t.slice(t.indexOf('إيليون دبي × CONVRT Studio · دراسة حالة'))
   assert.ok(t.includes('إيليون دبي'))
   assert.ok(!/Elyon Dubai|Elyon(?! *·)/.test(body.replace(/Elyon Dubai · WhatsApp/g, '')), 'no visitor-facing Latin «Elyon» in the body (the logo, handle and screenshot file names are not text)')
   for (const m of ELYON_METRICS) assert.ok(body.includes(m.value), m.value)

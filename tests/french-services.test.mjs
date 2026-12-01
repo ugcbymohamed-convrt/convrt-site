@@ -82,7 +82,7 @@ test('pure SEO data: French title, description and social copy for each page; on
   assert.equal(new Set(titles).size, 3); assert.equal(new Set(descs).size, 3)
   for (const bp of SERVICES) {
     const s = FR_SEO[bp]
-    assert.ok(s.title.endsWith('| CONVRT') && s.title.length <= 70, `${bp}: title ≤ 70 characters`)
+    assert.ok(s.title.endsWith('| CONVRT Studio') && s.title.length <= 70, `${bp}: title ≤ 70 characters`)
     assert.ok(s.description.length >= 110 && s.description.length <= 200, `${bp}: description length ${s.description.length}`)
     assert.ok(s.ogTitle && s.ogDescription, `${bp}: social copy`)
     assert.ok((s.title + s.description).toLowerCase().includes(FR_PRIMARY_KEYWORDS[bp].toLowerCase()) || bp === SPK || bp === ORG, `${bp}: keyword in title or description`)

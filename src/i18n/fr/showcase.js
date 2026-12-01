@@ -16,7 +16,7 @@ export const FR_SHOWCASE = {
   orientation: 'landscape',
   eyebrow: 'Expérience du fondateur',
   headline: ['Plus de', '500 clients accompagnés'], // the second part is set in lime
-  text: 'Une expérience acquise chez CONVRT et au fil de collaborations dans la production créative.',
+  text: 'Une expérience acquise chez CONVRT Studio et au fil de collaborations dans la production créative.',
   clientId: 'fixd',
   client: 'FIXD',
   plateLabel: 'Client',

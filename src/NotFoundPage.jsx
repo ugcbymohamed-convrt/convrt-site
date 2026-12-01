@@ -28,7 +28,7 @@ export default function NotFoundPage() {
   const locale = currentLocale()
   const links = locale === 'en' ? LINKS : LINKS_LOCAL
   useDocumentHead({
-    title: tr('Page not found | CONVRT'),
+    title: tr('Page not found | CONVRT Studio'),
     description: tr('This page could not be found.'),
     robots: 'noindex, follow',
     ...(locale === 'en' ? {} : { lang: LOCALES[locale]?.htmlLang, dir: LOCALES[locale]?.dir }),

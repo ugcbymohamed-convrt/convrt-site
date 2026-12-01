@@ -86,7 +86,7 @@ export default function ShowcaseFormats({ items }) {
           </ul>
         )}
         <p className="mt-6 max-w-3xl text-[14px] leading-relaxed text-ink-muted">
-          {tr('For documented CONVRT projects, read our')}{' '}
+          {tr('For documented CONVRT Studio projects, read our')}{' '}
           <TextLink href={hrefFor(PATHS.caseStudyGraspo)} onClick={() => trackEvent('showcase_service_link_click', { service: 'case-study-organic' })}>{tr('organic social media case study')}</TextLink>
           {/* Both studies, each in the visitor's language (hrefFor leaves the English URLs unchanged). */}
           <> {tr('and our')}{' '}

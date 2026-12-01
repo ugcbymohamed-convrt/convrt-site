@@ -10,7 +10,7 @@ translationGroup: ugc-video-cost
 image: /blog/how-much-does-a-ugc-video-cost/ugc-ad-production-pricing.webp
 imageAlt: "A woman films herself with a smartphone on a tripod beside a ring light."
 seoTitle: "How Much Does a UGC Video Cost? Pricing for Brands"
-metaDescription: "See what UGC videos cost, how paid usage and extra edits affect quotes, and when to hire a creator or a creative partner. Includes CONVRT pricing."
+metaDescription: "See what UGC videos cost, how paid usage and extra edits affect quotes, and when to hire a creator or a creative partner. Includes CONVRT Studio pricing."
 ogTitle: "How Much Does a UGC Video Cost?"
 ogDescription: "Learn what goes into a UGC quote, how to compare packages, and what a creative testing batch costs at CONVRT Studio."
 ---
@@ -76,7 +76,7 @@ Our Creative Testing packages cover research, concept and script development, cr
 | **Sprint** | 5 | 15 | $3,500 | $3,000/month |
 | **Sprint Plus** | 10 | 30 | $6,000 | $5,000/month |
 
-Prices are in **USD and exclude VAT**. Monthly plans start with a **three-month commitment** and then continue month to month with 30 days’ notice. Both packages include two revision rounds per concept and six months of worldwide usage rights, subject to the published terms. [See CONVRT’s full package terms](/pricing)
+Prices are in **USD and exclude VAT**. Monthly plans start with a **three-month commitment** and then continue month to month with 30 days’ notice. Both packages include two revision rounds per concept and six months of worldwide usage rights, subject to the published terms. [See CONVRT Studio’s full package terms](/pricing)
 
 At one-off pricing, Sprint works out to about **$233 per finished version** and Sprint Plus to **$200**. At monthly pricing, those figures are **$200** and **about $167**, respectively. These figures divide the package price by the number of finished edits. The quote also includes the work that produces those edits, from choosing what to test to developing scripts and casting creators.
 
@@ -86,4 +86,4 @@ At one-off pricing, Sprint works out to about **$233 per finished version** and 
 
 Send the same brief to each supplier. Look for a proposal that explains **why those concepts fit your audience and what you’ll learn from running them**. Once you have results, use them to decide which ideas deserve more versions and which should give way to a new angle.
 
-If you’d like help deciding what to test first, request the [free Creative Growth Roadmap](/creative-growth-roadmap) for five ad concepts tailored to your brand, or explore [how CONVRT develops and produces UGC ads](/ugc-video-agency).
+If you’d like help deciding what to test first, request the [free Creative Growth Roadmap](/creative-growth-roadmap) for five ad concepts tailored to your brand, or explore [how CONVRT Studio develops and produces UGC ads](/ugc-video-agency).

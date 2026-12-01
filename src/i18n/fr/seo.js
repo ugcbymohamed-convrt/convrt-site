@@ -22,7 +22,7 @@ import { priceOf, formatPrice, isPricingApproved } from '../pricing.js'
 export const FR_OG_IMAGE_READY = true // public/og/convrt-og-fr.png: same layout as the English image, French text (rendered from HTML with the site's Inter font)
 export const FR_OG_IMAGE_PATH = '/og/convrt-og-fr.png'
 
-export const FR_OG_IMAGE_ALT = 'CONVRT : des vidéos publicitaires pensées pour capter l’attention. Publicités UGC, vidéos Spokesperson et contenus pour les réseaux sociaux.'
+export const FR_OG_IMAGE_ALT = 'CONVRT Studio : des vidéos publicitaires pensées pour capter l’attention. Publicités UGC, vidéos Spokesperson et contenus pour les réseaux sociaux.'
 
 /* The primary keyword of each French service page (one each, so the pages never compete: « agence UGC » belongs to /fr/ugc-video-agency only). The rounded Keyword Planner volumes, when
    any, are in the header above; most of these seeds have none, so no volume is quoted anywhere. */
@@ -35,114 +35,114 @@ export const FR_PRIMARY_KEYWORDS = {
 
 export const FR_SEO = {
   '/about': {
-    title: 'À propos de CONVRT | Studio de production vidéo créative',
+    title: 'À propos de CONVRT Studio | Production vidéo créative',
     description:
-      'CONVRT est un studio créatif qui associe stratégie, créateurs et production vidéo pour créer des vidéos qui captent l’attention et font progresser les marques.',
+      'CONVRT Studio est un studio créatif qui associe stratégie, créateurs et production vidéo pour des vidéos qui captent l’attention et font progresser les marques.',
   },
   '/contact': {
-    title: 'Contact | Parlons de votre projet | CONVRT',
+    title: 'Contact | Parlons de votre projet | CONVRT Studio',
     description:
       'Parlez-nous de votre projet : vidéos UGC, spokesperson, contenu organique ou partenariat créatif durable. Envoyez votre demande ou écrivez-nous.',
   },
   '/privacy': {
-    title: 'Politique de confidentialité | CONVRT',
+    title: 'Politique de confidentialité | CONVRT Studio',
     description:
       'Comment CONVRT Studio collecte, utilise et protège les données personnelles sur convrt.studio, et comment gérer les cookies et vos données.',
   },
   '/terms': {
-    title: 'Conditions générales | CONVRT',
+    title: 'Conditions générales | CONVRT Studio',
     description:
       'Conditions d’utilisation du site de CONVRT Studio et de ses offres gratuites, et façon dont les services payants sont convenus. Pour les entreprises.',
   },
   '/legal-notice': {
-    title: 'Mentions légales | CONVRT',
+    title: 'Mentions légales | CONVRT Studio',
     description:
       'Qui exploite convrt.studio : exploitant, numéro fiscal (NIF), adresse postale et coordonnées exigés par la loi espagnole, et conditions d’utilisation.',
   },
   '/': {
-    title: 'Agence vidéo publicitaire et création de contenus | CONVRT',
+    title: 'Agence vidéo publicitaire et contenus | CONVRT Studio',
     description:
-      'CONVRT crée des publicités vidéo, des contenus UGC et des vidéos SaaS. Une stratégie créative et une production pensées pour la performance.',
-    ogTitle: 'CONVRT : des vidéos publicitaires pensées pour capter l’attention',
+      'CONVRT Studio crée des publicités vidéo, des contenus UGC et des vidéos SaaS. Une stratégie créative et une production pensées pour la performance.',
+    ogTitle: 'CONVRT Studio : des vidéos publicitaires pensées pour capter l’attention',
     ogDescription: 'Publicités UGC, vidéos Spokesperson, contenus pour les réseaux sociaux et stratégie créative, pour des campagnes qui se démarquent.',
   },
   '/ugc-video-agency': {
-    title: 'Agence UGC : vidéos UGC pour vos publicités | CONVRT',
+    title: 'Agence UGC : vidéos UGC pour vos publicités | CONVRT Studio',
     // The "dès X/mois" price appears only while the EUR pricing is approved; the amounts are the owner-approved ones (src/i18n/fr/pricing.js).
     description: isPricingApproved('fr')
       ? `Agence UGC : vidéos UGC pour vos publicités sociales, de la stratégie au montage. Dès ${formatPrice('fr', priceOf('fr', SPRINT.monthly))} HT/mois, ${USAGE_RIGHTS.includedMonths} mois de droits d’utilisation inclus.`
       : `Agence UGC : vidéos UGC pour vos publicités sur les réseaux sociaux, de la stratégie au montage. Offres mensuelles et ponctuelles, avec ${USAGE_RIGHTS.includedMonths} mois de droits d’utilisation mondiaux inclus.`,
-    ogTitle: 'CONVRT : des publicités UGC pensées pour les réseaux sociaux payants',
+    ogTitle: 'CONVRT Studio : des publicités UGC pensées pour les réseaux sociaux payants',
     ogDescription: 'Des publicités UGC portées par de vrais créateurs, produites de A à Z, avec des tarifs et des droits d’utilisation transparents.',
   },
   '/spokesperson-video-production': {
-    title: 'Vidéos avec présentateur – Spokesperson | CONVRT',
+    title: 'Vidéos avec présentateur – Spokesperson | CONVRT Studio',
     description:
       'Vidéos Spokesperson : de vrais porte-parole face caméra, en plusieurs langues, pour votre site, vos démos et vos publicités. Du script au montage.',
-    ogTitle: 'CONVRT : production de vidéos Spokesperson',
+    ogTitle: 'CONVRT Studio : production de vidéos Spokesperson',
     ogDescription: 'Des vidéos Spokesperson portées par de vrais présentateurs, en plusieurs langues, pour votre site, vos démos produit, vos applications et vos publicités.',
   },
   '/saas-video-production': {
-    title: 'Vidéos explicatives SaaS et démos produit | CONVRT',
+    title: 'Vidéos explicatives SaaS et démos produit | CONVRT Studio',
     description:
       'Production vidéo pour SaaS, logiciels et applications : vidéos explicatives, démonstrations produit, vidéos animées et publicités, du concept à la livraison.',
-    ogTitle: 'CONVRT : production vidéo pour les éditeurs de SaaS, de logiciels et d’applications',
+    ogTitle: 'CONVRT Studio : production vidéo pour les éditeurs de SaaS, de logiciels et d’applications',
     ogDescription: 'Vidéos explicatives, démonstrations produit, vidéos animées et publicités pour les logiciels et les applications : stratégie, script, présentateurs, motion design et montage au même endroit.',
   },
   '/social-media-video-production': {
-    title: 'Agence vidéo pour les réseaux sociaux | CONVRT',
+    title: 'Agence vidéo pour les réseaux sociaux | CONVRT Studio',
     description:
       'Vidéos organiques pour Instagram, TikTok et Facebook : contenu court porté par des humains, de la stratégie à la publication et à l’animation de communauté.',
-    ogTitle: 'CONVRT : production et gestion de vidéos organiques pour les réseaux sociaux',
+    ogTitle: 'CONVRT Studio : production et gestion de vidéos organiques pour les réseaux sociaux',
     ogDescription: 'Des vidéos courtes portées par des humains pour vos réseaux sociaux, de la stratégie de contenu et du script au tournage, au montage, à la publication et à l’animation de communauté.',
   },
   '/pricing': {
-    title: 'Tarifs UGC et production vidéo publicitaire | CONVRT',
+    title: 'Tarifs UGC et production vidéo publicitaire | CONVRT Studio',
     description:
       'Offres de production UGC, publicités vidéo et contenus pour les réseaux sociaux : prix en euros hors taxes, livrables, droits d’utilisation et révisions.',
   },
   '/creator-showcase': {
-    title: 'Exemples de vidéos UGC de créateurs francophones | CONVRT',
+    title: 'Exemples vidéo UGC de créateurs francophones | CONVRT Studio',
     description:
-      'Exemples de vidéos UGC de créateurs francophones indépendants : produits, applications et services. Ce ne sont pas des productions CONVRT.',
-    ogTitle: 'Creator Showcase CONVRT : exemples de vidéos UGC francophones',
+      'Exemples de vidéos UGC de créateurs francophones indépendants : produits, applications et services. Ce ne sont pas des productions CONVRT Studio.',
+    ogTitle: 'Creator Showcase CONVRT Studio : exemples de vidéos UGC francophones',
     ogDescription: 'De vraies vidéos de créateurs francophones indépendants, pour comparer les styles et les approches créatives.',
   },
   '/case-studies/graspo': {
-    title: 'Étude de cas Graspo : 10,7 M de vues organiques | CONVRT',
+    title: 'Étude de cas Graspo : 10,7 M vues organiques | CONVRT Studio',
     description:
-      'Comment CONVRT a développé la présence organique de Graspo en arabe : 10,7 M de vues, 3,4 M de comptes touchés et 75 prospects entrants (janvier à juin 2026).',
-    ogTitle: 'Graspo × CONVRT : de l’expertise en impression à 10,7 M de vues organiques',
+      'Comment CONVRT Studio a bâti la présence organique de Graspo en arabe : 10,7 M de vues, 3,4 M de comptes touchés et 75 prospects entrants (janvier à juin 2026).',
+    ogTitle: 'Graspo × CONVRT Studio : de l’expertise en impression à 10,7 M de vues organiques',
     ogDescription: 'Une étude de cas de gestion de contenu pour les réseaux sociaux : stratégie, production et suivi des demandes entrantes sur les marchés arabophones.',
   },
   '/case-studies/elyon': {
-    title: 'Étude de cas Elyon Dubai : annonces avec créateurs | CONVRT',
+    title: 'Étude de cas Elyon : annonces avec créateurs | CONVRT Studio',
     description:
-      'Comment CONVRT a bâti un système de publicités avec créateurs pour Elyon Dubai : plus de 160 créations, interviews de rue et une vidéo à 5,28× de ROAS déclaré.',
-    ogTitle: 'Elyon Dubai × CONVRT : des créations publicitaires pour une marque de parfums de luxe',
+      'Comment CONVRT Studio a bâti un système de publicités avec créateurs pour Elyon Dubai : 160+ créations, interviews de rue et une vidéo à 5,28× de ROAS déclaré.',
+    ogTitle: 'Elyon Dubai × CONVRT Studio : des créations publicitaires pour une marque de parfums de luxe',
     ogDescription: 'Des publicités avec créateurs, des interviews de rue et des tests créatifs continus, transformés en achats mesurables pour Elyon Dubai.',
   },
   // Same content as /fr/case-studies/graspo (the default study, exactly as in English): a duplicate that points at the original.
   '/case-studies': {
-    title: 'Études de cas : Graspo et Elyon Dubai | CONVRT',
-    description: 'Deux études de cas CONVRT : le contenu organique de Graspo sur les marchés arabophones et les publicités avec créateurs d’Elyon Dubai.',
+    title: 'Études de cas : Graspo et Elyon Dubai | CONVRT Studio',
+    description: 'Deux études de cas CONVRT Studio : le contenu organique de Graspo sur les marchés arabophones et les publicités avec créateurs d’Elyon Dubai.',
   },
   '/referrals': {
-    title: 'Programme de parrainage CONVRT | Récompenses pour vos recommandations',
-    description: 'Recommandez des marques SaaS et e-commerce à CONVRT et soyez récompensé lorsqu’elles deviennent clientes. Les marques que vous recommandez bénéficient d’une amélioration créative offerte.',
+    title: 'Programme de parrainage CONVRT Studio | Gagnez des récompenses',
+    description: 'Recommandez des marques SaaS et e-commerce à CONVRT Studio et soyez récompensé lorsqu’elles deviennent clientes. Les marques que vous recommandez bénéficient d’une amélioration créative offerte.',
   },
   '/project-application': {
-    title: 'Demande de projet | CONVRT',
-    description: 'Demandez une formule de production CONVRT. Parlez-nous de votre marque et de votre projet : nous étudierons votre demande avant de revenir vers vous pour définir la suite.',
+    title: 'Demande de projet | CONVRT Studio',
+    description: 'Demandez une formule de production CONVRT Studio. Parlez-nous de votre marque et de votre projet : nous étudierons votre demande avant de revenir vers vous pour définir la suite.',
   },
   '/creative-growth-roadmap': {
-    title: 'Stratégie créative offerte : 5 concepts publicitaires | CONVRT',
+    title: 'Stratégie créative offerte : 5 concepts publicitaires | CONVRT Studio',
     description:
       'Recevez cinq concepts publicitaires pensés pour votre marque : angles créatifs, hooks et recommandations de test, présentés lors d’une session stratégique offerte.',
   },
   '/risk-free-trial': {
-    title: '1 vidéo offerte : testez notre production | CONVRT',
+    title: '1 vidéo offerte : testez notre production | CONVRT Studio',
     description:
-      'Candidatez pour recevoir une vidéo de test produite par CONVRT, avec deux variantes de hook à tester. Chaque candidature est examinée et l’offre reste soumise à validation et aux conditions du programme.',
+      'Candidatez pour recevoir une vidéo de test produite par CONVRT Studio, avec deux variantes de hook à tester. Chaque candidature est examinée et l’offre reste soumise à validation et aux conditions du programme.',
   },
 }

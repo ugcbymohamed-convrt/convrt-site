@@ -232,9 +232,9 @@ const ALTERNATIVES = {
   different_business: {
     title: 'Looking for a Different Kind of Collaboration?',
     body: [
-      'Our Creative Growth Roadmap is designed for brands preparing to produce and test their own video ads. If you’re a marketing agency, or you’d like to explore another type of collaboration with CONVRT, we’d still love to hear from you.',
+      'Our Creative Growth Roadmap is designed for brands preparing to produce and test their own video ads. If you’re a marketing agency, or you’d like to explore another type of collaboration with CONVRT Studio, we’d still love to hear from you.',
     ],
-    cta: 'Contact CONVRT',
+    cta: 'Contact CONVRT Studio',
     href: '/#contact',
     event: 'roadmap_alt_contact_click',
   },
@@ -245,7 +245,7 @@ function Alternative({ kind, headingRef, onChange }) {
   let alt = ALTERNATIVES[kind]
   // The free-hooks flow is English-only: where it is not translated, the "not ready" outcome offers the contact page instead of a link into it (the offer itself is not changed).
   if (kind === 'not_ready' && !flowAvailable(locale, 'hooks')) {
-    alt = { ...alt, body: alt.body.slice(0, 1), cta: 'Contact CONVRT', href: CONTACT_PATH, event: 'roadmap_alt_contact_click' }
+    alt = { ...alt, body: alt.body.slice(0, 1), cta: 'Contact CONVRT Studio', href: CONTACT_PATH, event: 'roadmap_alt_contact_click' }
   }
   return (
     <div className="px-1 py-4 text-center sm:py-8" role="status">

@@ -45,7 +45,7 @@ const CARDS = [
     lead: 'Earn',
     amount: '10%',
     note: 'Up to $500 per client. For example, a $5,000 first payment earns $500.',
-    blurb: 'Earn 10% of the first qualifying project when you refer a client to CONVRT.',
+    blurb: 'Earn 10% of the first qualifying project when you refer a client to CONVRT Studio.',
     points: ['For approved agencies and consultants.', 'One-time commission.', 'We handle production.'],
     cta: 'Become a Partner',
     accent: {
@@ -173,7 +173,7 @@ export default function ReferralRewards({ onSelect }) {
 
         <Reveal delay={160}>
           <p className="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-x-2 text-center text-sm leading-relaxed text-ink-muted">
-            {tr('Rewards apply to eligible new clients and are confirmed by CONVRT.')}
+            {tr('Rewards apply to eligible new clients and are confirmed by CONVRT Studio.')}
             <TermsLink>{tr('Read the full terms')}</TermsLink>
           </p>
         </Reveal>

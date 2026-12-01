@@ -211,10 +211,10 @@ test('a successful submission is the ONE conversion event, fired only after the 
 
 // ── SEO and sitemap ───────────────────────────────────────────────────────────────────────────────────────
 test('Contact SEO: the approved preliminary titles, self-canonical, reciprocal hreflang in the four languages, in the sitemap; descriptions are natural, not keyword lists', () => {
-  assert.equal(SITE_SEO['/contact'].title, 'Contact CONVRT | Tell Us About Your Project')
-  assert.equal(SEO_BY_LOCALE.es['/contact'].title, 'Contacto | Cuéntanos tu proyecto | CONVRT')
-  assert.equal(SEO_BY_LOCALE.fr['/contact'].title, 'Contact | Parlons de votre projet | CONVRT')
-  assert.equal(SEO_BY_LOCALE.ar['/contact'].title, 'تواصل معنا | لنتحدث عن مشروعك | CONVRT')
+  assert.equal(SITE_SEO['/contact'].title, 'Contact CONVRT Studio | Tell Us About Your Project')
+  assert.equal(SEO_BY_LOCALE.es['/contact'].title, 'Contacto | Cuéntanos tu proyecto | CONVRT Studio')
+  assert.equal(SEO_BY_LOCALE.fr['/contact'].title, 'Contact | Parlons de votre projet | CONVRT Studio')
+  assert.equal(SEO_BY_LOCALE.ar['/contact'].title, 'تواصل معنا | لنتحدث عن مشروعك | CONVRT Studio')
   const sets = Object.values(PAGES).map((p) => [...page(p).matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => `${m[1]} ${m[2]}`).join('|'))
   assert.ok(sets.every((x) => x === sets[0]) && sets[0].split('|').length === 5)
   for (const [l, p] of Object.entries(PAGES)) assert.match(page(p), new RegExp(`<link rel="canonical" href="${SITE_URL}${p}"`), `${l}: self-canonical`)

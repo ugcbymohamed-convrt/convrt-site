@@ -454,7 +454,7 @@ export default function CreatorOnboardingPage() {
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-lime text-canvas"><CheckIcon className="h-8 w-8" /></span>
         <h1 id="done-heading" tabIndex={-1} className="mt-8 font-display text-4xl font-bold tracking-display text-ink md:text-5xl">You&apos;re one step closer!</h1>
         <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-ink-muted">
-          Thank you for sharing your work with CONVRT. We&apos;ve received your creator profile, portfolio videos and signed agreement. Our team will review your submission before anything is published.
+          Thank you for sharing your work with CONVRT Studio. We&apos;ve received your creator profile, portfolio videos and signed agreement. Our team will review your submission before anything is published.
         </p>
         {source === 'fiverr' && <p className="mt-4 text-lg font-medium text-ink">{FIVERR_STATEMENT}</p>}
         <div className="mx-auto mt-10 max-w-md rounded-3xl border border-hairline bg-surface-1 p-6 text-left">
@@ -522,7 +522,7 @@ export default function CreatorOnboardingPage() {
             ))}
           </div>
           <p className="mt-4 text-[13px] leading-relaxed text-ink-subtle">
-            MP4 or MOV, up to {humanBytes(VIDEO_MAX_BYTES)} and {VIDEO_MAX_SECONDS / 60} minutes each. No need to compress them. Please only upload videos that you have permission to showcase on CONVRT’s website.
+            MP4 or MOV, up to {humanBytes(VIDEO_MAX_BYTES)} and {VIDEO_MAX_SECONDS / 60} minutes each. No need to compress them. Please only upload videos that you have permission to showcase on CONVRT Studio’s website.
           </p>
           <div className="mt-5">
             <PhotoUpload photo={photo} previewUrl={photoUrl} busy={photoBusy} error={photoError} disabled={submitting} onFile={uploadPhoto} onRemove={removePhoto} />
@@ -558,7 +558,7 @@ export default function CreatorOnboardingPage() {
             <a href={PRIVATE_PATHS.creatorPrivacy} target="_blank" rel="noopener noreferrer" className="text-lime underline underline-offset-2 hover:text-lime-light">Read the Creator Privacy Notice</a>
           </p>
           {legal && !legal.approved && (
-            <p className="mt-4 rounded-2xl border border-amber/40 bg-amber/10 px-4 py-3 text-sm text-amber">These legal documents are drafts awaiting final approval by CONVRT.</p>
+            <p className="mt-4 rounded-2xl border border-amber/40 bg-amber/10 px-4 py-3 text-sm text-amber">These legal documents are drafts awaiting final approval by CONVRT Studio.</p>
           )}
 
           <div className="mt-6 space-y-1">

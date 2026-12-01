@@ -41,7 +41,7 @@ export default function LEGAL_ES(c) {
       {
         heading: 'Responsable del tratamiento',
         body: [
-          `El sitio web www.convrt.studio está operado por un profesional autónomo, que desarrolla su actividad bajo el nombre comercial ${op.tradingName} («CONVRT», «nosotros»). Determinamos cómo y para qué se utilizan los datos descritos a continuación; somos el responsable del tratamiento.`,
+          `El sitio web www.convrt.studio está operado por un profesional autónomo, que desarrolla su actividad bajo el nombre comercial ${op.tradingName} («CONVRT Studio», «nosotros»). Determinamos cómo y para qué se utilizan los datos descritos a continuación; somos el responsable del tratamiento.`,
           `Para cualquier cuestión sobre esta política o tus datos, escribe a ${mail}. Los datos completos del titular figuran en nuestro [[${noticeLabel}|${L.legalNotice}]].`,
         ],
       },
@@ -188,7 +188,7 @@ export default function LEGAL_ES(c) {
       {
         heading: 'Oferta de conceptos creativos gratuitos',
         body: [
-          'La estrategia creativa gratuita (Creative Growth Roadmap) ofrece cinco conceptos publicitarios personalizados, presentados en una llamada, para empresas que encajen con la oferta. No incluye la producción de los anuncios, no obliga a contratar a CONVRT y los conceptos se facilitan para tu evaluación.',
+          'La estrategia creativa gratuita (Creative Growth Roadmap) ofrece cinco conceptos publicitarios personalizados, presentados en una llamada, para empresas que encajen con la oferta. No incluye la producción de los anuncios, no obliga a contratar a CONVRT Studio y los conceptos se facilitan para tu evaluación.',
         ],
       },
       {
@@ -236,7 +236,7 @@ export default function LEGAL_ES(c) {
             'comentarios y aprobaciones;',
             'confirmación de que los materiales aportados y las afirmaciones publicitarias pueden utilizarse legalmente.',
           ] },
-          'Los plazos de producción de los packs Creative Testing comienzan cuando se recibe el pago requerido, están disponibles los materiales y productos necesarios y se han aprobado los conceptos y guiones pertinentes. Los retrasos en la recepción de productos, información, comentarios o aprobaciones pueden ampliar los plazos de producción y entrega. CONVRT no responde de retrasos provocados por la falta de entrega puntual de los materiales o aprobaciones necesarios.',
+          'Los plazos de producción de los packs Creative Testing comienzan cuando se recibe el pago requerido, están disponibles los materiales y productos necesarios y se han aprobado los conceptos y guiones pertinentes. Los retrasos en la recepción de productos, información, comentarios o aprobaciones pueden ampliar los plazos de producción y entrega. CONVRT Studio no responde de retrasos provocados por la falta de entrega puntual de los materiales o aprobaciones necesarios.',
           'Los costes adicionales derivados de cambios sustanciales solicitados por el cliente o de retrasos se te comunicarán y acordarán antes de incurrir en ellos.',
         ],
       },
@@ -244,12 +244,12 @@ export default function LEGAL_ES(c) {
         heading: 'Revisiones',
         body: [
           'Cada pack Creative Testing incluye dos rondas de revisiones por concepto, tal como se indica en la página de precios. Las revisiones incluidas abarcan ajustes razonables dentro del brief acordado inicialmente. Las revisiones adicionales están disponibles con un coste adicional que se acuerda contigo antes de iniciar el trabajo correspondiente.',
-          'Los cambios de conceptos, guiones, dirección creativa o alcance ya aprobados que requieran una producción adicional considerable o un nuevo rodaje podrán presupuestarse por separado. Las correcciones necesarias porque CONVRT no haya respetado el brief acordado no cuentan como revisiones incluidas.',
+          'Los cambios de conceptos, guiones, dirección creativa o alcance ya aprobados que requieran una producción adicional considerable o un nuevo rodaje podrán presupuestarse por separado. Las correcciones necesarias porque CONVRT Studio no haya respetado el brief acordado no cuentan como revisiones incluidas.',
         ],
       },
       {
         heading: 'Escaparate de creadores',
-        body: ['Los vídeos del escaparate de creadores y de las galerías de servicios son muestras de creadores independientes. Se muestran para ilustrar estilos y enfoques y no son necesariamente producciones de CONVRT.'],
+        body: ['Los vídeos del escaparate de creadores y de las galerías de servicios son muestras de creadores independientes. Se muestran para ilustrar estilos y enfoques y no son necesariamente producciones de CONVRT Studio.'],
       },
       {
         heading: 'Derechos de uso',
@@ -260,7 +260,7 @@ export default function LEGAL_ES(c) {
       {
         heading: 'Contenido del sitio y propiedad intelectual',
         body: [
-          'Los textos, el diseño, el logotipo, las marcas y los contenidos originales del sitio pertenecen a CONVRT o a sus autores y no pueden copiarse, reutilizarse ni adaptarse sin permiso, salvo en los casos permitidos por la ley. Los vídeos mostrados siguen siendo propiedad de sus titulares y se muestran con su autorización. Los enlaces a servicios de terceros se ofrecen por comodidad; no respondemos de sus contenidos ni prácticas.',
+          'Los textos, el diseño, el logotipo, las marcas y los contenidos originales del sitio pertenecen a CONVRT Studio o a sus autores y no pueden copiarse, reutilizarse ni adaptarse sin permiso, salvo en los casos permitidos por la ley. Los vídeos mostrados siguen siendo propiedad de sus titulares y se muestran con su autorización. Los enlaces a servicios de terceros se ofrecen por comodidad; no respondemos de sus contenidos ni prácticas.',
         ],
       },
       {
@@ -270,12 +270,12 @@ export default function LEGAL_ES(c) {
       {
         heading: 'Responsabilidad',
         body: [
-          'El sitio web y sus contenidos se facilitan tal cual. En la medida permitida por la ley, CONVRT no responde de daños indirectos o consecuenciales ni de pérdidas de beneficios, ingresos o datos derivados del uso del sitio o de la confianza depositada en su contenido. Su responsabilidad total por el uso del sitio se limita a los daños directos. Nada de lo dispuesto limita la responsabilidad que legalmente no pueda limitarse.',
+          'El sitio web y sus contenidos se facilitan tal cual. En la medida permitida por la ley, CONVRT Studio no responde de daños indirectos o consecuenciales ni de pérdidas de beneficios, ingresos o datos derivados del uso del sitio o de la confianza depositada en su contenido. Su responsabilidad total por el uso del sitio se limita a los daños directos. Nada de lo dispuesto limita la responsabilidad que legalmente no pueda limitarse.',
         ],
       },
       {
         heading: 'Legislación aplicable y litigios',
-        body: ['Estas condiciones se rigen por la legislación española. Los litigios entre CONVRT y un usuario profesional se someten a los juzgados y tribunales españoles competentes.'],
+        body: ['Estas condiciones se rigen por la legislación española. Los litigios entre CONVRT Studio y un usuario profesional se someten a los juzgados y tribunales españoles competentes.'],
       },
       {
         heading: 'Condiciones del sitio y acuerdos individuales con clientes',
@@ -311,7 +311,7 @@ export default function LEGAL_ES(c) {
       {
         heading: 'Propiedad intelectual',
         body: [
-          'Los textos, el diseño, el logotipo, las marcas y los contenidos originales de este sitio pertenecen a CONVRT o a sus autores y no pueden copiarse, reutilizarse ni adaptarse sin permiso, salvo en los casos permitidos por la ley. Los vídeos del escaparate de creadores son muestras de creadores independientes y siguen siendo propiedad de sus titulares.',
+          'Los textos, el diseño, el logotipo, las marcas y los contenidos originales de este sitio pertenecen a CONVRT Studio o a sus autores y no pueden copiarse, reutilizarse ni adaptarse sin permiso, salvo en los casos permitidos por la ley. Los vídeos del escaparate de creadores son muestras de creadores independientes y siguen siendo propiedad de sus titulares.',
         ],
       },
       {
@@ -326,7 +326,7 @@ export default function LEGAL_ES(c) {
       },
       {
         heading: 'Condiciones, legislación aplicable y jurisdicción',
-        body: [`El uso del sitio y las ofertas gratuitas se rigen por nuestros [[${termsLabel}|${L.terms}]]. Se aplica la legislación española y los litigios entre CONVRT y un usuario profesional se someten a los juzgados y tribunales españoles competentes.`],
+        body: [`El uso del sitio y las ofertas gratuitas se rigen por nuestros [[${termsLabel}|${L.terms}]]. Se aplica la legislación española y los litigios entre CONVRT Studio y un usuario profesional se someten a los juzgados y tribunales españoles competentes.`],
       },
     ],
   }

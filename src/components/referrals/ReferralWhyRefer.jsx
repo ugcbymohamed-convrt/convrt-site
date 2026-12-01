@@ -37,8 +37,8 @@ const CAPABILITIES = [
 ]
 
 const FRAMES = [
-  { src: '/showcase/adscale-creator-poster.webp', w: 540, h: 978, alt: 'Frame from a creator-led video ad produced by CONVRT' },
-  { src: '/showcase/adscale-agentic-poster.webp', w: 540, h: 960, alt: 'Frame from a SaaS product video produced by CONVRT' },
+  { src: '/showcase/adscale-creator-poster.webp', w: 540, h: 978, alt: 'Frame from a creator-led video ad produced by CONVRT Studio' },
+  { src: '/showcase/adscale-agentic-poster.webp', w: 540, h: 960, alt: 'Frame from a SaaS product video produced by CONVRT Studio' },
 ]
 
 export default function ReferralWhyRefer() {
@@ -47,7 +47,7 @@ export default function ReferralWhyRefer() {
     <section id="why-refer" aria-labelledby="why-heading" className="relative scroll-mt-20 py-16 md:scroll-mt-24 md:py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
-          <SectionHeader id="why-heading" eyebrow={tr('Why refer CONVRT')} title={tr('A Creative Partner You’ll Feel Good Recommending.')}>
+          <SectionHeader id="why-heading" eyebrow={tr('Why refer CONVRT Studio')} title={tr('A Creative Partner You’ll Feel Good Recommending.')}>
             {tr('Your reputation matters. Your referrals get a professional experience.')}
           </SectionHeader>
         </Reveal>
@@ -93,7 +93,7 @@ export default function ReferralWhyRefer() {
                 href={hrefFor('/case-studies')}
                 className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-lime focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
               >
-                {tr('See more of CONVRT’s work')} <span aria-hidden="true">{forward()}</span>
+                {tr('See more of CONVRT Studio’s work')} <span aria-hidden="true">{forward()}</span>
               </a>
             </div>
           </Reveal>

@@ -75,7 +75,7 @@ test('route: /social-media-video-production (the approved service-page map URL) 
 
 test('head: title and description, unique, self-canonical, robots follows the video gate, sitemap follows the same gate', () => {
   const e = SITE_SEO[PATH]
-  assert.equal(e.title, 'Social Media Video Production | Short-Form Video | CONVRT')
+  assert.equal(e.title, 'Social Media Video Production | Short-Form | CONVRT Studio')
   assert.ok(e.title.length <= 60, `title length ${e.title.length}`)
   assert.equal(e.description, 'Organic social media video production: human-led short-form video, from strategy to publishing and community management on Instagram, TikTok and Facebook.')
   assert.ok(e.description.length >= 120 && e.description.length <= 160, `description length ${e.description.length}`)
@@ -128,7 +128,7 @@ test('headline reel: convrt, connect, inspire, resonate; only "convrt." in the s
 test('empty hero: with no approved organic videos the three phones stay empty (no stand-in portraits, no video, no UGC or spokesperson imagery)', () => {
   const hero = renderToStaticMarkup(createElement(Hero.default, { items: [], config: ORGANIC_HERO }))
   assert.ok(/aspect-\[9\/19\.5\]/.test(hero), 'the three-phone stage is there')
-  assert.ok(!/<video|<source/.test(hero) && !/<img (?![^>]*convrt-logo\.svg)/.test(hero), 'no video and no image other than the CONVRT logo watermark in the empty phones')
+  assert.ok(!/<video|<source/.test(hero) && !/<img (?![^>]*convrt-logo\.svg)/.test(hero), 'no video and no image other than the CONVRT Studio logo watermark in the empty phones')
   assert.equal(ORGANIC_HERO.previewPortraits, false)
 })
 
@@ -343,7 +343,7 @@ test('positioning and SEO copy: one primary cluster (social media video producti
   assert.ok(!/search volume|rank(s|ing)? #|first page of google|\b#1\b/i.test(t))
   assert.ok(!/Human-led UGC ads\. Built for paid social|One message\. Different ways to deliver it/.test(t), 'no copy borrowed from the UGC or Spokesperson pages')
   const mine = new Set(t.split(/(?<=[.!?])\s/).filter((s) => s.length > 60))
-  const other = textOf(page(PATHS.spokespersonVideoProduction)).split(/(?<=[.!?])\s/).filter((s) => mine.has(s) && !/English Español|Not ready yet|Your next 5 ad concepts|Free strategy session|A performance creative studio|Scenes are illustrative|See if you qualify|^Studio Services|^About CONVRT Privacy Policy Terms and Conditions Legal Notice|CONVRT works with both in-house talent|Other languages are available on request|Videos shown are examples from independent creators/.test(s))
+  const other = textOf(page(PATHS.spokespersonVideoProduction)).split(/(?<=[.!?])\s/).filter((s) => mine.has(s) && !/English Español|Not ready yet|Your next 5 ad concepts|Free strategy session|A performance creative studio|Scenes are illustrative|See if you qualify|^Studio Services|^About CONVRT Studio Privacy Policy Terms and Conditions Legal Notice|CONVRT Studio works with both in-house talent|Other languages are available on request|Videos shown are examples from independent creators/.test(s))
   assert.deepEqual(other, [], 'no long sentence is shared with the Spokesperson page apart from the shared chrome and the approved business-data facts (talent model, other languages)')
 })
 

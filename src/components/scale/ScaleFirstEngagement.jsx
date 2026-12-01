@@ -27,7 +27,7 @@ export default function ScaleFirstEngagement() {
                 <p className="mt-4 text-[15px] text-ink-muted leading-relaxed max-w-xl">
                   Most engagements start as a focused Creative Testing Sprint: a defined batch of
                   concepts, scripts and production built around your paid-social goals, not an
-                  open-ended retainer. It's how you see how CONVRT thinks and delivers before
+                  open-ended retainer. It's how you see how CONVRT Studio thinks and delivers before
                   deciding how far to take it.
                 </p>
                 <p className="mt-4 text-[13px] text-ink-subtle">

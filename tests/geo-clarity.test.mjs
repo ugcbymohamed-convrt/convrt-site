@@ -56,7 +56,7 @@ test('About production wording: the approved sentence appears ONCE in full (mark
   assert.equal(aboutText.split(PRODUCTION_MODEL.text).length - 1, 1, 'the full production description is not repeated')
   assert.ok(sectionText('Markets, production and languages').includes(PRODUCTION_MODEL.text))
   assert.ok(sectionText('Markets, production and languages').includes(PRODUCTION_MODEL.scope))
-  assert.match(PRODUCTION_MODEL.text, /^CONVRT offers remote video production through its creator network, as well as on-location filming in Spain\. On-location shoots in other countries may be arranged subject to project requirements, availability and approval\.$/)
+  assert.match(PRODUCTION_MODEL.text, /^CONVRT Studio offers remote video production through its creator network, as well as on-location filming in Spain\. On-location shoots in other countries may be arranged subject to project requirements, availability and approval\.$/)
   assert.match(PRODUCTION_MODEL.scope, /subject to project scope, availability and quotation where applicable/)
   assert.ok(!/included in (the )?(standard )?packages|part of (the )?standard packages/i.test(aboutText.replace(/not part of the service/g, '')), 'no suggestion that on-location filming is included in packages')
   assert.ok(!/remote[- ]only|only remote|exclusively remote|cannot film|can.?t film|do not film at your premises|offices?\b|local (production )?teams?|branch|subsidiar/i.test(aboutText), 'never remote-only, never an office or local-team claim')

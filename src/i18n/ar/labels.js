@@ -18,10 +18,10 @@ export const AR_TYPE_LABELS = {
   interview: 'مقابلة في الشارع', social: 'محتوى عضوي', ad: 'مادة إعلانية',
 }
 
-export const AR_PRODUCTION_LABELS = { independent: 'صانع محتوى مستقل', convrt: 'من إنتاج CONVRT' }
+export const AR_PRODUCTION_LABELS = { independent: 'صانع محتوى مستقل', convrt: 'من إنتاج CONVRT Studio' }
 
 const CAPTION_PATTERNS = [
-  [/^CONVRT UGC ad example\.?$/, () => 'نموذج إعلان UGC من CONVRT.'],
+  [/^CONVRT UGC ad example\.?$/, () => 'نموذج إعلان UGC من CONVRT Studio.'],
   [/^Creator-led UGC ad example (\d+)\.?$/, (n) => `نموذج إعلان UGC بمشاركة صانع محتوى ${n}.`],
   [/^UGC ad example (\d+)\.?$/, (n) => `نموذج إعلان UGC ${n}.`],
   [/^Spokesperson video example (\d+)\.?$/, (n) => `نموذج فيديو بمقدّم ${n}.`],

@@ -36,9 +36,9 @@ import { currentLocale } from './i18n/locale.js'
 ───────────────────────────────────────────── */
 
 const PAGE_URL = `${SITE_URL}${REFERRALS_PATH}`
-const PAGE_TITLE = 'CONVRT Referral Partner Program | Earn Rewards for Introductions'
+const PAGE_TITLE = 'CONVRT Studio Referral Partner Program | Earn Rewards for Introductions'
 const PAGE_DESCRIPTION =
-  'Refer SaaS and e-commerce brands to CONVRT, earn rewards for successful introductions, and give your connections an exclusive creative upgrade.'
+  'Refer SaaS and e-commerce brands to CONVRT Studio, earn rewards for successful introductions, and give your connections an exclusive creative upgrade.'
 
 /* FAQPage structured data built from the FAQ shown on the page, so it can never drift from it. */
 function useFaqStructuredData() {

@@ -7,7 +7,7 @@ import { useTr } from '../../i18n/tr.js'
 ───────────────────────────────────────────── */
 
 const STEPS = [
-  { title: 'Make the Introduction', text: 'Know a brand that needs better video ads? Connect them with CONVRT.' },
+  { title: 'Make the Introduction', text: 'Know a brand that needs better video ads? Connect them with CONVRT Studio.' },
   { title: 'We Take It From There', text: 'We handle the conversation, creative strategy, and production.' },
   { title: 'Everyone Wins', text: 'You get rewarded. Your referral gets a FREE Creative Upgrade.' },
 ]

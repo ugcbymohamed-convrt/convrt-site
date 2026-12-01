@@ -50,7 +50,7 @@ export const QUESTIONS = [
   },
   {
     field: 'ongoing',
-    legend: 'If the trial performs well, would you consider ongoing video production with CONVRT?',
+    legend: 'If the trial performs well, would you consider ongoing video production with CONVRT Studio?',
     options: [
       'Yes, we’re actively looking for a production partner',
       'Possibly, depending on the results',

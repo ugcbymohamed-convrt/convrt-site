@@ -33,7 +33,7 @@ export default function ElyonPositioning() {
               {tr('Built as a performance system, not a one-off production.')}
             </h2>
             <p className="mt-5 text-[15px] md:text-base text-ink-muted leading-relaxed">
-              {tr("CONVRT ran Elyon's creative as a repeatable engine, strategy, production and iteration working together, so every result fed the next batch instead of ending with delivery.")}
+              {tr("CONVRT Studio ran Elyon's creative as a repeatable engine, strategy, production and iteration working together, so every result fed the next batch instead of ending with delivery.")}
             </p>
           </div>
 

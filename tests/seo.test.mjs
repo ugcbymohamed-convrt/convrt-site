@@ -66,7 +66,7 @@ test('index.html (the shell template): no static canonical / og:url / robots, no
 test('index.html: route-agnostic social defaults present', () => {
   const html = read('index.html')
   assert.match(html, /property="og:type" content="website"/)
-  assert.match(html, /property="og:site_name" content="CONVRT"/)
+  assert.match(html, /property="og:site_name" content="CONVRT Studio"/)
   assert.match(html, /name="twitter:card" content="summary_large_image"/)
   assert.match(html, /property="og:image" content="https:\/\/www\.convrt\.studio\/og\/convrt-og\.png"/)
 })

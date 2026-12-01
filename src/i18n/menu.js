@@ -48,7 +48,7 @@ export const serviceMenuFor = (locale, items) => {
   return order ? order.map((href) => items.find((m) => m.href === href)).filter(Boolean) : items
 }
 
-export const HOME_LABELS = { en: 'CONVRT — home', es: 'CONVRT — inicio', fr: 'CONVRT — accueil', ar: 'CONVRT — الرئيسية' }
+export const HOME_LABELS = { en: 'CONVRT Studio — home', es: 'CONVRT Studio — inicio', fr: 'CONVRT Studio — accueil', ar: 'CONVRT Studio — الرئيسية' }
 
 /* Is a menu entry that opens `path` (an English base path; undefined for an in-page anchor) listed in this language?
    • A LIVE language lists an entry only when that page is translated there (Spanish has no Blog, so its menu has none).

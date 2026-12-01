@@ -1,14 +1,14 @@
 /* The cookie banner and preferences dialog (ar), owner-approved wording (27 Nov 2026). Keyed by the exact English text of src/components/ConsentManager.jsx; no consent logic lives here. */
 export default {
   "Cookie consent": "الموافقة على ملفات تعريف الارتباط",
-  "Cookies on CONVRT.": "ملفات تعريف الارتباط على CONVRT.",
+  "Cookies on CONVRT Studio.": "ملفات تعريف الارتباط على CONVRT Studio.",
   "We would like to use analytics cookies to see which pages lead to enquiries. They stay off unless you accept.": "نودّ استخدام ملفات تعريف الارتباط التحليلية لمعرفة الصفحات التي تدفع الزوار إلى التواصل معنا. تبقى معطّلة ما لم توافق عليها.",
   "Privacy policy": "سياسة الخصوصية",
   "Accept all": "قبول الكل",
   "Reject all": "رفض الكل",
   "Preferences": "التفضيلات",
   "Cookie preferences": "تفضيلات ملفات تعريف الارتباط",
-  "Choose which optional cookies CONVRT may use. You can change this at any time from “Cookie settings” in the footer.": "اختر ملفات تعريف الارتباط الاختيارية التي يجوز لـ CONVRT استخدامها. يمكنك تغيير ذلك في أي وقت من خلال «إعدادات ملفات تعريف الارتباط» في أسفل الصفحة.",
+  "Choose which optional cookies CONVRT Studio may use. You can change this at any time from “Cookie settings” in the footer.": "اختر ملفات تعريف الارتباط الاختيارية التي يجوز لـ CONVRT Studio استخدامها. يمكنك تغيير ذلك في أي وقت من خلال «إعدادات ملفات تعريف الارتباط» في أسفل الصفحة.",
   "Necessary": "الضرورية",
   "Remembers your choice here and keeps the site and forms working. Always on.": "تحفظ تفضيلاتك وتضمن عمل الموقع والنماذج بشكل صحيح. مفعّلة دائمًا.",
   "Analytics": "التحليلية",

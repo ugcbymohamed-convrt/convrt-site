@@ -12,7 +12,7 @@ import { currentLocale } from '../../i18n/locale.js'
 ───────────────────────────────────────────── */
 
 const INCLUDED = [
-  { title: '1 video produced by CONVRT', note: 'Built around your brand, offer and audience.' },
+  { title: '1 video produced by CONVRT Studio', note: 'Built around your brand, offer and audience.' },
   { title: '2 bonus hook variations', note: 'Extra openings to test against the original.' },
   { title: 'Zero risk, no obligation', note: 'Use it, test it, then decide if we’re a fit.' },
 ]
@@ -62,7 +62,7 @@ export default function RiskFreeHero() {
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-muted md:text-lg">
-              <span className="font-semibold text-ink">{tr('Try CONVRT risk free. See if you qualify.')}</span>
+              <span className="font-semibold text-ink">{tr('Try CONVRT Studio risk free. See if you qualify.')}</span>
               {currentLocale() !== 'es' && <>
               <br />
               {tr('Apply for a complimentary video ad produced by our team, with two bonus hook variations to test. We review every application and invite the right-fit brands to a short call before anything goes into production.')}

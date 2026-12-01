@@ -179,7 +179,7 @@ test('dictionary: figures in an English sentence survive in its Spanish translat
   assert.ok(checked > 40, `checked ${checked} figure-bearing strings`)
 })
 
-test('Spanish money: EUR notation "3.000 €" (non-breaking space), USD kept only for a client\'s real reported figure; no CONVRT USD price can reach a Spanish page', () => {
+test('Spanish money: EUR notation "3.000 €" (non-breaking space), USD kept only for a client\'s real reported figure; no CONVRT Studio USD price can reach a Spanish page', () => {
   const NB = '\u00a0'
   assert.equal(formatMoneyEs({ amount: 3000, currency: 'EUR' }), `3.000${NB}€`)
   assert.equal(formatMoneyEs({ amount: 937.5, currency: 'EUR' }), `937,50${NB}€`)
@@ -598,10 +598,10 @@ test('Spanish videos: 18 approved entries, valid, Spanish-only, opaque creators,
   for (const n of ['Ainhoa', 'Nacar', 'Blázquez', 'Badenes', 'Badia Benlloch']) assert.ok(!repoText.includes(n), `creator name "${n}" must stay out of the repository`)
 })
 
-test('Spanish homepage hero: Front (the Spanish version of the CONVRT ad) in the centre, then the two Spanish videos; English homepage unchanged', () => {
+test('Spanish homepage hero: Front (the Spanish version of the CONVRT Studio ad) in the centre, then the two Spanish videos; English homepage unchanged', () => {
   assert.equal(HOME_HERO_ES.length, 3)
   assert.notEqual(HOME_HERO_ES[0].source.cloudflareId, HOME_HERO[0].source.cloudflareId, 'Front is no longer the English ad')
-  assert.equal(HOME_HERO_ES[0].source.cloudflareId, '005317a3b3da8192c22b29cc2647046d', 'Front is the Spanish CONVRT ad (CONVRT_AD_SPANISH_FINAL.mp4)')
+  assert.equal(HOME_HERO_ES[0].source.cloudflareId, '005317a3b3da8192c22b29cc2647046d', 'Front is the Spanish CONVRT Studio ad (CONVRT_AD_SPANISH_FINAL.mp4)')
   assert.deepEqual(HOME_HERO_ES.map((v) => v.languages), [['es'], ['es'], ['es']])
   const es = page('/es'), en = page('/')
   assert.deepEqual(posters(es).filter((p) => /home-hero|es-ugc/.test(p)).slice(0, 3), ['/portfolio/es-home-hero.webp', '/portfolio/es-ugc-2.webp', '/portfolio/es-ugc-1.webp'], 'the hero stage (the creator carousel further down follows)')
@@ -681,10 +681,10 @@ test('Spanish homepage: approved copy, one-line short CTA (hero and navigation),
   assert.match(body, /href="\/es\/creative-growth-roadmap" class="cta-gradient hero-cta[^"]*whitespace-nowrap[^"]*px-5 md:px-6/)
   // founder section, services, final headline
   assert.match(t, /Más de\s+500\s+clientes\s*\.\s*\n?\s*Una experiencia que marca la diferencia\./)
-  assert.ok(t.includes('Experiencia acumulada del fundador en CONVRT y otros proyectos creativos.'), 'the founder attribution (owner wording)')
+  assert.ok(t.includes('Experiencia acumulada del fundador en CONVRT Studio y otros proyectos creativos.'), 'the founder attribution (owner wording)')
   assert.match(t, /Las buenas marcas\nmerecen mejores\nanuncios\./)
   assert.ok(/class="block text-ink sm:whitespace-nowrap">merecen mejores</.test(body), 'the middle line of the final headline never wraps from tablet up')
-  for (const s of ['Qué hacemos', 'Vídeos para tus', 'anuncios y redes sociales.', 'Vídeos UGC', 'Vídeos para SaaS', 'Vídeos Spokesperson', 'Vídeos para redes sociales', '¿No sabes qué servicio encaja contigo?', 'Reservar una llamada', 'Ver paquetes y precios', 'Lo que suelen preguntarnos', '¿Qué hace exactamente CONVRT?', '¿Qué diferencia hay entre UGC y vídeos Spokesperson?', '¿Te queda alguna duda?', 'Contacta con nosotros']) assert.ok(t.includes(s), s)
+  for (const s of ['Qué hacemos', 'Vídeos para tus', 'anuncios y redes sociales.', 'Vídeos UGC', 'Vídeos para SaaS', 'Vídeos Spokesperson', 'Vídeos para redes sociales', '¿No sabes qué servicio encaja contigo?', 'Reservar una llamada', 'Ver paquetes y precios', 'Lo que suelen preguntarnos', '¿Qué hace exactamente CONVRT Studio?', '¿Qué diferencia hay entre UGC y vídeos Spokesperson?', '¿Te queda alguna duda?', 'Contacta con nosotros']) assert.ok(t.includes(s), s)
   // the three reviews, in the owner-approved Spanish wording
   for (const q of ['Trabajar con Mohamad ha sido un auténtico placer.', 'Mohamed entendió perfectamente el concepto', 'Los vídeos han vuelto a quedar increíbles.']) assert.ok(t.includes(q), q)
   // terminology: no "creatividad(es)" for ad creative assets, no "listos para rendir", Spokesperson stays the service name

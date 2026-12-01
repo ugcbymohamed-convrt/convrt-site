@@ -140,7 +140,7 @@ test('every public route: its own title, ONE canonical equal to the manifest, de
     assert.equal(count(head, /name="robots"/g), want.robots || want.noindex ? 1 : 0, `${p}: robots count`)
     const robots = (head.match(/name="robots" content="([^"]*)"/) || [])[1]
     assert.equal(robots, want.robots ?? (want.noindex ? 'noindex' : undefined), `${p}: robots value`)
-    assert.ok(!head.includes('<title>Performance Creative Agency | CONVRT</title>') || p === '/', `${p}: homepage title leaked into another route`)
+    assert.ok(!head.includes('<title>Performance Creative Agency | CONVRT Studio</title>') || p === '/', `${p}: homepage title leaked into another route`)
   }
 })
 
@@ -174,7 +174,7 @@ test('homepage: headline, services copy, CTAs and links are in the initial HTML'
   assert.match(text, /Get 5 Free Ad Concepts/)
   for (const href of [PATHS.roadmap, PATHS.riskFree, PATHS.hooks, PATHS.caseStudies, PATHS.pricing]) assert.ok(rootOf(h).includes(`href="${href}"`), href)
   assert.equal(count(headOf(h), /rel="canonical" href="https:\/\/www\.convrt\.studio\/"/g), 1)
-  assert.match(headOf(h), /property="og:title" content="CONVRT — Performance creatives that convert\."/)
+  assert.match(headOf(h), /property="og:title" content="CONVRT Studio — Performance creatives that convert\."/)
 })
 
 test('case studies: each URL carries its own study in the HTML, with its own title and canonical', () => {
@@ -222,7 +222,7 @@ test('404.html stays an empty, noindex shell; the shell template itself is not r
   const nf = fs.readFileSync(path.join(dist, '404.html'), 'utf8')
   assert.ok(nf.includes('<div id="root"></div>'))
   assert.match(headOf(nf), /name="robots" content="noindex, follow"/)
-  assert.match(headOf(nf), /<title>Page not found \| CONVRT<\/title>/)
+  assert.match(headOf(nf), /<title>Page not found \| CONVRT Studio<\/title>/)
   assert.ok(!/rel="canonical"/.test(headOf(nf)))
 })
 
@@ -248,7 +248,7 @@ const unescape = (s) => s.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replac
 test('/pricing HTML: title, description, ONE canonical, indexable, and the pricing graph, all before any JavaScript', () => {
   const h = page('/pricing')
   const head = headOf(h)
-  assert.match(head, /<title>UGC &amp; Video Production Pricing \| CONVRT<\/title>/)
+  assert.match(head, /<title>UGC &amp; Video Production Pricing \| CONVRT Studio<\/title>/)
   assert.ok(head.includes(`<link rel="canonical" href="${SITE_URL}/pricing" />`))
   assert.equal(count(head, /rel="canonical"/g), 1)
   assert.ok(!/name="robots"/.test(head), 'pricing stays indexable')
@@ -597,7 +597,7 @@ test('/pricing HTML: both Creative Testing cards carry the end-to-end production
   const arts = [...group(h, 'paid').matchAll(/<article[\s\S]*?<\/article>/g)].map((x) => x[0])
   assert.equal(arts.length, 3)
   const [sprint, plus, custom] = arts.map((a) => flat(`<div id="root">${a}`))
-  const note = 'End-to-end creative production Strategy, scripts, creator casting, filming and editing. All handled by CONVRT.'
+  const note = 'End-to-end creative production Strategy, scripts, creator casting, filming and editing. All handled by CONVRT Studio.'
   for (const [name, c] of [['Sprint', sprint], ['Sprint Plus', plus]]) {
     assert.equal(c.split('End-to-end creative production').length - 1, 1, `${name}: one note`)
     assert.ok(c.includes(note), `${name}: note text`)
@@ -675,13 +675,13 @@ import { HOME_FAQ } from '../src/seo/homeFaq.js'
 test('homepage HTML: approved title, description, ONE canonical, indexable, social tags intact', () => {
   const h = page('/')
   const head = headOf(h)
-  assert.ok(head.includes('<title>Performance Creative Agency | CONVRT</title>'))
+  assert.ok(head.includes('<title>Performance Creative Agency | CONVRT Studio</title>'))
   assert.equal(count(head, /<title>/g), 1)
-  assert.ok(head.includes('<meta name="description" content="CONVRT is a performance creative agency producing human-led UGC ads, spokesperson videos, SaaS videos and social content for brands ready to scale." />'))
+  assert.ok(head.includes('<meta name="description" content="CONVRT Studio is a performance creative agency producing human-led UGC ads, spokesperson videos, SaaS videos and social content for brands ready to scale." />'))
   assert.equal(count(head, /name="description"/g), 1)
   assert.ok(head.includes(`<link rel="canonical" href="${SITE_URL}/" />`)); assert.equal(count(head, /rel="canonical"/g), 1)
   assert.ok(!/name="robots"/.test(head), 'homepage stays indexable')
-  assert.match(head, /property="og:title" content="CONVRT — Performance creatives that convert\."/)
+  assert.match(head, /property="og:title" content="CONVRT Studio — Performance creatives that convert\."/)
   assert.match(head, /property="og:url" content="https:\/\/www\.convrt\.studio\/"/)
   assert.equal(count(head, /application\/ld\+json/g), 1)
 })

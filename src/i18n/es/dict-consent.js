@@ -1,14 +1,14 @@
 /* The cookie banner and preferences dialog (es), owner-approved wording (27 Nov 2026). Keyed by the exact English text of src/components/ConsentManager.jsx; no consent logic lives here. */
 export default {
   "Cookie consent": "Consentimiento para el uso de cookies",
-  "Cookies on CONVRT.": "Cookies en CONVRT.",
+  "Cookies on CONVRT Studio.": "Cookies en CONVRT Studio.",
   "We would like to use analytics cookies to see which pages lead to enquiries. They stay off unless you accept.": "Nos gustaría usar cookies analíticas para ver qué páginas generan consultas. Permanecen desactivadas a menos que las aceptes.",
   "Privacy policy": "Política de privacidad",
   "Accept all": "Aceptar todas",
   "Reject all": "Rechazar todas",
   "Preferences": "Preferencias",
   "Cookie preferences": "Preferencias de cookies",
-  "Choose which optional cookies CONVRT may use. You can change this at any time from “Cookie settings” in the footer.": "Elige qué cookies opcionales puede usar CONVRT. Puedes cambiarlo en cualquier momento desde «Configuración de cookies» en el pie de página.",
+  "Choose which optional cookies CONVRT Studio may use. You can change this at any time from “Cookie settings” in the footer.": "Elige qué cookies opcionales puede usar CONVRT Studio. Puedes cambiarlo en cualquier momento desde «Configuración de cookies» en el pie de página.",
   "Necessary": "Necesarias",
   "Remembers your choice here and keeps the site and forms working. Always on.": "Guardan tus preferencias y permiten que el sitio web y los formularios funcionen correctamente. Siempre activas.",
   "Analytics": "Analíticas",

@@ -20,11 +20,11 @@ export default {
   'Spokesperson Videos': "Vídeos Spokesperson",
   'Organic Social Videos': 'Vídeos para redes sociales',
   "SaaS & App Video Production": "Producción de vídeos para SaaS y aplicaciones",
-  'About': 'Sobre CONVRT',
+  'About': 'Sobre CONVRT Studio',
   'Clients': 'Clientes',
   'Get in touch': "Contacta con nosotros",
-  'CONVRT on LinkedIn': 'CONVRT en LinkedIn',
-  'CONVRT on Instagram': 'CONVRT en Instagram',
+  'CONVRT Studio on LinkedIn': 'CONVRT Studio en LinkedIn',
+  'CONVRT Studio on Instagram': 'CONVRT Studio en Instagram',
   'All rights reserved.': 'Todos los derechos reservados.',
   // The legal documents are published in English only (approved wording); see docs/multilingual-legal-translation-review.md.
   'Privacy Policy (in English)': 'Política de privacidad (en inglés)',
@@ -33,7 +33,7 @@ export default {
   'Cookie settings': 'Configuración de cookies',
   'Built to convert.': 'Creado para convertir.',
   // 404 page (shown for a missing /es/… URL)
-  'Page not found | CONVRT': 'Página no encontrada | CONVRT',
+  'Page not found | CONVRT Studio': 'Página no encontrada | CONVRT Studio',
   'This page could not be found.': 'No se ha podido encontrar esta página.',
   'Paid and organic social packages': 'Paquetes de redes sociales de pago y orgánicas',
   'Creator-led UGC ads for paid social': 'Anuncios UGC con creadores para redes sociales de pago',

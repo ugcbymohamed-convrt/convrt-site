@@ -246,7 +246,7 @@ export async function renderAgreementPdf(record, { trace } = {}) {
     const counter = doc.convrt ? { ...doc.convrt } : acc.countersignature || null
     const cols = [
       { head: 'CREATOR', name: acc.legalName, sig: acc.signature, date: acc.acceptedAt, time: true, sigLabel: 'Signature (typed electronic signature)' },
-      { head: 'CONVRT STUDIO', name: counter?.name || '', nif: counter?.taxId || '', sig: counter?.signature || counter?.name || '', date: counter?.signedAt || '', time: false, sigLabel: 'Signature' },
+      { head: 'CONVRT Studio', name: counter?.name || '', nif: counter?.taxId || '', sig: counter?.signature || counter?.name || '', date: counter?.signedAt || '', time: false, sigLabel: 'Signature' },
     ]
     rule(y + 12)
     y -= 6

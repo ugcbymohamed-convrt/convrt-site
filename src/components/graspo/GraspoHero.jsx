@@ -73,7 +73,7 @@ export default function GraspoHero() {
           >
             <span className="h-1.5 w-1.5 rounded-full animate-pulse" style={{ background: ACCENT }} />
             <span className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: ACCENT }}>
-              {tr('Graspo × CONVRT, Case Study')}
+              {tr('Graspo × CONVRT Studio, Case Study')}
             </span>
           </div>
         </FadeUp>
@@ -93,7 +93,7 @@ export default function GraspoHero() {
 
         <FadeUp inView={inView} delay={180}>
           <p className="mt-7 text-base md:text-lg text-ink-muted leading-relaxed max-w-3xl mx-auto">
-            {tr('Graspo is an established European printing company. CONVRT built its Arabic-first social presence, turning printing expertise into millions of views and real MENA inquiries.')}
+            {tr('Graspo is an established European printing company. CONVRT Studio built its Arabic-first social presence, turning printing expertise into millions of views and real MENA inquiries.')}
           </p>
         </FadeUp>
 

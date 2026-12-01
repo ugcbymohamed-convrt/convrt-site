@@ -15,9 +15,9 @@ import { PRODUCTION_LANGUAGES, PRODUCTION_MODEL } from './businessKnowledge.js'
 
 export const HOME_FAQ = [
   {
-    q: 'What is a video marketing agency, and what does CONVRT do?',
+    q: 'What is a video marketing agency, and what does CONVRT Studio do?',
     a: [
-      'A video marketing agency plans and produces video content that supports business goals. CONVRT is a performance creative agency: a creative strategy and production partner that develops the concepts, scripts and creator casting and produces the finished videos, from human-led UGC ads and spokesperson ads to SaaS and app videos and organic social video.',
+      'A video marketing agency plans and produces video content that supports business goals. CONVRT Studio is a performance creative agency: a creative strategy and production partner that develops the concepts, scripts and creator casting and produces the finished videos, from human-led UGC ads and spokesperson ads to SaaS and app videos and organic social video.',
       "We don't buy media or manage your advertising accounts, so you keep control of distribution and spend.",
     ],
   },
@@ -74,8 +74,8 @@ export const HOME_FAQ = [
     link: { label: 'See packages and pricing', href: '/pricing' },
   },
   {
-    q: 'What makes CONVRT different?',
-    a: "We're not just another marketing agency trying to pump out content. CONVRT is a founder-led creative studio focused on modern attention, retention, hooks, and paid social creative. Every project goes through our internal creative quality review.",
+    q: 'What makes CONVRT Studio different?',
+    a: "We're not just another marketing agency trying to pump out content. CONVRT Studio is a founder-led creative studio focused on modern attention, retention, hooks, and paid social creative. Every project goes through our internal creative quality review.",
   },
   {
     q: "What's the difference between influencers and UGC creators?",

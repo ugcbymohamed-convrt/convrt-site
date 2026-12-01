@@ -25,7 +25,7 @@ export const SPOKESPERSON_FAQ = [
   },
   {
     id: 'types-of-spokesperson-video',
-    q: 'What types of spokesperson videos does CONVRT produce?',
+    q: 'What types of spokesperson videos does CONVRT Studio produce?',
     a: [
       'We produce product and service explanations, product and software demonstrations, website spokesperson videos, SaaS and app walkthroughs, promotional videos, talking-head videos and performance-driven spokesperson ads for paid advertising.',
       'Which formats a project includes, and what is delivered, depends on your package or your custom brief. We work with brands in any industry, not only software or technology.',

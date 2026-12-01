@@ -21,11 +21,11 @@
 export const MARKETING_CONSENT_VERSIONS = {
   v1: {
     introducedOn: 'before 2026-11-21 (free-hooks form only)',
-    text: 'Also send me occasional creative tips and offers from CONVRT. (Optional)',
+    text: 'Also send me occasional creative tips and offers from CONVRT Studio. (Optional)',
   },
   v2: {
     introducedOn: '2026-11-21 (all forms)',
-    text: 'Also email me occasional creative tips and offers from CONVRT. You can unsubscribe at any time. (Optional)',
+    text: 'Also email me occasional creative tips and offers from CONVRT Studio. You can unsubscribe at any time. (Optional)',
   },
 }
 
