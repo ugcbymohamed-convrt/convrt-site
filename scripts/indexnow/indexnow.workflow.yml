@@ -51,11 +51,14 @@ jobs:
     timeout-minutes: 25
     env:
       STATE_BRANCH: indexnow-state
+      VITE_GTM_ID: ${{ vars.VITE_GTM_ID }}
     steps:
       - uses: actions/checkout@v4
         with:
           # The commit Vercel deployed (deployment_status already runs on it; repository_dispatch reports it in the payload).
           ref: ${{ github.event.client_payload.git.sha || github.sha }}
+
+          VITE_GTM_ID: ${{ vars.VITE_GTM_ID }}
 
       - uses: actions/setup-node@v4
         with:

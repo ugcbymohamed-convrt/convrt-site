@@ -90,6 +90,7 @@ The real URL structure is `/`, `/es/`, `/fr/`, `/ar/` + the English slug for pag
 3. GitHub → repository → **Settings → Actions → General**: make sure Actions are allowed. The workflow declares its own `contents: write` permission (used only to push the `indexnow-state` branch). If your organization forces "read-only" workflow tokens, set **Workflow permissions → Read and write**. **No secrets or variables are needed.**
 4. First run, nothing sent: **Actions → IndexNow → Run workflow** with `dry_run` ticked. With no saved state it reports "would record the baseline only".
 5. Decide the **initial submission** (below), then run the workflow with `dry_run` unticked. From then on everything is automatic.
+   **Match the production build environment.** Vercel sets `VITE_GTM_ID` (it changes the Privacy Policy and cookie wording), so the GitHub build needs the same value or those pages differ from the live site and are refused as "not live". Add a repository **variable** (not a secret; the ID is public in the page's JavaScript) named `VITE_GTM_ID`, the same value as in Vercel, under Settings → Secrets and variables → Actions → Variables. The workflow passes it to the build through the job-level `env:`. If it is ever unset, only the pages whose wording depends on it (the four Privacy Policy pages) are held back and retried; nothing wrong is sent.
 6. Bing Webmaster Tools: submit `https://www.convrt.studio/sitemap-blog.xml` under Sitemaps if it is not there (Bing reports 56 URLs = `sitemap.xml` only).
 
 ### Initial submission
