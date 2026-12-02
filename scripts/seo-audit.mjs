@@ -20,6 +20,14 @@ const arg = (n) => { const i = process.argv.indexOf(n); return i > -1 ? process.
 const DIST = path.resolve(arg('--dist') || path.join(ROOT, 'dist'))
 export const TITLE_MAX = 60, TITLE_MIN = 20, DESC_MAX = 160, DESC_MIN = 70
 
+/* JUSTIFIED PER-PAGE LENGTH EXCEPTIONS (owner decision 2026-12-02): a client name or a meaningful geography is never cut just to fit the 60-character working target.
+   The page may be this long and no longer; anything beyond its own cap is still a WARN. Keep this list short and give every entry its reason. */
+export const TITLE_EXCEPTIONS = {
+  '/case-studies/elyon': { max: 65, why: 'Keeps the client name "Elyon Dubai" and the commercial term "Creator-Led" next to the full "| CONVRT Studio" suffix.' },
+  '/fr/case-studies/elyon': { max: 61, why: 'Keeps "Elyon Dubai" and the natural French "annonces" next to the full "| CONVRT Studio" suffix.' },
+}
+const titleCap = (url) => TITLE_EXCEPTIONS[url]?.max ?? TITLE_MAX
+
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]))
 const localeOf = (url) => (/^\/(es|fr|ar)(\/|$)/.exec(url) || [, 'en'])[1] // '/free-hooks' is English, not '/fr…'
@@ -99,7 +107,7 @@ export function problems(pages) {
     if (p.emptyHeadings) add('ERROR', 'heading-empty', p, `${p.emptyHeadings} empty heading element(s)`)
     if (p.titleLen > 120) add('ERROR', 'title-excessive', p, `title ${p.titleLen} chars`)
     if (p.descLen > 320) add('ERROR', 'description-excessive', p, `description ${p.descLen} chars`)
-    if (p.titleLen > TITLE_MAX) add('WARN', 'title-long', p, `title ${p.titleLen} chars (target <= ${TITLE_MAX}): ${p.title}`)
+    if (p.titleLen > titleCap(p.url)) add('WARN', 'title-long', p, `title ${p.titleLen} chars (target <= ${titleCap(p.url)}): ${p.title}`)
     if (p.titleLen && p.titleLen < TITLE_MIN) add('WARN', 'title-short', p, `title ${p.titleLen} chars`)
     if (p.descLen > DESC_MAX) add('WARN', 'description-long', p, `description ${p.descLen} chars (target <= ${DESC_MAX})`)
     if (p.descLen && p.descLen < DESC_MIN) add('WARN', 'description-short', p, `description ${p.descLen} chars`)

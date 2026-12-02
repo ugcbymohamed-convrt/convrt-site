@@ -8,6 +8,8 @@
      partial            some URLs sent, some failed or were not live yet; those stay pending and are retried by the next run
      failed             nothing could be sent
      held               more URLs changed than LIMITS.maxAutoUrls: nothing sent, state untouched, a person must approve
+   EXCLUDED URLs (scripts/indexnow/exclusions.json, owner decision): never sent, never counted toward the large-batch limit, and their fingerprint DOES advance with the
+   baseline, so an excluded page is not detected again and cannot make a later run fail, hold or retry.
      duplicate          this deployment id was already processed
      dry-run            would-be submission only, state untouched */
 
@@ -34,10 +36,10 @@ export function mergeBaseline(prev, next, revertKeys) {
 
 export async function runIndexNow({
   distDir, vercelJson, state = emptyState(), sha = '', deployment = '', dryRun = false, approveLarge = false,
-  sinceManifest = null, verifyLive = false, verifyTimeoutMs, fetchImpl, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), now = () => Date.now(), log = () => {},
+  sinceManifest = null, exclude = [], verifyLive = false, verifyTimeoutMs, fetchImpl, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), now = () => Date.now(), log = () => {},
 }) {
   const at = new Date(now()).toISOString()
-  const report = { at, sha, deployment, status: '', counts: {}, submit: [], submitted: [], failed: [], notLive: [], rejected: [], sharedOnly: [], responses: [] }
+  const report = { at, sha, deployment, status: '', counts: {}, submit: [], excluded: [], submitted: [], failed: [], notLive: [], rejected: [], sharedOnly: [], responses: [] }
   const inv = readInventory(distDir, { vercelJson })
   const next = buildManifest(inv)
   const st = structuredClone(state)
@@ -66,27 +68,30 @@ export async function runIndexNow({
   }
 
   const d = diffManifests(prev, next)
-  report.submit = d.submit
+  const excludedUrls = new Map(exclude.map((x) => (typeof x === 'string' ? [x, ''] : [x.url, x.reason ?? ''])))
+  const submit = d.submit.filter((e) => !excludedUrls.has(e.url))
+  report.excluded = d.submit.filter((e) => excludedUrls.has(e.url)).map((e) => ({ url: e.url, reason: excludedUrls.get(e.url), change: e.reason }))
+  report.submit = submit
   report.counts = summarize(d)
   report.sharedOnly = d.notes.sharedOnly
-  log({ level: 'info', event: 'diff', candidates: d.submit.length, byReason: report.counts, sharedOnlyPages: d.notes.sharedOnly.length })
+  log({ level: 'info', event: 'diff', candidates: submit.length, excluded: report.excluded.length, byReason: report.counts, sharedOnlyPages: d.notes.sharedOnly.length })
 
-  if (!d.submit.length) {
+  if (!submit.length) {
     if (dryRun) { report.status = 'dry-run'; return { state, report } }
     st.baseline = { sha, at, manifest: next }
     record('no-changes')
     return { state: st, report }
   }
 
-  if (d.submit.length > LIMITS.maxAutoUrls && !approveLarge) {
+  if (submit.length > LIMITS.maxAutoUrls && !approveLarge) {
     report.status = 'held'
-    report.note = `${d.submit.length} URLs changed (limit ${LIMITS.maxAutoUrls}). Nothing was sent; the baseline was not advanced. Review the list, then re-run with approve_large.`
-    log({ level: 'error', event: 'held', count: d.submit.length, limit: LIMITS.maxAutoUrls })
+    report.note = `${submit.length} URLs changed (limit ${LIMITS.maxAutoUrls}). Nothing was sent; the baseline was not advanced. Review the list, then re-run with approve_large.`
+    log({ level: 'error', event: 'held', count: submit.length, limit: LIMITS.maxAutoUrls })
     return { state, report }
   }
 
   // 1. Only what production really serves.
-  let toSend = d.submit
+  let toSend = submit
   if (verifyLive) {
     const w = await waitForLive(toSend, inv.pages, { fetchImpl, sleep, log, ...(verifyTimeoutMs !== undefined ? { timeoutMs: verifyTimeoutMs } : {}) })
     toSend = w.ready
@@ -113,13 +118,13 @@ export async function runIndexNow({
   const okUrls = new Set(res.submitted)
   const rejectedUrls = new Set(res.rejected.map((r) => r.url))
   const revert = new Set()
-  for (const e of d.submit) {
+  for (const e of submit) {
     if (okUrls.has(e.url)) continue
     if (rejectedUrls.has(e.url)) continue // can never be sent (failed validation) or was a duplicate: retrying would loop forever
     revert.add(e.key)
   }
   // Anything an entry shares a key with must stay pending as a whole.
-  for (const e of d.submit) if (revert.has(e.key)) okUrls.delete(e.url)
+  for (const e of submit) if (revert.has(e.key)) okUrls.delete(e.url)
   for (const u of okUrls) st.lastSubmitted[u] = at
   for (const [u, t] of Object.entries(st.lastSubmitted)) if (now() - Date.parse(t) > 7 * 864e5) delete st.lastSubmitted[u]
 
@@ -169,6 +174,7 @@ export function formatReport(r) {
     lines.push('')
   }
   if (r.responses?.length) lines.push('API responses: ' + r.responses.map((x) => `${x.status ?? 'n/a'} ${x.outcome} (${x.urls} URL${x.urls === 1 ? '' : 's'}, ${x.attempts} attempt${x.attempts === 1 ? '' : 's'})`).join('; '), '')
+  if (r.excluded?.length) lines.push(`Excluded by the owner (not sent, not counted, baseline advanced): ${r.excluded.map((x) => `${x.url}${x.reason ? ` (${x.reason})` : ''}`).join('; ')}`, '')
   if (r.sharedOnly?.length) lines.push(`Shared-component changes on ${r.sharedOnly.length} page(s) were not submitted (no page-specific change).`, '')
   if (r.rejected?.length) lines.push('Rejected: ' + r.rejected.map((x) => `${x.url} (${x.reason})`).join('; '), '')
   lines.push('_HTTP 200/202 means IndexNow received the URL. It does not mean the page was crawled, indexed or ranked._')

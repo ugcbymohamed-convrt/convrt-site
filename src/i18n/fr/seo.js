@@ -121,7 +121,7 @@ export const FR_SEO = {
     ogDescription: 'Une étude de cas de gestion de contenu pour les réseaux sociaux : stratégie, production et suivi des demandes entrantes sur les marchés arabophones.',
   },
   '/case-studies/elyon': {
-    title: 'Étude de cas Elyon Dubai : pubs créateurs | CONVRT Studio',
+    title: 'Étude de cas Elyon Dubai : annonces créateurs | CONVRT Studio',
     description:
       'Comment CONVRT Studio a bâti un système de publicités avec créateurs pour Elyon Dubai : 160+ créations, interviews de rue et une vidéo à 5,28× de ROAS déclaré.',
     ogTitle: 'Elyon Dubai × CONVRT Studio : des créations publicitaires pour une marque de parfums de luxe',

@@ -1,0 +1,9 @@
+{
+  "note": "URLs that are NEVER sent to IndexNow (owner decision). They are not counted toward the large-batch limit and their fingerprint advances with every baseline, so an excluded page can never be detected again, hold a run or make the workflow fail. To start notifying a page again, delete its entry (and add it through the manual 'urls' input if it should go out once). Each entry needs a reason.",
+  "urls": [
+    { "url": "https://www.convrt.studio/privacy", "reason": "privacy policy, owner decision 2026-12-02" },
+    { "url": "https://www.convrt.studio/es/privacy", "reason": "privacy policy, owner decision 2026-12-02" },
+    { "url": "https://www.convrt.studio/fr/privacy", "reason": "privacy policy, owner decision 2026-12-02" },
+    { "url": "https://www.convrt.studio/ar/privacy", "reason": "privacy policy, owner decision 2026-12-02" }
+  ]
+}

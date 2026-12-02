@@ -40,6 +40,12 @@ const log = (e) => {
 }
 const readJson = (f) => (f && fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null)
 const writeJson = (f, o) => { fs.mkdirSync(path.dirname(path.resolve(f)), { recursive: true }); fs.writeFileSync(f, `${JSON.stringify(o)}\n`) }
+/* URLs the owner decided never to send (scripts/indexnow/exclusions.json: [{ url, reason }]). Read on every run, so no workflow change is needed to add or remove one. */
+const loadExclusions = (file) => {
+  const f = file ?? new URL('./exclusions.json', import.meta.url).pathname
+  const list = readJson(f)?.urls ?? []
+  return list.filter((x) => x && typeof x.url === 'string')
+}
 const stateFile = flags.state
 const loadState = () => readJson(stateFile) ?? emptyState()
 
@@ -48,7 +54,7 @@ async function main() {
     if (!fs.existsSync(path.join(dist, 'index.html'))) { console.error(`No build at ${dist}/ — run "npm run build" first.`); return 2 }
     const { state, report } = await runIndexNow({
       distDir: dist, vercelJson, state: loadState(), sha: flags.sha ?? process.env.GITHUB_SHA ?? '', deployment: flags.deployment ? String(flags.deployment) : '',
-      dryRun: Boolean(flags['dry-run']), approveLarge: Boolean(flags['approve-large']), sinceManifest: readJson(flags['since-manifest']),
+      dryRun: Boolean(flags['dry-run']), approveLarge: Boolean(flags['approve-large']), sinceManifest: readJson(flags['since-manifest']), exclude: loadExclusions(flags.exclusions),
       verifyLive: Boolean(flags['verify-live']), fetchImpl: fetch, log,
     })
     const md = formatReport(report)

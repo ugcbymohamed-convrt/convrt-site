@@ -104,7 +104,7 @@ export const SITE_SEO = {
     indexable: true,
   },
   '/case-studies/elyon': {
-    title: 'Elyon Dubai Case Study: Fragrance Ads | CONVRT Studio',
+    title: 'Elyon Dubai Case Study: Creator-Led Fragrance Ads | CONVRT Studio',
     description:
       'How CONVRT Studio built a repeatable creator-led ad system for Elyon Dubai: 160+ creatives, street interviews, and one video with a client-reported 5.28x ROAS.',
     ogTitle: 'Elyon Dubai × CONVRT Studio, Performance Creative for a Luxury Fragrance Brand',

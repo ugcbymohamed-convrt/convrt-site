@@ -55,3 +55,6 @@ node scripts/seo-audit.mjs --json out.json --csv out.csv --dist other/dist   # m
 
 ## Brand name
 Always refer to the business as CONVRT Studio. Never shorten the brand name to CONVRT or change its capitalisation. This applies to every locale, all website content, metadata, structured data, blog articles and future marketing materials. Titles, descriptions, `og:site_name`, Twitter cards, Organization.name and WebSite.name all read "CONVRT Studio" (`src/brand.js`); the Organization has no standalone "CONVRT" alias. See `docs/brand-name.md`.
+
+## Justified title-length exceptions (2 Dec 2026)
+A client name, a commercially important term or a meaningful geography is never cut just to reach 60 characters. When shortening other words is not enough, the page gets an entry in `TITLE_EXCEPTIONS` in `scripts/seo-audit.mjs` (its own cap, with the reason); beyond its own cap it warns again. Current entries: `/case-studies/elyon` (65, "Elyon Dubai" + "Creator-Led") and `/fr/case-studies/elyon` (61, "Elyon Dubai" + "annonces"). Always keep the full `| CONVRT Studio` suffix.

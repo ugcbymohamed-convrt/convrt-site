@@ -162,4 +162,7 @@ test('dist: client names are never cut from case-study titles (Elyon Dubai in ev
     assert.match(title, re, `${dir}: ${title}`)
     assert.match(title, / \| CONVRT Studio$/, `${dir}: full brand suffix`)
   }
+  const titleOf = (dir) => (pagesOf().find((p) => p.file === path.join(...dir.split('/'), 'index.html')).html.match(/<title>([^<]*)<\/title>/) || [])[1]
+  assert.equal(titleOf('case-studies/elyon'), 'Elyon Dubai Case Study: Creator-Led Fragrance Ads | CONVRT Studio', 'English keeps "Creator-Led" (65 characters, documented exception)')
+  assert.equal(titleOf('fr/case-studies/elyon'), 'Étude de cas Elyon Dubai : annonces créateurs | CONVRT Studio', 'French uses the natural "annonces" (61 characters, documented exception)')
 })
