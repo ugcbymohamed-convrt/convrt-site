@@ -362,7 +362,7 @@ test('the supplied UGC cost article replaces its Coming-soon card (same slug) an
   assert.equal(a.meta.authorType, 'organization')
   assert.equal(a.meta.category, 'ugc-video-ads')
   assert.match(a.meta.image, /^\/blog\/how-much-does-a-ugc-video-cost\/ugc-ad-production-pricing\.webp$/)
-  assert.deepEqual(analyzed.filter((x) => x.locale === 'en').map((x) => x.filename).sort(), ['how-much-does-a-ugc-video-cost', 'ugc-usage-rights'])
+  assert.deepEqual(analyzed.filter((x) => x.locale === 'en').map((x) => x.filename).sort(), ['creative-testing-playbook', 'how-much-does-a-ugc-video-cost', 'how-to-choose-a-ugc-agency', 'ugc-agency-vs-freelance-creators', 'ugc-usage-rights', 'video-advertising-statistics-2026'])
   const remaining = remainingPlanned(PLANNED_TOPICS, [a.meta])
   assert.ok(!remaining.some((t) => t.slug === 'how-much-does-a-ugc-video-cost'), 'its planned card retires automatically')
   assert.equal(remaining.length, PLANNED_TOPICS.length - 1)

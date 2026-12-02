@@ -145,7 +145,12 @@ test('sitemap-blog.xml: published indexable articles of every language with the 
 })
 
 /* English articles the owner supplied for review (docs/blog-publishing.md); add a file name here only when the owner hands over the article. */
-const APPROVED_ARTICLES = { '': ['how-much-does-a-ugc-video-cost.md', 'ugc-usage-rights.md'], es: ['cuanto-cuesta-video-ugc.md', 'ugc-usage-rights.md'], fr: ['combien-coute-video-ugc.md', 'ugc-usage-rights.md'], ar: ['ugc-video-pricing.md', 'ugc-usage-rights.md'] }
+const APPROVED_ARTICLES = {
+  '': ['how-much-does-a-ugc-video-cost.md', 'ugc-usage-rights.md', 'creative-testing-playbook.md', 'how-to-choose-a-ugc-agency.md', 'ugc-agency-vs-freelance-creators.md', 'video-advertising-statistics-2026.md'],
+  es: ['cuanto-cuesta-video-ugc.md', 'ugc-usage-rights.md', 'guia-creative-testing.md', 'como-elegir-agencia-ugc.md', 'agencia-ugc-vs-creadores-freelance.md', 'estadisticas-publicidad-video-2026.md'],
+  fr: ['combien-coute-video-ugc.md', 'ugc-usage-rights.md', 'guide-tests-creatifs-publicitaires.md', 'comment-choisir-agence-ugc.md', 'agence-ugc-vs-createurs-freelances.md', 'statistiques-publicite-video-2026.md'],
+  ar: ['ugc-video-pricing.md', 'ugc-usage-rights.md', 'creative-testing-playbook.md', 'how-to-choose-a-ugc-agency.md', 'ugc-agency-vs-freelance-creators.md', 'video-advertising-statistics-2026.md'],
+}
 
 test('the real content folder holds no placeholder article in any language', () => {
   const dir = path.join(ROOT, 'src/content/blog')
