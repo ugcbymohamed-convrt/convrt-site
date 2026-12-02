@@ -119,7 +119,7 @@ test('future languages register their own pricing; English is never in the regis
 test('the committed Spanish pricing is the owner-approved table (2026-11-21), amount by amount, and is not derived from the USD data', () => {
   assert.deepEqual(pricingProblems(ES_PRICING), [])
   assert.equal(ES_PRICING.status, 'approved'); assert.equal(ES_PRICING.approvedOn, '2026-11-21'); assert.equal(ES_PRICING.currency, 'EUR')
-  assert.deepEqual(ES_PRICING.amounts, { 'sprint.monthly': 2750, 'sprint.oneOff': 3250, 'sprint.ext3': 850, 'sprint.ext6': 1375, 'sprint.ext12': 2400, 'sprintPlus.monthly': 4600, 'sprintPlus.oneOff': 5500, 'sprintPlus.ext3': 1550, 'sprintPlus.ext6': 2500, 'sprintPlus.ext12': 4350, rawFootage: 225, 'organicLight.monthly': 1400, 'organicGrowth.monthly': 2300 })
+  assert.deepEqual(ES_PRICING.amounts, { 'sprint.monthly': 2750, 'sprint.oneOff': 3250, 'sprint.ext3': 850, 'sprint.ext6': 1400, 'sprint.ext12': 2400, 'sprintPlus.monthly': 4600, 'sprintPlus.oneOff': 5500, 'sprintPlus.ext3': 1550, 'sprintPlus.ext6': 2500, 'sprintPlus.ext12': 4350, rawFootage: 225, 'organicLight.monthly': 1400, 'organicGrowth.monthly': 2300 })
   // no exchange-rate logic anywhere in the pricing code
   for (const f of ['src/i18n/pricing.js', 'src/i18n/es/pricing.js', 'src/i18n/es/money.js', 'src/i18n/money.js']) assert.ok(!/exchange|fx|rate|convert/i.test(fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')), `${f}: no conversion logic`)
   assert.ok(ES_PRICED_PAGES.every((p) => p.startsWith('/')))

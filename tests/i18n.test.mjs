@@ -339,7 +339,7 @@ test('Spanish pages: the homepage shows the three owner-approved Spanish reviews
 })
 
 // The owner's FINAL approved Spanish-market EUR prices (2026-11-21). Pinned here so a change to src/i18n/es/pricing.js cannot slip through without a deliberate test edit.
-const APPROVED_EUR = { 'sprint.monthly': 2750, 'sprint.oneOff': 3250, 'sprint.ext3': 850, 'sprint.ext6': 1375, 'sprint.ext12': 2400, 'sprintPlus.monthly': 4600, 'sprintPlus.oneOff': 5500, 'sprintPlus.ext3': 1550, 'sprintPlus.ext6': 2500, 'sprintPlus.ext12': 4350, rawFootage: 225, 'organicLight.monthly': 1400, 'organicGrowth.monthly': 2300 }
+const APPROVED_EUR = { 'sprint.monthly': 2750, 'sprint.oneOff': 3250, 'sprint.ext3': 850, 'sprint.ext6': 1400, 'sprint.ext12': 2400, 'sprintPlus.monthly': 4600, 'sprintPlus.oneOff': 5500, 'sprintPlus.ext3': 1550, 'sprintPlus.ext6': 2500, 'sprintPlus.ext12': 4350, rawFootage: 225, 'organicLight.monthly': 1400, 'organicGrowth.monthly': 2300 }
 const eurText = (n) => formatMoneyEs({ amount: n, currency: 'EUR' })
 
 test('Spanish prices are the owner-approved EUR amounts: shown everywhere a price appears, no placeholder, no USD package price, EUR Offers, pricing gates lifted, other gates intact', () => {

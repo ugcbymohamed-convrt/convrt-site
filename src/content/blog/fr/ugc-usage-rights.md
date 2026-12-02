@@ -11,7 +11,7 @@ translationGroup: ugc-usage-rights
 image: /blog/ugc-usage-rights/ugc-usage-rights-guide.webp
 imageAlt: "Une créatrice souriante se tient dans une cuisine, près d’un smartphone sur stabilisateur qui la filme."
 ogImage: /blog/ugc-usage-rights/ugc-usage-rights-guide-og.webp
-seoTitle: "Droits d’utilisation UGC : guide pour les marques | CONVRT Studio"
+seoTitle: "Droits d’utilisation UGC : guide pratique | CONVRT Studio"
 metaDescription: "Quels droits prévoir pour vos vidéos UGC ? Publicités payantes, licences, whitelisting, durée d’utilisation et frais de renouvellement."
 faq:
   - q: "Une marque devient-elle automatiquement propriétaire d’une vidéo UGC après l’avoir payée ?"
@@ -277,7 +277,7 @@ Les marques souhaitant poursuivre la diffusion publicitaire de leurs vidéos peu
 | Durée supplémentaire | Sprint — 15 versions publicitaires | Sprint Plus — 30 versions publicitaires |
 |---|---:|---:|
 | 3 mois | 850 € | 1 550 € |
-| 6 mois | 1 375 € | 2 500 € |
+| 6 mois | 1 400 € | 2 500 € |
 | 12 mois | 2 400 € | 4 350 € |
 
 Ces tarifs de prolongation s’appliquent au lot de production correspondant.

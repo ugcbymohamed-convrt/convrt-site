@@ -20,7 +20,7 @@ export const ES_PRICING = {
     'sprint.monthly': 2750,
     'sprint.oneOff': 3250,
     'sprint.ext3': 850,
-    'sprint.ext6': 1375,
+    'sprint.ext6': 1400, // owner, 2026-12-02: rounded from 1,375 (clean euro price); every other amount is unchanged
     'sprint.ext12': 2400,
     'sprintPlus.monthly': 4600,
     'sprintPlus.oneOff': 5500,

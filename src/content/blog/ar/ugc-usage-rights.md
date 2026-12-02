@@ -11,7 +11,7 @@ translationGroup: ugc-usage-rights
 image: /blog/ugc-usage-rights/ugc-usage-rights-guide.webp
 imageAlt: "صانعة محتوى مبتسمة تقف في مطبخ بجانب هاتف مثبت على حامل متحرك يصوّرها."
 ogImage: /blog/ugc-usage-rights/ugc-usage-rights-guide-og.webp
-seoTitle: "حقوق استخدام فيديوهات UGC: دليل للعلامات التجارية | CONVRT Studio"
+seoTitle: "حقوق استخدام فيديوهات UGC: دليل شامل | CONVRT Studio"
 metaDescription: "تعرّف على حقوق استخدام فيديوهات UGC في الإعلانات المدفوعة والمواقع، ومدة الترخيص، وإعلانات حسابات صناع المحتوى، وتكاليف التجديد."
 faq:
   - q: "هل تنتقل ملكية فيديوهات UGC إلى العلامة التجارية بمجرد دفع تكلفتها؟"

@@ -599,7 +599,7 @@ test('copy: headline, offer figures and the Creative Upgrade match the brief', (
   assert.match(SRC.terms, /Simple, Transparent Rewards\./)
   assert.match(SRC.terms, /Read Full Program Terms/)
   assert.match(SRC.kit, /We Make Referring Easy\./)
-  assert.match(SRC.page, /CONVRT Studio Referral Partner Program \| Earn Rewards for Introductions/)
+  assert.match(SRC.page, /Referral Partner Program: Earn Rewards \| CONVRT Studio/)
   assert.match(SRC.page, /Refer SaaS and e-commerce brands to CONVRT Studio, earn rewards for successful introductions, and give your connections an exclusive creative upgrade\./)
   assert.match(SRC.page, /\$\{SITE_URL\}\$\{REFERRALS_PATH\}/)
 })

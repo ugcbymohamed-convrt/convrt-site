@@ -95,7 +95,7 @@ test('French numbers and money: EUR with narrow-nbsp thousands and a no-break sp
 test('French prices ARE the owner-approved Spanish EUR amounts (imported, not retyped), never converted from USD', () => {
   assert.deepEqual(pricingProblems(FR_PRICING), [])
   assert.deepEqual(FR_PRICING.amounts, ES_PRICING.amounts)
-  assert.deepEqual(FR_PRICING.amounts, { 'sprint.monthly': 2750, 'sprint.oneOff': 3250, 'sprint.ext3': 850, 'sprint.ext6': 1375, 'sprint.ext12': 2400, 'sprintPlus.monthly': 4600, 'sprintPlus.oneOff': 5500, 'sprintPlus.ext3': 1550, 'sprintPlus.ext6': 2500, 'sprintPlus.ext12': 4350, rawFootage: 225, 'organicLight.monthly': 1400, 'organicGrowth.monthly': 2300 })
+  assert.deepEqual(FR_PRICING.amounts, { 'sprint.monthly': 2750, 'sprint.oneOff': 3250, 'sprint.ext3': 850, 'sprint.ext6': 1400, 'sprint.ext12': 2400, 'sprintPlus.monthly': 4600, 'sprintPlus.oneOff': 5500, 'sprintPlus.ext3': 1550, 'sprintPlus.ext6': 2500, 'sprintPlus.ext12': 4350, rawFootage: 225, 'organicLight.monthly': 1400, 'organicGrowth.monthly': 2300 })
   assert.equal(FR_PRICING.currency, 'EUR'); assert.ok(isPricingApproved('fr')); assert.deepEqual(Object.keys(PRICING), ['es', 'fr', 'ar'])
   assert.equal(money(SPRINT.monthly, 'fr'), '2\u202f750\u00a0€'); assert.equal(money(SPRINT_PLUS.oneOff, 'fr'), '5\u202f500\u00a0€'); assert.equal(money(RAW_FOOTAGE.price, 'fr'), '225\u00a0€')
   assert.equal(money(ORGANIC.light.monthly, 'fr'), '1\u202f400\u00a0€'); assert.equal(money(ORGANIC.growth.monthly, 'fr'), '2\u202f300\u00a0€')
@@ -325,7 +325,7 @@ test('French pricing page: EUR amounts from the approved table everywhere, commi
   assert.match(t, /engagement initial de 3 mois, puis mensuel avec un préavis de 30 jours/i)
   assert.match(t, /6 mois de droits d’utilisation dans le monde entier/)
   const full = page('/fr/pricing').replace(/<[^>]+>/g, ' ').replace(/[\u00a0\u202f]/g, ' ')
-  for (const a of ['3 250 €', '5 500 €', '1 400 €', '2 300 €', '850 €', '1 375 €', '2 400 €', '1 550 €', '2 500 €', '4 350 €', '225 €']) assert.ok(full.includes(a), a)
+  for (const a of ['3 250 €', '5 500 €', '1 400 €', '2 300 €', '850 €', '1 400 €', '2 400 €', '1 550 €', '2 500 €', '4 350 €', '225 €']) assert.ok(full.includes(a), a)
   assert.match(full, /engagement initial de six mois|engagement initial de 6 mois/, 'organic: six-month initial commitment')
   assert.match(full, /sans engagement récurrent|sans engagement de renouvellement|sans engagement mensuel/, 'one-off packages do not inherit a recurring commitment')
 })

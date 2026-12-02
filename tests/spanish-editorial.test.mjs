@@ -129,7 +129,7 @@ test('Roadmap: five questions, option values unchanged (English), brackets shown
 test('Pricing: the thirteen approved EUR amounts are all on the Spanish page and "variantes finales de anuncio" replaced "creativos de testeo"', () => {
   const html = page('pricing')
   const t = text(html)
-  for (const a of ['2.750 €', '3.250 €', '850 €', '1.375 €', '2.400 €', '4.600 €', '5.500 €', '1.550 €', '2.500 €', '4.350 €', '225 €', '1.400 €', '2.300 €']) assert.ok(t.includes(a), a)
+  for (const a of ['2.750 €', '3.250 €', '850 €', '1.400 €', '2.400 €', '4.600 €', '5.500 €', '1.550 €', '2.500 €', '4.350 €', '225 €', '1.400 €', '2.300 €']) assert.ok(t.includes(a), a)
   assert.ok(t.includes('183 € por variante') && t.includes('217 € por variante') && t.includes('153 € por variante'))
   assert.ok(!/creativos de testeo/.test(t) && t.includes('variantes finales de anuncio'))
   assert.match(t, /Compromiso inicial de 3 meses\. Después, mes a mes con 30 días de preaviso\./)
