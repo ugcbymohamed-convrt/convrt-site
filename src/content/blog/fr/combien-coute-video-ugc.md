@@ -64,7 +64,7 @@ Vous avez besoin d’une vidéo verticale montée et de 90 jours de diffusion pu
 
 Le montage du devis A coûte 100 € de moins. Une fois les droits ajoutés, le devis B revient pourtant 20 € moins cher. Vérifiez que les deux offres couvrent les mêmes plateformes, territoires et livrables.
 
-Demandez aussi comment prolonger les droits si la publicité fonctionne encore à l’échéance. Si vous voulez diffuser depuis le compte du créateur ou remonter les rushes plus tard, faites préciser ces autorisations et leurs tarifs dans le devis.
+Demandez aussi comment [prolonger les droits](/fr/blog/ugc-usage-rights) si la publicité fonctionne encore à l’échéance. Si vous voulez diffuser depuis le compte du créateur ou remonter les rushes plus tard, faites préciser ces autorisations et leurs tarifs dans le devis.
 
 ## Quels sont les tarifs de CONVRT Studio pour produire des publicités UGC ?
 

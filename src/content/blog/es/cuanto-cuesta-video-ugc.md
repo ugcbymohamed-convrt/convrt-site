@@ -64,7 +64,7 @@ Supongamos que necesitas un vídeo vertical editado y 90 días de uso en anuncio
 
 El vídeo del presupuesto A cuesta 100 € menos. Con los derechos incluidos en la comparación, el presupuesto B sale 20 € más barato. Comprueba que ambos cubran las mismas plataformas, territorios y entregables.
 
-Pregunta también cuánto costaría ampliar el plazo si el anuncio sigue funcionando. Si quieres lanzar anuncios desde el perfil del creador o volver a montar el material en bruto, pide que los permisos y el coste aparezcan en el presupuesto.
+Pregunta también cuánto costaría [ampliar el plazo](/es/blog/ugc-usage-rights) si el anuncio sigue funcionando. Si quieres lanzar anuncios desde el perfil del creador o volver a montar el material en bruto, pide que los permisos y el coste aparezcan en el presupuesto.
 
 ## ¿Cuánto cuesta producir anuncios UGC con CONVRT Studio?
 

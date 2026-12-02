@@ -131,6 +131,22 @@ test('every USD price is a clean whole-dollar amount (the unrounded 1.5x re-base
   assert.deepEqual(SPRINT_PLUS.usageExtensions.map((e) => e.price.amount), [1700, 2700, 4750])
 })
 
+test('the UGC usage-rights guide shows the LIVE extension prices in every language (USD en/ar, the approved EUR amounts es/fr); no number is typed twice without a test', async () => {
+  const { ES_PRICING } = await import('../src/i18n/es/pricing.js')
+  const usd = [SPRINT, SPRINT_PLUS].map((p) => p.usageExtensions.map((e) => e.price.amount))
+  const eur = ['sprint', 'sprintPlus'].map((k) => [3, 6, 12].map((m) => ES_PRICING.amounts[`${k}.ext${m}`]))
+  const expected = { en: usd, ar: usd, es: eur, fr: eur }
+  const file = { en: 'ugc-usage-rights.md', es: 'es/ugc-usage-rights.md', fr: 'fr/ugc-usage-rights.md', ar: 'ar/ugc-usage-rights.md' }
+  for (const [loc, rel] of Object.entries(file)) {
+    const md = fs.readFileSync(path.join(ROOT, 'src/content/blog', rel), 'utf8')
+    const rows = md.split('\n').filter((l) => /^\|\s*(3|6|12)\s+\S+\s*\|/.test(l) && /\d/.test(l.split('|')[2] ?? '') && l.split('|').length === 5)
+    assert.equal(rows.length, 3, `${loc}: three extension rows`)
+    const cell = (l, i) => Number(l.split('|')[i].replace(/[^0-9]/g, ''))
+    assert.deepEqual(rows.map((l) => cell(l, 2)), expected[loc][0], `${loc}: Sprint extensions`)
+    assert.deepEqual(rows.map((l) => cell(l, 3)), expected[loc][1], `${loc}: Sprint Plus extensions`)
+  }
+})
+
 test('usage-rights extensions (entire batch, excl. VAT): exact prices for both packages; perpetual is custom', () => {
   const table = (p) => p.usageExtensions.map((e) => [e.months, e.price.amount, e.price.currency])
   assert.deepEqual(table(SPRINT), [[3, 950, 'USD'], [6, 1500, 'USD'], [12, 2650, 'USD']])
