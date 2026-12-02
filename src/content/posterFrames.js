@@ -12,6 +12,7 @@
 import { streamThumbnail } from '../lib/streamHost.js'
 
 export const POSTER_FRAMES = {
+  'a6b552a1707dd90418da14caeb1a9b70': 9.0, // portfolio:es-ugc-hero-4 [es] (ES.mp4, 2026-12-02): creator looking at the camera, open eyes, hands mid-gesture, small caption
   'a32cb282a9ef41333b79f86da02a46ad': 22.2, // portfolio:ar-mohamed-zory [ar]
   '9e7fca5cfa5146f40a26d0e2d066ed14': 13.6, // portfolio:ar-mohamed-clothing [ar] // owner-chosen frame 2026-11-25 (Videos Placement folder screenshot)
   '1bb5e1f61c5c4efb56c378f568ca0f5b': 25.2, // portfolio:ar-mohamed-bag [ar] // owner-chosen frame 2026-11-25 (Videos Placement folder screenshot)

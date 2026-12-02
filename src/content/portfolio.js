@@ -106,6 +106,7 @@ const FR_APPROVAL = { status: 'approved', portfolioUse: true, creatorConsent: tr
 const FR_MOHAMED_APPROVAL = { status: 'approved', portfolioUse: true, creatorConsent: true, approvedBy: 'CONVRT Studio owner and creator (Mohamed, founder): French creators folder, confirmed in chat', approvedOn: '2026-11-23' }
 /* The French client stage only (like the English client-stage videos): approved to appear there, NOT portfolio-gallery videos. */
 const FR_CLIENT_STAGE_APPROVAL = { status: 'approved', portfolioUse: false, creatorConsent: false, approvedBy: 'CONVRT Studio owner (confirmed in chat 2026-11-23): French client case study; the client logo is one of the 13 verified relationships', approvedOn: '2026-11-23' }
+const ES_APPROVAL_HERO_4 = { status: 'approved', portfolioUse: true, creatorConsent: true, approvedBy: 'CONVRT Studio owner (confirmed in chat)', approvedOn: '2026-12-02' }
 const ES_APPROVAL = { status: 'approved', portfolioUse: true, creatorConsent: true, approvedBy: 'CONVRT Studio owner (confirmed in chat)', approvedOn: '2026-11-22' }
 
 const PORTFOLIO_ENTRIES = [
@@ -779,6 +780,25 @@ const PORTFOLIO_ENTRIES = [
      The owner confirmed in chat (2026-11-22) that all 18 are approved for the website and that the creators agreed to portfolio display. Creators are identified only by opaque ids (the name-to-id
      map is kept privately, outside the repository); creator names, brands and production credits are NOT shown (no showName / brandDisplay / creditDisplay). Titles describe only what the footage
      shows. No uploadDate is recorded, so these entries emit no VideoObject structured data. `type` follows the owner's folder: UGC/ → 'ugc', Spokesperson/ → 'spokesperson'; HERO-* files are the hero stage. */
+  /* The CENTRE phone of the Spanish UGC hero since 2026-12-02 (owner: ES.mp4, a creator explaining what UGC is; re-encoded to 1080 p, uploaded to Stream as es-ugc-hero-4). It is a hero for this page only:
+     `serviceOnly` keeps it out of the Spanish Creator Showcase (the owner asked only for the hero swap). Drop `serviceOnly` to list it there too. The creator is the same person as in es-ugc-hero-1 (es-c01). */
+  {
+    id: 'es-ugc-hero-4',
+    title: 'Creadora explicando qué es el UGC',
+    caption: 'Creadora explicando qué es el UGC.',
+    type: 'ugc',
+    industry: 'unclassified',
+    languages: ['es'],
+    onlyIn: ['es'],
+    source: { cloudflareId: 'a6b552a1707dd90418da14caeb1a9b70' },
+    poster: '/portfolio/es-ugc-hero-4.webp',
+    creatorId: 'es-c01',
+    category: 'UGC · Anuncio con creador',
+    placement: 'hero',
+    serviceOnly: true,
+    approval: ES_APPROVAL_HERO_4,
+  },
+  /* Moved from the hero centre to the UGC gallery on 2026-12-02 (second card, after es-ugc-1: GALLERY_LEAD in src/content/creatorOrder.js). The id keeps its history; it is still in the Creator Showcase. */
   {
     id: 'es-ugc-hero-1',
     title: 'Unboxing y demostración de producto',
@@ -791,7 +811,7 @@ const PORTFOLIO_ENTRIES = [
     poster: '/portfolio/es-ugc-hero-1.webp',
     creatorId: 'es-c01',
     category: 'UGC · Anuncio con creador',
-    placement: 'hero',
+    placement: 'gallery',
     approval: ES_APPROVAL,
   },
   {

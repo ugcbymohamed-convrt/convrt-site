@@ -65,6 +65,7 @@ Not changed: the Roadmap explainer keeps its deliberately chosen 25.6 s frame; t
 | `6e56f6ab…` | 0.6s | portfolio:creator-16 |
 | `749e2ad5…` | 39.4s | portfolio:ugc-gal-7 |
 | `75e7a204…` | 3.9s | portfolio:es-ugc-hero-3 [es] |
+| `a6b552a1…` | 9s | portfolio:es-ugc-hero-4 [es] (Spanish UGC hero centre, 2026-12-02) |
 | `79b1cd5d…` | 1.8s | portfolio:ugc-gal-4 |
 | `7c467561…` | 1.9s | portfolio:organic-hero-2 |
 | `7c681c01…` | 18.6s | portfolio:fr-ugc-1 [fr] |

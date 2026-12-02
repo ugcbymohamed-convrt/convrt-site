@@ -24,7 +24,7 @@ const entriesFor = (l) => PORTFOLIO.filter((v) => v.onlyIn?.length === 1 && v.on
 export function pagesOf(v, locale) {
   const out = []
   if (v.review || !isDisplayable(v)) { if (v.showcase && !v.review) out.push(`home stage (${v.showcase})`); return out }
-  if (!v.showcase) out.push('creator-showcase')
+  if (!v.showcase && !v.serviceOnly) out.push('creator-showcase')
   for (const page of SERVICE_PAGES) {
     if (!servesPage(v, page)) continue
     const slot = placementOn(v, page) === 'hero' ? 'hero' : 'gallery'

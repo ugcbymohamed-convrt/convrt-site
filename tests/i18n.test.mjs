@@ -493,7 +493,7 @@ test('hydration data: the Spanish pages prerender the same locale the browser de
 })
 
 test('Spanish Showcase release gate: it lifts only because approved Spanish-spoken videos exist; the gate still holds without them; English pages never see them', () => {
-  assert.equal(displayableFor('es').length, 18, 'the 18 owner-approved Spanish videos')
+  assert.equal(displayableFor('es').length, 19, 'the 18 owner-approved Spanish videos plus the 2026-12-02 UGC hero centre (es-ugc-hero-4, service page only)')
   assert.equal(releaseBlocker('es', '/creator-showcase'), null, 'the gate lifted by itself')
   assert.equal(displayableFor('es', PORTFOLIO.filter((v) => !(v.languages ?? []).includes('es'))).length, 0, 'without Spanish-spoken videos the same rule would block the page again')
   const h = page('/es/creator-showcase')
@@ -575,9 +575,9 @@ const ES_VIDEOS = PORTFOLIO.filter((v) => v.onlyIn?.includes('es') && !v.showcas
 const posters = (h) => [...h.matchAll(/src="(\/portfolio\/[^"?]+\.webp)(?:\?v=[0-9a-f]+)?"/g)].map((m) => m[1].replace(/-w\d+\.webp$/, '.webp'))
 const cards = (h) => [...h.matchAll(/(?:aria-label="Reproducir vídeo: ([^"]*)"|alt="([^"]*)")/g)].map((m) => m[1] ?? m[2])
 
-test('Spanish videos: 18 approved entries, valid, Spanish-only, opaque creators, no name/brand/credit shown, no invented upload date, real Cloudflare ids and posters', () => {
-  assert.equal(ES_VIDEOS.length, 18)
-  assert.equal(ES_VIDEOS.filter((v) => v.type === 'ugc').length, 9)
+test('Spanish videos: 19 approved entries (18 + the 2026-12-02 UGC hero centre), valid, Spanish-only, opaque creators, no name/brand/credit shown, no invented upload date, real Cloudflare ids and posters', () => {
+  assert.equal(ES_VIDEOS.length, 19)
+  assert.equal(ES_VIDEOS.filter((v) => v.type === 'ugc').length, 10)
   assert.equal(ES_VIDEOS.filter((v) => v.type === 'spokesperson').length, 9)
   assert.equal(ES_VIDEOS.filter((v) => v.placement === 'hero').length, 6, 'three hero videos per service page')
   const ids = new Set(), cfs = new Set()
@@ -585,7 +585,7 @@ test('Spanish videos: 18 approved entries, valid, Spanish-only, opaque creators,
     assert.deepEqual(portfolioProblems(v), [], v.id)
     assert.deepEqual(v.languages, ['es']); assert.deepEqual(v.onlyIn, ['es'])
     assert.ok(isDisplayable(v), `${v.id}: approved`)
-    assert.equal(v.approval.approvedOn, '2026-11-22')
+    assert.equal(v.approval.approvedOn, v.id === 'es-ugc-hero-4' ? '2026-12-02' : '2026-11-22')
     assert.match(v.source.cloudflareId, /^[0-9a-f]{32}$/, v.id)
     assert.ok(fs.existsSync(path.join(ROOT, 'public', v.poster)), `${v.id}: poster exists`)
     assert.match(v.creatorId, /^es-c\d\d$/, 'opaque creator id (names are kept privately, outside the repository)')
@@ -614,7 +614,7 @@ test('Spanish UGC and Spokesperson pages: hero stage (and, for UGC, the gallery)
   for (const [p, type] of [['/es/ugc-video-agency', 'ugc'], ['/es/spokesperson-video-production', 'spokesperson']]) {
     const h = page(p)
     const mine = ES_VIDEOS.filter((v) => v.type === type)
-    const want = mine.map((v) => v.poster)
+    const want = mine.filter((v) => v.placement === 'hero').map((v) => v.poster)
     const got = posters(h)
     assert.deepEqual(got.filter((x) => /\/portfolio\/es-/.test(x)).slice(0, 3), want.slice(0, 3), `${p}: hero stage, first video is the centre phone`)
     // the UGC page keeps its example gallery; the Spanish Spokesperson page carries the hero stage only (owner, Nov 2026: no example-video galleries on Spokesperson, Organic and SaaS)
@@ -624,6 +624,11 @@ test('Spanish UGC and Spokesperson pages: hero stage (and, for UGC, the gallery)
     assert.ok(!/\/portfolio\/es-spokesperson/.test(page('/es/ugc-video-agency')), 'spokesperson videos never appear on the UGC page')
     assert.ok(!/\/portfolio\/es-ugc/.test(page('/es/spokesperson-video-production')), 'UGC videos never appear on the Spokesperson page')
     assert.match(h, /aria-roledescription="carousel"/, `${p}: the video-led hero stage`)
+    if (type === 'ugc') {
+      assert.equal(mine.find((v) => v.placement === 'hero').id, 'es-ugc-hero-4', 'the new centre phone is the first hero video')
+      const gallery = [...h.matchAll(/\/portfolio\/(es-ugc-[0-9a-z-]+)(?:-w\d+)?\.webp/g)].map((m) => m[1]).filter((id, i, a) => a.indexOf(id) === i && !['es-ugc-hero-4', 'es-ugc-hero-2', 'es-ugc-hero-3'].includes(id))
+      assert.deepEqual(gallery.slice(0, 2), ['es-ugc-1', 'es-ugc-hero-1'], 'gallery: the male presenter first, the former hero centre second')
+    }
     if (type === 'ugc') assert.equal(cards(h).filter((c) => mine.some((v) => c === v.caption)).length >= 6, true)
   }
 })

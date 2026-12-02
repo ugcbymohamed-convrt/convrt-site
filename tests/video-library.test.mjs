@@ -115,7 +115,7 @@ test('poster frames: the eleven re-chosen frames are recorded and their images e
 
 test('the registry tool validates the Spanish and French videos (exit 0) and the inventory document is current', () => {
   const out = execFileSync('node', ['scripts/video-registry.mjs', 'validate'], { cwd: ROOT }).toString()
-  assert.match(out, /\[es\] 24 videos, 12 creators: 0 errors/); assert.match(out, /\[fr\] 12 videos, 3 creators: 0 errors/)
+  assert.match(out, /\[es\] 25 videos, 12 creators: 0 errors/); assert.match(out, /\[fr\] 12 videos, 3 creators: 0 errors/)
   const doc = fs.readFileSync(path.join(ROOT, 'docs/video-library-inventory.md'), 'utf8')
   assert.equal(doc.trimEnd(), execFileSync('node', ['-e', `process.argv.push('inventory','--write')`], { cwd: ROOT }) && fs.readFileSync(path.join(ROOT, 'docs/video-library-inventory.md'), 'utf8').trimEnd())
 })

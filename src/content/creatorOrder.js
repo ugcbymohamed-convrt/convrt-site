@@ -8,9 +8,11 @@
    qualifies, so repetition is as far apart as the pool allows and never back to back unless one creator is all that is left. English is untouched:
    it keeps its hand-set DISPLAY_ORDER (portfolio.js); callers only use this for other languages.
    `creatorOf` is the verified opaque creator id (`creatorId`), never a guess from titles. */
-export function spreadCreators(items, { window = 4, creatorOf = (i) => i.creatorId } = {}) {
+export function spreadCreators(items, { window = 4, creatorOf = (i) => i.creatorId, lead = [] } = {}) {
   const left = items.slice()
   const out = []
+  // `lead`: ids the owner placed first, in this order (the rest is spread after them, taking them into account). Ids that are not in `items` are ignored.
+  for (const id of lead) { const k = left.findIndex((i) => i.id === id); if (k >= 0) out.push(...left.splice(k, 1)) }
   // Could the `n` videos still to place (counts per creator in `rem`) be ordered with no creator back to back, given the creator just placed was `last`? (the standard feasibility test)
   const feasible = (rem, n, last) => { for (const [c, r] of rem) { if (r > Math.ceil(n / 2)) return false; if (n % 2 === 1 && r === (n + 1) / 2 && c === last) return false } return true }
   while (left.length) {
@@ -33,3 +35,6 @@ export function spreadCreators(items, { window = 4, creatorOf = (i) => i.creator
   }
   return out
 }
+
+/* Videos the owner pinned to the start of a translated UGC gallery (per language). Spanish (2026-12-02): the male presenter first, then the unboxing video that used to be the hero centre. */
+export const GALLERY_LEAD = { es: ['es-ugc-1', 'es-ugc-hero-1'] }
