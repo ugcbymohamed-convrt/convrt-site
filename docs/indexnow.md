@@ -99,6 +99,10 @@ The sitemap and the pages were already submitted to Bing by hand, and IndexNow i
 
 Preview, measured on 30 Nov 2026: against commit `1b6f31f` (the 29 Nov release) 55 of the 60 indexable URLs differ, because the alt-text, accessibility, galleries, metadata and heading work touched nearly every page. Against a later commit the list is shorter. Choosing the reference commit is the owner's decision.
 
+## Excluded URLs (owner decision, 2 Dec 2026)
+
+`scripts/indexnow/exclusions.json` lists URLs that are **never sent**. The CLI reads it on every run, so adding or removing an entry needs no workflow change. An excluded URL is not sent, is **not counted** toward the 30-URL large-batch limit, and its fingerprint **advances with the baseline**: the page is not detected again, so it can never hold a run, stay "pending" or make the workflow fail every six hours. The report lists it under "Excluded by the owner". Every entry needs a reason. Today the four privacy-policy pages are excluded. To notify one again, delete its entry (or send it once with the manual `urls` input). The 30-URL safeguard itself is unchanged: a genuinely large set of sendable URLs is still held until a person runs the workflow with `approve_large`. Tests: `tests/indexnow-exclusions.test.mjs`.
+
 ## Manual use
 
 ```bash

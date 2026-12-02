@@ -24,7 +24,7 @@ export const OWNER_MARKER = '[OWNER TO CONFIRM'
 export const LEGAL_MARKER = '[LEGAL REVIEW'
 export const MARKER_RE = /\[(?:OWNER TO CONFIRM|LEGAL REVIEW)[^\]]*\]/g
 /* Each legal document carries ITS OWN last-updated date: change a date only when that document's text changes (owner, 27 Nov 2026). The translations read the same values (src/content/legal/context.js). */
-export const LEGAL_DATES = { privacy: '27 November 2026', terms: '27 November 2026', legalNotice: '27 November 2026' }
+export const LEGAL_DATES = { privacy: '2 December 2026', terms: '27 November 2026', legalNotice: '27 November 2026' }
 export const DRAFT_DATE = LEGAL_DATES.privacy // kept for older imports
 /* Whether Google Analytics is switched on in THIS build (VITE_GTM_ID set). The Privacy Policy describes the real state of the build it ships in. */
 const ANALYTICS_ACTIVE = consentConfigured()
@@ -140,7 +140,7 @@ export const TRUST_CONTENT = {
       {
         heading: 'Who is responsible for your information',
         body: [
-          `The website www.convrt.studio is operated by a self-employed professional, trading as ${OPERATOR.tradingName} ("CONVRT Studio", "we", "us"). We decide how and why the information described below is used (we are the "controller").`,
+          `The website www.convrt.studio is operated by a self-employed professional, trading as ${OPERATOR.tradingName} ("we", "us"). We decide how and why the information described below is used (we are the "controller").`,
           `For anything about this policy or your information, email ${mail}. The full operator details are in our [[Legal Notice|${LEGAL_NOTICE_PATH}]].`,
         ],
       },

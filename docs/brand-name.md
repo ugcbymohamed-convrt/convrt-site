@@ -25,10 +25,12 @@ storage keys (`convrt_language`, `convrt_consent_v1`, ...), event names (`convrt
 IndexNow integration.
 
 ## Documented exceptions (the allow-list in `scripts/brand-check.mjs`)
-1. **Rolling headline verb**: the hero H1 ends in a rolling word ("Made to convrt."), a pun on "convert". It is a word of the headline, not the business name (UgcHero, organic and spokesperson hero configs, the `.ugc-reel` element). Owner to confirm it stays.
+1. **Slogan "Made to convrt."** (owner-approved 2026-12-01 as intentional): a pun on "convert", not the business name. The hero H1 ends in a rolling word (UgcHero, organic and spokesperson hero configs, the `.ugc-reel` element), and the check also skips the exact phrase "Made to convrt" wherever it is written (`SLOGAN`).
 2. **`production: 'convrt'`**: a data flag in `src/content/portfolio.js` (never displayed).
 3. **Marketing-consent wording v1 and v2** (`src/content/marketingConsent.js`): immutable records of the exact words earlier visitors saw. The current version is **v3**, which writes the full name.
 4. **Download file name** `CONVRT-creator-agreement-<id>.html`.
+5. **Old-anchor derivation** (`src/lib/blog/markdown.js`): the code that rebuilds the previous heading id from the short name; never displayed.
+6. **Visual wordmarks and URLs are not text.** The logo, favicon, apple-touch icon, share images and client video artwork keep their artwork unchanged (owner decision 2026-12-01; `NOT_SCANNED_ASSETS` in the script). Domain names, e-mail addresses, handles, storage keys and slugs are technical tokens and skipped by rule.
 Comments in code are not scanned. A new exception needs an entry in `ALLOW` with its reason and a line here.
 
 ## The check
@@ -44,7 +46,7 @@ The dist scan reads the visible text, the `alt` / `title` / `aria-label` / `cont
 ## Legal and approved documents
 Only the brand token changed; the legal operator (Mohamed Doukkali Azizi, NIF, address) is untouched. Because the creator Portfolio Agreement and Creator Privacy Notice wording changed, their
 internal revision ids were bumped (`agreement-2026-12-r3`, `privacy-2026-12-r6`, as `src/content/creatorLegal.js` requires; old signed records are not rewritten) and the owner should re-approve them.
-In the privacy policy the defined alias is now `trading as CONVRT Studio ("CONVRT Studio", "we", "us")`: redundant but faithful; the owner may drop the alias in a later legal revision.
+In the privacy policy the former defined alias ("CONVRT", "we", "us") is now simply `trading as CONVRT Studio ("we", "us")` (owner-approved 2026-12-01): the trading name is the name, so no alias is needed; the same in es/fr/ar. Meaning is unchanged: the controller is the operator trading as CONVRT Studio, and "we"/"us" still resolve to it.
 
 ## Assets that still show only "CONVRT" (not redesigned; listed for the owner)
 - `public/convrt-logo.svg` and `src/components/Logo.jsx`: the wordmark (drawn paths, no text) reads CONVRT. Nav, footer, PDF agreement header.
@@ -54,6 +56,6 @@ In the privacy policy the defined alias is now `trading as CONVRT Studio ("CONVR
 - The Arabic/French/Spanish owner copy documents (CONVRT-ES.md etc.) still say "CONVRT" in places the site now renders as "CONVRT Studio".
 
 ## Side effects to know
-- Blog heading anchors derive from the heading text (`#what-does-convrt-studio-charge-for-ugc-ad-production`), so the three anchors that named the brand changed.
+- **Old anchors** keep working: a blog heading id derives from the heading text, so naming the brand changed it (`#what-does-convrt-charge-for-ugc-ad-production` became `#what-does-convrt-studio-charge-for-ugc-ad-production`). `legacyHeadingIds()` in `src/lib/blog/markdown.js` gives every heading that names the brand a second, zero-height anchor with the old id (same scroll offset), so a link shared earlier still lands on the section. The table of contents and new links use the current id. Covered by `tests/brand-compat.test.mjs` and the dist test.
 - IndexNow: nearly every page's text changed, so the next Production run holds the batch for approval (limit 30). See the hand-over in the final report; nothing was submitted.
-- Title suffix is 7 characters longer; descriptive parts were shortened on 24 pages so every indexable title stays within 60 characters (list in the release notes of this branch).
+- Title suffix is 7 characters longer; less important wording was shortened so every indexable title stays within 60 characters. Client names (Elyon Dubai, Graspo) and geography are never cut for length: restore them and shorten something else, or document a per-page exception (`TITLE_EXCEPTIONS` in `scripts/seo-audit.mjs`; today `/case-studies/elyon` at 65 characters and `/fr/case-studies/elyon` at 61, owner-approved 2026-12-02).

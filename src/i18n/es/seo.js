@@ -134,7 +134,7 @@ export const ES_SEO = {
     ogDescription: 'Un caso de gestión de contenido en redes sociales: cómo una estrategia pensada en árabe desde el origen, la producción y la gestión de los contactos entrantes convirtieron a Graspo en un nombre reconocido en Arabia Saudí, Irak, Marruecos, Egipto y el resto de la región MENA.',
   },
   '/case-studies/elyon': {
-    title: 'Caso de éxito Elyon: anuncios con creadores | CONVRT Studio',
+    title: 'Caso Elyon Dubai: anuncios con creadores | CONVRT Studio',
     description: `Cómo CONVRT Studio creó un sistema de anuncios con creadores para Elyon Dubai: más de ${es(ELYON_PROOF.creativesProduced).replace('+', '')} creativos y un vídeo con un ROAS de ${es(ELYON_PROOF.roas)} según el cliente.`,
     ogTitle: 'Elyon Dubai × CONVRT Studio: creativos de rendimiento para una marca de fragancias de lujo',
     ogDescription: 'Anuncios con creadores, entrevistas en la calle y testeo creativo continuo, convertidos en compras y ROAS medibles para Elyon Dubai.',
