@@ -146,10 +146,10 @@ test('sitemap-blog.xml: published indexable articles of every language with the 
 
 /* English articles the owner supplied for review (docs/blog-publishing.md); add a file name here only when the owner hands over the article. */
 const APPROVED_ARTICLES = {
-  '': ['how-much-does-a-ugc-video-cost.md', 'ugc-usage-rights.md', 'creative-testing-playbook.md', 'how-to-choose-a-ugc-agency.md', 'ugc-agency-vs-freelance-creators.md', 'video-advertising-statistics-2026.md', 'ai-ugc-vs-human-creators.md'],
-  es: ['cuanto-cuesta-video-ugc.md', 'ugc-usage-rights.md', 'guia-creative-testing.md', 'como-elegir-agencia-ugc.md', 'agencia-ugc-vs-creadores-freelance.md', 'estadisticas-publicidad-video-2026.md', 'ugc-ia-vs-creadores-humanos.md'],
-  fr: ['combien-coute-video-ugc.md', 'ugc-usage-rights.md', 'guide-tests-creatifs-publicitaires.md', 'comment-choisir-agence-ugc.md', 'agence-ugc-vs-createurs-freelances.md', 'statistiques-publicite-video-2026.md', 'ugc-ia-vs-createurs-humains.md'],
-  ar: ['ugc-video-pricing.md', 'ugc-usage-rights.md', 'creative-testing-playbook.md', 'how-to-choose-a-ugc-agency.md', 'ugc-agency-vs-freelance-creators.md', 'video-advertising-statistics-2026.md', 'ai-ugc-vs-human-creators.md'],
+  '': ['how-much-does-a-ugc-video-cost.md', 'ugc-usage-rights.md', 'creative-testing-playbook.md', 'how-to-choose-a-ugc-agency.md', 'ugc-agency-vs-freelance-creators.md', 'video-advertising-statistics-2026.md', 'ai-ugc-vs-human-creators.md', 'ugc-whitelisting.md', 'creative-fatigue.md', 'saas-explainer-video-vs-product-demo.md', 'multilingual-ugc-ads.md', 'ugc-brief-template.md'],
+  es: ['cuanto-cuesta-video-ugc.md', 'ugc-usage-rights.md', 'guia-creative-testing.md', 'como-elegir-agencia-ugc.md', 'agencia-ugc-vs-creadores-freelance.md', 'estadisticas-publicidad-video-2026.md', 'ugc-ia-vs-creadores-humanos.md', 'whitelisting-ugc.md', 'fatiga-creativa.md', 'video-explicativo-saas-vs-demo-producto.md', 'anuncios-ugc-multilingues.md', 'plantilla-brief-ugc.md'],
+  fr: ['combien-coute-video-ugc.md', 'ugc-usage-rights.md', 'guide-tests-creatifs-publicitaires.md', 'comment-choisir-agence-ugc.md', 'agence-ugc-vs-createurs-freelances.md', 'statistiques-publicite-video-2026.md', 'ugc-ia-vs-createurs-humains.md', 'whitelisting-ugc.md', 'fatigue-creative-publicitaire.md', 'video-explicative-saas-vs-demo-produit.md', 'publicites-ugc-multilingues.md', 'modele-brief-ugc.md'],
+  ar: ['ugc-video-pricing.md', 'ugc-usage-rights.md', 'creative-testing-playbook.md', 'how-to-choose-a-ugc-agency.md', 'ugc-agency-vs-freelance-creators.md', 'video-advertising-statistics-2026.md', 'ai-ugc-vs-human-creators.md', 'ugc-whitelisting.md', 'creative-fatigue.md', 'saas-explainer-video-vs-product-demo.md', 'multilingual-ugc-ads.md', 'ugc-brief-template.md'],
 }
 
 test('the real content folder holds no placeholder article in any language', () => {

@@ -10,7 +10,7 @@ translationGroup: creative-testing-playbook
 image: /blog/creative-testing-playbook/creative-testing-playbook.webp
 imageAlt: "فريق تسويق يراجع الخطط الإبداعية على جهاز كمبيوتر محمول."
 ogImage: /blog/creative-testing-playbook/creative-testing-playbook-og.webp
-related: [video-advertising-statistics-2026, ai-ugc-vs-human-creators, ugc-video-pricing]
+related: [video-advertising-statistics-2026, ai-ugc-vs-human-creators, creative-fatigue]
 seoTitle: "دليل اختبار الكرياتيف الإعلاني للعلامات التجارية | CONVRT Studio"
 metaDescription: "تعرّف على كيفية اختبار الأفكار الإعلانية والهوكات والنسخ الإبداعية المختلفة، وقياس أداء الفيديو، وبناء منهجية اختبار قابلة للتكرار لعلامتك التجارية."
 faq:
