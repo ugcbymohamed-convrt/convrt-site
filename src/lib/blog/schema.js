@@ -40,16 +40,20 @@ const isUrlOrPath = (s, { allowPath = true } = {}) =>
 
 /* Validate one article's frontmatter. `filename` is the file's base name without
    `.md`; the slug must equal it so a URL can always be traced back to its file.
-   Returns { errors: string[], meta }. `meta` is the normalized public shape. */
+   Returns { errors: string[], warnings: string[], meta }. `meta` is the normalized public shape. */
 export function validateFrontmatter(data, filename, locale = BLOG_DEFAULT_LOCALE) {
   const errors = []
+  const warnings = []
   const err = (m) => errors.push(m)
+  const warn = (m) => warnings.push(m)
 
   for (const key of Object.keys(data)) {
     if (!KNOWN_KEYS.has(key)) err(`unknown field "${key}" (check spelling; see docs/blog-publishing.md)`)
   }
 
-  const str = (key, { required = false, max } = {}) => {
+  /* `max` is a hard limit (an error stops the build). `warnAt` is an editorial guideline: going over it is reported as a
+     non-blocking warning (Editorial review) and the text is never truncated. */
+  const str = (key, { required = false, max, warnAt } = {}) => {
     const v = data[key]
     if (v === undefined || v === '' || v === null) {
       if (required) err(`"${key}" is required`)
@@ -57,6 +61,7 @@ export function validateFrontmatter(data, filename, locale = BLOG_DEFAULT_LOCALE
     }
     if (typeof v !== 'string') { err(`"${key}" must be text`); return undefined }
     if (max && v.length > max) err(`"${key}" is ${v.length} characters; keep it under ${max}`)
+    else if (warnAt && v.length > warnAt) warn(`"${key}" is ${v.length} characters (guideline ${warnAt}): search engines may shorten it in results; editorial review, not blocking. Keep the keyword, client and brand names.`)
     return v.trim()
   }
   const bool = (key) => {
@@ -97,9 +102,10 @@ export function validateFrontmatter(data, filename, locale = BLOG_DEFAULT_LOCALE
     err('"updatedAt" cannot be earlier than "publishedAt"')
   }
 
-  const seoTitle = str('seoTitle', { max: 70 })
+  /* Title length is a guideline, not a Google rule: over 70 characters is a warning (never truncated). Only an absurd length (a pasted paragraph) is an error. */
+  const seoTitle = str('seoTitle', { max: 120, warnAt: 70 })
   const metaDescription = str('metaDescription', { max: 170 })
-  const ogTitle = str('ogTitle', { max: 90 })
+  const ogTitle = str('ogTitle', { max: 140, warnAt: 90 })
   const ogDescription = str('ogDescription', { max: 200 })
   const authorType = str('authorType')
   if (authorType && !['person', 'organization'].includes(authorType)) err('"authorType" must be "person" or "organization" (default: person)')
@@ -158,7 +164,7 @@ export function validateFrontmatter(data, filename, locale = BLOG_DEFAULT_LOCALE
     toc,
     noindex: bool('noindex'),
   }
-  return { errors, meta }
+  return { errors, warnings, meta }
 }
 
 /* Cross-file rules: unique slugs, and `related` must point at articles that exist. */

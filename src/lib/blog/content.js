@@ -39,10 +39,10 @@ export function analyzeArticle(source, filename, locale = 'en') {
   try {
     parsed = parseFrontmatter(source)
   } catch (e) {
-    if (e instanceof FrontmatterError) return { errors: [e.message], meta: null, body: '', blocks: [] }
+    if (e instanceof FrontmatterError) return { errors: [e.message], warnings: [], meta: null, body: '', blocks: [] }
     throw e
   }
-  const { errors: fmErrors, meta } = validateFrontmatter(parsed.data, filename, locale)
+  const { errors: fmErrors, warnings, meta } = validateFrontmatter(parsed.data, filename, locale)
   errors.push(...fmErrors)
 
   let blocks = []
@@ -55,7 +55,7 @@ export function analyzeArticle(source, filename, locale = 'en') {
   if (meta.status === 'published' && parsed.body.trim().length < 1) {
     errors.push('a published article needs a body')
   }
-  return { errors, meta, body: parsed.body, blocks }
+  return { errors, warnings, meta, body: parsed.body, blocks }
 }
 
 /* files: [{ filename: 'my-article', locale: 'es' (default 'en'), source: '---\n…' }]
@@ -64,7 +64,9 @@ export function analyzeCollection(files, { fileExists } = {}) {
   const analyzed = files.map((f) => ({ locale: 'en', ...f, ...analyzeArticle(f.source, f.filename, f.locale ?? 'en') }))
   const label = (a) => (a.locale === 'en' ? `${a.filename}.md` : `${a.locale}/${a.filename}.md`)
   const problems = []
+  const warnings = [] // editorial review: reported in the build log, never block a build
   for (const a of analyzed) for (const e of a.errors) problems.push(`${label(a)}: ${e}`)
+  for (const a of analyzed) for (const w of a.warnings ?? []) warnings.push(`${label(a)}: ${w}`)
 
   const metas = analyzed.map((a) => a.meta).filter(Boolean)
   for (const e of validateCollection(metas)) problems.push(e)
@@ -88,5 +90,5 @@ export function analyzeCollection(files, { fileExists } = {}) {
       }
     }
   }
-  return { analyzed, problems }
+  return { analyzed, problems, warnings }
 }

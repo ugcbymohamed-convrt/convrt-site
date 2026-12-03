@@ -338,6 +338,32 @@ test('sitemap: published articles only; the index only once it is indexable; dra
   assert.ok(!buildBlogSitemap([], { indexable: false }).includes('<url>'))
 })
 
+// ── title length: an editorial-review warning, never a publication blocker ────
+test('seoTitle over 70 characters is a warning (not an error) and is never truncated; an absurd length is still an error', () => {
+  const base = { title: 'T', excerpt: 'E', category: 'Creative Strategy' }
+  const long = `${'a'.repeat(55)} | CONVRT Studio` // 71 characters
+  assert.equal(long.length, 71)
+  const r = validateFrontmatter({ ...base, seoTitle: long }, 'a')
+  assert.deepEqual(r.errors, [])
+  assert.equal(r.warnings.length, 1)
+  assert.match(r.warnings[0], /seoTitle.*71 characters.*not blocking/)
+  assert.equal(r.meta.seoTitle, long, 'the title is kept exactly as supplied')
+  assert.deepEqual(validateFrontmatter({ ...base, seoTitle: 'a'.repeat(70) }, 'a').warnings, [])
+  assert.match(validateFrontmatter({ ...base, seoTitle: 'a'.repeat(121) }, 'a').errors.join(), /seoTitle/)
+  const og = validateFrontmatter({ ...base, ogTitle: 'b'.repeat(95) }, 'a')
+  assert.deepEqual(og.errors, [])
+  assert.match(og.warnings.join(), /ogTitle/)
+})
+
+test('analyzeCollection surfaces warnings next to problems without blocking', async () => {
+  const { analyzeCollection } = await import('../src/lib/blog/content.js')
+  const src = `---\ntitle: "T"\nexcerpt: "E"\ncategory: Creative Strategy\nstatus: published\nauthor: CONVRT Studio\npublishedAt: 2026-12-01\nseoTitle: "${'x'.repeat(75)}"\n---\n\nBody text.\n`
+  const r = analyzeCollection([{ filename: 'long-title', locale: 'en', source: src }])
+  assert.deepEqual(r.problems, [])
+  assert.equal(r.warnings.length, 1)
+  assert.match(r.warnings[0], /^long-title\.md: "seoTitle" is 75 characters/)
+})
+
 // ── the real content folder ────────────────────────────────────────────────────
 test('content folder: every article file is valid; the template is ignored; no placeholder is an article', () => {
   const { problems, analyzed } = loadBlogContent()

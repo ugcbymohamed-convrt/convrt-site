@@ -10,6 +10,7 @@ translationGroup: how-to-choose-a-ugc-agency
 image: /blog/how-to-choose-a-ugc-agency/how-to-choose-ugc-agency.webp
 imageAlt: "Equipo empresarial comentando un proyecto creativo alrededor de una mesa."
 ogImage: /blog/how-to-choose-a-ugc-agency/how-to-choose-ugc-agency-og.webp
+related: [agencia-ugc-vs-creadores-freelance, cuanto-cuesta-video-ugc, ugc-usage-rights]
 seoTitle: "Cómo elegir una agencia UGC | CONVRT Studio"
 metaDescription: "¿Buscas una agencia UGC? Compara estrategia creativa, selección de creadores, derechos de uso, procesos de producción y precios con esta guía práctica."
 faq:

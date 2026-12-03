@@ -67,8 +67,9 @@ export default function blogContent() {
     },
     buildStart() {
       if (!isBuild) return
-      const { problems } = current()
+      const { problems, warnings } = current()
       if (problems.length) this.error(`Blog content is invalid:\n  - ${problems.join('\n  - ')}`)
+      if (warnings.length) this.warn(`Blog editorial review (${warnings.length}, not blocking):\n  - ${warnings.join('\n  - ')}`)
     },
     load(id) {
       const [file, query = ''] = id.split('?')

@@ -28,11 +28,11 @@ Nothing in the page code lists articles: add a file and it appears; delete it an
 | `updatedAt` | no | `YYYY-MM-DD`; shown as "Updated" and used as `dateModified`. |
 | `featured` | no | `true` puts it in the big featured slot on `/blog` (newest wins if several; if none, the newest article is featured). |
 | `image`, `imageAlt` | no (alt required with image) | Cover image, 1200×630 recommended. Without one, the card uses an abstract graphic. |
-| `seoTitle` | no | ≤ 70 chars. Default: `<title> \| CONVRT Studio`. A brand suffix on an article title is always the full name, `\| CONVRT Studio` (never the short `\| CONVRT`; `tests/seo-metadata-headings.test.mjs` enforces it). |
+| `seoTitle` | no | Guideline ≤ 70 chars (a longer title is an **editorial-review warning in the build log, never a blocker**, and is never truncated; hard error only above 120). Default: `<title> \| CONVRT Studio`. A brand suffix on an article title is always the full name, `\| CONVRT Studio` (never the short `\| CONVRT`; `tests/seo-metadata-headings.test.mjs` enforces it). |
 | `metaDescription` | no | ≤ 170 chars. Default: the excerpt. |
 | `canonicalUrl` | no | Full `https://` URL. Default: `https://www.convrt.studio/blog/<slug>`. |
 | `ogImage` | no | Social share image. Default: `image`. |
-| `ogTitle`, `ogDescription` | no | Social-card copy (`og:title`, `og:description`, `twitter:*`) when it should differ from the SEO title / meta description. ≤ 90 / ≤ 200 chars. Default: the SEO title and description. |
+| `ogTitle`, `ogDescription` | no | Social-card copy (`og:title`, `og:description`, `twitter:*`) when it should differ from the SEO title / meta description. Guideline ≤ 90 chars for `ogTitle` (warning only; hard error above 140), ≤ 200 for `ogDescription`. Default: the SEO title and description. |
 | `authorType` | no | `person` (default) or `organization`. With `organization` the BlogPosting `author` is the CONVRT Organization (use it for a house byline such as "CONVRT Studio"). |
 | `related` | no | `[slug-a, slug-b]`. Otherwise same-category articles are suggested automatically. |
 | `faq` | no | List of `q` / `a` pairs. Shown as an accordion **and** emitted as `FAQPage` data — only add real Q&As. |
@@ -65,6 +65,10 @@ Normal Markdown, no raw HTML. Start sections at `##` (the title is the H1), use 
 
 Every article page automatically gets: breadcrumb, author/date, cover image, table of contents, FAQ, a contextual
 CTA to the Free Creative Growth Roadmap, and related articles.
+
+## Editorial review (title-length warnings)
+
+`validateFrontmatter` returns `warnings` next to `errors`. A `seoTitle` over 70 characters (or an `ogTitle` over 90) never stops a build: the build log prints a block named **Blog editorial review (n, not blocking)** listing each article and length, so an editor can decide. Never truncate a title or drop its keyword, client name or brand name to satisfy the guideline. Real mistakes (missing fields, bad dates, a title over 120 characters, broken links) stay errors.
 
 ## "Coming soon" topics
 

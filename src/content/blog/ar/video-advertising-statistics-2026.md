@@ -8,8 +8,9 @@ authorType: organization
 publishedAt: 2026-12-02
 translationGroup: video-advertising-statistics-2026
 image: /blog/video-advertising-statistics-2026/video-advertising-statistics-2026.webp
-imageAlt: "فريق تسويق يراجع العروض التقديمية ويخطط للأنشطة الإعلانية."
+imageAlt: "ثلاث نساء يجلسن حول طاولة اجتماعات خشبية وأمامهن حواسيب محمولة وأوراق مطبوعة، وخلفهن شاشة معلّقة على الحائط."
 ogImage: /blog/video-advertising-statistics-2026/video-advertising-statistics-2026-og.webp
+related: [creative-testing-playbook, ugc-video-pricing, how-to-choose-a-ugc-agency]
 seoTitle: "إحصائيات إعلانات الفيديو 2026 | CONVRT Studio"
 metaDescription: "اكتشف إحصائيات إعلانات الفيديو لعام 2026 ونمو فيديوهات التواصل الاجتماعي واستخدام الذكاء الاصطناعي، مع توصيات عملية لتخطيط استراتيجية 2027."
 faq:

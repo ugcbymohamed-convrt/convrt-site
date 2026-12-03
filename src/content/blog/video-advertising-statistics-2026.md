@@ -8,8 +8,9 @@ authorType: organization
 publishedAt: 2026-12-02
 translationGroup: video-advertising-statistics-2026
 image: /blog/video-advertising-statistics-2026/video-advertising-statistics-2026.webp
-imageAlt: "Marketing team reviewing presentations and planning advertising activity."
+imageAlt: "Three women sit around a wooden meeting table with laptops and printed papers, with a screen on the wall behind them."
 ogImage: /blog/video-advertising-statistics-2026/video-advertising-statistics-2026-og.webp
+related: [creative-testing-playbook, how-much-does-a-ugc-video-cost, how-to-choose-a-ugc-agency]
 seoTitle: "Video Advertising Statistics 2026 | CONVRT Studio"
 metaDescription: "Explore verified 2026 video advertising statistics, social video growth and AI adoption, with practical insights for brands planning their 2027 strategy."
 faq:

@@ -10,6 +10,7 @@ translationGroup: creative-testing-playbook
 image: /blog/creative-testing-playbook/creative-testing-playbook.webp
 imageAlt: "Equipo de marketing revisando planes creativos en un portátil."
 ogImage: /blog/creative-testing-playbook/creative-testing-playbook-og.webp
+related: [estadisticas-publicidad-video-2026, cuanto-cuesta-video-ugc, como-elegir-agencia-ugc]
 seoTitle: "Creative testing: guía para marcas | CONVRT Studio"
 metaDescription: "Aprende a probar conceptos publicitarios, hooks y variantes de creativos, medir el rendimiento de tus vídeos y crear un proceso de testing repetible."
 faq:

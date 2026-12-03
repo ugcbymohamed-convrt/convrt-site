@@ -9,6 +9,7 @@ publishedAt: 2026-11-29
 translationGroup: ugc-video-cost
 image: /blog/how-much-does-a-ugc-video-cost/ugc-ad-production-pricing.webp
 imageAlt: "Una mujer se graba con un móvil en un trípode junto a un aro de luz."
+related: [como-elegir-agencia-ugc, agencia-ugc-vs-creadores-freelance, ugc-usage-rights]
 seoTitle: "¿Cuánto cuesta un vídeo UGC? Precios para marcas"
 metaDescription: "Descubre cuánto cuesta un vídeo UGC, cómo comparar presupuestos y derechos de uso, y qué incluyen las tarifas de CONVRT Studio."
 ogTitle: "¿Cuánto cuesta un vídeo UGC?"
