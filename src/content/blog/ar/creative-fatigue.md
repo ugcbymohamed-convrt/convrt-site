@@ -203,4 +203,4 @@ faq:
 
 ## المصادر
 
-- <https://ads.tiktok.com/resources/help/article/creative-best-practices?lang=en>
+- [TikTok Ads Help: creative best practices](https://ads.tiktok.com/resources/help/article/creative-best-practices?lang=en)

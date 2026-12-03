@@ -206,5 +206,5 @@ faq:
 
 ## المصادر
 
-- <https://www.facebook.com/business/help/342728904797642>
-- <https://ads.tiktok.com/resources/help/article/spark-ads>
+- [Meta Business Help: partnership ads](https://www.facebook.com/business/help/342728904797642)
+- [TikTok Ads Help: Spark Ads](https://ads.tiktok.com/resources/help/article/spark-ads)

@@ -203,4 +203,4 @@ Découvrez nos [offres de tests créatifs](/fr/pricing) pour bâtir un processus
 
 ## Sources
 
-- <https://ads.tiktok.com/resources/help/article/creative-best-practices?lang=en>
+- [TikTok Ads Help: creative best practices](https://ads.tiktok.com/resources/help/article/creative-best-practices?lang=en)

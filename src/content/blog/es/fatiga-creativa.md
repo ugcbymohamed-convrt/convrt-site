@@ -203,4 +203,4 @@ Descubre nuestros [packs de creative testing](/es/pricing) para establecer un pr
 
 ## Fuentes
 
-- <https://ads.tiktok.com/resources/help/article/creative-best-practices?lang=en>
+- [TikTok Ads Help: creative best practices](https://ads.tiktok.com/resources/help/article/creative-best-practices?lang=en)
