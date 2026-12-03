@@ -10,7 +10,7 @@ translationGroup: ugc-agency-vs-freelance-creators
 image: /blog/ugc-agency-vs-freelance-creators/ugc-agency-vs-freelancers.webp
 imageAlt: "Collègues coordonnant leur travail et consultant un ordinateur portable."
 ogImage: /blog/ugc-agency-vs-freelance-creators/ugc-agency-vs-freelancers-og.webp
-related: [comment-choisir-agence-ugc, combien-coute-video-ugc, ugc-usage-rights]
+related: [comment-choisir-agence-ugc, ugc-ia-vs-createurs-humains, combien-coute-video-ugc]
 seoTitle: "Agence UGC ou créateurs freelances | CONVRT Studio"
 metaDescription: "Comparez agences UGC et créateurs freelances selon les coûts de production, la stratégie créative, la gestion et les besoins de votre équipe marketing."
 faq:
