@@ -10,7 +10,7 @@ translationGroup: creative-fatigue
 image: /blog/creative-fatigue/creative-fatigue.webp
 imageAlt: "Hands on a laptop keyboard with colourful pie and bar charts on the screen, beside printed charts, a coffee cup and notes on a wooden table."
 ogImage: /blog/creative-fatigue/creative-fatigue-og.webp
-related: [creative-testing-playbook, video-advertising-statistics-2026, ugc-brief-template]
+related: [creative-testing-playbook, why-ugc-ads-arent-converting, ugc-brief-template]
 seoTitle: "Creative Fatigue: When to Refresh Ads | CONVRT Studio"
 metaDescription: "Learn how to identify creative fatigue, distinguish it from other advertising problems and build a smarter process for refreshing your video ads."
 faq:

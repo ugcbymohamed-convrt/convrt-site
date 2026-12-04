@@ -10,7 +10,7 @@ translationGroup: ugc-whitelisting
 image: /blog/ugc-whitelisting/ugc-whitelisting.webp
 imageAlt: "Un hombre con camisa de cuadros sostiene un móvil colocado en un trípode pequeño y mira hacia él, en una habitación luminosa con una lámpara al fondo."
 ogImage: /blog/ugc-whitelisting/ugc-whitelisting-og.webp
-related: [ugc-usage-rights, guia-creative-testing, cuanto-cuesta-video-ugc]
+related: [ugc-usage-rights, guia-creative-testing, ugc-vs-marketing-influencers]
 seoTitle: "Whitelisting UGC: guía para marcas | CONVRT Studio"
 metaDescription: "Descubre cómo funciona el whitelisting UGC, cómo anunciarte desde las cuentas de los creadores y qué permisos, derechos y costes debes considerar."
 faq:

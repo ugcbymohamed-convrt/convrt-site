@@ -10,7 +10,7 @@ translationGroup: ugc-whitelisting
 image: /blog/ugc-whitelisting/ugc-whitelisting.webp
 imageAlt: "رجل يرتدي قميصًا مربّع النقوش يمسك هاتفًا ذكيًا مثبتًا على حامل ثلاثي صغير وينظر إليه، داخل غرفة مضيئة تظهر خلفه مصباح."
 ogImage: /blog/ugc-whitelisting/ugc-whitelisting-og.webp
-related: [ugc-usage-rights, creative-testing-playbook, ugc-video-pricing]
+related: [ugc-usage-rights, creative-testing-playbook, ugc-vs-influencer-marketing]
 seoTitle: "تفويض إعلانات UGC: دليل العلامات التجارية | CONVRT Studio"
 metaDescription: "تعرّف على تفويض إعلانات UGC وكيفية تشغيل إعلانات عبر حسابات صناع المحتوى، وما ينبغي معرفته عن الأذونات وحقوق الاستخدام والتكاليف."
 faq:
