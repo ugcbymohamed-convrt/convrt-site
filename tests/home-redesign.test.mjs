@@ -302,7 +302,7 @@ test('creator carousel: eight approved, English-confirmed, distinct videos in th
 })
 
 test('creator carousel: the code is split off the homepage entry bundle and nothing new is autoplayed', () => {
-  assert.match(read('src/App.jsx'), /const HomeCreators = lazy\(\(\) => import\('\.\/components\/home\/HomeCreators\.jsx'\)\)/)
+  assert.match(read('src/App.jsx'), /const HomeCreators = lazyPage\(\(\) => import\('\.\/components\/home\/HomeCreators\.jsx'\)\)/)
   const src = read('src/components/home/IndustryShowcase.jsx') + read('src/components/home/HomeCreators.jsx') + read('src/components/home/ClientReviews.jsx')
   assert.ok(!/\bautoPlay\b|autoplay|\.play\(\)/.test(src), 'no autoplay in the new homepage sections (the shared Player starts only after a tap)')
 })

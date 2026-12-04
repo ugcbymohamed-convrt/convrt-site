@@ -14,6 +14,7 @@ Nothing in the page code lists articles: add a file and it appears; delete it an
 4. Set `status: draft` while writing. Preview it with `npm run dev` at `/blog/<slug>` — drafts are visible **only** locally, never in the index, never in production (their text is stripped from the build).
 5. When ready, set `status: published` and a real `publishedAt` (`YYYY-MM-DD`). A future date stays hidden until that day.
 6. Run `node --test tests/*.test.mjs` and `npm run build`. The build **fails with a plain-English message** if an article is invalid (bad category, missing alt text, broken internal link, missing image file…), so mistakes can't reach production.
+   **Rendering gate (4 Dec 2026, `docs/rendering-integrity.md`):** the build also fails if an article would ship as a metadata-only or empty page: its title must be the page's `<h1>`, its opening paragraph must be in the HTML, and the page needs its links, language, canonical and indexing directive. After a build, `node scripts/validate-dist.mjs` repeats the check over `dist/`; the publishing routine must not deploy, and IndexNow will not announce, anything that fails it.
 
 ## Frontmatter reference
 

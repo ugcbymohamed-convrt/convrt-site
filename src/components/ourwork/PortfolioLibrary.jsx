@@ -12,6 +12,7 @@ import { tr } from '../../i18n/tr.js'
 import { arVideos, arShowMore } from '../../i18n/ar/plural.js'
 import { spreadCreators } from '../../content/creatorOrder.js'
 import { warmStream } from '../../lib/hls.js'
+import ErrorBoundary from '../ErrorBoundary.jsx'
 
 /* SECTION 2: the video library. A category selector, a grid of portrait cards and one shared lightbox player.
 
@@ -133,7 +134,7 @@ export default function PortfolioLibrary({ items: itemsProp, pageSize = PAGE }) 
         <p className="sr-only" aria-live="polite">{active.id === CLIENTS_TAB.id ? tr(CLIENTS_TAB.label) : locale === 'en' ? `Showing ${filtered.length} ${label}${filtered.length === 1 ? 'video' : 'videos'}` : locale === 'ar' ? `${arVideos(filtered.length)}${label ? ` · ${label}` : ''}` : `${tr('Showing')} ${filtered.length} ${filtered.length === 1 ? tr('video') : tr('videos')}${label ? ` · ${label}` : ''}`}</p>
 
         {/* "Long-term clients": two client rows (Elyon Dubai, Graspo), mounted only while selected, so nothing of them loads on the ordinary Showcase and switching away releases any playing video */}
-        {active.id === CLIENTS_TAB.id ? <Suspense fallback={<div aria-hidden="true" className="mt-6 min-h-[560px] md:mt-8" />}><LongTermClients /></Suspense> : (
+        {active.id === CLIENTS_TAB.id ? <ErrorBoundary><Suspense fallback={<div aria-hidden="true" className="mt-6 min-h-[560px] md:mt-8" />}><LongTermClients /></Suspense></ErrorBoundary> : (
         <ul ref={grid} key={active.id} className="ow-fade mt-5 grid grid-cols-2 gap-3 sm:gap-4 md:mt-6 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
           {shown.map((item, i) => (
             <li key={item.id}>

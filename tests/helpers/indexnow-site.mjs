@@ -7,7 +7,13 @@ import path from 'node:path'
 const SITE = 'https://www.convrt.studio'
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
 
+/* o.hollow: the page the content gate must refuse: complete head, EMPTY application root (what Search Console showed on 4 Dec 2026). */
 export function pageHtml(route, o = {}) {
+  const html = fullPageHtml(route, o)
+  return o.hollow ? html.replace(/(<div id="root"[^>]*>)[\s\S]*(<\/div>\s*<\/body>)/, '$1$2') : html
+}
+
+function fullPageHtml(route, o = {}) {
   const lang = o.lang ?? 'en'
   const self = route === '/' ? `${SITE}/` : `${SITE}${route.replace(/\/$/, '')}`
   const canonical = o.canonical ?? self

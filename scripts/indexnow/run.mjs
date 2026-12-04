@@ -17,7 +17,7 @@ import { readInventory } from './inventory.mjs'
 import { buildManifest } from './manifest.mjs'
 import { diffManifests, summarize } from './diff.mjs'
 import { submitUrls, normalizeUrls } from './client.mjs'
-import { waitForLive } from './live.mjs'
+import { waitForLive, hasRealContent } from './live.mjs'
 import { LIMITS } from './config.mjs'
 
 export const emptyState = () => ({ version: 1, baseline: null, lastSubmitted: {}, history: [], processed: [] })
@@ -101,12 +101,18 @@ export async function runIndexNow({
     return { state, report }
   }
 
+  // 0. Only pages that carry real content (an empty application root or a metadata-only page is never announced; it stays pending until it is fixed).
+  const retiredReasons = ['removed', 'redirected', 'deindexed', 'canonicalized']
+  const hollow = submit.filter((e) => !retiredReasons.includes(e.reason) && inv.pages[e.key] && !hasRealContent(inv.pages[e.key]))
+  for (const e of hollow) log({ level: 'error', event: 'no-real-content', url: e.url })
+  let toSend = submit.filter((e) => !hollow.includes(e))
+  report.notLive = hollow.map((e) => ({ ...e, why: 'the built page has no real content (empty application root or metadata only)' }))
+
   // 1. Only what production really serves.
-  let toSend = submit
   if (verifyLive) {
     const w = await waitForLive(toSend, inv.pages, { fetchImpl, sleep, log, ...(verifyTimeoutMs !== undefined ? { timeoutMs: verifyTimeoutMs } : {}) })
     toSend = w.ready
-    report.notLive = w.notReady
+    report.notLive = [...report.notLive, ...w.notReady]
     for (const n of w.notReady) log({ level: 'warn', event: 'not-live', url: n.url, why: n.why })
   }
 
