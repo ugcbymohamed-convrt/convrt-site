@@ -151,3 +151,7 @@ IndexNow announces only pages that carry real content. The workflow runs `node s
 would ship an empty application root, no headline or main text, the wrong language, or the wrong canonical or indexing directive. In addition, `run.mjs` keeps a built page without
 real content out of the submission (reported as "no real content", left pending) and `live.mjs` refuses a URL whose live HTML has none. A held or refused URL is retried by the next
 run once it is fixed. Search engines are therefore never told about a page Search Console would render empty.
+
+## Shared-block reclassification is not a page change (4 Dec 2026)
+
+Day3 reported 49 changes (8 new + 41 updated) for a commit that published 8 pages and edited 16. The other 25 pages had byte-identical HTML. A block counts as shared chrome when `sharedMinPages` pages of a language carry it, so when new articles added or removed a card on several pages, untouched pages saw their *own-part* hashes move. Each page now also stores `full` (own + shared parts). A page whose own parts changed but whose `full` fingerprint is identical is counted as `reclassified`, listed in the report and not submitted. A baseline saved before `full` existed falls back to the old comparison, so the first run after an upgrade can still over-report; run the workflow manually with `since_ref` set to the previous deployed commit to re-fingerprint both sides with the current code.

@@ -75,6 +75,7 @@ test('real build: changing one page\'s title in the manifest submits that URL on
   const a = buildManifest(inv)
   const b = structuredClone(a)
   b.pages['/es/pricing'].c.title = 'changed'
+  b.pages['/es/pricing'].full = 'changed' // a real title change also changes everything the page shows
   const d = diffManifests(a, b)
   assert.deepEqual(d.submit.map((s) => s.url), ['https://www.convrt.studio/es/pricing'])
 })

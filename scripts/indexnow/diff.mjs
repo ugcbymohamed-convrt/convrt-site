@@ -15,7 +15,7 @@ import { SITE_URL } from './config.mjs'
 
 export function diffManifests(prev, next, { redirects = next.redirects ?? {} } = {}) {
   const submit = []
-  const notes = { sharedOnly: [], ignoredNoindex: 0, unchanged: 0 }
+  const notes = { sharedOnly: [], reclassified: [], ignoredNoindex: 0, unchanged: 0 }
   const seen = new Set()
   const add = (url, reason, key, extra = {}) => {
     if (seen.has(url)) return
@@ -31,7 +31,13 @@ export function diffManifests(prev, next, { redirects = next.redirects ?? {} } =
         continue
       }
       const changed = COMPONENTS.filter((c) => n.c[c] !== p.c[c])
-      if (changed.length) {
+      // Shared-block reclassification is not a page change. Whether a block counts as "shared" depends on how many OTHER pages carry it, so when
+      // new articles add or remove a card on several pages, untouched pages can see their own-part hashes move while everything they show is
+      // identical. `full` (own + shared) tells the two apart. Manifests saved before `full` existed fall back to the own-part comparison.
+      if (changed.length && n.full && p.full && n.full === p.full) {
+        notes.unchanged++
+        notes.reclassified.push(key)
+      } else if (changed.length) {
         add(n.url, 'updated', key, { components: changed })
         if (p.url && p.url !== n.url) add(p.url, 'canonicalized', key)
       } else {

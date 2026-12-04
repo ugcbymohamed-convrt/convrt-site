@@ -58,6 +58,9 @@ export function buildManifest({ pages, redirects = [] }, { sharedMinPages = LIMI
         jsonld: hash(own.jsonld),
       },
       shared: { n: sharedCount, h: hash(sharedUnits.sort()) },
+      // Everything the page shows, shared blocks included. A page whose own parts changed only because a block crossed the sharedMinPages line
+      // (other pages started or stopped carrying it) keeps the same `full`, and is therefore NOT a change to that page (see diff.mjs).
+      full: fullFingerprint(p),
     }
   }
   return {

@@ -7,6 +7,8 @@ import fs from 'node:fs'
 import { runIndexNow, formatReport } from '../scripts/indexnow/run.mjs'
 import { LIMITS } from '../scripts/indexnow/config.mjs'
 import { parseRobots, robotsAllows } from '../scripts/indexnow/live.mjs'
+import { buildManifest } from '../scripts/indexnow/manifest.mjs'
+import { diffManifests } from '../scripts/indexnow/diff.mjs'
 import { makeDist, baseSpec, apiFetch, liveFetch, combinedFetch } from './helpers/indexnow-site.mjs'
 
 const U = (p) => `https://www.convrt.studio${p}`
@@ -223,4 +225,35 @@ test('content gate: production serving an empty application root for a URL block
   const r = await deploy(spec, state, { dist: built, live })
   assert.equal(sent(r.api).length, 0)
   assert.ok(r.report.notLive.some((n) => n.url === U('/blog/live-hollow') && /(no real content|differs)/.test(n.why)), JSON.stringify(r.report.notLive))
+
+/* Day3 (4 Dec 2026): 8 new pages + 16 related-link edits were reported as 49 changes because 25 UNTOUCHED pages had their own-part hashes move:
+   a card block became "shared" (>= sharedMinPages pages) or stopped being shared as other pages changed. Identical pages are not changes. */
+test('a page whose content is identical is not re-submitted when only the shared-block classification moved', () => {
+  const page = (key, over = {}) => ({ key, kind: 'indexable', url: `https://www.convrt.studio${key}`, lang: 'en', title: 'T', description: 'D', canonical: `https://www.convrt.studio${key}`, robots: 'index', hreflang: [], social: [], headings: ['h'], text: ['own text'], media: [], jsonld: [], ...over })
+  const card = 'card: Video Advertising Statistics'
+  const pagesBefore = {}
+  const pagesAfter = {}
+  // 5 pages carry the card (below sharedMinPages = 6 -> it is page content); then a sixth page gets it (-> shared chrome).
+  const n = LIMITS.sharedMinPages
+  for (let i = 0; i < n; i++) {
+    const k = `/blog/p${i}`
+    pagesBefore[k] = page(k, { text: i < n - 1 ? ['own text', card] : ['own text'] })
+    pagesAfter[k] = page(k, { text: ['own text', card] })
+  }
+  const before = buildManifest({ pages: pagesBefore })
+  const after = buildManifest({ pages: pagesAfter })
+  // The 5 untouched pages' own hashes moved (the card became shared) ...
+  assert.notEqual(before.pages['/blog/p0'].c.text, after.pages['/blog/p0'].c.text)
+  // ... but what they show is identical, so they are NOT updates (and p5, whose only change is a shared block, is not an own-content change either).
+  const d = diffManifests(before, after)
+  assert.deepEqual(d.submit.map((s) => s.key), [])
+  assert.equal(d.notes.reclassified.length, n - 1)
+  // A real edit to a page is still detected, whatever else moves.
+  const edited = structuredClone(pagesAfter)
+  edited['/blog/p0'].text = ['own text EDITED', card]
+  assert.deepEqual(diffManifests(after, buildManifest({ pages: edited })).submit.map((s) => s.key), ['/blog/p0'])
+  // A baseline saved before `full` existed keeps the old behaviour (nothing is silently dropped).
+  const legacy = structuredClone(before)
+  for (const p of Object.values(legacy.pages)) delete p.full
+  assert.equal(diffManifests(legacy, after).submit.length, n - 1)
 })
