@@ -144,3 +144,10 @@ In GitHub: **Actions → IndexNow → Run workflow**, `urls` = one or more canon
 - **Where each rule lives.** Threshold: `scripts/indexnow/config.mjs`. Verification: `scripts/indexnow/live.mjs`. Orchestration, state and report: `scripts/indexnow/run.mjs`. Triggers and concurrency: `.github/workflows/indexnow.yml` (unchanged by this revision; installing a modified workflow needs a token with the `workflow` scope). Tests: `tests/indexnow-automation.test.mjs` (20, 40 and 41 URLs, no change, duplicate event, temporary API failure, 202, 429, 400/403/422, noindex, wrong canonical, robots.txt block, missing sitemap entry, pending backlog, deleted URLs, report content, workflow guards).
 - **Editorial routine.** The publishing routine does not request IndexNow approval for normal batches and never dispatches IndexNow. It states in its report that GitHub Actions owns submission and, if it can read the run, the outcome. See `PUBLISHING_CONTRACT_v1.3.txt` in the Drive publishing root.
 - **Not covered.** A 200/202 answer is IndexNow's receipt, not crawling or indexing. Google does not use IndexNow.
+
+## Content gate (4 Dec 2026, `docs/rendering-integrity.md`)
+
+IndexNow announces only pages that carry real content. The workflow runs `node scripts/validate-dist.mjs --dist dist` right after the build and stops before any submission if a page
+would ship an empty application root, no headline or main text, the wrong language, or the wrong canonical or indexing directive. In addition, `run.mjs` keeps a built page without
+real content out of the submission (reported as "no real content", left pending) and `live.mjs` refuses a URL whose live HTML has none. A held or refused URL is retried by the next
+run once it is fixed. Search engines are therefore never told about a page Search Console would render empty.

@@ -116,7 +116,7 @@ test('Showcase client rows: both groups from the case-study records, one "View c
     assert.ok(fs.existsSync(path.join(ROOT, 'dist', pre.slice(1), 'case-studies/elyon/index.html')) && fs.existsSync(path.join(ROOT, 'dist', pre.slice(1), 'case-studies/graspo/index.html')), `${loc}: both destinations are prerendered`)
   }
   assert.equal(ELYON_GALLERY.length + GRASPO_GALLERY.length, 34)
-  assert.match(code('src/components/ourwork/PortfolioLibrary.jsx'), /active\.id === CLIENTS_TAB\.id \? <Suspense[\s\S]*?<LongTermClients \/><\/Suspense>/, 'mounted only while the filter is selected')
+  assert.match(code('src/components/ourwork/PortfolioLibrary.jsx'), /active\.id === CLIENTS_TAB\.id \? <ErrorBoundary><Suspense[\s\S]*?<LongTermClients \/><\/Suspense><\/ErrorBoundary>/, 'mounted only while the filter is selected, inside a boundary (a failed chunk cannot take the page down)')
   assert.match(code('src/components/ourwork/PortfolioLibrary.jsx'), /lazy\(\(\) => import\('\.\/LongTermClients\.jsx'\)\)/, 'its code loads on demand')
 })
 

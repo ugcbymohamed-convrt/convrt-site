@@ -6,6 +6,10 @@ import { fullFingerprint } from './manifest.mjs'
 import { extractPage, urlKey } from './inventory.mjs'
 import { SITE_URL } from './config.mjs'
 
+/* A page may be announced only if it carries real content: at least one headline and some body text outside the site chrome. An empty application root or a metadata-only page
+   (4 Dec 2026: Search Console rendered one as a black page) has neither, and must never be submitted. `page` = extractPage() output. */
+export const hasRealContent = (page) => Boolean(page && page.headings.some((h) => /^h1:/i.test(h)) && page.text.join(' ').length > 0)
+
 const defaultSleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 async function get(url, fetchImpl) {
@@ -89,6 +93,7 @@ export async function checkOne(entry, local, fetchImpl, guards) {
     if (!robotsAllows(guards.rules, new URL(entry.url).pathname)) return { ok: false, reason: 'blocked by robots.txt' }
     if (!guards.listed.has(urlKey(entry.url))) return { ok: false, reason: 'not listed in the production sitemap' }
   }
+  if (!hasRealContent(live)) return { ok: false, reason: 'live page has no real content (empty application root or metadata only): not announced' }
   return fullFingerprint(live) === fullFingerprint(expected) ? { ok: true } : { ok: false, reason: 'live content differs from the deployed commit (an older or newer deployment is serving)' }
 }
 

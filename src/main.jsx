@@ -1,6 +1,7 @@
 import React from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
-import App from './App.jsx'
+import App, { chunkLoadersFor } from './App.jsx'
+import ErrorBoundary from './components/ErrorBoundary.jsx'
 import { canHydrate, normalizePathname } from './lib/routes/hydration.js'
 import { preloadForPath } from './lib/routes/preload.js'
 import { initConsent } from './lib/consent.js'
@@ -23,11 +24,6 @@ if (currentLocale() !== 'en') {
 }
 
 const container = document.getElementById('root')
-const app = (
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-)
 
 const hydrate = canHydrate({
   pathname: window.location.pathname,
@@ -35,6 +31,17 @@ const hydrate = canHydrate({
   hash: window.location.hash,
   ssrPath: container.dataset.ssrPath,
 })
+
+/* The app is wrapped in a boundary so that NO error can leave an empty page: when the page was prerendered, a render/effect/lazy-load error falls back to the very markup the server sent
+   (captured here, before React touches it), so users and crawlers keep the same content instead of a blank <div id="root">. See src/components/ErrorBoundary.jsx. */
+const snapshot = hydrate ? container.innerHTML : null
+const app = (
+  <React.StrictMode>
+    <ErrorBoundary snapshot={snapshot}>
+      <App />
+    </ErrorBoundary>
+  </React.StrictMode>
+)
 
 if (hydrate) {
   const attach = () =>
@@ -46,9 +53,17 @@ if (hydrate) {
         console.error(error)
       },
     })
-  // The language's dictionary (a separate chunk, translated pages only) and any route data are ready BEFORE React attaches, so the first client render equals the prerendered markup.
-  const ready = Promise.all([ensureDictionary(currentLocale()), preloadForPath(normalizePathname(window.location.pathname))])
-  ready.then(attach, attach)
+  // Everything the first client render needs is loaded BEFORE React attaches, so it equals the prerendered markup: the language's dictionary (a separate chunk, translated pages only),
+  // any route data, and the page's own code chunks. If one cannot be loaded (after one retry) the page is NOT hydrated: the prerendered HTML stays exactly as served (readable, links working)
+  // instead of React replacing it with an empty root because a lazily loaded chunk threw. Attaching with a missing dictionary or chunk would only produce a mismatched or wiped page.
+  const ready = () => Promise.all([ensureDictionary(currentLocale()), preloadForPath(normalizePathname(window.location.pathname)), ...chunkLoadersFor(window.location.pathname).map((load) => load())])
+  ready()
+    .catch(() => new Promise((resolve) => setTimeout(resolve, 1500)).then(ready))
+    .then(attach, (error) => {
+      ;(window.__hydrationErrors ||= []).push(`not hydrated: ${String((error && error.message) || error)}`)
+      document.documentElement.setAttribute('data-hydration', 'skipped')
+      console.warn('The page was left as served: a script it needs could not be loaded.', error)
+    })
 } else {
   ensureDictionary(currentLocale()).then(() => createRoot(container).render(app), () => createRoot(container).render(app))
 }

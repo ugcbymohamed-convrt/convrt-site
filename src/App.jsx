@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
+import { lazyPage, loaderOf } from './lib/routes/lazyPage.js'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
 import Credibility from './components/Credibility.jsx'
@@ -27,31 +28,31 @@ import { BUILT_LOCALES } from './i18n/locales.js'
    that URL is opened, so the homepage no longer downloads (or parses) the roadmap,
    hooks, risk-free, case-study, pricing and /scale code. */
 /* The English homepage's creator carousel sits far below the fold: its code is a separate chunk (it is still rendered into the static HTML at build time, and the browser fetches the chunk only to hydrate it). */
-const HomeCreators = lazy(() => import('./components/home/HomeCreators.jsx'))
-const CreativeTestingSprintPage = lazy(() => import('./CreativeTestingSprintPage.jsx'))
-const UgcVideoAgencyPage = lazy(() => import('./UgcVideoAgencyPage.jsx'))
-const SpokespersonVideoPage = lazy(() => import('./SpokespersonVideoPage.jsx'))
-const OrganicSocialVideoPage = lazy(() => import('./OrganicSocialVideoPage.jsx'))
-const SaasVideoPage = lazy(() => import('./SaasVideoPage.jsx'))
-const OurWorkPage = lazy(() => import('./OurWorkPage.jsx'))
-const CaseStudiesPage = lazy(() => import('./CaseStudiesPage.jsx'))
-const ScalePage = lazy(() => import('./ScalePage.jsx'))
-const RoadmapPage = lazy(() => import('./RoadmapPage.jsx'))
-const FreeHooksPage = lazy(() => import('./FreeHooksPage.jsx'))
-const RiskFreePage = lazy(() => import('./RiskFreePage.jsx'))
-const ProjectApplicationPage = lazy(() => import('./ProjectApplicationPage.jsx'))
-const ReferralsPage = lazy(() => import('./ReferralsPage.jsx'))
-const BlogPage = lazy(() => import('./BlogPage.jsx'))
-const TrustPage = lazy(() => import('./TrustPage.jsx'))
-const AboutPage = lazy(() => import('./AboutPage.jsx'))
-const PressPage = lazy(() => import('./PressPage.jsx'))
-const ContactPage = lazy(() => import('./components/contact/ContactPage.jsx'))
-const BlogArticlePage = lazy(() => import('./BlogArticlePage.jsx'))
-const NotFoundPage = lazy(() => import('./NotFoundPage.jsx'))
+const HomeCreators = lazyPage(() => import('./components/home/HomeCreators.jsx'))
+const CreativeTestingSprintPage = lazyPage(() => import('./CreativeTestingSprintPage.jsx'))
+const UgcVideoAgencyPage = lazyPage(() => import('./UgcVideoAgencyPage.jsx'))
+const SpokespersonVideoPage = lazyPage(() => import('./SpokespersonVideoPage.jsx'))
+const OrganicSocialVideoPage = lazyPage(() => import('./OrganicSocialVideoPage.jsx'))
+const SaasVideoPage = lazyPage(() => import('./SaasVideoPage.jsx'))
+const OurWorkPage = lazyPage(() => import('./OurWorkPage.jsx'))
+const CaseStudiesPage = lazyPage(() => import('./CaseStudiesPage.jsx'))
+const ScalePage = lazyPage(() => import('./ScalePage.jsx'))
+const RoadmapPage = lazyPage(() => import('./RoadmapPage.jsx'))
+const FreeHooksPage = lazyPage(() => import('./FreeHooksPage.jsx'))
+const RiskFreePage = lazyPage(() => import('./RiskFreePage.jsx'))
+const ProjectApplicationPage = lazyPage(() => import('./ProjectApplicationPage.jsx'))
+const ReferralsPage = lazyPage(() => import('./ReferralsPage.jsx'))
+const BlogPage = lazyPage(() => import('./BlogPage.jsx'))
+const TrustPage = lazyPage(() => import('./TrustPage.jsx'))
+const AboutPage = lazyPage(() => import('./AboutPage.jsx'))
+const PressPage = lazyPage(() => import('./PressPage.jsx'))
+const ContactPage = lazyPage(() => import('./components/contact/ContactPage.jsx'))
+const BlogArticlePage = lazyPage(() => import('./BlogArticlePage.jsx'))
+const NotFoundPage = lazyPage(() => import('./NotFoundPage.jsx'))
 // Private, invitation-only creator pages (see PRIVATE_PATHS in src/routes.js). Standalone: no Nav, no Footer.
-const CreatorOnboardingPage = lazy(() => import('./CreatorOnboardingPage.jsx'))
-const CreatorLegalPage = lazy(() => import('./CreatorLegalPage.jsx'))
-const CreatorAdminPage = lazy(() => import('./CreatorAdminPage.jsx'))
+const CreatorOnboardingPage = lazyPage(() => import('./CreatorOnboardingPage.jsx'))
+const CreatorLegalPage = lazyPage(() => import('./CreatorLegalPage.jsx'))
+const CreatorAdminPage = lazyPage(() => import('./CreatorAdminPage.jsx'))
 
 /* Every path here must also be listed in src/routes.js (tests enforce it): the build writes a real
    HTML file per listed path, and the host answers any other URL with HTTP 404. */
@@ -155,8 +156,8 @@ function HashScroller() {
 /* Reserves a screen of height while a route chunk loads, so the footer never jumps. */
 const PageFallback = <div className="min-h-[100svh]" aria-hidden="true" />
 
-export default function App() {
-  const rawPath = typeof window !== 'undefined' ? window.location.pathname.replace(/\/$/, '') || '/' : '/'
+/* Which page this URL renders. One function for the app AND for src/main.jsx's pre-hydration chunk loading, so the two can never disagree. */
+function resolveRoute(rawPath) {
   // /es/pricing → locale 'es', path '/pricing' (the English base path every route above is keyed by). A page that does not exist in the requested
   // language (or a language that is not built yet, like /fr/…) is never faked from English: it renders the not-found page (the host sends a real 404).
   const { locale, basePath } = parsePath(rawPath)
@@ -164,10 +165,23 @@ export default function App() {
   const isBlogPath = basePath === BLOG_PATH || basePath.startsWith(`${BLOG_PATH}/`)
   const translated = locale === 'en' || (BUILT_LOCALES.includes(locale) && (hasTranslation(locale, basePath) || isBlogPath))
   const path = translated ? basePath : '/__not-found__'
-  const Page = resolvePage(path)
-
   // Private creator pages render their own minimal header: no site navigation, footer or sales CTA.
   const PrivatePage = locale === 'en' ? PRIVATE_ROUTES[path] : undefined
+  return { locale, path, Page: resolvePage(path), PrivatePage }
+}
+
+/* Loaders of every code chunk the first render of `pathname` needs (the route's page, and the homepage's lazily loaded creator carousel). src/main.jsx awaits them before
+   hydrating: if one cannot be fetched the prerendered HTML is left untouched instead of being replaced by an error. */
+export function chunkLoadersFor(pathname) {
+  const { locale, path, Page, PrivatePage } = resolveRoute(pathname.replace(/\/$/, '') || '/')
+  const components = path === PATHS.home ? (locale === 'es' ? [] : [HomeCreators]) : [PrivatePage || Page || NotFoundPage]
+  return components.map(loaderOf).filter(Boolean)
+}
+
+export default function App() {
+  const rawPath = typeof window !== 'undefined' ? window.location.pathname.replace(/\/$/, '') || '/' : '/'
+  const { path, Page, PrivatePage } = resolveRoute(rawPath)
+
   if (PrivatePage) {
     return (
       <div className="bg-canvas text-ink min-h-screen antialiased">

@@ -29,6 +29,7 @@ import { selectPublished } from './src/lib/blog/schema.js'
 import { HOME_HERO, HOME_HERO_ES, HOME_HERO_FR, HOME_HERO_AR } from './src/content/homeHero.js'
 import { posterPreloadTag } from './src/lib/images.js'
 import { parseCss, criticalCss, deferStylesheet } from './src/lib/routes/criticalCss.js'
+import { blogBodies, readBaseline, validateRoute } from './src/lib/routes/distValidation.js'
 
 /* Compile the server entry into a throw-away folder INSIDE the project, so Node resolves react,
    react-dom/server etc. from the project's node_modules. Unique per build: builds can run in parallel. */
@@ -70,6 +71,9 @@ export default function staticRoutes() {
 
       const { analyzed } = loadBlogContent()
       const publishedMetas = selectPublished(analyzed.map((a) => a.meta).filter(Boolean))
+      // Every page is checked as it is written (src/lib/routes/pageIntegrity.js): a page that would ship as metadata only, with an empty root, the wrong language, a missing headline or
+      // the wrong canonical/indexing directive fails the BUILD, so it can never reach production (or be announced through IndexNow).
+      const integrity = { ctx: { publishedMetas, bodies: blogBodies(analyzed), baseline: readBaseline() }, problems: [] }
       const paths = allRoutePaths(publishedMetas)
 
       // A translated page loads its language's dictionary chunk before hydrating (src/i18n/dictionaries.lazy.js): preload exactly that chunk from the HTML, so the
@@ -110,10 +114,12 @@ export default function staticRoutes() {
           const page = injectPage(shell, { headHtml, bodyHtml, ssrPath: p, lang: locale === 'en' ? undefined : LOCALES[locale].htmlLang, dir: locale === 'en' ? undefined : LOCALES[locale].dir })
           const file = path.join(outDir, routeFile(p))
           const finalPage = cssRoot ? deferStylesheet(page, cssHref, criticalCss(cssRoot, page, cssCache)) : page
+          integrity.problems.push(...validateRoute(p, finalPage, integrity.ctx))
           fs.mkdirSync(path.dirname(file), { recursive: true })
           fs.writeFileSync(file, finalPage)
         }
         if (allMisses.size && process.env.I18N_MISSES_FILE) fs.writeFileSync(process.env.I18N_MISSES_FILE, JSON.stringify([...allMisses].map((m) => m.split('  ').slice(1).join('  ').replace(/^[a-z]{2}: /, '')).filter((v, i, a) => a.indexOf(v) === i), null, 1))
+        if (integrity.problems.length) throw new Error(`Rendered-content check failed (${integrity.problems.length}). A page must ship real, route-specific content in its HTML (docs/rendering-integrity.md):\n  ${integrity.problems.join('\n  ')}`)
         if (allMisses.size) throw new Error(`Untranslated strings (${allMisses.size}):\n  ${[...allMisses].join('\n  ')}`)
         // The 404 page stays the bare shell (React renders NotFoundPage in the browser). Built from the
         // ORIGINAL shell, captured before dist/index.html was overwritten above.

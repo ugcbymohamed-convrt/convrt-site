@@ -1,0 +1,272 @@
+{
+ "/": {
+  "mainText": 11299
+ },
+ "/about": {
+  "mainText": 5783
+ },
+ "/ar": {
+  "mainText": 10447
+ },
+ "/ar/about": {
+  "mainText": 5833
+ },
+ "/ar/blog": {
+  "mainText": 2801
+ },
+ "/ar/case-studies": {
+  "mainText": 8401
+ },
+ "/ar/case-studies/elyon": {
+  "mainText": 6360
+ },
+ "/ar/case-studies/graspo": {
+  "mainText": 8401
+ },
+ "/ar/contact": {
+  "mainText": 6155
+ },
+ "/ar/creative-growth-roadmap": {
+  "mainText": 2505
+ },
+ "/ar/creator-showcase": {
+  "mainText": 1767
+ },
+ "/ar/legal-notice": {
+  "mainText": 2059
+ },
+ "/ar/press": {
+  "mainText": 3608
+ },
+ "/ar/pricing": {
+  "mainText": 17345
+ },
+ "/ar/privacy": {
+  "mainText": 11927
+ },
+ "/ar/project-application": {
+  "mainText": 475
+ },
+ "/ar/referrals": {
+  "mainText": 6309
+ },
+ "/ar/risk-free-trial": {
+  "mainText": 1890
+ },
+ "/ar/saas-video-production": {
+  "mainText": 7068
+ },
+ "/ar/social-media-video-production": {
+  "mainText": 7099
+ },
+ "/ar/spokesperson-video-production": {
+  "mainText": 6656
+ },
+ "/ar/terms": {
+  "mainText": 7526
+ },
+ "/ar/ugc-video-agency": {
+  "mainText": 11237
+ },
+ "/blog": {
+  "mainText": 4125
+ },
+ "/case-studies": {
+  "mainText": 8333
+ },
+ "/case-studies/elyon": {
+  "mainText": 5713
+ },
+ "/case-studies/graspo": {
+  "mainText": 8333
+ },
+ "/contact": {
+  "mainText": 6616
+ },
+ "/creative-growth-roadmap": {
+  "mainText": 3379
+ },
+ "/creator-admin": {
+  "mainText": 14
+ },
+ "/creator-onboarding": {
+  "mainText": 15
+ },
+ "/creator-onboarding/agreement": {
+  "mainText": 3311
+ },
+ "/creator-onboarding/privacy": {
+  "mainText": 6868
+ },
+ "/creator-showcase": {
+  "mainText": 1878
+ },
+ "/es": {
+  "mainText": 13236
+ },
+ "/es/about": {
+  "mainText": 7134
+ },
+ "/es/blog": {
+  "mainText": 3263
+ },
+ "/es/case-studies": {
+  "mainText": 8824
+ },
+ "/es/case-studies/elyon": {
+  "mainText": 6399
+ },
+ "/es/case-studies/graspo": {
+  "mainText": 8824
+ },
+ "/es/contact": {
+  "mainText": 7658
+ },
+ "/es/creative-growth-roadmap": {
+  "mainText": 3504
+ },
+ "/es/creator-showcase": {
+  "mainText": 1946
+ },
+ "/es/legal-notice": {
+  "mainText": 2400
+ },
+ "/es/press": {
+  "mainText": 4206
+ },
+ "/es/pricing": {
+  "mainText": 20733
+ },
+ "/es/privacy": {
+  "mainText": 14118
+ },
+ "/es/project-application": {
+  "mainText": 592
+ },
+ "/es/referrals": {
+  "mainText": 8841
+ },
+ "/es/risk-free-trial": {
+  "mainText": 2301
+ },
+ "/es/saas-video-production": {
+  "mainText": 9607
+ },
+ "/es/social-media-video-production": {
+  "mainText": 9570
+ },
+ "/es/spokesperson-video-production": {
+  "mainText": 8557
+ },
+ "/es/terms": {
+  "mainText": 9465
+ },
+ "/es/ugc-video-agency": {
+  "mainText": 14172
+ },
+ "/fr": {
+  "mainText": 13700
+ },
+ "/fr/about": {
+  "mainText": 7481
+ },
+ "/fr/blog": {
+  "mainText": 3207
+ },
+ "/fr/case-studies": {
+  "mainText": 8623
+ },
+ "/fr/case-studies/elyon": {
+  "mainText": 6656
+ },
+ "/fr/case-studies/graspo": {
+  "mainText": 8623
+ },
+ "/fr/contact": {
+  "mainText": 8257
+ },
+ "/fr/creative-growth-roadmap": {
+  "mainText": 3565
+ },
+ "/fr/creator-showcase": {
+  "mainText": 1850
+ },
+ "/fr/legal-notice": {
+  "mainText": 2583
+ },
+ "/fr/press": {
+  "mainText": 4594
+ },
+ "/fr/pricing": {
+  "mainText": 20682
+ },
+ "/fr/privacy": {
+  "mainText": 15770
+ },
+ "/fr/project-application": {
+  "mainText": 599
+ },
+ "/fr/referrals": {
+  "mainText": 9112
+ },
+ "/fr/risk-free-trial": {
+  "mainText": 2425
+ },
+ "/fr/saas-video-production": {
+  "mainText": 10459
+ },
+ "/fr/social-media-video-production": {
+  "mainText": 9997
+ },
+ "/fr/spokesperson-video-production": {
+  "mainText": 9424
+ },
+ "/fr/terms": {
+  "mainText": 10289
+ },
+ "/fr/ugc-video-agency": {
+  "mainText": 15388
+ },
+ "/free-hooks": {
+  "mainText": 1057
+ },
+ "/legal-notice": {
+  "mainText": 2122
+ },
+ "/press": {
+  "mainText": 3644
+ },
+ "/pricing": {
+  "mainText": 18052
+ },
+ "/privacy": {
+  "mainText": 12822
+ },
+ "/project-application": {
+  "mainText": 524
+ },
+ "/referrals": {
+  "mainText": 7475
+ },
+ "/risk-free-trial": {
+  "mainText": 2660
+ },
+ "/saas-video-production": {
+  "mainText": 9031
+ },
+ "/scale": {
+  "mainText": 7124
+ },
+ "/social-media-video-production": {
+  "mainText": 8956
+ },
+ "/spokesperson-video-production": {
+  "mainText": 8332
+ },
+ "/terms": {
+  "mainText": 8568
+ },
+ "/ugc-video-agency": {
+  "mainText": 12837
+ }
+}

@@ -11,7 +11,9 @@
     "seo:audit": "node scripts/seo-audit.mjs",
     "brand:check": "node scripts/brand-check.mjs",
     "e2e:creator": "node scripts/e2e-creator-submission.mjs",
-    "indexnow": "node scripts/indexnow/cli.mjs"
+    "indexnow": "node scripts/indexnow/cli.mjs",
+    "validate:dist": "node scripts/validate-dist.mjs",
+    "audit:rendering": "node scripts/audit-rendering.mjs"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",

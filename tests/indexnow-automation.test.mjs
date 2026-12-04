@@ -203,3 +203,24 @@ test('workflow: one at a time, state commits cannot loop, preview/failed deploym
   assert.match(wf, /APPROVE_LARGE: \$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.approve_large \}\}/, 'only a manual dispatch can carry approve_large')
   assert.match(wf, /--verify-live/)
 })
+
+// ── content gate (4 Dec 2026): a page without real content is never announced ─────────────────────────────────────────
+test('content gate: a built page with an empty application root is never sent, stays pending, and the real pages still go out', async () => {
+  const state = await baseline()
+  const spec = baseSpec({ '/blog/hollow': { hollow: true }, '/blog/solid': { h1: 'Solid article' } })
+  const r = await deploy(spec, state)
+  assert.deepEqual(sent(r.api), [U('/blog/solid')], 'only the page with content is submitted')
+  assert.ok(r.report.notLive.some((n) => n.url === U('/blog/hollow') && /no real content/.test(n.why)), 'the hollow page is reported with the reason')
+  assert.ok(r.report.pending.some((p) => p.url === U('/blog/hollow')), 'it stays pending so it is retried after the fix')
+  assert.equal(r.report.status, 'partial')
+})
+
+test('content gate: production serving an empty application root for a URL blocks that URL, even when it matches the build', async () => {
+  const state = await baseline()
+  const spec = baseSpec({ '/blog/live-hollow': { h1: 'Looks fine in the build' } })
+  const built = makeDist(spec)
+  const live = makeDist(baseSpec({ '/blog/live-hollow': { hollow: true } }))
+  const r = await deploy(spec, state, { dist: built, live })
+  assert.equal(sent(r.api).length, 0)
+  assert.ok(r.report.notLive.some((n) => n.url === U('/blog/live-hollow') && /(no real content|differs)/.test(n.why)), JSON.stringify(r.report.notLive))
+})

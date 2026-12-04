@@ -70,6 +70,12 @@ jobs:
       # Same build as production (the deployed commit for deployment events, main for schedule/manual runs).
       - run: npm run build
 
+      # Content gate: nothing is announced unless every built page carries real, route-specific content (not an empty application root or metadata only), in the right
+      # language, with the right canonical and indexing directives (scripts/validate-dist.mjs; the build itself already fails on the same checks). A failure stops the job
+      # before any URL is submitted; the changed URLs stay pending and are retried after the fix.
+      - name: Validate rendered content
+        run: node scripts/validate-dist.mjs --dist dist
+
       - name: Load saved state
         run: |
           mkdir -p .indexnow-state

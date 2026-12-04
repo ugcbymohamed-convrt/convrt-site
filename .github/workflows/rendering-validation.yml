@@ -1,0 +1,69 @@
+# Rendering validation: every change must keep shipping real, route-specific content in the HTML of every page, and that content must survive JavaScript.
+# Background (4 Dec 2026): Search Console rendered /ar/case-studies/graspo as an empty page. The HTML was complete; the app removed it in the browser when a lazily loaded
+# chunk failed. See docs/rendering-integrity.md.
+#
+#   1. npm run build            fails on any page that would ship an empty root, no headline/main text, the wrong language, canonical or indexing directive
+#   2. validate-dist            the same checks over the finished dist/ (also the gate the IndexNow workflow runs before announcing anything)
+#   3. npm test                 the whole test suite, including tests/rendering-integrity.test.mjs
+#   4. audit-rendering          a real Chromium loads every built page: content must be present with JavaScript on and off, and must NOT disappear when a lazily loaded
+#                               chunk fails, the language dictionary fails, every script is blocked, or a browser API is missing
+name: Rendering validation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: rendering-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  rendering:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VITE_GTM_ID: ${{ vars.VITE_GTM_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build (fails on any page without real content)
+        run: npm run build
+
+      - name: Validate rendered content of every page
+        run: node scripts/validate-dist.mjs --dist dist
+
+      - name: Tests
+        run: npm test
+
+      - name: Install a browser
+        run: |
+          npm i --no-save --no-audit --no-fund playwright-core@1.65.1
+          npx playwright-core install --with-deps chromium
+
+      - name: Serve the build
+        run: |
+          node scripts/serve-dist.mjs dist 4871 &
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:4871/ && break; sleep 1; done
+
+      - name: Browser audit (content survives JavaScript, failed chunks, a missing browser API)
+        run: node scripts/audit-rendering.mjs --base http://localhost:4871 --urls dist --dist dist --conditions js,nojs --faults --exclude '^/creator-' --concurrency 4 --out rendering-audit.json
+
+      - name: Upload the audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendering-audit
+          path: rendering-audit.json
+          if-no-files-found: ignore
