@@ -225,6 +225,7 @@ test('content gate: production serving an empty application root for a URL block
   const r = await deploy(spec, state, { dist: built, live })
   assert.equal(sent(r.api).length, 0)
   assert.ok(r.report.notLive.some((n) => n.url === U('/blog/live-hollow') && /(no real content|differs)/.test(n.why)), JSON.stringify(r.report.notLive))
+})
 
 /* Day3 (4 Dec 2026): 8 new pages + 16 related-link edits were reported as 49 changes because 25 UNTOUCHED pages had their own-part hashes move:
    a card block became "shared" (>= sharedMinPages pages) or stopped being shared as other pages changed. Identical pages are not changes. */
