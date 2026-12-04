@@ -10,7 +10,7 @@ translationGroup: creative-testing-playbook
 image: /blog/creative-testing-playbook/creative-testing-playbook.webp
 imageAlt: "Marketing team reviewing creative plans on a laptop."
 ogImage: /blog/creative-testing-playbook/creative-testing-playbook-og.webp
-related: [video-advertising-statistics-2026, ai-ugc-vs-human-creators, creative-fatigue]
+related: [video-advertising-statistics-2026, why-ugc-ads-arent-converting, creative-fatigue]
 seoTitle: "Creative Testing Playbook for Brands | CONVRT Studio"
 metaDescription: "Learn how to test ad concepts, hooks and creative variations, measure video performance and build a repeatable creative testing process for your brand."
 faq:
