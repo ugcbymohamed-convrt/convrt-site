@@ -78,7 +78,8 @@ export async function runIndexNow({
   report.approveLarge = Boolean(approveLarge)
   report.approvalRequired = submit.length > LIMITS.maxAutoUrls
   report.sharedOnly = d.notes.sharedOnly
-  log({ level: 'info', event: 'diff', candidates: submit.length, excluded: report.excluded.length, byReason: report.counts, sharedOnlyPages: d.notes.sharedOnly.length })
+  report.reclassified = d.notes.reclassified
+  log({ level: 'info', event: 'diff', candidates: submit.length, excluded: report.excluded.length, byReason: report.counts, sharedOnlyPages: d.notes.sharedOnly.length, reclassifiedPages: d.notes.reclassified.length })
 
   if (!submit.length) {
     if (dryRun) { report.status = 'dry-run'; return { state, report } }
@@ -193,6 +194,7 @@ export function formatReport(r) {
   else lines.push('API responses: none (no request was made)', '')
   if (r.pending?.length) lines.push('Pending: ' + r.pending.map((x) => `${x.url} (${x.why})`).join('; '), '')
   if (r.excluded?.length) lines.push(`Excluded by the owner (not sent, not counted, baseline advanced): ${r.excluded.map((x) => `${x.url}${x.reason ? ` (${x.reason})` : ''}`).join('; ')}`, '')
+  if (r.reclassified?.length) lines.push(`${r.reclassified.length} page(s) were not submitted: their content is identical, only the shared-block classification moved because other pages changed.`, '')
   if (r.sharedOnly?.length) lines.push(`Shared-component changes on ${r.sharedOnly.length} page(s) were not submitted (no page-specific change).`, '')
   if (n(r.rejected)) lines.push('Invalid: ' + r.rejected.map((x) => `${x.url} (${x.reason})`).join('; '), '')
   lines.push('_HTTP 200/202 means IndexNow received the URL. It does not mean the page was crawled, indexed or ranked._')
