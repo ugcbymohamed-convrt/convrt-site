@@ -19,7 +19,7 @@ export const LIMITS = {
   baseBackoffMs: 2000, // 2s, 4s, 8s (+ jitter); a Retry-After header wins
   maxBackoffMs: 60000,
   debounceMs: 5 * 60 * 1000, // FAQ: wait at least 5 minutes before resubmitting the same URL
-  maxAutoUrls: 30, // a deploy that changes more URLs than this is held for a human (never "submit everything")
+  maxAutoUrls: 40, // THE approval threshold (owner decision 4 Dec 2026, was 30): up to this many verified URLs in the whole pending batch are sent automatically; more is HELD for `approve_large`. A held batch is never split.
   sharedMinPages: 6, // a block identical on at least this many pages of one language counts as shared chrome, not page content
 }
 

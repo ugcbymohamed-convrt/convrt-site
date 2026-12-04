@@ -57,6 +57,10 @@ export function makeDist(spec, { extra = {} } = {}) {
     fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true })
     fs.writeFileSync(path.join(dir, file), pageHtml(route, o))
   }
+  // What production serves next to the pages: a sitemap of every indexable canonical page, and a robots.txt that allows crawling.
+  const loc = Object.entries(spec).filter(([r, o]) => o !== null && !String(o.robots ?? '').includes('noindex') && !o.canonical).map(([r]) => (r === '/' ? `${SITE}/` : `${SITE}${r.replace(/\/$/, '')}`))
+  fs.writeFileSync(path.join(dir, 'sitemap.xml'), `<?xml version="1.0"?><urlset>${loc.map((u) => `<url><loc>${u}</loc></url>`).join('')}</urlset>`)
+  fs.writeFileSync(path.join(dir, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`)
   fs.writeFileSync(path.join(dir, '404.html'), '<html><head><title>Page not found | CONVRT</title><meta name="robots" content="noindex, follow" /></head><body></body></html>')
   for (const [f, content] of Object.entries(extra)) fs.writeFileSync(path.join(dir, f), content)
   return dir
@@ -89,6 +93,8 @@ export function liveFetch(dir, { redirects = [] } = {}) {
     const p = u.pathname.length > 1 ? u.pathname.replace(/\/$/, '') : '/'
     const red = redirects.find((r) => r.source === p)
     if (red) return respond(308, '', { location: red.destination })
+    const asset = path.join(dir, p.slice(1))
+    if (/^\/(robots\.txt|sitemap[^/]*\.xml)$/.test(p)) return fs.existsSync(asset) ? respond(200, fs.readFileSync(asset, 'utf8'), { 'content-type': 'text/plain' }) : respond(404)
     const file = path.join(dir, p === '/' ? 'index.html' : `${p.slice(1)}/index.html`)
     if (fs.existsSync(file)) return respond(200, fs.readFileSync(file, 'utf8'), { 'content-type': 'text/html' })
     return respond(404)

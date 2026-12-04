@@ -73,6 +73,10 @@ export async function runIndexNow({
   report.excluded = d.submit.filter((e) => excludedUrls.has(e.url)).map((e) => ({ url: e.url, reason: excludedUrls.get(e.url), change: e.reason }))
   report.submit = submit
   report.counts = summarize(d)
+  report.unchanged = d.notes.unchanged
+  report.limit = LIMITS.maxAutoUrls
+  report.approveLarge = Boolean(approveLarge)
+  report.approvalRequired = submit.length > LIMITS.maxAutoUrls
   report.sharedOnly = d.notes.sharedOnly
   log({ level: 'info', event: 'diff', candidates: submit.length, excluded: report.excluded.length, byReason: report.counts, sharedOnlyPages: d.notes.sharedOnly.length })
 
@@ -114,6 +118,7 @@ export async function runIndexNow({
   }
 
   report.submitted = res.submitted
+  report.accepted = res.batches.filter((b) => b.status === 202).flatMap((b) => b.urls)
   report.failed = res.failed
   const okUrls = new Set(res.submitted)
   const rejectedUrls = new Set(res.rejected.map((r) => r.url))
@@ -130,6 +135,7 @@ export async function runIndexNow({
 
   st.baseline = { sha, at, manifest: mergeBaseline(prev, next, revert) }
   report.pendingKeys = [...revert]
+  report.pending = submit.filter((e) => revert.has(e.key)).map((e) => ({ url: e.url, why: report.notLive.find((n) => n.url === e.url)?.why ?? report.failed.find((f) => f.url === e.url)?.outcome ?? 'pending' }))
   const status = !res.submitted.length ? 'failed' : revert.size ? 'partial' : 'submitted'
   record(status)
   return { state: st, report }
@@ -160,23 +166,35 @@ export async function submitManual(urls, { state = emptyState(), distDir, vercel
   return { state: dryRun ? state : st, result: { ...res, rejected: [...rejected, ...ineligible] } }
 }
 
+const CHANGE_LABEL = { new: 'New', updated: 'Updated', removed: 'Deleted (404/410)', redirected: 'Deleted (permanent redirect)', deindexed: 'Deleted (now noindex)', canonicalized: 'Deleted (canonical moved)' }
+
 export function formatReport(r) {
   const lines = [`### IndexNow — ${r.status}`, '']
   if (r.note) lines.push(r.note, '')
-  lines.push(`Commit \`${(r.sha || '').slice(0, 7) || 'n/a'}\` · ${r.at}`, '')
-  if (r.submit?.length) {
-    lines.push('| URL | Change | Result |', '|---|---|---|')
-    const ok = new Set(r.submitted), bad = new Map(r.failed.map((f) => [f.url, f])), nl = new Map(r.notLive.map((n) => [n.url, n.why]))
-    for (const s of r.submit) {
-      const res = r.status === 'dry-run' ? 'dry run (not sent)' : r.status === 'held' ? 'held' : ok.has(s.url) ? 'received by IndexNow' : bad.has(s.url) ? `failed (${bad.get(s.url).outcome})` : nl.has(s.url) ? `not live yet: ${nl.get(s.url)}` : 'pending'
-      lines.push(`| ${s.url} | ${s.reason}${s.components ? ` (${s.components.join(', ')})` : ''} | ${res} |`)
+  lines.push(`Deployment commit \`${(r.sha || '').slice(0, 7) || 'n/a'}\` · ${r.at}`, '')
+  const submit = r.submit ?? []
+  const ok = new Set(r.submitted ?? []), bad = new Map((r.failed ?? []).map((f) => [f.url, f])), nl = new Map((r.notLive ?? []).map((n) => [n.url, n.why]))
+  const bucket = (reasons) => submit.filter((s) => reasons.includes(s.reason))
+  if (r.approvalRequired !== undefined) lines.push(`Manual approval: ${r.approvalRequired ? (r.approveLarge ? `required (${submit.length} URLs > ${r.limit}) and GIVEN with approve_large` : `REQUIRED (${submit.length} URLs > ${r.limit}); nothing was sent`) : `not required (${submit.length} URL${submit.length === 1 ? '' : 's'}, automatic limit ${r.limit})`}`, '')
+  const groups = [['Newly discovered URLs', ['new']], ['Updated URLs', ['updated']], ['Deleted URLs', ['removed', 'redirected', 'deindexed', 'canonicalized']]]
+  for (const [title, reasons] of groups) {
+    const g = bucket(reasons)
+    if (!g.length) continue
+    lines.push(`**${title} (${g.length})**`, '', '| URL | Change | Result |', '|---|---|---|')
+    for (const s of g) {
+      const res = r.status === 'dry-run' ? 'dry run (not sent)' : r.status === 'held' ? 'held' : ok.has(s.url) ? (r.accepted?.includes(s.url) ? 'received, key validation pending (HTTP 202)' : 'received by IndexNow (HTTP 200)') : bad.has(s.url) ? `failed (${bad.get(s.url).outcome})` : nl.has(s.url) ? `not live/eligible yet: ${nl.get(s.url)}` : 'pending'
+      lines.push(`| ${s.url} | ${CHANGE_LABEL[s.reason] ?? s.reason}${s.components ? ` (${s.components.join(', ')})` : ''} | ${res} |`)
     }
     lines.push('')
   }
+  const n = (a) => a?.length ?? 0
+  lines.push('**Summary**', '', `- Successfully submitted: ${n(r.submitted) - n(r.accepted)}`, `- Submitted, awaiting key validation (HTTP 202): ${n(r.accepted)}`, `- Skipped, unchanged: ${r.unchanged ?? 0}`, `- Invalid (rejected before sending): ${n(r.rejected)}`, `- Failed submissions: ${n(r.failed)}`, `- Remaining pending (retried automatically by the next run): ${n(r.pending)}`, `- Excluded by the owner: ${n(r.excluded)}`, '')
   if (r.responses?.length) lines.push('API responses: ' + r.responses.map((x) => `${x.status ?? 'n/a'} ${x.outcome} (${x.urls} URL${x.urls === 1 ? '' : 's'}, ${x.attempts} attempt${x.attempts === 1 ? '' : 's'})`).join('; '), '')
+  else lines.push('API responses: none (no request was made)', '')
+  if (r.pending?.length) lines.push('Pending: ' + r.pending.map((x) => `${x.url} (${x.why})`).join('; '), '')
   if (r.excluded?.length) lines.push(`Excluded by the owner (not sent, not counted, baseline advanced): ${r.excluded.map((x) => `${x.url}${x.reason ? ` (${x.reason})` : ''}`).join('; ')}`, '')
   if (r.sharedOnly?.length) lines.push(`Shared-component changes on ${r.sharedOnly.length} page(s) were not submitted (no page-specific change).`, '')
-  if (r.rejected?.length) lines.push('Rejected: ' + r.rejected.map((x) => `${x.url} (${x.reason})`).join('; '), '')
+  if (n(r.rejected)) lines.push('Invalid: ' + r.rejected.map((x) => `${x.url} (${x.reason})`).join('; '), '')
   lines.push('_HTTP 200/202 means IndexNow received the URL. It does not mean the page was crawled, indexed or ranked._')
   return lines.join('\n')
 }

@@ -1,7 +1,8 @@
 // Run with: node --test tests/indexnow-exclusions.test.mjs
-// EXCLUDED URLs (scripts/indexnow/exclusions.json, owner decision 2026-12-02): never sent, never counted toward the 30-URL limit, and their fingerprint advances with the
+// EXCLUDED URLs (scripts/indexnow/exclusions.json, owner decision 2026-12-02): never sent, never counted toward the large-batch limit, and their fingerprint advances with the
 // baseline so an excluded page can never be detected again, hold a run or make the workflow fail. Mocks only: nothing here calls the live API.
 import test from 'node:test'
+import { LIMITS } from '../scripts/indexnow/config.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -62,11 +63,11 @@ test('excluded URLs do not count toward the large-batch limit; the safeguard sti
   const privacy = {}
   for (let i = 0; i < 4; i++) privacy[['/privacy', '/es/privacy', '/terms', '/about'][i]] = { paragraphs: [`Changed ${i}.`] }
   const many = { ...privacy }
-  for (let i = 0; i < 28; i++) many[`/blog/post-${i}`] = { h1: `Post ${i}` }
-  // 28 blog posts + /terms + /about = 30 sendable (at the limit), + 2 excluded privacy pages = 32 changed: not held because excluded pages do not count
+  for (let i = 0; i < LIMITS.maxAutoUrls - 2; i++) many[`/blog/post-${i}`] = { h1: `Post ${i}` }
+  // (limit - 2) blog posts + /terms + /about = exactly the limit sendable, + 2 excluded privacy pages = limit + 2 changed: not held because excluded pages do not count
   const ok = await deploy(baseSpec(), baseSpec(many), { exclude: [{ url: U('/privacy') }, { url: U('/es/privacy') }] })
   assert.equal(ok.report.status, 'submitted')
-  assert.equal(sent(ok.api).length, 30)
+  assert.equal(sent(ok.api).length, LIMITS.maxAutoUrls)
   // one more sendable URL tips it over the limit: held, then released only by explicit approval
   many['/blog/post-extra'] = { h1: 'Extra' }
   const held = await deploy(baseSpec(), baseSpec(many), { exclude: [{ url: U('/privacy') }, { url: U('/es/privacy') }] })
@@ -75,5 +76,5 @@ test('excluded URLs do not count toward the large-batch limit; the safeguard sti
   const approved = await deploy(baseSpec(), baseSpec(many), { exclude: [{ url: U('/privacy') }, { url: U('/es/privacy') }], approveLarge: true })
   assert.equal(approved.report.status, 'submitted')
   assert.ok(!sent(approved.api).includes(U('/privacy')))
-  assert.equal(sent(approved.api).length, 31)
+  assert.equal(sent(approved.api).length, LIMITS.maxAutoUrls + 1)
 })

@@ -3,6 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { runIndexNow, emptyState, submitManual } from '../scripts/indexnow/run.mjs'
+import { LIMITS } from '../scripts/indexnow/config.mjs'
 import { readInventory } from '../scripts/indexnow/inventory.mjs'
 import { buildManifest } from '../scripts/indexnow/manifest.mjs'
 import { diffManifests } from '../scripts/indexnow/diff.mjs'
@@ -162,14 +163,14 @@ test('a translation-dictionary change that rewrites the text of every page in on
 
 test('more URLs than the automatic limit: nothing is sent, the baseline does not advance, approval releases it', async () => {
   const many = {}
-  for (let i = 0; i < 35; i++) many[`/blog/post-${i}`] = { h1: `Post ${i}` }
+  for (let i = 0; i < LIMITS.maxAutoUrls + 5; i++) many[`/blog/post-${i}`] = { h1: `Post ${i}` }
   const held = await deploy(baseSpec(), baseSpec(many))
   assert.equal(held.report.status, 'held')
   assert.equal(held.api.calls.length, 0)
   assert.deepEqual(held.state ?? held.base, held.base)
   const approved = await deploy(baseSpec(), baseSpec(many), { approveLarge: true })
   assert.equal(approved.report.status, 'submitted')
-  assert.equal(sent(approved.api).length, 35)
+  assert.equal(sent(approved.api).length, LIMITS.maxAutoUrls + 5)
 })
 
 test('duplicate deployment events are processed once', async () => {
