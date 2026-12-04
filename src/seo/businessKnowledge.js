@@ -431,6 +431,25 @@ export const USAGE_RIGHTS = {
       'CONVRT Studio can arrange creator-account advertising permissions, such as TikTok Spark Ads and Meta partnership ads, where available.',
     notIncluded:
       'These permissions are separate from the standard usage rights for the finished video assets, are not included automatically in every package, and are not granted indefinitely. Pricing varies and is confirmed individually.',
+    /* Creator whitelisting (owner-confirmed 2026-12-04): the industry term for running paid ads through a creator's own account or
+       identity. It is the same arrangement as the creator-account advertising above (Spark Ads, partnership ads), so every public
+       mention must stay inside these limits: an OPTIONAL service, never automatically part of a package, never promised for every
+       creator, and always subject to the three conditions below. Blog articles, FAQs and future copy read from here. */
+    whitelisting: {
+      name: 'Creator whitelisting',
+      optional: true,
+      summary:
+        'Creator whitelisting, also called creator-account advertising, is available as an optional service. It lets a brand run paid ads through a creator\'s own social account or identity.',
+      conditions: [
+        'the creator\'s consent',
+        'platform permissions and eligibility',
+        'the applicable commercial agreement',
+      ],
+      conditionsText:
+        'It is subject to the creator\'s consent, platform permissions and the applicable commercial agreement.',
+      notIncluded:
+        'Whitelisting is not included automatically in any package, and not every creator is eligible or willing. Duration and pricing are confirmed individually.',
+    },
   },
 }
 
@@ -586,6 +605,8 @@ export const OWNER_REVIEW_FLAGS = [
                                          (none left after the owner's review of 2026-11-21)
    The wording of every claim is unchanged by the Batch 2 review (2026-11-21); `proposed` is a conservative replacement for the owner to approve, never applied. */
 export const PUBLIC_CLAIMS = [
+  { id: 'creator-whitelisting', claim: 'Creator whitelisting is available as an optional service, subject to creator consent, platform permissions and the applicable commercial agreement.', appears: 'blog articles (UGC whitelisting guide, usage-rights guide, UGC platform comparison); data for future copy', source: 'owner-confirmed 2026-12-04', status: 'owner-confirmed',
+    note: 'Never say or imply it is included automatically in every package, that every creator is eligible, that it is unlimited in time, or that it has a fixed price. It is the same arrangement as creator-account advertising (Spark Ads, partnership ads): the existing pricing-page and FAQ wording stays as is, and its es/fr/ar translations are untouched. Source: USAGE_RIGHTS.creatorAccountAds.whitelisting.' },
   /* The four statistics below are the founder's combined professional experience, NOT CONVRT-Studio-only (owner, 2026-11-22). Their numbers and the verified basis of the returning-client
      percentage are unchanged; only the attribution on the pages changed. The 13 logos are separate (verified relationships authorised for display). */
   { id: 'founder-experience-scope', claim: `${CONVRT_STATS.videos} videos, ${CONVRT_STATS.clients} clients, ${CONVRT_STATS.views} views and ${CONVRT_STATS.returningClients} returning clients are ${FOUNDER_EXPERIENCE.scope}.`, appears: 'homepage credibility strip and final CTA strip; /pricing stats row; About "The founder\'s experience"', source: 'owner-confirmed 2026-11-22 (all four figures)', status: 'owner-confirmed',

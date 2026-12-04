@@ -9,13 +9,15 @@
    node scripts/indexnow/cli.mjs reconcile [--dist dist]
    node scripts/indexnow/cli.mjs eligible [--dist dist]            (the canonical indexable URLs, one per line)
 
-   Exit codes: 0 done / nothing to do · 1 submission failed (state saved; the next run retries) · 2 bad usage · 3 held for approval (too many URLs) */
+   Exit codes: 0 done / nothing to do · 1 submission failed (state saved; the next run retries) · 2 bad usage · 3 held for approval (too many URLs)
+               · 4 the outdated baseline could not be rebuilt for comparison (nothing sent, state untouched, retried by the next run) */
 
 import fs from 'node:fs'
 import path from 'node:path'
 import { runIndexNow, submitManual, emptyState, formatReport } from './run.mjs'
 import { readInventory, readSitemaps, urlKey } from './inventory.mjs'
 import { buildManifest } from './manifest.mjs'
+import { baselineIsOutdated, buildReferenceManifest } from './reference.mjs'
 import { verifyKeyFile } from './client.mjs'
 import { SITE_URL, KEY_LOCATION } from './config.mjs'
 
@@ -52,9 +54,25 @@ const loadState = () => readJson(stateFile) ?? emptyState()
 async function main() {
   if (cmd === 'run') {
     if (!fs.existsSync(path.join(dist, 'index.html'))) { console.error(`No build at ${dist}/ — run "npm run build" first.`); return 2 }
+    const savedState = loadState()
+    const sha = flags.sha ?? process.env.GITHUB_SHA ?? ''
+    let sinceManifest = readJson(flags['since-manifest'])
+    if (!sinceManifest && baselineIsOutdated(savedState)) {
+      // The saved fingerprints use an older format: rebuild the baseline's own commit with the current code (scripts/indexnow/reference.mjs). Automatic, no input.
+      const baseSha = savedState.baseline.sha
+      try {
+        sinceManifest = baseSha && baseSha === sha ? buildManifest(readInventory(dist, { vercelJson })) : buildReferenceManifest(baseSha, { workdir: flags['reference-dir'], log })
+        log({ event: 'reference-ready', baseline: baseSha, pages: Object.keys(sinceManifest.pages).length })
+      } catch (e) {
+        const md = `### IndexNow — reference-failed\n\nThe saved baseline (commit \`${String(baseSha).slice(0, 7)}\`) uses an older fingerprint format and could not be rebuilt for comparison: ${e.message}\n\nNothing was sent and the saved state was not changed. The next run (next deployment or the 6-hourly check) tries again.`
+        console.log(`\n${md}\n`)
+        if (flags.report) fs.writeFileSync(flags.report, `${md}\n`)
+        return 4
+      }
+    }
     const { state, report } = await runIndexNow({
-      distDir: dist, vercelJson, state: loadState(), sha: flags.sha ?? process.env.GITHUB_SHA ?? '', deployment: flags.deployment ? String(flags.deployment) : '',
-      dryRun: Boolean(flags['dry-run']), approveLarge: Boolean(flags['approve-large']), sinceManifest: readJson(flags['since-manifest']), exclude: loadExclusions(flags.exclusions),
+      distDir: dist, vercelJson, state: savedState, sha, deployment: flags.deployment ? String(flags.deployment) : '',
+      dryRun: Boolean(flags['dry-run']), approveLarge: Boolean(flags['approve-large']), sinceManifest, exclude: loadExclusions(flags.exclusions),
       verifyLive: Boolean(flags['verify-live']), fetchImpl: fetch, log,
     })
     const md = formatReport(report)

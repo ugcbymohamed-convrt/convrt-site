@@ -7,7 +7,7 @@
      submitted          URLs sent and accepted (HTTP 200/202: received, not indexed)
      partial            some URLs sent, some failed or were not live yet; those stay pending and are retried by the next run
      failed             nothing could be sent
-     held               more URLs changed than LIMITS.maxAutoUrls: nothing sent, state untouched, a person must approve
+     held               more URLs changed than LIMITS.maxAutoUrls (or more removals than LIMITS.maxAutoRemovals): nothing sent, state untouched, a person must approve
    EXCLUDED URLs (scripts/indexnow/exclusions.json, owner decision): never sent, never counted toward the large-batch limit, and their fingerprint DOES advance with the
    baseline, so an excluded page is not detected again and cannot make a later run fail, hold or retry.
      duplicate          this deployment id was already processed
@@ -23,6 +23,7 @@ import { LIMITS } from './config.mjs'
 export const emptyState = () => ({ version: 1, baseline: null, lastSubmitted: {}, history: [], processed: [] })
 
 const keep = (arr, n) => arr.slice(-n)
+const REMOVAL_REASONS = ['removed', 'redirected', 'deindexed', 'canonicalized']
 
 /* Next baseline: the new build, except for pages whose notification did not go through (they keep their OLD entry so the next run detects the same change again). */
 export function mergeBaseline(prev, next, revertKeys) {
@@ -76,7 +77,10 @@ export async function runIndexNow({
   report.unchanged = d.notes.unchanged
   report.limit = LIMITS.maxAutoUrls
   report.approveLarge = Boolean(approveLarge)
-  report.approvalRequired = submit.length > LIMITS.maxAutoUrls
+  const removals = submit.filter((e) => REMOVAL_REASONS.includes(e.reason)).length
+  report.removalLimit = LIMITS.maxAutoRemovals
+  report.approvalReason = submit.length > LIMITS.maxAutoUrls ? 'total' : removals > LIMITS.maxAutoRemovals ? 'removals' : null
+  report.approvalRequired = report.approvalReason !== null
   report.sharedOnly = d.notes.sharedOnly
   report.reclassified = d.notes.reclassified
   log({ level: 'info', event: 'diff', candidates: submit.length, excluded: report.excluded.length, byReason: report.counts, sharedOnlyPages: d.notes.sharedOnly.length, reclassifiedPages: d.notes.reclassified.length })
@@ -88,10 +92,12 @@ export async function runIndexNow({
     return { state: st, report }
   }
 
-  if (submit.length > LIMITS.maxAutoUrls && !approveLarge) {
+  if (report.approvalRequired && !approveLarge) {
     report.status = 'held'
-    report.note = `${submit.length} URLs changed (limit ${LIMITS.maxAutoUrls}). Nothing was sent; the baseline was not advanced. Review the list, then re-run with approve_large.`
-    log({ level: 'error', event: 'held', count: submit.length, limit: LIMITS.maxAutoUrls })
+    report.note = report.approvalReason === 'removals'
+      ? `${removals} URLs were deleted, redirected or de-indexed (limit ${LIMITS.maxAutoRemovals}). That is unexpected after a normal publication. Nothing was sent; the baseline was not advanced. Check the deployment, then re-run with approve_large if it is intended.`
+      : `${submit.length} URLs changed (limit ${LIMITS.maxAutoUrls}). Nothing was sent; the baseline was not advanced. Review the list, then re-run with approve_large.`
+    log({ level: 'error', event: 'held', count: submit.length, limit: LIMITS.maxAutoUrls, removals, reason: report.approvalReason })
     return { state, report }
   }
 
@@ -182,7 +188,7 @@ export function formatReport(r) {
   const submit = r.submit ?? []
   const ok = new Set(r.submitted ?? []), bad = new Map((r.failed ?? []).map((f) => [f.url, f])), nl = new Map((r.notLive ?? []).map((n) => [n.url, n.why]))
   const bucket = (reasons) => submit.filter((s) => reasons.includes(s.reason))
-  if (r.approvalRequired !== undefined) lines.push(`Manual approval: ${r.approvalRequired ? (r.approveLarge ? `required (${submit.length} URLs > ${r.limit}) and GIVEN with approve_large` : `REQUIRED (${submit.length} URLs > ${r.limit}); nothing was sent`) : `not required (${submit.length} URL${submit.length === 1 ? '' : 's'}, automatic limit ${r.limit})`}`, '')
+  if (r.approvalRequired !== undefined) lines.push(`Manual approval: ${r.approvalRequired ? (r.approvalReason === 'removals' ? (r.approveLarge ? `required (more than ${r.removalLimit} deleted/redirected/de-indexed URLs) and GIVEN with approve_large` : `REQUIRED (more than ${r.removalLimit} deleted/redirected/de-indexed URLs); nothing was sent`) : r.approveLarge ? `required (${submit.length} URLs > ${r.limit}) and GIVEN with approve_large` : `REQUIRED (${submit.length} URLs > ${r.limit}); nothing was sent`) : `not required (${submit.length} URL${submit.length === 1 ? '' : 's'}, automatic limit ${r.limit})`}`, '')
   const groups = [['Newly discovered URLs', ['new']], ['Updated URLs', ['updated']], ['Deleted URLs', ['removed', 'redirected', 'deindexed', 'canonicalized']]]
   for (const [title, reasons] of groups) {
     const g = bucket(reasons)

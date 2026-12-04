@@ -37,3 +37,12 @@ Rules
 
 ## Brand name
 Always refer to the business as CONVRT Studio. Never shorten the brand name to CONVRT or change its capitalisation. This applies to every locale, all website content, metadata, structured data, blog articles and future marketing materials. `BRAND.name` (= `BRAND_NAME` from `src/brand.js`) is the only name in structured data; `BRAND.shortName` and the Organization `alternateName` "CONVRT" were removed (Dec 2026). The Organization `@id` (`https://www.convrt.studio/#organization`) is the same in every locale. See `docs/brand-name.md`.
+
+## Creator whitelisting (owner-confirmed 2026-12-04)
+
+`USAGE_RIGHTS.creatorAccountAds.whitelisting` in `src/seo/businessKnowledge.js` is the single source for how the site and articles describe creator whitelisting (running paid ads through a creator's own account or identity).
+
+- It is an **optional service**, subject to the **creator's consent**, **platform permissions** and **the applicable commercial agreement**.
+- It is **not included automatically in any package**, **not every creator is eligible**, and duration and price are confirmed individually.
+- It is the same arrangement as the existing "creator-account advertising" (Spark Ads, partnership ads). The existing pricing-page and FAQ strings were left untouched because their es/fr/ar translations are keyed to them; new copy should reuse `whitelisting.summary`, `conditionsText` and `notIncluded`.
+- The claims register entry is `creator-whitelisting` in `PUBLIC_CLAIMS`; guarded by `tests/creator-whitelisting.test.mjs`.

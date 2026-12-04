@@ -1,4 +1,4 @@
-/* Fully automatic IndexNow policy (owner decision 4 Dec 2026): 1-40 verified URLs go out on their own, more than 40 in the whole pending batch needs approve_large,
+/* Fully automatic IndexNow policy (owner decision 4 Dec 2026): 1-60 verified URLs go out on their own (raised from 40 on 4 Dec 2026), more than 60 in the whole pending batch needs approve_large,
    zero changes make no API request. Every scenario runs on synthetic builds with mocked IndexNow and a mocked production site: nothing here touches the network.
    Run with: node --test tests/indexnow-automation.test.mjs */
 import test from 'node:test'
@@ -30,10 +30,11 @@ async function deploy(spec, state, { script = [200], live, dist, deployment = 'd
 }
 const sent = (api) => api.calls.flatMap((c) => c.body.urlList)
 
-test('the approval threshold lives in one place and is 40', () => {
-  assert.equal(LIMITS.maxAutoUrls, 40)
+test('the approval threshold lives in one place and is 60 (5 articles x 4 languages = 20 new + up to 40 reciprocal edits)', () => {
+  assert.equal(LIMITS.maxAutoUrls, 60)
+  assert.equal(LIMITS.maxAutoRemovals, 10)
   for (const f of ['run.mjs', 'cli.mjs', 'client.mjs', 'diff.mjs', 'live.mjs']) {
-    assert.doesNotMatch(fs.readFileSync(new URL(`../scripts/indexnow/${f}`, import.meta.url), 'utf8'), /\b(30|40)\b\s*(URLs|urls)|maxAutoUrls\s*[:=]\s*\d/, `${f} must read LIMITS.maxAutoUrls, not hard-code it`)
+    assert.doesNotMatch(fs.readFileSync(new URL(`../scripts/indexnow/${f}`, import.meta.url), 'utf8'), /\b(30|40|60)\b\s*(URLs|urls)|maxAutoUrls\s*[:=]\s*\d/, `${f} must read LIMITS.maxAutoUrls, not hard-code it`)
   }
 })
 
@@ -47,21 +48,49 @@ test('a normal editorial batch (5 articles x 4 languages = 20 new URLs) is sent 
   assert.match(formatReport(r.report), /Manual approval: not required \(20 URLs/)
 })
 
-test('exactly 40 URLs are sent automatically; 41 are held as a whole (nothing sent, state untouched, never split)', async () => {
+test('exactly the limit is sent automatically; one more is held as a whole (nothing sent, state untouched, never split)', async () => {
+  const N = LIMITS.maxAutoUrls
   const state = await baseline()
-  const at40 = await deploy(baseSpec(posts(40)), state)
-  assert.equal(at40.report.status, 'submitted')
-  assert.equal(sent(at40.api).length, 40)
-  const at41 = await deploy(baseSpec(posts(41)), state)
-  assert.equal(at41.report.status, 'held')
-  assert.equal(at41.api.calls.length, 0, 'no partial request of 40 + 1')
-  assert.deepEqual(at41.state, state, 'the saved state does not advance')
-  assert.equal(at41.report.approvalRequired, true)
-  assert.match(formatReport(at41.report), /Manual approval: REQUIRED \(41 URLs > 40\); nothing was sent/)
-  const approved = await deploy(baseSpec(posts(41)), state, { approveLarge: true })
+  const atLimit = await deploy(baseSpec(posts(N)), state)
+  assert.equal(atLimit.report.status, 'submitted')
+  assert.equal(sent(atLimit.api).length, N)
+  const over = await deploy(baseSpec(posts(N + 1)), state)
+  assert.equal(over.report.status, 'held')
+  assert.equal(over.api.calls.length, 0, 'no partial request of N + 1')
+  assert.deepEqual(over.state, state, 'the saved state does not advance')
+  assert.equal(over.report.approvalRequired, true)
+  assert.match(formatReport(over.report), new RegExp(`Manual approval: REQUIRED \\(${N + 1} URLs > ${N}\\); nothing was sent`))
+  const approved = await deploy(baseSpec(posts(N + 1)), state, { approveLarge: true })
   assert.equal(approved.report.status, 'submitted')
-  assert.equal(sent(approved.api).length, 41)
+  assert.equal(sent(approved.api).length, N + 1)
   assert.match(formatReport(approved.report), /GIVEN with approve_large/)
+})
+
+/* The normal worst case: 5 articles x 4 languages = 20 new URLs plus 2 reciprocal related-link edits per article per language = 40 updated pages. */
+test('the standard publishing day (20 new pages + 40 reciprocal-link edits = 60 URLs) goes out automatically in one request', async () => {
+  const old = posts(40, 1000)
+  const state = await baseline(baseSpec(old))
+  const edited = Object.fromEntries(Object.entries(old).map(([k, v]) => [k, { ...v, h1: `${v.h1} (related link added)` }]))
+  const r = await deploy(baseSpec({ ...edited, ...posts(20) }), state)
+  assert.equal(r.report.status, 'submitted')
+  assert.equal(r.report.counts.new, 20)
+  assert.equal(r.report.counts.updated, 40)
+  assert.equal(r.api.calls.length, 1)
+  assert.equal(sent(r.api).length, 60)
+  assert.equal(r.report.approvalRequired, false)
+})
+
+test('an unexpected number of removals is held for approval even when the total is far below the limit', async () => {
+  const gone = posts(LIMITS.maxAutoRemovals + 1, 2000)
+  const state = await baseline(baseSpec(gone))
+  const r = await deploy(baseSpec(), state)
+  assert.equal(r.report.status, 'held')
+  assert.equal(r.report.approvalReason, 'removals')
+  assert.equal(r.api.calls.length, 0)
+  assert.deepEqual(r.state, state)
+  assert.match(formatReport(r.report), /REQUIRED \(more than 10 deleted\/redirected\/de-indexed URLs\); nothing was sent/)
+  const few = await deploy(baseSpec(), await baseline(baseSpec(posts(LIMITS.maxAutoRemovals, 2000))))
+  assert.equal(few.report.approvalRequired, false, 'up to the removal limit is automatic')
 })
 
 test('a deployment with no meaningful change makes no API request and finishes successfully', async () => {
@@ -74,20 +103,21 @@ test('a deployment with no meaningful change makes no API request and finishes s
 
 test('an existing pending backlog counts toward the limit: pending + new is one batch, so it cannot be dribbled out under the threshold', async () => {
   const state = await baseline()
-  // 38 pages are "not live yet" (production still serves the old site), so they stay pending after the first run.
-  const first = await deploy(baseSpec(posts(38)), state, { live: makeDist(baseSpec()), deployment: 'dep-1' })
+  // Most of the limit is "not live yet" (production still serves the old site), so those pages stay pending after the first run.
+  const P = LIMITS.maxAutoUrls - 2
+  const first = await deploy(baseSpec(posts(P)), state, { live: makeDist(baseSpec()), deployment: 'dep-1' })
   assert.equal(first.api.calls.length, 0)
-  assert.equal(first.report.pending.length, 38)
+  assert.equal(first.report.pending.length, P)
   assert.deepEqual(first.state.baseline.manifest.pages['/blog/post-0'], undefined, 'pending pages keep their OLD (absent) baseline entry')
-  // The next deployment adds 5 more. 38 pending + 5 new = 43 > 40: held as one batch, although the new part alone is only 5.
-  const next = await deploy(baseSpec(posts(43)), first.state, { deployment: 'dep-2' })
+  // The next deployment adds 5 more. P pending + 5 new > limit: held as one batch, although the new part alone is only 5.
+  const next = await deploy(baseSpec(posts(P + 5)), first.state, { deployment: 'dep-2' })
   assert.equal(next.report.status, 'held')
   assert.equal(next.api.calls.length, 0)
-  // Without the extra 5 the backlog is 38 and goes out automatically as soon as production serves it.
-  const recovered = await deploy(baseSpec(posts(38)), first.state, { deployment: 'dep-recover' })
+  // Without the extra 5 the backlog is P and goes out automatically as soon as production serves it.
+  const recovered = await deploy(baseSpec(posts(P)), first.state, { deployment: 'dep-recover' })
   assert.equal(recovered.report.status, 'submitted')
-  assert.equal(sent(recovered.api).length, 38)
-  assert.equal((await deploy(baseSpec(posts(38)), recovered.state, { deployment: 'dep-after' })).report.status, 'no-changes')
+  assert.equal(sent(recovered.api).length, P)
+  assert.equal((await deploy(baseSpec(posts(P)), recovered.state, { deployment: 'dep-after' })).report.status, 'no-changes')
 })
 
 test('a duplicate deployment event is processed once and sends nothing the second time', async () => {
