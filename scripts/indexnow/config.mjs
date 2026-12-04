@@ -19,7 +19,8 @@ export const LIMITS = {
   baseBackoffMs: 2000, // 2s, 4s, 8s (+ jitter); a Retry-After header wins
   maxBackoffMs: 60000,
   debounceMs: 5 * 60 * 1000, // FAQ: wait at least 5 minutes before resubmitting the same URL
-  maxAutoUrls: 40, // THE approval threshold (owner decision 4 Dec 2026, was 30): up to this many verified URLs in the whole pending batch are sent automatically; more is HELD for `approve_large`. A held batch is never split.
+  maxAutoUrls: 60, // THE approval threshold (owner decision 4 Dec 2026, was 30, then 40): up to this many verified URLs in the whole pending batch are sent automatically; more is HELD for `approve_large`. A held batch is never split. 60 = a normal publishing day: 5 articles x 4 languages (20 new) plus up to 40 reciprocal related-link edits.
+  maxAutoRemovals: 10, // deleted / redirected / de-indexed / canonical-moved URLs: more than this in one batch is unexpected (a broken deploy looks like this) and is HELD even when the total is under maxAutoUrls
   sharedMinPages: 6, // a block identical on at least this many pages of one language counts as shared chrome, not page content
 }
 
