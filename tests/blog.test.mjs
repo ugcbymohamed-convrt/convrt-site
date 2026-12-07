@@ -399,3 +399,11 @@ test('content folder: the template itself parses (so it stays a working example)
   const { errors } = analyzeArticle(tpl, 'your-slug')
   assert.deepEqual(errors, [])
 })
+
+test('English /blog has no "Coming soon" section: the planned topics are not passed to the index (owner, 2026-12-07)', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'src/BlogPage.jsx'), 'utf8')
+  assert.ok(!/import \{ PLANNED_TOPICS \}/.test(src), 'BlogPage does not import the planned topics')
+  assert.match(src, /buildIndexModel\(published, NO_PLANNED_TOPICS, active\)/)
+  const m = buildIndexModel(selectPublished([meta({ slug: 'only', title: 'Only', publishedAt: '2026-03-01' })], '2026-06-01'), [], 'all')
+  assert.equal(m.upcoming.length, 0, 'nothing upcoming is built, so the Group never renders')
+})

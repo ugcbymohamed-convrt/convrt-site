@@ -4,7 +4,6 @@ import CategoryFilter, { ALL } from './components/blog/CategoryFilter.jsx'
 import FeaturedCard from './components/blog/FeaturedCard.jsx'
 import ArticleCard from './components/blog/ArticleCard.jsx'
 import { HooksPromo, RoadmapPromo } from './components/blog/BlogOffers.jsx'
-import { PLANNED_TOPICS } from './content/blogPlanned.js'
 import { getPublishedArticles } from './lib/blog/posts.js'
 import { buildIndexModel } from './lib/blog/indexModel.js'
 import { blogIndexHead } from './lib/blog/seo.js'
@@ -20,19 +19,22 @@ import BlogPageLocalized from './BlogPageLocalized.jsx'
 
    Nothing on this page is a hard-coded article list:
    • real articles come from src/content/blog/*.md (see docs/blog-publishing.md)
-   • "coming soon" previews come from src/content/blogPlanned.js
-   • which of them show, and how, is decided by lib/blog/indexModel.js.
+   • no "Coming soon" section (removed 2026-12-07 on the owner's request): the planned topics in src/content/blogPlanned.js are NOT passed to the index, so only published articles show.
+     Bring the section back by passing PLANNED_TOPICS as the second argument of buildIndexModel below.
+   • which articles show, and how, is decided by lib/blog/indexModel.js.
 
    SEO: title/description/canonical per the brief; robots is driven by BLOG_INDEXABLE in
    src/config.js (currently `noindex, follow`). Structured data: CollectionPage only.
 ───────────────────────────────────────────── */
+
+const NO_PLANNED_TOPICS = [] // the "Coming soon" section is switched off (see the header comment)
 
 const categoryLabel = (slug) => BLOG_CATEGORIES.find((c) => c.slug === slug)?.label ?? ALL.label
 
 function BlogPageEn() {
   const published = useMemo(() => getPublishedArticles(), [])
   const [active, setActive] = useState(ALL.slug)
-  const model = useMemo(() => buildIndexModel(published, PLANNED_TOPICS, active), [published, active])
+  const model = useMemo(() => buildIndexModel(published, NO_PLANNED_TOPICS, active), [published, active])
 
   useDocumentHead(blogIndexHead(published))
 

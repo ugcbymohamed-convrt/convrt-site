@@ -71,11 +71,10 @@ CTA to the Free Creative Growth Roadmap, and related articles.
 
 `validateFrontmatter` returns `warnings` next to `errors`. A `seoTitle` over 70 characters (or an `ogTitle` over 90) never stops a build: the build log prints a block named **Blog editorial review (n, not blocking)** listing each article and length, so an editor can decide. Never truncate a title or drop its keyword, client name or brand name to satisfy the guideline. Real mistakes (missing fields, bad dates, a title over 120 characters, broken links) stay errors.
 
-## "Coming soon" topics
+## "Coming soon" topics (switched off)
 
-`src/content/blogPlanned.js` lists the six planned topics shown as non-clickable previews. When you publish an
-article whose **slug equals a planned topic's `slug`**, that preview disappears by itself (delete the entry later
-to tidy up). Until then they never link, never appear in the sitemap and never produce structured data.
+The English `/blog` no longer shows a "Coming soon" section (owner, 2026-12-07). `src/content/blogPlanned.js` still lists the six old planned topics, but `src/BlogPage.jsx` does not pass them to
+`buildIndexModel`, so nothing planned is rendered. To show them again, pass `PLANNED_TOPICS` instead of `NO_PLANNED_TOPICS` there. The planned topics never linked, never appeared in the sitemap and never produced structured data.
 
 ## Indexing and SEO
 
