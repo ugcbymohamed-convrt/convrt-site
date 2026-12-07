@@ -10,7 +10,7 @@ translationGroup: ugc-vs-influencer-marketing
 image: /blog/ugc-vs-influencer-marketing/ugc-vs-influencer-marketing.webp
 imageAlt: "هاتف ذكي مثبت على حامل ثلاثي فوق طاولة يصوّر امرأتين، وتعلوه إضاءة LED صغيرة."
 ogImage: /blog/ugc-vs-influencer-marketing/ugc-vs-influencer-marketing-og.webp
-related: [ugc-whitelisting, ugc-usage-rights, ugc-agency-vs-freelance-creators]
+related: [ugc-whitelisting, ugc-usage-rights, ugc-vs-spokesperson-videos]
 seoTitle: "UGC أم التسويق عبر المؤثرين؟ | CONVRT Studio"
 metaDescription: "قارن UGC والتسويق عبر المؤثرين من حيث الأهداف واختيار الأشخاص وحقوق المحتوى والتوزيع والتكاليف وحقوق استخدام الإعلانات."
 faq:

@@ -10,7 +10,7 @@ translationGroup: ugc-brief-template
 image: /blog/ugc-brief-template/ugc-brief-template.webp
 imageAlt: "Two women stand at a camera on a tripod while three people sit at a café table with papers and a coffee cup."
 ogImage: /blog/ugc-brief-template/ugc-brief-template-og.webp
-related: [how-to-choose-a-ugc-agency, ugc-agency-vs-freelance-creators, ugc-usage-rights]
+related: [how-to-choose-a-ugc-agency, ecommerce-product-demo-videos, ugc-usage-rights]
 seoTitle: "UGC Brief: A Practical Brand Template | CONVRT Studio"
 metaDescription: "Learn how to write an effective UGC brief with a practical template covering creative concepts, hooks, deliverables, filming and usage rights."
 faq:

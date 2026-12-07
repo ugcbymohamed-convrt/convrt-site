@@ -10,7 +10,7 @@ translationGroup: ugc-brief-template
 image: /blog/ugc-brief-template/ugc-brief-template.webp
 imageAlt: "امرأتان تقفان بجوار كاميرا مثبتة على حامل ثلاثي، بينما يجلس ثلاثة أشخاص حول طاولة في مقهى عليها أوراق وكوب قهوة."
 ogImage: /blog/ugc-brief-template/ugc-brief-template-og.webp
-related: [how-to-choose-a-ugc-agency, ugc-agency-vs-freelance-creators, ugc-usage-rights]
+related: [how-to-choose-a-ugc-agency, ecommerce-product-demo-videos, ugc-usage-rights]
 seoTitle: "نموذج موجز UGC عملي للعلامات | CONVRT Studio"
 metaDescription: "تعرّف على كتابة موجز UGC فعّال عبر نموذج عملي يشمل الأفكار الإبداعية والـ hooks والمخرجات والتصوير وحقوق الاستخدام."
 faq:

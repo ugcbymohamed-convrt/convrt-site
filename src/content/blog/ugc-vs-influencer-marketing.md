@@ -10,7 +10,7 @@ translationGroup: ugc-vs-influencer-marketing
 image: /blog/ugc-vs-influencer-marketing/ugc-vs-influencer-marketing.webp
 imageAlt: "A smartphone mounted on a tabletop tripod records two women, with a small LED light above the phone."
 ogImage: /blog/ugc-vs-influencer-marketing/ugc-vs-influencer-marketing-og.webp
-related: [ugc-whitelisting, ugc-usage-rights, ugc-agency-vs-freelance-creators]
+related: [ugc-whitelisting, ugc-usage-rights, ugc-vs-spokesperson-videos]
 seoTitle: "UGC vs Influencer Marketing: Key Differences | CONVRT Studio"
 metaDescription: "Compare UGC and influencer marketing by objectives, creator selection, content ownership, distribution, pricing and advertising usage rights."
 faq:

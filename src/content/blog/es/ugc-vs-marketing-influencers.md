@@ -10,7 +10,7 @@ translationGroup: ugc-vs-influencer-marketing
 image: /blog/ugc-vs-influencer-marketing/ugc-vs-influencer-marketing.webp
 imageAlt: "Un móvil montado en un trípode de mesa graba a dos mujeres y tiene una pequeña luz LED encima."
 ogImage: /blog/ugc-vs-influencer-marketing/ugc-vs-influencer-marketing-og.webp
-related: [whitelisting-ugc, ugc-usage-rights, agencia-ugc-vs-creadores-freelance]
+related: [whitelisting-ugc, ugc-usage-rights, ugc-vs-videos-con-presentador]
 seoTitle: "UGC vs. marketing de influencers | CONVRT Studio"
 metaDescription: "Compara UGC y marketing de influencers según objetivos, selección de creadores, distribución, precios y derechos de uso publicitario."
 faq:

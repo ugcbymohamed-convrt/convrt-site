@@ -10,7 +10,7 @@ translationGroup: ugc-brief-template
 image: /blog/ugc-brief-template/ugc-brief-template.webp
 imageAlt: "Dos mujeres están de pie junto a una cámara montada en un trípode, mientras tres personas permanecen sentadas a una mesa de cafetería con papeles y una taza de café."
 ogImage: /blog/ugc-brief-template/ugc-brief-template-og.webp
-related: [como-elegir-agencia-ugc, agencia-ugc-vs-creadores-freelance, ugc-usage-rights]
+related: [como-elegir-agencia-ugc, videos-demo-producto-ecommerce, ugc-usage-rights]
 seoTitle: "Brief UGC: plantilla práctica para marcas | CONVRT Studio"
 metaDescription: "Aprende a crear un brief UGC eficaz con una plantilla práctica que incluye conceptos creativos, hooks, entregables, grabación y derechos de uso."
 faq:
