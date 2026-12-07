@@ -43,6 +43,9 @@ export function extractPage(html) {
     text: [],
     media: [],
     jsonld: [],
+    /* True when the page has a non-empty <h1> anywhere in the body. Not part of any fingerprint: only the real-content gate reads it. A blog article keeps its
+       <h1> inside the article's own <header>, which the walk below treats as site chrome, so `headings` alone never shows it. */
+    h1: false,
   }
 
   for (const s of find(doc, (n) => n.tag === 'script' && n.attrs.type === 'application/ld+json')) {
@@ -84,6 +87,7 @@ export function extractPage(html) {
     const t = node.tag
     if (SKIP_TEXT.has(t)) return
     const inChrome = chrome || CHROME.has(t)
+    if (t === 'h1' && !page.h1 && squish(rawText(node))) page.h1 = true
     if (!inChrome) {
       const mu = mediaUnit(node)
       if (mu) page.media.push(mu)

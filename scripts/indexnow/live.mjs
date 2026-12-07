@@ -8,7 +8,7 @@ import { SITE_URL } from './config.mjs'
 
 /* A page may be announced only if it carries real content: at least one headline and some body text outside the site chrome. An empty application root or a metadata-only page
    (4 Dec 2026: Search Console rendered one as a black page) has neither, and must never be submitted. `page` = extractPage() output. */
-export const hasRealContent = (page) => Boolean(page && page.headings.some((h) => /^h1:/i.test(h)) && page.text.join(' ').length > 0)
+export const hasRealContent = (page) => Boolean(page && (page.h1 || page.headings.some((h) => /^h1:/i.test(h))) && page.text.join(' ').length > 0)
 
 const defaultSleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
