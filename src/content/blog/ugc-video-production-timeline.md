@@ -10,7 +10,7 @@ translationGroup: ugc-video-production-timeline
 image: /blog/ugc-video-production-timeline/ugc-video-production-timeline.webp
 imageAlt: "Camera operator holding a video camera with a monitor showing a person on a red-lit set."
 ogImage: /blog/ugc-video-production-timeline/ugc-video-production-timeline-og.webp
-related: [ugc-brief-template, how-to-find-ugc-creators, creative-fatigue]
+related: [ugc-brief-template, how-to-find-ugc-creators, video-ad-deliverables-checklist]
 seoTitle: "UGC Video Production Timeline | CONVRT Studio"
 metaDescription: "How long does UGC video production take? Explore the stages from creative briefs and casting to filming, editing, revisions and final delivery."
 faq:

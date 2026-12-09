@@ -10,7 +10,7 @@ translationGroup: how-to-find-ugc-creators
 image: /blog/how-to-find-ugc-creators/how-to-find-ugc-creators.webp
 imageAlt: "يد تضبط هاتفاً ذكياً مثبتاً على حامل بجانب نباتات داخلية."
 ogImage: /blog/how-to-find-ugc-creators/how-to-find-ugc-creators-og.webp
-related: [ugc-brief-template, how-to-choose-a-ugc-agency, ugc-usage-rights]
+related: [ugc-brief-template, sending-products-to-ugc-creators, ugc-usage-rights]
 seoTitle: "كيف تجد صناع محتوى UGC لعلامتك؟ | CONVRT Studio"
 metaDescription: "تعرّف على كيفية العثور على صناع محتوى UGC وتقييمهم، من مراجعة الأعمال واختيار المواهب إلى الموجز الإبداعي وحقوق الاستخدام وأداء الإعلانات."
 faq:

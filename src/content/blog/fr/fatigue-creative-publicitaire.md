@@ -10,7 +10,7 @@ translationGroup: creative-fatigue
 image: /blog/creative-fatigue/creative-fatigue.webp
 imageAlt: "Des mains sur le clavier d’un ordinateur portable affichant des diagrammes circulaires et des graphiques en barres colorés, à côté de graphiques imprimés, d’une tasse de café et de notes sur une table en bois."
 ogImage: /blog/creative-fatigue/creative-fatigue-og.webp
-related: [guide-tests-creatifs-publicitaires, pourquoi-publicites-ugc-ne-convertissent-pas, modele-brief-ugc]
+related: [guide-tests-creatifs-publicitaires, pourquoi-publicites-ugc-ne-convertissent-pas, accroches-publicitaires-video]
 seoTitle: "Fatigue créative : quand renouveler ses ads | CONVRT Studio"
 metaDescription: "Apprenez à repérer la fatigue créative, à la distinguer des autres problèmes publicitaires et à renouveler vos vidéos avec une méthode efficace."
 faq:

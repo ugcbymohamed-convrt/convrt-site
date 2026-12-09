@@ -10,7 +10,7 @@ translationGroup: ugc-vs-spokesperson-videos
 image: /blog/ugc-vs-spokesperson-videos/ugc-vs-spokesperson-videos.webp
 imageAlt: "Una persona maneja una cámara frente a una mujer sentada con una prenda verde."
 ogImage: /blog/ugc-vs-spokesperson-videos/ugc-vs-spokesperson-videos-og.webp
-related: [ugc-vs-marketing-influencers, ugc-ia-vs-creadores-humanos, plantilla-brief-ugc]
+related: [ugc-vs-marketing-influencers, anuncios-ugc-sin-mostrar-cara, plantilla-brief-ugc]
 seoTitle: "UGC vs vídeos con presentador | CONVRT Studio"
 metaDescription: "Compara vídeos UGC y vídeos con presentador según credibilidad, interpretación, complejidad del producto, producción y objetivos de testing."
 ---

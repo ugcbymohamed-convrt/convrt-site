@@ -10,7 +10,7 @@ translationGroup: app-video-ads-creative-guide
 image: /blog/app-video-ads-creative-guide/app-video-ads-creative-guide.webp
 imageAlt: "يد تلمس شاشة هاتف ذكي بجانب قلم لمس وقلم حبر فضي."
 ogImage: /blog/app-video-ads-creative-guide/app-video-ads-creative-guide-og.webp
-related: [creative-testing-playbook, saas-product-demo-video-script, creative-fatigue]
+related: [creative-testing-playbook, saas-product-demo-video-script, app-store-preview-video-production]
 seoTitle: "دليل فيديوهات إعلانات التطبيقات | CONVRT Studio"
 metaDescription: "خطط لإعلانات التطبيقات باستخدام خطوات مفيدة وتسجيل شاشة دقيق ونسخ إبداعية مختلفة. تعرّف على قياس التثبيت والتفعيل بعده."
 ---

@@ -10,7 +10,7 @@ translationGroup: ugc-video-production-timeline
 image: /blog/ugc-video-production-timeline/ugc-video-production-timeline.webp
 imageAlt: "Un operador sostiene una cámara de vídeo cuya pantalla muestra a una persona en un plató iluminado en rojo."
 ogImage: /blog/ugc-video-production-timeline/ugc-video-production-timeline-og.webp
-related: [plantilla-brief-ugc, como-encontrar-creadores-ugc, fatiga-creativa]
+related: [plantilla-brief-ugc, como-encontrar-creadores-ugc, entregables-anuncios-video]
 seoTitle: "Plazos de producción de vídeos UGC | CONVRT Studio"
 metaDescription: "¿Cuánto tarda la producción UGC? Conoce las fases, desde el brief y la selección de creadores hasta el rodaje, la edición y la entrega final."
 faq:

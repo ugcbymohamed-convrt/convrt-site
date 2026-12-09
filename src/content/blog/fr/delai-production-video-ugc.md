@@ -10,7 +10,7 @@ translationGroup: ugc-video-production-timeline
 image: /blog/ugc-video-production-timeline/ugc-video-production-timeline.webp
 imageAlt: "Un cadreur tient une caméra vidéo dont l’écran montre une personne sur un plateau éclairé en rouge."
 ogImage: /blog/ugc-video-production-timeline/ugc-video-production-timeline-og.webp
-related: [modele-brief-ugc, comment-trouver-createurs-ugc, fatigue-creative-publicitaire]
+related: [modele-brief-ugc, comment-trouver-createurs-ugc, livrables-publicitaires-video]
 seoTitle: "Délais de production vidéo UGC | CONVRT Studio"
 metaDescription: "Combien de temps faut-il pour produire une vidéo UGC ? Découvrez les étapes : brief, casting, tournage, montage, révisions et livraison."
 faq:

@@ -10,7 +10,7 @@ translationGroup: how-to-find-ugc-creators
 image: /blog/how-to-find-ugc-creators/how-to-find-ugc-creators.webp
 imageAlt: "Una mano ajusta un móvil colocado en un soporte junto a unas plantas de interior."
 ogImage: /blog/how-to-find-ugc-creators/how-to-find-ugc-creators-og.webp
-related: [plantilla-brief-ugc, como-elegir-agencia-ugc, ugc-usage-rights]
+related: [plantilla-brief-ugc, envio-productos-creadores-ugc, ugc-usage-rights]
 seoTitle: "Cómo encontrar creadores UGC para tu marca | CONVRT Studio"
 metaDescription: "Aprende a encontrar y evaluar creadores UGC para tu marca: portfolios, selección, briefs, derechos de uso y rendimiento publicitario."
 faq:

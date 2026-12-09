@@ -10,7 +10,7 @@ translationGroup: ugc-vs-spokesperson-videos
 image: /blog/ugc-vs-spokesperson-videos/ugc-vs-spokesperson-videos.webp
 imageAlt: "A camera operator faces a seated woman in a green top."
 ogImage: /blog/ugc-vs-spokesperson-videos/ugc-vs-spokesperson-videos-og.webp
-related: [ugc-vs-influencer-marketing, ai-ugc-vs-human-creators, ugc-brief-template]
+related: [ugc-vs-influencer-marketing, faceless-ugc-ads, ugc-brief-template]
 seoTitle: "UGC vs Spokesperson Videos | CONVRT Studio"
 metaDescription: "Compare creator-led UGC and professional spokesperson videos by credibility, delivery, product complexity, production scope and testing needs."
 ---

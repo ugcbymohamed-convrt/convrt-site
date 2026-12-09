@@ -10,7 +10,7 @@ translationGroup: how-to-find-ugc-creators
 image: /blog/how-to-find-ugc-creators/how-to-find-ugc-creators.webp
 imageAlt: "A hand adjusts a smartphone mounted on a stand beside indoor plants."
 ogImage: /blog/how-to-find-ugc-creators/how-to-find-ugc-creators-og.webp
-related: [ugc-brief-template, how-to-choose-a-ugc-agency, ugc-usage-rights]
+related: [ugc-brief-template, sending-products-to-ugc-creators, ugc-usage-rights]
 seoTitle: "How to Find UGC Creators for Your Brand | CONVRT Studio"
 metaDescription: "Learn how to find and evaluate UGC creators for your brand, from portfolio reviews and casting to creative briefs, usage rights and advertising performance."
 faq:

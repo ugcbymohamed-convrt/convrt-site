@@ -10,7 +10,7 @@ translationGroup: creative-fatigue
 image: /blog/creative-fatigue/creative-fatigue.webp
 imageAlt: "Unas manos sobre el teclado de un portátil cuya pantalla muestra gráficos circulares y de barras de colores, junto a gráficos impresos, una taza de café y notas sobre una mesa de madera."
 ogImage: /blog/creative-fatigue/creative-fatigue-og.webp
-related: [guia-creative-testing, por-que-anuncios-ugc-no-convierten, plantilla-brief-ugc]
+related: [guia-creative-testing, por-que-anuncios-ugc-no-convierten, hooks-anuncios-video]
 seoTitle: "Fatiga creativa: cuándo renovar tus anuncios | CONVRT Studio"
 metaDescription: "Aprende a identificar la fatiga creativa, distinguirla de otros problemas publicitarios y desarrollar un proceso más eficaz para renovar tus anuncios."
 faq:

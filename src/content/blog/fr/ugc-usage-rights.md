@@ -11,7 +11,7 @@ translationGroup: ugc-usage-rights
 image: /blog/ugc-usage-rights/ugc-usage-rights-guide.webp
 imageAlt: "Une créatrice souriante se tient dans une cuisine, près d’un smartphone sur stabilisateur qui la filme."
 ogImage: /blog/ugc-usage-rights/ugc-usage-rights-guide-og.webp
-related: [ugc-vs-marketing-influence, comment-choisir-agence-ugc, whitelisting-ugc]
+related: [ugc-vs-marketing-influence, licences-musique-publicites-video, whitelisting-ugc]
 seoTitle: "Droits d’utilisation UGC : guide pratique | CONVRT Studio"
 metaDescription: "Quels droits prévoir pour vos vidéos UGC ? Publicités payantes, licences, whitelisting, durée d’utilisation et frais de renouvellement."
 faq:

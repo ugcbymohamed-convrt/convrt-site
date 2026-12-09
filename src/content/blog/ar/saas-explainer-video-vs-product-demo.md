@@ -10,7 +10,7 @@ translationGroup: saas-explainer-video-vs-product-demo
 image: /blog/saas-explainer-video-vs-product-demo/saas-explainer-video-vs-product-demo.webp
 imageAlt: "يدا شخص على لوحة مفاتيح حاسوب محمول تظهر على شاشته واجهة برنامج تحرير وصورة داكنة لشخص، وبجواره هاتف على مكتب خشبي."
 ogImage: /blog/saas-explainer-video-vs-product-demo/saas-explainer-video-vs-product-demo-og.webp
-related: [creative-testing-playbook, ai-ugc-vs-human-creators, saas-product-demo-video-script]
+related: [creative-testing-playbook, saas-onboarding-videos, saas-product-demo-video-script]
 seoTitle: "فيديو شرح SaaS أم عرض المنتج؟ | CONVRT Studio"
 metaDescription: "قارن فيديوهات شرح SaaS بالعروض العملية من حيث الأهداف والجمهور وأسلوب الإنتاج، واختر الصيغة الأنسب لمنتجك البرمجي."
 faq:

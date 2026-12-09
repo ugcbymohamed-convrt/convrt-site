@@ -10,7 +10,7 @@ translationGroup: ugc-vs-spokesperson-videos
 image: /blog/ugc-vs-spokesperson-videos/ugc-vs-spokesperson-videos.webp
 imageAlt: "شخص يشغّل كاميرا أمام امرأة جالسة ترتدي قميصاً أخضر."
 ogImage: /blog/ugc-vs-spokesperson-videos/ugc-vs-spokesperson-videos-og.webp
-related: [ugc-vs-influencer-marketing, ai-ugc-vs-human-creators, ugc-brief-template]
+related: [ugc-vs-influencer-marketing, faceless-ugc-ads, ugc-brief-template]
 seoTitle: "UGC أم فيديوهات بمقدم محترف؟ | CONVRT Studio"
 metaDescription: "قارن فيديوهات UGC وفيديوهات المقدم المحترف من حيث المصداقية وطريقة التقديم وتعقيد المنتج ونطاق الإنتاج وأهداف اختبار الكرياتيف."
 ---

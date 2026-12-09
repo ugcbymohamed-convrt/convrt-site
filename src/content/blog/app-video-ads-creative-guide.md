@@ -10,7 +10,7 @@ translationGroup: app-video-ads-creative-guide
 image: /blog/app-video-ads-creative-guide/app-video-ads-creative-guide.webp
 imageAlt: "A hand touches a smartphone screen beside a stylus and a silver pen."
 ogImage: /blog/app-video-ads-creative-guide/app-video-ads-creative-guide-og.webp
-related: [creative-testing-playbook, saas-product-demo-video-script, creative-fatigue]
+related: [creative-testing-playbook, saas-product-demo-video-script, app-store-preview-video-production]
 seoTitle: "App Video Ads: Creative Planning Guide | CONVRT Studio"
 metaDescription: "Plan app video ads around useful actions, accurate screen recordings and creative variants. Learn how to measure installs and downstream activation."
 ---

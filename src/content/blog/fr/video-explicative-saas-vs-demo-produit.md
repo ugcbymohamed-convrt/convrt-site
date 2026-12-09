@@ -10,7 +10,7 @@ translationGroup: saas-explainer-video-vs-product-demo
 image: /blog/saas-explainer-video-vs-product-demo/saas-explainer-video-vs-product-demo.webp
 imageAlt: "Les mains d’une personne sur le clavier d’un ordinateur portable. L’écran affiche un logiciel de montage avec une image sombre représentant une personne ; un téléphone est posé à côté sur le bureau en bois."
 ogImage: /blog/saas-explainer-video-vs-product-demo/saas-explainer-video-vs-product-demo-og.webp
-related: [guide-tests-creatifs-publicitaires, ugc-ia-vs-createurs-humains, script-video-demo-saas]
+related: [guide-tests-creatifs-publicitaires, videos-onboarding-saas, script-video-demo-saas]
 seoTitle: "Vidéo explicative SaaS ou démo produit | CONVRT Studio"
 metaDescription: "Comparez vidéos explicatives SaaS et démonstrations produit selon leurs objectifs, audiences et méthodes de production pour choisir le bon format."
 faq:

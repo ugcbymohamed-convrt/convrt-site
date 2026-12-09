@@ -10,7 +10,7 @@ translationGroup: saas-product-demo-video-script
 image: /blog/saas-product-demo-video-script/saas-product-demo-video-script.webp
 imageAlt: "يد تشير إلى كود على شاشة فوق لوحة مفاتيح."
 ogImage: /blog/saas-product-demo-video-script/saas-product-demo-video-script-og.webp
-related: [saas-explainer-video-vs-product-demo, app-video-ads-creative-guide, creative-testing-playbook]
+related: [saas-explainer-video-vs-product-demo, app-video-ads-creative-guide, b2b-saas-video-ads]
 seoTitle: "دليل كتابة سكريبت ديمو SaaS | CONVRT Studio"
 metaDescription: "جهّز سكريبت ديمو SaaS يركز على مشكلة العميل ومسار استخدام حقيقي وخطوة تالية واضحة، مع ستوري بورد وقائمة مراجعة للإنتاج."
 ---

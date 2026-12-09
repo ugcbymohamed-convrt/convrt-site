@@ -10,7 +10,7 @@ translationGroup: ugc-video-production-timeline
 image: /blog/ugc-video-production-timeline/ugc-video-production-timeline.webp
 imageAlt: "مصور يحمل كاميرا فيديو تظهر على شاشتها صورة شخص داخل موقع تصوير بإضاءة حمراء."
 ogImage: /blog/ugc-video-production-timeline/ugc-video-production-timeline-og.webp
-related: [ugc-brief-template, how-to-find-ugc-creators, creative-fatigue]
+related: [ugc-brief-template, how-to-find-ugc-creators, video-ad-deliverables-checklist]
 seoTitle: "كم يستغرق إنتاج فيديو UGC؟ | CONVRT Studio"
 metaDescription: "كم يستغرق إنتاج فيديو UGC؟ تعرّف على المراحل من الموجز الإبداعي واختيار صناع المحتوى إلى التصوير والمونتاج والتعديلات والتسليم."
 faq:

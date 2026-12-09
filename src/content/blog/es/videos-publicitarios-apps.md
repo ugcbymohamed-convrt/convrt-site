@@ -10,7 +10,7 @@ translationGroup: app-video-ads-creative-guide
 image: /blog/app-video-ads-creative-guide/app-video-ads-creative-guide.webp
 imageAlt: "Una mano toca la pantalla de un móvil junto a un lápiz óptico y un bolígrafo plateado."
 ogImage: /blog/app-video-ads-creative-guide/app-video-ads-creative-guide-og.webp
-related: [guia-creative-testing, guion-video-demo-saas, fatiga-creativa]
+related: [guia-creative-testing, guion-video-demo-saas, produccion-video-vista-previa-app-store]
 seoTitle: "Vídeos publicitarios para apps: guía | CONVRT Studio"
 metaDescription: "Planifica anuncios de vídeo para apps con acciones útiles, capturas fieles y variantes creativas. Mide instalaciones y activación posterior."
 ---

@@ -10,7 +10,7 @@ translationGroup: creative-fatigue
 image: /blog/creative-fatigue/creative-fatigue.webp
 imageAlt: "يدان على لوحة مفاتيح حاسوب محمول تعرض شاشته مخططات دائرية وعمودية ملونة، وبجانبه رسوم بيانية مطبوعة وكوب قهوة وملاحظات على طاولة خشبية."
 ogImage: /blog/creative-fatigue/creative-fatigue-og.webp
-related: [creative-testing-playbook, why-ugc-ads-arent-converting, ugc-brief-template]
+related: [creative-testing-playbook, why-ugc-ads-arent-converting, video-ad-hooks]
 seoTitle: "إرهاق الإعلانات: متى تجدّد المحتوى؟ | CONVRT Studio"
 metaDescription: "تعرّف على علامات إرهاق المحتوى الإعلاني، وكيف تميّزه عن مشكلات الأداء الأخرى وتبني خطة أذكى لتجديد إعلانات الفيديو."
 faq:
