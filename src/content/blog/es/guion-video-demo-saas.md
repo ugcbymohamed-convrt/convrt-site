@@ -10,7 +10,7 @@ translationGroup: saas-product-demo-video-script
 image: /blog/saas-product-demo-video-script/saas-product-demo-video-script.webp
 imageAlt: "Una mano señala código en una pantalla situada sobre un teclado."
 ogImage: /blog/saas-product-demo-video-script/saas-product-demo-video-script-og.webp
-related: [video-explicativo-saas-vs-demo-producto, videos-publicitarios-apps, anuncios-video-saas-b2b]
+related: [video-explicativo-saas-vs-demo-producto, videos-publicitarios-apps, grabacion-pantalla-saas-entorno-demo]
 seoTitle: "Guion para un vídeo demo SaaS | CONVRT Studio"
 metaDescription: "Prepara el guion de una demo SaaS a partir de un problema del comprador, un flujo de trabajo real y un siguiente paso claro. Incluye storyboard."
 ---

@@ -10,7 +10,7 @@ translationGroup: video-ad-hooks
 image: /blog/video-ad-hooks/video-ad-hooks.webp
 imageAlt: "رجل في استوديو تحيط به معدات التصوير والإضاءة."
 ogImage: /blog/video-ad-hooks/video-ad-hooks-og.webp
-related: [creative-testing-playbook, creative-fatigue, how-to-find-ugc-creators]
+related: [creative-testing-playbook, creative-fatigue, video-ad-length-guide]
 seoTitle: "افتتاحيات إعلانات الفيديو: أمثلة واختبارات | CONVRT Studio"
 metaDescription: "تعرّف على كتابة افتتاحيات إعلانات الفيديو للتجارة الإلكترونية والبرمجيات والتطبيقات، وتنسيق الصورة والكلمات واختبار النسخ دون تضليل المشترين."
 ---

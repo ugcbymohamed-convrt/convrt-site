@@ -10,7 +10,7 @@ translationGroup: ugc-usage-rights
 image: /blog/ugc-usage-rights/ugc-usage-rights-guide.webp
 imageAlt: "A smiling woman in a dark linen apron stands in a kitchen beside a smartphone on a gimbal that is recording her."
 ogImage: /blog/ugc-usage-rights/ugc-usage-rights-guide-og.webp
-related: [ugc-vs-influencer-marketing, music-licensing-for-video-ads, ugc-whitelisting]
+related: [ugc-raw-footage-buyers-guide, music-licensing-for-video-ads, ugc-whitelisting]
 seoTitle: "UGC Usage Rights: A Guide for Brands | CONVRT Studio"
 metaDescription: "Learn how UGC usage rights work, including paid ads, licensing periods, whitelisting, renewal costs and what brands should agree before production."
 faq:

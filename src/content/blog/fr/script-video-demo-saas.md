@@ -10,7 +10,7 @@ translationGroup: saas-product-demo-video-script
 image: /blog/saas-product-demo-video-script/saas-product-demo-video-script.webp
 imageAlt: "Une main pointe du code sur un écran au-dessus d’un clavier."
 ogImage: /blog/saas-product-demo-video-script/saas-product-demo-video-script-og.webp
-related: [video-explicative-saas-vs-demo-produit, publicites-video-applications, publicites-video-saas-b2b]
+related: [video-explicative-saas-vs-demo-produit, publicites-video-applications, capture-ecran-video-saas-environnement-demo]
 seoTitle: "Script de vidéo de démonstration SaaS | CONVRT Studio"
 metaDescription: "Construisez un script de démo SaaS autour d’un problème, d’un parcours produit réel et d’une prochaine étape claire, avec storyboard et checklist."
 ---

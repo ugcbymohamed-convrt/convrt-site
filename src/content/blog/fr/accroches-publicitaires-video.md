@@ -10,7 +10,7 @@ translationGroup: video-ad-hooks
 image: /blog/video-ad-hooks/video-ad-hooks.webp
 imageAlt: "Un homme en studio entouré de matériel de prise de vues et d’éclairage."
 ogImage: /blog/video-ad-hooks/video-ad-hooks-og.webp
-related: [guide-tests-creatifs-publicitaires, fatigue-creative-publicitaire, comment-trouver-createurs-ugc]
+related: [guide-tests-creatifs-publicitaires, fatigue-creative-publicitaire, duree-publicite-video]
 seoTitle: "Accroches publicitaires vidéo : exemples et tests | CONVRT Studio"
 metaDescription: "Créez des accroches vidéo pour l’e-commerce, les SaaS et les applications. Associez images et texte et testez vos variantes sans tromper les acheteurs."
 ---

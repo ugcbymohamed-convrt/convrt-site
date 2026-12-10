@@ -10,7 +10,7 @@ translationGroup: ecommerce-product-demo-videos
 image: /blog/ecommerce-product-demo-videos/ecommerce-product-demo-videos.webp
 imageAlt: "امرأتان أمام طاولة عليها مستحضرات تجميل وبجانبها إضاءة حلقية."
 ogImage: /blog/ecommerce-product-demo-videos/ecommerce-product-demo-videos-og.webp
-related: [product-launch-video-campaign, ugc-vs-spokesperson-videos, organic-social-vs-paid-video-ads]
+related: [product-launch-video-campaign, ugc-vs-spokesperson-videos, landing-page-videos-after-ads]
 seoTitle: "دليل فيديوهات ديمو منتجات المتاجر | CONVRT Studio"
 metaDescription: "خطط لفيديوهات ديمو للمتاجر الإلكترونية تجيب عن أسئلة الشراء وتعرض تفاصيل المنتج بدقة وتوفر لقطات إعلانية قابلة لإعادة الاستخدام."
 ---

@@ -10,7 +10,7 @@ translationGroup: video-ad-hooks
 image: /blog/video-ad-hooks/video-ad-hooks.webp
 imageAlt: "A man in a studio surrounded by camera and lighting equipment."
 ogImage: /blog/video-ad-hooks/video-ad-hooks-og.webp
-related: [creative-testing-playbook, creative-fatigue, how-to-find-ugc-creators]
+related: [creative-testing-playbook, creative-fatigue, video-ad-length-guide]
 seoTitle: "Video Ad Hooks: Examples and Testing Guide | CONVRT Studio"
 metaDescription: "Write stronger video ad hooks for e-commerce, SaaS and apps. Learn how to pair opening visuals with copy and test variations without misleading buyers."
 ---
