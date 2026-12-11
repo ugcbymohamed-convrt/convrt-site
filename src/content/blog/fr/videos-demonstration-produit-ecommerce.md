@@ -10,7 +10,7 @@ translationGroup: ecommerce-product-demo-videos
 image: /blog/ecommerce-product-demo-videos/ecommerce-product-demo-videos.webp
 imageAlt: "Deux femmes à une table avec du maquillage et un anneau lumineux."
 ogImage: /blog/ecommerce-product-demo-videos/ecommerce-product-demo-videos-og.webp
-related: [campagne-video-lancement-produit, ugc-vs-video-presentateur, videos-landing-pages-apres-publicites]
+related: [campagne-video-lancement-produit, videos-produit-google-merchant-center, videos-landing-pages-apres-publicites]
 seoTitle: "Vidéo de démonstration e-commerce | CONVRT Studio"
 metaDescription: "Préparez des vidéos de démonstration e-commerce qui répondent aux questions d’achat, montrent le produit fidèlement et créent des plans réutilisables."
 ---

@@ -10,7 +10,7 @@ translationGroup: video-ad-deliverables-checklist
 image: /blog/video-ad-deliverables-checklist/video-ad-deliverables-checklist.webp
 imageAlt: "Un monitor muestra una línea de tiempo de edición de vídeo con varias pistas."
 ogImage: /blog/video-ad-deliverables-checklist/video-ad-deliverables-checklist-og.webp
-related: [plazos-produccion-videos-ugc, plantilla-brief-ugc, ugc-usage-rights]
+related: [plazos-produccion-videos-ugc, proceso-revision-aprobacion-creativos-video, ugc-usage-rights]
 seoTitle: "Checklist de entregables de anuncios en vídeo | CONVRT Studio"
 metaDescription: "Define qué archivos, formatos, subtítulos, zonas seguras y registros de versiones pedir antes de encargar vídeos publicitarios para redes sociales."
 ---

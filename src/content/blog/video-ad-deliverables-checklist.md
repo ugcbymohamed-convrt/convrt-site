@@ -10,7 +10,7 @@ translationGroup: video-ad-deliverables-checklist
 image: /blog/video-ad-deliverables-checklist/video-ad-deliverables-checklist.webp
 imageAlt: "A computer monitor showing a multitrack video editing timeline."
 ogImage: /blog/video-ad-deliverables-checklist/video-ad-deliverables-checklist-og.webp
-related: [ugc-video-production-timeline, ugc-brief-template, ugc-usage-rights]
+related: [ugc-video-production-timeline, video-creative-review-approval-workflow, ugc-usage-rights]
 seoTitle: "Video Ad Deliverables Checklist | CONVRT Studio"
 metaDescription: "Know which video files, aspect ratios, captions, safe-zone checks and version records to request before commissioning paid social video production."
 ---

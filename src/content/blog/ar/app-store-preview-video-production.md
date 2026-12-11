@@ -10,7 +10,7 @@ translationGroup: app-store-preview-video-production
 image: /blog/app-store-preview-video-production/app-store-preview-video-production.webp
 imageAlt: "يدان تحملان هاتفاً بشاشة بيضاء فوق مكتب أبيض عليه دفاتر وحاسوب محمول."
 ogImage: /blog/app-store-preview-video-production/app-store-preview-video-production-og.webp
-related: [app-video-ads-creative-guide, saas-product-demo-video-script, saas-explainer-video-vs-product-demo]
+related: [app-video-ads-creative-guide, saas-product-demo-video-script, google-play-listing-experiments-video]
 seoTitle: "دليل إنتاج فيديو معاينة App Store | CONVRT Studio"
 metaDescription: "خطط لفيديو معاينة App Store باستخدام تسجيل حقيقي للتطبيق وستوري بورد واضح وملفات تصدير مناسبة واختبار لصفحة المنتج."
 ---

@@ -10,7 +10,7 @@ translationGroup: video-ad-deliverables-checklist
 image: /blog/video-ad-deliverables-checklist/video-ad-deliverables-checklist.webp
 imageAlt: "شاشة كمبيوتر تعرض خطاً زمنياً متعدد المسارات لمونتاج الفيديو."
 ogImage: /blog/video-ad-deliverables-checklist/video-ad-deliverables-checklist-og.webp
-related: [ugc-video-production-timeline, ugc-brief-template, ugc-usage-rights]
+related: [ugc-video-production-timeline, video-creative-review-approval-workflow, ugc-usage-rights]
 seoTitle: "قائمة مخرجات إعلانات الفيديو | CONVRT Studio"
 metaDescription: "تعرّف على ملفات الفيديو والمقاسات والنصوص المصاحبة والمناطق الآمنة وسجلات النسخ التي تحتاج إلى تحديدها قبل طلب إنتاج إعلانات فيديو للمنصات الاجتماعية."
 ---

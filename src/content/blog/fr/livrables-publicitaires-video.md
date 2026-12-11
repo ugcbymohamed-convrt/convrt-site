@@ -10,7 +10,7 @@ translationGroup: video-ad-deliverables-checklist
 image: /blog/video-ad-deliverables-checklist/video-ad-deliverables-checklist.webp
 imageAlt: "Un écran affiche une timeline de montage vidéo multipiste."
 ogImage: /blog/video-ad-deliverables-checklist/video-ad-deliverables-checklist-og.webp
-related: [delai-production-video-ugc, modele-brief-ugc, ugc-usage-rights]
+related: [delai-production-video-ugc, processus-validation-creas-video, ugc-usage-rights]
 seoTitle: "Checklist des livrables publicitaires vidéo | CONVRT Studio"
 metaDescription: "Identifiez les fichiers, ratios, sous-titres, zones de sécurité et registres de versions à demander avant de commander des vidéos publicitaires sociales."
 ---

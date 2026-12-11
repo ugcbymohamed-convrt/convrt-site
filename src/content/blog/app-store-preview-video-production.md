@@ -10,7 +10,7 @@ translationGroup: app-store-preview-video-production
 image: /blog/app-store-preview-video-production/app-store-preview-video-production.webp
 imageAlt: "Hands hold a phone with a blank white screen above a white desk with notebooks and a laptop."
 ogImage: /blog/app-store-preview-video-production/app-store-preview-video-production-og.webp
-related: [app-video-ads-creative-guide, saas-product-demo-video-script, saas-explainer-video-vs-product-demo]
+related: [app-video-ads-creative-guide, saas-product-demo-video-script, google-play-listing-experiments-video]
 seoTitle: "App Store Preview Video Production Guide | CONVRT Studio"
 metaDescription: "Plan an App Store preview with real app footage, a readable storyboard, correct exports and a meaningful product page test before commissioning production."
 ---
