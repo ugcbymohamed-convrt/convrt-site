@@ -125,7 +125,7 @@ export const SITE_SEO = {
   [OFFER_PATHS.roadmap]: {
     title: 'Free Creative Growth Roadmap | 5 Custom Ad Concepts | CONVRT Studio',
     description:
-      'Apply for five personalized ad concepts tailored to your brand. Get creative angles, hooks, and testing recommendations from CONVRT Studio.',
+      'Get five free ad ideas tailored to your brand. Book a free strategy call with CONVRT Studio for creative angles, hooks and testing recommendations.',
     indexable: ROADMAP_INDEXABLE,
   },
   // The purchase-intent package application: a conversion utility, not a search landing page. noindex (meta robots + X-Robots-Tag in vercel.json), never in the sitemap, never blocked in robots.txt

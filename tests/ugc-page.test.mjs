@@ -27,7 +27,7 @@ import { ELYON_PROOF, UGC_TESTIMONIALS } from '../src/content/ugcProof.js'
 import {
   PORTFOLIO, isDisplayable, selectDisplayable, selectGallery, selectHero, portfolioProblems, creatorLabel, buildFacets, matchesFilters, posterUrl, categoryOf,
 } from '../src/content/portfolio.js'
-import { BUSINESS_TYPE_OPTIONS } from '../src/lib/roadmapQuestions.js'
+import { ROADMAP_COPY } from '../src/i18n/roadmapCopy.js'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const read = (p) => readSource(path.join(ROOT, p))
@@ -493,18 +493,18 @@ test('internal links into the page: homepage Services line and UGC FAQ, Pricing,
 })
 
 // ── Roadmap eligibility ──────────────────────────────────────────────────────────────────
-test('Roadmap: eligibility copy no longer restricts the offer to SaaS and e-commerce; the form offers every industry', () => {
-  for (const f of ['src/components/roadmap/RoadmapHero.jsx', 'src/components/roadmap/RoadmapFAQ.jsx', 'src/components/roadmap/RoadmapApplication.jsx', 'src/components/hooks/RoadmapUpsell.jsx']) {
+test('Roadmap: eligibility copy no longer restricts the offer to SaaS and e-commerce; since Dec 2026 there is no qualification step at all', () => {
+  for (const f of ['src/components/roadmap/RoadmapHero.jsx', 'src/components/roadmap/RoadmapFAQ.jsx', 'src/components/roadmap/RoadmapStart.jsx', 'src/i18n/roadmapCopy.js', 'src/components/hooks/RoadmapUpsell.jsx']) {
     assert.ok(!/(for|to|designed for|built for) (qualifying )?SaaS and e-?commerce/i.test(read(f)), `${f}: still restricts eligibility`)
   }
   assert.ok(!/SaaS or e-commerce brand/.test(SITE_SEO['/creative-growth-roadmap'].description))
-  assert.match(read('src/components/roadmap/RoadmapHero.jsx'), /For brands in every industry\. No obligation\./)
-  assert.ok(BUSINESS_TYPE_OPTIONS.includes('Other brand or business') && BUSINESS_TYPE_OPTIONS.includes('App / Technology') && BUSINESS_TYPE_OPTIONS.includes('Consumer products'))
+  assert.equal(ROADMAP_COPY.en.hero.reassurance, '100% free. No obligation to purchase.')
+  assert.ok(!/qualif|eligib|good fit/i.test(JSON.stringify(ROADMAP_COPY.en)), 'no qualification wording in the Roadmap copy')
   const html = page('/creative-growth-roadmap')
   assert.ok(!/designed for SaaS and E-commerce brands/.test(html))
-  // the other legitimate qualification rules and the Calendly step are untouched
-  assert.match(read('src/lib/roadmapQualification.js'), /QUALIFYING_TIMELINES = \['Immediately \/ This month', 'Within 1–3 months'\]/)
-  assert.match(read('src/components/roadmap/RoadmapApplication.jsx'), /RoadmapBooking bookingUrl=\{ROADMAP_BOOKING_URL\}/)
+  // the free-call booking (calendar after the details) replaces the questionnaire
+  assert.match(read('src/components/roadmap/RoadmapStart.jsx'), /<RoadmapCalendar/)
+  assert.ok(!fs.existsSync(path.join(ROOT, 'src/lib/roadmapQualification.js')))
 })
 
 // ── readability ──────────────────────────────────────────────────────────────────────────

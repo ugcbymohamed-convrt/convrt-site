@@ -131,16 +131,14 @@ test('pricing: paid prospects still go to the Roadmap, organic to the strategy c
   assert.ok(/€/.test(t) && !/\$\s?\d/.test(t), 'Spanish pricing shows EUR, never USD')
 })
 
-test('roadmap: approved headline and copy, five cards kept, illustrative disclaimer, Calendly flow untouched', () => {
+test('roadmap (Dec 2026, free call): approved Spanish headline and CTAs, illustrative example labelled, Spanish sizes set per locale', () => {
   const t = text(page('creative-growth-roadmap'))
-  assert.match(h1('creative-growth-roadmap'), /5 conceptos publicitarios\. Para tu marca\. Gratis\./)
-  assert.match(t, /Estrategia creativa gratuita · Previa solicitud/)
-  assert.match(t, /Te presentamos cinco ideas a medida en una sesión estratégica gratuita\./)
-  assert.match(t, /Solicitar mis 5 conceptos/)
-  assert.match(t, /Ejemplos ilustrativos, no son anuncios reales/)
-  for (const n of ['01', '02', '03', '04', '05']) assert.ok(t.includes(`${n} Concepto`), n)
+  assert.equal(h1('creative-growth-roadmap').trim(), 'Consigue 5 ideas gratis para los anuncios de tu marca.')
+  assert.match(t, /Reserva tu sesión estratégica gratis/)
+  assert.match(t, /Envíanos un mensaje/)
+  assert.match(t, /Ejemplo ilustrativo/)
   const hero = read('src/components/roadmap/RoadmapHero.jsx')
-  assert.match(hero, /currentLocale\(\) === 'en' \? 'lg:text-\[2\.75rem\] xl:text-\[3\.6rem\]'/, 'English sizes unchanged')
+  assert.ok(!/whitespace-nowrap|nowrap/.test(hero), 'longer Spanish headlines wrap, never nowrap')
 })
 
 test('UGC page: approved headline in three balanced lines and the same offer structure as English', () => {

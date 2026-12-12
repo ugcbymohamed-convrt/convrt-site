@@ -71,7 +71,7 @@ export function RadioGroup({ name, legend, options, value, onChange, error, hint
               aria-hidden="true"
               className="h-[18px] w-[18px] shrink-0 rounded-full border border-ink-subtle transition-colors peer-checked:border-lime peer-checked:bg-lime peer-checked:shadow-[inset_0_0_0_4px_#0a0a0b] motion-reduce:transition-none"
             />
-            {/* The VALUE stays the English option (src/lib/roadmapQuestions.js, matched by the qualification rules); only the label is translated. */}
+            {/* The VALUE stays the English option (matched by the form's own server rules); only the label is translated. */}
             <span>{tr(opt)}</span>
           </label>
         ))}

@@ -1,5 +1,7 @@
 # Public Calendly links removed (27 Nov 2026)
 
+> **Superseded for the Roadmap (Dec 2026, branch `roadmap-free-call`):** the Roadmap no longer has a qualification step, and its calendar is embedded inline after the visitor submits name and email. Current behaviour, events and setup: `docs/roadmap-free-call.md`. The rest of this document is kept as history.
+
 Owner decision: no unrestricted public booking links on the website, in any language. The Roadmap's qualification-first booking and the owner's private invitations stay.
 
 | Where | Before | Now |

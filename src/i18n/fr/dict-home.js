@@ -76,7 +76,7 @@ export default {
   "Your finished videos are delivered in the agreed formats, ready for your team to publish or use in campaigns.": "Vos vidéos finales vous sont livrées dans les formats convenus, prêtes à être publiées ou utilisées dans vos campagnes.",
   "Ready-to-use videos": "Vidéos prêtes à l’emploi",
   "Start with five free ad concepts.": "Commencez par cinq concepts publicitaires offerts.",
-  "For qualifying brands. We present five tailored ad concepts in a complimentary strategy session, with no obligation to hire CONVRT Studio.": "Pour les marques éligibles. Nous présentons cinq concepts publicitaires sur mesure lors d’une session stratégique offerte, sans obligation de travailler avec CONVRT Studio.",
+  "For every brand. We present five tailored ad concepts in a free strategy call, with no obligation to hire CONVRT Studio.": "Pour toutes les marques. Nous présentons cinq concepts publicitaires sur mesure lors d’un appel stratégique gratuit, sans obligation de travailler avec CONVRT Studio.",
 
   // Client reviews
   "Client Reviews": "Avis clients",

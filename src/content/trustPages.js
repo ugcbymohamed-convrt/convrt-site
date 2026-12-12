@@ -24,7 +24,7 @@ export const OWNER_MARKER = '[OWNER TO CONFIRM'
 export const LEGAL_MARKER = '[LEGAL REVIEW'
 export const MARKER_RE = /\[(?:OWNER TO CONFIRM|LEGAL REVIEW)[^\]]*\]/g
 /* Each legal document carries ITS OWN last-updated date: change a date only when that document's text changes (owner, 27 Nov 2026). The translations read the same values (src/content/legal/context.js). */
-export const LEGAL_DATES = { privacy: '2 December 2026', terms: '27 November 2026', legalNotice: '27 November 2026' }
+export const LEGAL_DATES = { privacy: '12 December 2026', terms: '12 December 2026', legalNotice: '27 November 2026' }
 export const DRAFT_DATE = LEGAL_DATES.privacy // kept for older imports
 /* Whether Google Analytics is switched on in THIS build (VITE_GTM_ID set). The Privacy Policy describes the real state of the build it ships in. */
 const ANALYTICS_ACTIVE = consentConfigured()
@@ -155,7 +155,7 @@ export const TRUST_CONTENT = {
         body: [
           'Each item below says what we collect, why, and the legal basis we rely on.',
           { list: [
-            'Free Creative Growth Roadmap. You answer five short questions in your browser to check fit. Your answers stay in your browser and are used only for that check; they are not sent to us. If you are a good fit you can book a call on Calendly (see "Booking a call").',
+            "Free Creative Growth Roadmap. To book the free strategy call we collect your name, your email and, optionally, your brand website or social profile; to send us a message instead we collect the same details and your message. We also record the language of the page, the page and button you used, the kind of traffic that brought you (for example the advertising network, if you arrived from an ad, but never the ad click identifier itself), the website that referred you, the campaign details in the link you arrived through (utm_source, utm_medium, utm_campaign, utm_content and utm_term) and, only if you accepted analytics, the first page of your visit. We email these details to ourselves through Resend to prepare the call or reply to you. If you then book a time, we check the booking with Calendly and email ourselves a confirmation linked to your request. Nothing is sent before you press the button, and these details are not added to our marketing list. Basis: steps you ask us to take before an agreement, and our legitimate interest in answering business enquiries.",
             'Free ad hooks. We collect your email address and the industry you choose, and use them to send you the hooks you asked for. Basis: your request. We may ask you to confirm your email first. Receiving the hooks does not add you to our marketing list.',
             'Free video application. We collect your name, work email, company website, your answers about your business (business type, monthly ad spend range, videos per month, type of video, timing, interest in ongoing production) and an optional description, to review the application and contact you about it. Basis: steps you ask us to take before an agreement, and our legitimate interest in running the offer. We receive an email alert for each application through our email sender, Resend.',
             'Referral Partner Program. We collect your name, email, partner type, program choice, and optionally your company or agency name and website or LinkedIn profile, to review your application and contact you about it. Basis: as for the free video application. The form has a required box confirming that we may use these details for that purpose.',
@@ -180,8 +180,8 @@ export const TRUST_CONTENT = {
       {
         heading: 'Booking a call',
         body: [
-          'We do not offer an open booking calendar. If we invite you to book a call (for example after you complete our Free Creative Growth Roadmap and are a good fit, or after we reply to your enquiry), the booking calendar is provided by Calendly, a separate company. The booking link opens Calendly in a new tab, or you can email us instead. Calendly collects the details you enter there (such as name, email and your answers) under its own privacy notice, and we receive the booking details and use them to hold the call and follow up on it.',
-          'We do not load Calendly on this website: nothing from Calendly is loaded on our pages. When you open the booking link, you are on Calendly’s own website, where Calendly and the services it uses (including its payment and monitoring providers) may set cookies of their own under Calendly’s own cookie notice. We do not control them. If you prefer, you can email us instead.',
+          "The booking calendar is provided by Calendly, a separate company. It is used for the free Creative Growth Roadmap call and for calls we invite you to book after replying to an enquiry; there is no other booking link on this website. Calendly collects the details you enter there (such as name, email and any answers) under its own privacy notice, and we receive the booking details and use them to hold the call and follow up on it.",
+          "On the Creative Growth Roadmap page, the Calendly calendar loads on our page only after you submit your details and choose to continue to the calendar; nothing from Calendly loads before that or on any other page. Your name, your email and the campaign details of the link you arrived through are passed to Calendly to fill in its form. Once the calendar loads, Calendly and the services it uses (including its payment and monitoring providers) may set cookies of their own under Calendly’s own cookie notice, and Calendly may show its own cookie choices. We do not control them. If you prefer, you can open the calendar in a new tab on Calendly’s own website, or email us instead.",
         ],
       },
       {
@@ -201,11 +201,11 @@ export const TRUST_CONTENT = {
           { list: [
             'convrt_consent_v1 (kept until you change it or clear your browser data): your cookie choice.',
             'convrt_language (kept until you clear your browser data): the language you chose on purpose (English, Spanish, French or Arabic), or that you closed the language suggestion, so we do not ask again. It is never sent to us and never changes what a page shows. The suggestion itself appears only to visitors whose request comes from Spain (Spanish), from France or another French-speaking country (French), or from an Arabic-speaking country (Arabic): our hosting provider (Vercel) tells our server the country of the request, our server answers only yes or no and stores nothing, and your browser location is never requested.',
-            'convrt_scale_attribution (this browser tab only): the campaign details in the link you arrived through (utm_source, utm_medium, utm_campaign, utm_content and utm_term), so they can be passed on to our booking link or included in an application you send us. We do not store advertising click identifiers (such as gclid or fbclid).',
+            "convrt_scale_attribution (this browser tab only): the campaign details in the link you arrived through (utm_source, utm_medium, utm_campaign, utm_content and utm_term), the name of the advertising network if you arrived from an ad (for example “google”) and the website that referred you (its domain only), so they can be passed on to our booking calendar or included in an application, request or message you send us. We do not store advertising click identifiers (such as gclid or fbclid).",
             'convrt_landing_page (this browser session only, and only if you accept analytics): the first page of your visit, used to see which pages lead to enquiries.',
             'Google Analytics cookies _ga and _ga_<container ID>, only if you accept analytics: Google documents a lifetime of up to two years for them.',
           ] },
-          'Embedded third-party services, such as the video player, may set cookies of their own, under their own notices.',
+          'Embedded third-party services, such as the video player and the booking calendar, may set cookies of their own, under their own notices.',
         ],
       },
       {
@@ -220,7 +220,7 @@ export const TRUST_CONTENT = {
       {
         heading: 'Who we share information with',
         body: [
-          'Only with service providers that handle it on our behalf, under their own standard terms and privacy notices: MailerLite (application, request and email-list records, and sending our emails), Resend (email alerts to us when someone applies or sends an enquiry), Calendly (bookings, only if we invite you to book), Vercel (hosting), Cloudflare (video delivery) and Google (our business email, the Google Form for freelance creators and, once analytics is switched on and only if you accept it, analytics). We have no other customer database or CRM. We do not sell personal information.',
+          'Only with service providers that handle it on our behalf, under their own standard terms and privacy notices: MailerLite (application, request and email-list records, and sending our emails), Resend (email alerts to us when someone applies, sends an enquiry or requests a call), Calendly (call bookings), Vercel (hosting), Cloudflare (video delivery) and Google (our business email, the Google Form for freelance creators and, once analytics is switched on and only if you accept it, analytics). We have no other customer database or CRM. We do not sell personal information.',
         ],
       },
       {
@@ -287,7 +287,7 @@ export const TRUST_CONTENT = {
       {
         heading: 'Free creative concepts offer',
         body: [
-          'The free Creative Growth Roadmap gives five personalised ad concepts, presented on a call, for businesses that are a good fit. It does not include producing the ads, there is no obligation to hire CONVRT Studio, and the concepts are provided for your evaluation.',
+          "The free Creative Growth Roadmap gives five personalised ad concepts, presented on a free strategy call. It does not include producing the ads, there is no obligation to hire CONVRT Studio, and the concepts are provided for your evaluation.",
         ],
       },
       {

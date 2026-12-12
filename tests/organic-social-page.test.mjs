@@ -418,8 +418,8 @@ test('final CTA: the same system as the other service pages, with the organic he
   assert.equal(ORGANIC_PAGE_CTA.primary.href, ORGANIC_HERO.primary.href, 'the hero and the final CTA share one verified destination')
   assert.equal(BOOKING_URL, 'https://calendly.com/mohamed-convrt/30min', 'the booking link of the qualified flows is unchanged')
   assert.match(read('src/i18n/cta.js'), /label: 'Get 5 Free Ad Concepts', href: hrefFor\(OFFER_PATHS\.roadmap, locale\)/, 'the global header CTA is untouched (English keeps the Roadmap)')
-  // the roadmap application itself is untouched by this page
-  assert.match(read('src/lib/roadmapQualification.js'), /QUALIFYING_TIMELINES = \['Immediately \/ This month', 'Within 1–3 months'\]/)
+  // the Roadmap's own flow (free call or message, docs/roadmap-free-call.md) is not part of this page
+  assert.ok(!/calendly|roadmap-lead/i.test(html), 'no Roadmap booking or form on this page')
 })
 
 // ── architecture and the other pages ─────────────────────────────────────────────────────

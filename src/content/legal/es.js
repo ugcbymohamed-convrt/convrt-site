@@ -56,7 +56,7 @@ export default function LEGAL_ES(c) {
         body: [
           'En cada apartado indicamos los datos recogidos, la finalidad y la base jurídica del tratamiento.',
           { list: [
-            'Estrategia creativa gratuita (Creative Growth Roadmap). Respondes a cinco preguntas breves en tu navegador para comprobar si existe un buen encaje. Las respuestas permanecen en tu navegador y solo se utilizan para esa comprobación; no nos las envías. Si encajas, puedes reservar una llamada en Calendly (véase «Reserva de llamadas»).',
+            "Estrategia creativa gratuita (Creative Growth Roadmap). Para reservar la sesión estratégica gratuita recogemos tu nombre, tu correo electrónico y, opcionalmente, la web o el perfil social de tu marca; si prefieres enviarnos un mensaje, recogemos los mismos datos y tu mensaje. También registramos el idioma de la página, la página y el botón que utilizaste, el tipo de tráfico que te trajo (por ejemplo, la red publicitaria si llegaste desde un anuncio, nunca el identificador del clic), el sitio web desde el que llegaste, los parámetros de campaña del enlace por el que llegaste (utm_source, utm_medium, utm_campaign, utm_content y utm_term) y, solo si aceptas la analítica, la primera página de tu visita. Nos enviamos estos datos por correo a través de Resend para preparar la sesión o responderte. Si después reservas una hora, comprobamos la reserva con Calendly y nos enviamos una confirmación vinculada a tu solicitud. No se envía nada antes de que pulses el botón y estos datos no se incorporan a nuestra lista de marketing. Base: medidas precontractuales que solicitas y nuestro interés legítimo en responder a consultas profesionales.",
             'Hooks publicitarios gratuitos. Recogemos tu dirección de correo electrónico y el sector que seleccionas para enviarte los hooks solicitados. Base: tu solicitud. Es posible que te pidamos confirmar primero tu correo. Recibir los hooks no supone tu incorporación a nuestra lista de marketing.',
             'Solicitud de vídeo gratuito. Recogemos tu nombre, correo profesional, sitio web de la empresa, respuestas sobre tu negocio (tipo de negocio, intervalo de inversión publicitaria mensual, vídeos al mes, tipo de vídeo, plazos e interés en una producción continuada) y una descripción opcional para evaluar tu solicitud y contactarte al respecto. Base: medidas precontractuales que solicitas y nuestro interés legítimo en gestionar la oferta. Recibimos un aviso por correo de cada solicitud a través de Resend, nuestro proveedor de envío de correos.',
             'Programa de colaboradores por recomendación. Recogemos tu nombre, correo electrónico, tipo de colaborador, modalidad elegida y, opcionalmente, nombre de tu empresa o agencia y sitio web o perfil de LinkedIn, para evaluar tu solicitud y contactarte al respecto. Base: la misma que para la solicitud de vídeo gratuito. El formulario incluye una casilla obligatoria que confirma que podemos utilizar estos datos para esa finalidad.',
@@ -81,8 +81,8 @@ export default function LEGAL_ES(c) {
       {
         heading: 'Reserva de llamadas',
         body: [
-          'No ofrecemos un calendario de reservas abierto. Si te invitamos a reservar una llamada (por ejemplo, tras completar nuestra estrategia creativa gratuita y comprobar que encajas, o después de responder a tu consulta), el calendario lo proporciona Calendly, una empresa independiente. El enlace abre Calendly en una pestaña nueva; también puedes escribirnos por correo. Calendly recoge los datos que introduces allí (como nombre, correo y respuestas) conforme a su propia información de privacidad. Recibimos los datos de la reserva y los utilizamos para realizar la llamada y darle seguimiento.',
-          'No cargamos Calendly en este sitio web: ningún recurso de Calendly se carga en nuestras páginas. Al abrir el enlace accedes al sitio de Calendly, donde esta empresa y los servicios que utiliza (incluidos proveedores de pagos y monitorización) pueden instalar sus propias cookies conforme a su aviso de cookies. No las controlamos. Si lo prefieres, puedes escribirnos por correo.',
+          "El calendario de reservas lo proporciona Calendly, una empresa independiente. Se utiliza para la sesión de la estrategia creativa gratuita y para las llamadas que te invitamos a reservar después de responder a una consulta; no hay ningún otro enlace de reserva en este sitio web. Calendly recoge los datos que introduces allí (como nombre, correo y respuestas) conforme a su propio aviso de privacidad, y nosotros recibimos los datos de la reserva y los utilizamos para celebrar la llamada y hacer su seguimiento.",
+          "En la página de la estrategia creativa gratuita, el calendario de Calendly se carga en nuestra página solo después de que envíes tus datos y elijas continuar al calendario; antes de eso, y en cualquier otra página, no se carga nada de Calendly. Tu nombre, tu correo y los parámetros de campaña del enlace por el que llegaste se transmiten a Calendly para rellenar su formulario. Una vez cargado el calendario, Calendly y los servicios que utiliza (incluidos proveedores de pagos y monitorización) pueden instalar sus propias cookies conforme a su aviso de cookies, y Calendly puede mostrar sus propias opciones de cookies. No las controlamos. Si lo prefieres, puedes abrir el calendario en una pestaña nueva en el sitio de Calendly o escribirnos por correo.",
         ],
       },
       {
@@ -102,11 +102,11 @@ export default function LEGAL_ES(c) {
           { list: [
             'convrt_consent_v1 (hasta que cambies tu elección o borres los datos del navegador): tu elección sobre cookies.',
             'convrt_language (hasta que borres los datos del navegador): el idioma que elegiste expresamente (inglés, español, francés o árabe), o el hecho de que cerraste la sugerencia de idioma, para no volver a preguntarte. No se nos envía ni modifica el contenido de una página. La sugerencia solo aparece a visitantes cuya solicitud procede de España (español), Francia u otro país francófono (francés), o un país arabófono (árabe): nuestro proveedor de alojamiento, Vercel, comunica a nuestro servidor el país de procedencia; el servidor solo responde sí o no y no almacena nada. Nunca se solicita la ubicación de tu navegador.',
-            'convrt_scale_attribution (solo en esta pestaña): parámetros de campaña del enlace por el que llegaste (utm_source, utm_medium, utm_campaign, utm_content y utm_term), para transmitirlos al enlace de reserva o incluirlos en una solicitud que nos envíes. No almacenamos identificadores de clics publicitarios como gclid o fbclid.',
+            "convrt_scale_attribution (solo en esta pestaña): parámetros de campaña del enlace por el que llegaste (utm_source, utm_medium, utm_campaign, utm_content y utm_term), el nombre de la red publicitaria si llegaste desde un anuncio (por ejemplo, «google») y el sitio web desde el que llegaste (solo su dominio), para transmitirlos al calendario de reservas o incluirlos en una solicitud, petición o mensaje que nos envíes. No almacenamos identificadores de clics publicitarios como gclid o fbclid.",
             'convrt_landing_page (solo durante esta sesión y si aceptas la analítica): primera página de tu visita, para conocer qué páginas generan consultas.',
             'Cookies de Google Analytics _ga y _ga_<container ID>, solo si aceptas la analítica: Google documenta una duración de hasta dos años.',
           ] },
-          'Los servicios de terceros integrados, como el reproductor de vídeo, pueden instalar sus propias cookies conforme a sus avisos respectivos.',
+          'Los servicios de terceros integrados, como el reproductor de vídeo y el calendario de reservas, pueden instalar sus propias cookies conforme a sus avisos respectivos.',
         ],
       },
       {
@@ -121,7 +121,7 @@ export default function LEGAL_ES(c) {
       {
         heading: 'Con quién compartimos los datos',
         body: [
-          'Solo con proveedores que los gestionan por nuestra cuenta, conforme a sus condiciones y avisos de privacidad: MailerLite (registros de solicitudes, peticiones y listas de correo, y envío de correos), Resend (avisos por correo de solicitudes o consultas), Calendly (reservas, solo si te invitamos a reservar), Vercel (alojamiento), Cloudflare (distribución de vídeo) y Google (correo profesional, formulario para creadores y, cuando la analítica esté activada y solo si la aceptas, analítica). No disponemos de otra base de datos de clientes ni CRM. No vendemos datos personales.',
+          'Solo con proveedores que los gestionan por nuestra cuenta, conforme a sus condiciones y avisos de privacidad: MailerLite (registros de solicitudes, peticiones y listas de correo, y envío de correos), Resend (avisos por correo de solicitudes, consultas o peticiones de llamada), Calendly (reservas de llamadas), Vercel (alojamiento), Cloudflare (distribución de vídeo) y Google (correo profesional, formulario para creadores y, cuando la analítica esté activada y solo si la aceptas, analítica). No disponemos de otra base de datos de clientes ni CRM. No vendemos datos personales.',
         ],
       },
       {
@@ -188,7 +188,7 @@ export default function LEGAL_ES(c) {
       {
         heading: 'Oferta de conceptos creativos gratuitos',
         body: [
-          'La estrategia creativa gratuita (Creative Growth Roadmap) ofrece cinco conceptos publicitarios personalizados, presentados en una llamada, para empresas que encajen con la oferta. No incluye la producción de los anuncios, no obliga a contratar a CONVRT Studio y los conceptos se facilitan para tu evaluación.',
+          "La estrategia creativa gratuita (Creative Growth Roadmap) ofrece cinco conceptos publicitarios personalizados, presentados en una sesión estratégica gratuita. No incluye la producción de los anuncios, no obliga a contratar a CONVRT Studio y los conceptos se facilitan para tu evaluación.",
         ],
       },
       {

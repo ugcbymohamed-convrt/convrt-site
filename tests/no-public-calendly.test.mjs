@@ -1,7 +1,8 @@
 // Run with: npm run build && node --test tests/no-public-calendly.test.mjs
-// Owner decision, 27 Nov 2026: no unrestricted PUBLIC Calendly link on the website in any language. The calendar stays inside the qualification-first Creative Growth Roadmap booking (shown
-// only after a visitor qualifies, so it is not in the static HTML), and private invitations. The paid-traffic landing page /scale opens the Roadmap too.
-// Since 27 Nov 2026 the Roadmap booking is LINK-OUT ONLY (a new-tab link): Calendly is never embedded or loaded by any page or script of ours (see the second test).
+// Owner decision, 27 Nov 2026: no unrestricted PUBLIC Calendly link on the website in any language. The calendar stays inside the Creative Growth Roadmap's booking
+// flow (shown only after the visitor sends their details, so it is not in the static HTML), and private invitations. The paid-traffic landing page /scale opens the Roadmap too.
+// Dec 2026 (docs/roadmap-free-call.md): the Roadmap's free strategy call embeds Calendly inline, but only after the visitor sends name and email; no served page
+// loads anything from Calendly and the embed code exists only in the Roadmap page chunk (see the second test and tests/booking-gate.test.mjs).
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -23,15 +24,22 @@ test('built HTML: no page in any language links to calendly.com (the /scale paid
   assert.deepEqual(offenders, [])
 })
 
-test('nothing from Calendly is ever loaded: no iframe, script, link, preconnect or embed parameter in any built page or JavaScript bundle', { skip: !fs.existsSync(DIST) && 'dist/ not built' }, () => {
+test('nothing from Calendly is loaded by any page: no iframe, script, link or preconnect in the built HTML; the embed code lives only in the Roadmap chunk', { skip: !fs.existsSync(DIST) && 'dist/ not built' }, () => {
   const files = walk(DIST).filter((f) => /\.(html|js|css)$/.test(f))
   assert.ok(files.length > 60)
+  const embedChunks = []
   for (const f of files) {
     const t = fs.readFileSync(f, 'utf8')
     const rel = path.relative(DIST, f)
-    assert.ok(!/assets\.calendly\.com|embed_type=|embed_domain|calendly\.event_scheduled/.test(t), `${rel}: no Calendly widget, embed parameter or booking message listener`)
-    if (rel.endsWith('.html')) assert.ok(!/<(iframe|script|link)[^>]+calendly/i.test(t), `${rel}: no Calendly iframe, script or link tag`)
+    assert.ok(!/assets\.calendly\.com/.test(t), `${rel}: no Calendly widget script`)
+    if (rel.endsWith('.html')) {
+      assert.ok(!/<(iframe|script|link)[^>]+calendly/i.test(t), `${rel}: no Calendly iframe, script or link tag in the served HTML`)
+      assert.ok(!/embed_type=|embed_domain/.test(t), `${rel}: no embed parameter in the served HTML`)
+    } else if (/embed_type|embed_domain|calendly\.event_scheduled/.test(t)) embedChunks.push(rel)
   }
+  // Dec 2026 (docs/roadmap-free-call.md): the inline calendar is code in the lazily loaded Roadmap page chunk, mounted only after "Continue to calendar".
+  assert.equal(embedChunks.length, 1, `exactly one chunk carries the embed: ${embedChunks.join(', ')}`)
+  assert.match(embedChunks[0], /^assets\/RoadmapPage-[\w-]+\.js$/)
 })
 
 test('the organic route is the Contact inquiry with the service chosen; no CTA helper falls back to Calendly', () => {

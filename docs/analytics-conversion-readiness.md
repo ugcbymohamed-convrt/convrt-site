@@ -1,5 +1,7 @@
 # Analytics and conversion readiness (21 Nov 2026)
 
+> **Superseded for the Roadmap (Dec 2026, branch `roadmap-free-call`):** the Roadmap no longer has a qualification step, and its calendar is embedded inline after the visitor submits name and email. Current behaviour, events and setup: `docs/roadmap-free-call.md`. The rest of this document is kept as history.
+
 Scope: the remaining blockers after your Tag Assistant check (GTM-W7N2RPCQ and GA4 G-7R9WTV2XQF working on the combined Preview; `roadmap_form_started` and `referral_cta_click` seen; analytics-only consent grants `analytics_storage`; advertising stays denied with Marketing OFF). I did **not** repeat those. I did not touch the GA4 or GTM accounts.
 
 ## What I tested this session (local build with a FAKE GTM id, every API mocked in the page; nothing reached Google, MailerLite, Resend or Calendly)

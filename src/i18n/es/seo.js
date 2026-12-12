@@ -110,7 +110,7 @@ export const ES_SEO = {
   '/creative-growth-roadmap': {
     title: 'Hoja de ruta de crecimiento creativo gratuita | CONVRT Studio',
     description:
-      'Solicita cinco conceptos publicitarios personalizados para tu marca. Ángulos creativos, hooks y recomendaciones de testeo de CONVRT Studio, presentados en una sesión estratégica gratuita.',
+      'Consigue cinco ideas publicitarias gratis para tu marca. Reserva una sesión estratégica gratuita con CONVRT Studio: ángulos creativos, hooks y qué testear primero.',
   },
   '/project-application': {
     title: 'Solicitud de proyecto | CONVRT Studio',

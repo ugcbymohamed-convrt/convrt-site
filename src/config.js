@@ -42,9 +42,12 @@ export const OG_IMAGE = {
   alt: 'CONVRT Studio: performance creatives engineered to convert. UGC ads, SaaS and app videos, spokesperson videos and organic social.',
 }
 
-// Calendly event shown to qualified visitors. Currently the site-wide event; point
-// this at a dedicated roadmap event later without touching any other page.
+// Calendly event of the Free Creative Growth Roadmap strategy call (Dec 2026, docs/roadmap-free-call.md). Shown EMBEDDED on the Roadmap page, and only after the
+// visitor has explicitly pressed "Continue to calendar" (nothing from Calendly loads before that). One URL per language: Calendly translates a booking page per EVENT
+// TYPE (its own setting; Spanish and French exist, Arabic does not), so a language-specific event can be pointed to here without touching any other file. All four
+// use the existing event until the owner creates language-specific ones.
 export const ROADMAP_BOOKING_URL = BOOKING_URL
+export const ROADMAP_BOOKING_URLS = { en: BOOKING_URL, es: BOOKING_URL, fr: BOOKING_URL, ar: BOOKING_URL }
 
 // Launch gate for the roadmap page. Keep `false` (page is served with
 // <meta name="robots" content="noindex">) until testing is finished, including a

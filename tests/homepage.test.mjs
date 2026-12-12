@@ -163,7 +163,7 @@ test('How It Works timeline: free-roadmap journey, approved copy, accurate claim
   // one CTA, lime button style, existing roadmap URL, qualified and not a produced-video promise
   assert.equal((src.match(/<a\b/g) || []).length, 1, 'a single link in the section')
   assert.match(src, /<a\s+href=\{action\.href\}[\s\S]*?className="cta-gradient[^"]*"[^>]*>\s*\{locale === 'en' \? 'Get Your 5 Free Ad Concepts'/)
-  assert.ok(src.includes('For qualifying brands.') && src.includes('no obligation to hire CONVRT Studio'))
+  assert.ok(src.includes('For every brand.') && !src.includes('For qualifying brands') && src.includes('no obligation to hire CONVRT Studio')) // Dec 2026: no qualification step for the Roadmap
   // no invented guarantees, timelines or ad-account management; no extra H1
   assert.ok(!/guarantee|within \d+|business days|manage[sd]? your (paid|ad)|ad account|<h1/i.test(src))
   assert.ok(!/five (free )?(fully )?produced videos|5 free videos/i.test(src))

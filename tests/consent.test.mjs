@@ -214,10 +214,12 @@ test('banner has Accept all, Reject all and Preferences; preferences has Analyti
 
 test('every conversion event the owner listed still exists exactly where it was coded', () => {
   const where = {
-    roadmap_form_started: 'src/components/roadmap/RoadmapApplication.jsx',
-    roadmap_application_submitted: 'src/components/roadmap/RoadmapApplication.jsx',
-    roadmap_qualified: 'src/components/roadmap/RoadmapApplication.jsx',
-    calendar_newtab_click: 'src/components/roadmap/RoadmapBooking.jsx', // the link-out click (a completed booking is no longer observable: roadmap_booking_confirmed was retired 27 Nov 2026)
+    // Dec 2026 (docs/roadmap-free-call.md): the questionnaire events (roadmap_application_submitted, roadmap_qualified) were retired with the questionnaire.
+    roadmap_form_started: 'src/components/roadmap/RoadmapStart.jsx',
+    roadmap_booking_request_success: 'src/components/roadmap/RoadmapStart.jsx',
+    roadmap_message_success: 'src/components/roadmap/RoadmapStart.jsx',
+    roadmap_booking_confirmed: 'src/components/roadmap/RoadmapCalendar.jsx',
+    calendar_newtab_click: 'src/components/roadmap/RoadmapCalendar.jsx',
     risk_free_application_success: 'src/components/riskfree/RiskFreeApplication.jsx',
     hooks_signup_success: 'src/components/hooks/HooksSignupCard.jsx',
     referral_application_success: 'src/components/referrals/ReferralForm.jsx',

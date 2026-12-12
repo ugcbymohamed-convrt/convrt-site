@@ -1,5 +1,7 @@
 # Booking calendar (Calendly): cookies and consent
 
+> **Superseded for the Roadmap (Dec 2026, branch `roadmap-free-call`):** the Roadmap no longer has a qualification step, and its calendar is embedded inline after the visitor submits name and email. Current behaviour, events and setup: `docs/roadmap-free-call.md`. The rest of this document is kept as history.
+
 ## CURRENT STATE (27 Nov 2026): the Roadmap booking is LINK-OUT ONLY. The embed was removed.
 The privacy audit of 27 Nov 2026 (`CONVRT/Claude/contact-legal-review/privacy-verification-2026-11-27.md`) re-confirmed that once Calendly's page loads, `__stripe_mid`, `__stripe_sid` and `_dd_s` are already set before the visitor uses Calendly's own cookie notice, while Calendly's own consent record shows only "strictly necessary" granted. The owner chose **option A**: qualified visitors now see a button, **Open Calendly in a new tab** (`target="_blank" rel="noopener noreferrer"`, the existing UTM pass-through `withUtm`), and the email address. Nothing from calendly.com is ever loaded on our pages (no iframe, script or preconnect; `tests/booking-gate.test.mjs`, `tests/no-public-calendly.test.mjs`). Calendly's own page and notice govern what Calendly sets there.
 * Component: `src/components/roadmap/RoadmapBooking.jsx` (shown only to qualified visitors, inside `RoadmapApplication`). `CalendlyGate.jsx`, the iframe, the slow-load frame, the `postMessage` listener and the session key `convrt_calendly_requested` were **removed** (the Privacy Policy's storage list must drop that key).

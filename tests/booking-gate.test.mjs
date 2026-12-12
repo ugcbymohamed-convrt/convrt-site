@@ -1,73 +1,83 @@
 // Run with: node --test tests/booking-gate.test.mjs
-// Booking is LINK-OUT ONLY since 27 Nov 2026 (after the privacy audit): the Roadmap's qualification-first booking step opens Calendly in a new tab and
-// nothing from Calendly is ever loaded on our pages (no iframe, script or early connection). Also: the /scale mobile overflow is fixed at its source.
+// 27 Nov 2026: no public Calendly anywhere (privacy audit). Dec 2026: the Roadmap's free strategy call embeds Calendly inline ONLY after the visitor sends
+// name and email (RoadmapCalendar), never on page load and nowhere else. Also: the /scale mobile overflow is fixed at its source.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { createElement } from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
-import { build } from 'vite'
-import react from '@vitejs/plugin-react'
-import { BOOKING_URL, CONTACT_EMAIL } from '../src/config.js'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8')
 
-test('RoadmapBooking (server render): a new-tab link to Calendly with the campaign details, the email alternative, and NO iframe or Calendly resource', async () => {
-  // Inside the project so node resolves react from node_modules (same trick as vite-plugin-static-routes.js).
-  const tmp = path.join(ROOT, 'node_modules', '.convrt-gate-test', String(process.pid))
-  await build({
-    root: ROOT, configFile: false, logLevel: 'silent', plugins: [react()],
-    build: { ssr: 'src/components/roadmap/RoadmapBooking.jsx', outDir: tmp, emptyOutDir: true, minify: false, rollupOptions: { output: { entryFileNames: 'booking.mjs', format: 'es' } } },
-  })
-  const mod = await import(path.join(tmp, 'booking.mjs'))
-  const html = renderToStaticMarkup(createElement(mod.default, { bookingUrl: BOOKING_URL }))
-  assert.ok(!/<iframe|<script|<embed|<object/i.test(html), 'nothing embedded')
-  assert.ok(!/(src|data|poster)="https?:\/\/[^"]*calendly/i.test(html), 'no Calendly resource is loaded by the page')
-  // The one Calendly reference is the visible link: it opens in a new tab with rel noopener noreferrer.
-  const esc = BOOKING_URL.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')
-  assert.match(html, new RegExp(`<a href="${esc}[^"]*" target="_blank" rel="noopener noreferrer"`))
-  assert.ok(html.includes('Open Calendly in a new tab'))
-  assert.ok(html.includes('It is run by Calendly, a separate company, under its own privacy and cookie notices'))
-  assert.ok(html.includes(`mailto:${CONTACT_EMAIL}`), 'the email alternative stays')
-  assert.ok(!/analytics|accept|consent banner/i.test(html), 'booking never depends on the site analytics choice')
+// Dec 2026 (docs/roadmap-free-call.md): the Roadmap's free strategy call embeds Calendly INLINE, but only after the visitor has sent name and email through
+// "Continue to calendar". RoadmapCalendar is the ONE place that may reference a Calendly embed, and it is rendered only in the booking flow's calendar stage.
+const CAL = 'src/components/roadmap/RoadmapCalendar.jsx'
+
+test('RoadmapCalendar: inline embed with prefill, never hides Calendly\'s own cookie banner, third-party notice, new-tab and email fallbacks', () => {
+  const s = read(CAL)
+  assert.match(s, /searchParams\.set\('embed_type', 'Inline'\)/)
+  assert.match(s, /searchParams\.set\('embed_domain', hostname\)/)
+  assert.match(s, /searchParams\.set\('name', /)
+  assert.match(s, /searchParams\.set\('email', /)
+  assert.ok(!/searchParams\.set\(\s*['"]hide_gdpr_banner/.test(s), 'Calendly\'s cookie banner is never suppressed')
+  assert.ok(!/assets\.calendly\.com|widget\.js/.test(s), 'no Calendly widget script: a plain iframe only')
+  assert.match(s, /copy\.booking\.thirdParty/, 'the third-party notice is shown above the frame')
+  assert.match(s, /target="_blank"/)
+  assert.match(s, /rel="noopener noreferrer"/)
+  assert.match(s, /<EmailLine /, 'the email alternative stays')
+  assert.ok(!/isTrackingAllowed|consent/i.test(s.replace(/\/\*[\s\S]*?\*\//g, '')), 'the booking never depends on the site analytics choice')
 })
 
-test('no Calendly iframe, widget script, message listener, early connection or session key exists anywhere in the app', () => {
+test('RoadmapCalendar: Calendly messages are accepted only from https://calendly.com AND from the page\'s own frame; a booking is confirmed once per lead', () => {
+  const s = read(CAL)
+  assert.match(s, /CALENDLY_ORIGIN = 'https:\/\/calendly\.com'/)
+  assert.match(s, /if \(e\.origin !== CALENDLY_ORIGIN\) return/)
+  assert.match(s, /if \(!frameRef\.current \|\| e\.source !== frameRef\.current\.contentWindow\) return/)
+  assert.match(s, /confirmedLeads\.has\(leadId\)/)
+  assert.match(s, /calendly\.event_scheduled/)
+  assert.match(s, /kind: 'booking_confirmed'/)
+})
+
+test('the calendar loads only after the details are sent: RoadmapStart renders it in the calendar stage only, nothing else imports it', () => {
+  const start = read('src/components/roadmap/RoadmapStart.jsx')
+  const at = start.indexOf('<RoadmapCalendar')
+  assert.ok(at > 0)
+  assert.match(start.slice(Math.max(0, at - 200), at), /if \(stage === 'calendar'\)/)
+  assert.match(start, /useState\('form'\)/, 'the booking flow starts on the form, not the calendar')
   for (const f of walk(path.join(ROOT, 'src'))) {
-    if (/\/i18n\/|content\/(legal|trustPages)/.test(f) || !/\.jsx?$/.test(f)) continue // dictionaries and the legal documents only NAME Calendly in text
-    const s = fs.readFileSync(f, 'utf8')
+    if (!/\.jsx?$/.test(f) || f.endsWith('RoadmapCalendar.jsx') || f.endsWith('RoadmapStart.jsx')) continue
+    assert.ok(!/RoadmapCalendar/.test(fs.readFileSync(f, 'utf8')), `${path.relative(ROOT, f)} does not use the calendar`)
+  }
+})
+
+test('no Calendly iframe, widget script, message listener, early connection or session key exists anywhere else in the app', () => {
+  for (const f of walk(path.join(ROOT, 'src'))) {
+    if (/\/i18n\/|content\/(legal|trustPages)/.test(f) || !/\.jsx?$/.test(f) || f.endsWith('RoadmapCalendar.jsx')) continue // dictionaries and the legal documents only NAME Calendly in text
+    const s = fs.readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '') // code only, not comments
     assert.ok(!/<iframe[^>]*calendly|embed_type|embed_domain/i.test(s), `${f}: no Calendly embed`)
     assert.ok(!/assets\.calendly\.com/.test(s), `${f}: no Calendly widget script`)
-    assert.ok(!/calendly\.event_scheduled|e\.origin !== 'https:\/\/calendly\.com'/.test(s), `${f}: no Calendly postMessage listener`)
-    assert.ok(!/convrt_calendly_requested|CalendlyGate/.test(s), `${f}: the click-to-load gate and its session key are gone`)
+    assert.ok(!/calendly\.event_scheduled|calendly\.date_and_time_selected/.test(s), `${f}: no Calendly postMessage listener`)
+    assert.ok(!/convrt_calendly_requested|CalendlyGate/.test(s), `${f}: the old click-to-load gate and its session key are gone`)
   }
-  assert.ok(!fs.existsSync(path.join(ROOT, 'src/components/booking/CalendlyGate.jsx')), 'CalendlyGate was removed (link-out only)')
+  assert.ok(!fs.existsSync(path.join(ROOT, 'src/components/booking/CalendlyGate.jsx')), 'CalendlyGate stays removed')
   assert.ok(!/<link[^>]+calendly|preconnect[^>]+calendly|dns-prefetch[^>]+calendly/i.test(read('index.html')), 'no early connection to Calendly')
   // Owner decision (27 Nov 2026): no unrestricted public booking. The /scale booking modal and its helper are gone too.
   for (const f of ['src/components/scale/BookingModal.jsx', 'src/lib/bookingModal.js']) assert.ok(!fs.existsSync(path.join(ROOT, f)), `${f} was removed`)
+  // The questionnaire and its link-out booking step are gone (Dec 2026).
+  for (const f of ['src/components/roadmap/RoadmapApplication.jsx', 'src/components/roadmap/RoadmapBooking.jsx', 'src/lib/roadmapQualification.js', 'src/lib/roadmapQuestions.js']) assert.ok(!fs.existsSync(path.join(ROOT, f)), `${f} was removed`)
 })
 function walk(d) { return fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])) }
 
-test('events: the link-out click is tracked; every embed-dependent event is retired', () => {
-  const rb = read('src/components/roadmap/RoadmapBooking.jsx')
-  assert.ok(rb.includes("trackEvent('calendar_newtab_click', { page: 'roadmap' })"))
-  for (const ev of ['roadmap_calendar_viewed', 'roadmap_booking_confirmed', 'booking_completed', 'calendar_load_click']) {
-    for (const f of walk(path.join(ROOT, 'src'))) if (/\.jsx?$/.test(f)) assert.ok(!new RegExp(`trackEvent\\(\\s*['"]${ev}['"]`).test(fs.readFileSync(f, 'utf8')), `${ev} is retired (${path.relative(ROOT, f)})`)
+test('events: Roadmap booking steps are tracked through roadmapTrack; the /scale modal events stay retired', () => {
+  const s = read(CAL)
+  for (const ev of ['roadmap_calendar_opened', 'roadmap_calendar_viewed', 'roadmap_time_selected', 'roadmap_booking_confirmed', 'roadmap_calendar_error', 'calendar_newtab_click']) assert.ok(s.includes(`'${ev}'`), `${ev} is tracked in the calendar`)
+  for (const ev of ['booking_completed', 'calendar_load_click', 'booking_flow_opened']) {
+    for (const f of walk(path.join(ROOT, 'src'))) if (/\.jsx?$/.test(f)) assert.ok(!new RegExp(`(trackEvent|roadmapTrack(Once)?)\\(\\s*['"]${ev}['"]`).test(fs.readFileSync(f, 'utf8')), `${ev} is retired (${path.relative(ROOT, f)})`)
   }
-  // /scale no longer books anything: its CTAs open the Roadmap (qualification first), keeping the existing primary_cta_click event.
+  // /scale no longer books anything: its CTAs open the Roadmap, keeping the existing primary_cta_click event.
   const cta = read('src/components/scale/ScaleCtaButton.jsx')
   assert.ok(cta.includes("trackEvent('primary_cta_click', { page: 'scale', location })") && cta.includes('OFFER_PATHS.roadmap') && !/calendly|BOOKING_URL/i.test(cta))
-  assert.ok(rb.includes('CONTACT_EMAIL'), 'the email fallback stays')
-})
-
-test('the booking step is still shown only to qualified visitors (RoadmapApplication renders it only for a fit)', () => {
-  const app = read('src/components/roadmap/RoadmapApplication.jsx')
-  assert.match(app, /<RoadmapBooking /)
-  const before = app.slice(Math.max(0, app.indexOf('<RoadmapBooking ') - 900), app.indexOf('<RoadmapBooking '))
-  assert.match(before, /qualified|qualif|fit/i, 'rendered inside the qualified branch')
 })
 
 test('/scale mobile overflow: fixed at the overflowing element (the hero glow), no blanket overflow rule on the page', () => {

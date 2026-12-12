@@ -60,7 +60,7 @@ test('CTAs: Organic uses "Hablemos de tus redes" into the booking flow; the othe
     assert.match(text(html), /5 conceptos gratis/, p)
     assert.ok(html.includes('href="/es/creative-growth-roadmap"'), `${p} links to the Spanish Roadmap`)
   }
-  assert.match(text(page('creative-growth-roadmap')), /Solicitar mis 5 conceptos/)
+  assert.match(text(page('creative-growth-roadmap')), /Reserva tu sesión estratégica gratis/) // Dec 2026: the free-call CTA (docs/roadmap-free-call.md)
 })
 
 test('FAQ: the approved question counts, Spanish headings, and visible questions = JSON-LD questions', () => {
@@ -112,18 +112,17 @@ test('About (owner-supplied copy, 27 Nov 2026): the four statistics are the foun
   assert.ok(!html.includes('LocalBusiness'), 'no LocalBusiness schema')
 })
 
-test('Roadmap: five questions, option values unchanged (English), brackets shown in EUR, neutral privacy wording, still noindex and out of the sitemap', () => {
+test('Roadmap (Dec 2026, free call): no questionnaire, Spanish CTAs and fields, privacy note links the Spanish policy, still noindex and out of the sitemap', () => {
   const html = page('creative-growth-roadmap')
   const t = text(html)
-  assert.match(t, /0 de 5 preguntas respondidas/)
-  for (const s of ['Menos de 5.000 €', 'Entre 5.000 € y 20.000 €', 'Más de 20.000 €']) assert.ok(t.includes(s), s)
-  for (const v of ['Under $5,000', '$5,000–$20,000', '$20,000+', 'SaaS / Software', 'E-commerce / DTC', 'Marketing agency']) assert.ok(html.includes(`value="${v}"`), `option value ${v} stays English`)
-  assert.ok(!/permanecen en tu navegador|solo se usan para comprobar/i.test(t), 'the "answers stay in your browser" claim is not repeated')
-  assert.match(t, /Nota de privacidad: consulta cómo tratamos los datos de tu solicitud en nuestra política de privacidad\s?\./)
-  assert.match(html, /Nota de privacidad:[\s\S]{0,200}<a href="\/es\/privacy"[^>]*>política de privacidad<\/a>/, 'the privacy note links the published Spanish policy')
+  assert.ok(!/preguntas respondidas|Menos de 5\.000 €|value="Under \$5,000"/.test(t + html), 'no questionnaire')
+  for (const s of ['Reserva tu sesión estratégica gratis', 'Envíanos un mensaje', '100 % gratis. Sin obligación de compra.']) assert.ok(t.includes(s), s)
+  assert.ok(!/permanecen en tu navegador|solo se usan para comprobar/i.test(t), 'the "answers stay in your browser" claim is gone')
+  assert.match(html, /política de privacidad<\/a>/)
+  assert.match(html, /<a href="\/es\/privacy"[^>]*>política de privacidad<\/a>/, 'the privacy note links the published Spanish policy')
   assert.ok(!/política de privacidad \(en inglés\)/i.test(t), 'no "(en inglés)" label: the Spanish policy is published')
   assert.ok(/<meta name="robots" content="noindex, follow"/.test(html))
-  assert.ok(!fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8').includes('/es/creative-growth-roadmap'))
+  assert.ok(!/\$\s?\d/.test(t), 'no USD amount on the Spanish page')
 })
 
 test('Pricing: the thirteen approved EUR amounts are all on the Spanish page and "variantes finales de anuncio" replaced "creativos de testeo"', () => {

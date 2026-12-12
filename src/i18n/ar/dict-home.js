@@ -65,7 +65,7 @@ export default {
   "Your finished videos are delivered in the agreed formats, ready for your team to publish or use in campaigns.": "توصلك فيديوهات نهائية، جاهزة ليستخدمها فريقك في النشر أو الحملات.",
   "Ready-to-use videos": "فيديوهات جاهزة للاستخدام",
   "Start with five free ad concepts.": "ابدأ بخمس أفكار إعلانية مجانية.",
-  "For qualifying brands. We present five tailored ad concepts in a complimentary strategy session, with no obligation to hire CONVRT Studio.": "للعلامات المؤهلة. نعرض عليك خمس أفكار إعلانية مخصصة في جلسة استراتيجية مجانية، دون أي التزام بالتعاقد مع CONVRT Studio.",
+  "For every brand. We present five tailored ad concepts in a free strategy call, with no obligation to hire CONVRT Studio.": "لكل العلامات التجارية. نعرض عليك خمس أفكار إعلانية مخصصة في جلسة استراتيجية مجانية، دون أي التزام بالتعاقد مع CONVRT Studio.",
   "Client Reviews": "آراء العملاء",
   "Trusted by brands that": "علامات وثقت بنا",
   "came back": "ثم عادت إلينا.",

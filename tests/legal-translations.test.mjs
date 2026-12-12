@@ -62,10 +62,10 @@ test('identity and legal facts are preserved verbatim: operator name, NIF, posta
     assert.ok(!privacy.includes(OPERATOR.name) && !privacy.includes(OPERATOR.taxId) && !privacy.includes('Calle Gibraltar'), `${l}: no personal operator details in the Privacy Policy`)
     assert.ok(notice.includes('Ley 34/2002'), `${l}: the legal reference is kept`)
     assert.ok(privacy.includes('www.aepd.es') && privacy.includes('AEPD'), `${l}: complaint authority`)
-    // each document carries ITS OWN date: the Privacy Policy wording changed on 2 Dec 2026 (brand name + defined terms), Terms and Legal Notice on 27 Nov 2026
-    const dates = { es: ['2 de diciembre de 2026', '27 de noviembre de 2026'], fr: ['2 décembre 2026', '27 novembre 2026'], ar: ['2 ديسمبر 2026', '27 نوفمبر 2026'] }[l]
-    assert.ok(out.privacy.intro.includes(dates[0]), `${l}: privacy date ${dates[0]}`)
-    for (const d of [out.terms, out.legalNotice]) assert.ok(d.intro.includes(dates[1]), `${l}: effective date ${dates[1]}`)
+    // each document carries ITS OWN date: Privacy Policy and Terms changed on 12 Dec 2026 (Roadmap free call, embedded calendar), Legal Notice on 27 Nov 2026
+    const dates = { es: ['12 de diciembre de 2026', '27 de noviembre de 2026'], fr: ['12 décembre 2026', '27 novembre 2026'], ar: ['12 ديسمبر 2026', '27 نوفمبر 2026'] }[l]
+    for (const d of [out.privacy, out.terms]) assert.ok(d.intro.includes(dates[0]), `${l}: date ${dates[0]}`)
+    assert.ok(out.legalNotice.intro.includes(dates[1]), `${l}: effective date ${dates[1]}`)
     // the legally required tax disclosure stays in the legal documents (also in Arabic, where marketing pages carry no VAT wording)
     assert.match(`${terms} ${notice}`, { es: /IVA/, fr: /TVA/, ar: /القيمة المضافة/ }[l], `${l}: tax disclosure kept`)
     assert.ok(!ownerMarkersIn(out.privacy).length && !ownerMarkersIn(out.terms).length && !ownerMarkersIn(out.legalNotice).length)

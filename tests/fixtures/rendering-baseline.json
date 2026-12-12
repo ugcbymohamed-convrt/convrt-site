@@ -1,18 +1,18 @@
 {
  "/": {
-  "mainText": 11299
+  "mainText": 11281
  },
  "/about": {
   "mainText": 5783
  },
  "/ar": {
-  "mainText": 10447
+  "mainText": 10452
  },
  "/ar/about": {
   "mainText": 5833
  },
  "/ar/blog": {
-  "mainText": 2801
+  "mainText": 12083
  },
  "/ar/case-studies": {
   "mainText": 8401
@@ -27,7 +27,7 @@
   "mainText": 6155
  },
  "/ar/creative-growth-roadmap": {
-  "mainText": 2505
+  "mainText": 3461
  },
  "/ar/creator-showcase": {
   "mainText": 1767
@@ -42,7 +42,7 @@
   "mainText": 17345
  },
  "/ar/privacy": {
-  "mainText": 11927
+  "mainText": 12919
  },
  "/ar/project-application": {
   "mainText": 475
@@ -63,13 +63,13 @@
   "mainText": 6656
  },
  "/ar/terms": {
-  "mainText": 7526
+  "mainText": 7505
  },
  "/ar/ugc-video-agency": {
   "mainText": 11237
  },
  "/blog": {
-  "mainText": 4125
+  "mainText": 13493
  },
  "/case-studies": {
   "mainText": 8333
@@ -84,7 +84,7 @@
   "mainText": 6616
  },
  "/creative-growth-roadmap": {
-  "mainText": 3379
+  "mainText": 3918
  },
  "/creator-admin": {
   "mainText": 14
@@ -108,7 +108,7 @@
   "mainText": 7134
  },
  "/es/blog": {
-  "mainText": 3263
+  "mainText": 14610
  },
  "/es/case-studies": {
   "mainText": 8824
@@ -123,7 +123,7 @@
   "mainText": 7658
  },
  "/es/creative-growth-roadmap": {
-  "mainText": 3504
+  "mainText": 4488
  },
  "/es/creator-showcase": {
   "mainText": 1946
@@ -138,7 +138,7 @@
   "mainText": 20733
  },
  "/es/privacy": {
-  "mainText": 14118
+  "mainText": 15427
  },
  "/es/project-application": {
   "mainText": 592
@@ -159,19 +159,19 @@
   "mainText": 8557
  },
  "/es/terms": {
-  "mainText": 9465
+  "mainText": 9444
  },
  "/es/ugc-video-agency": {
   "mainText": 14172
  },
  "/fr": {
-  "mainText": 13700
+  "mainText": 13694
  },
  "/fr/about": {
   "mainText": 7481
  },
  "/fr/blog": {
-  "mainText": 3207
+  "mainText": 14500
  },
  "/fr/case-studies": {
   "mainText": 8623
@@ -186,7 +186,7 @@
   "mainText": 8257
  },
  "/fr/creative-growth-roadmap": {
-  "mainText": 3565
+  "mainText": 4766
  },
  "/fr/creator-showcase": {
   "mainText": 1850
@@ -201,7 +201,7 @@
   "mainText": 20682
  },
  "/fr/privacy": {
-  "mainText": 15770
+  "mainText": 17113
  },
  "/fr/project-application": {
   "mainText": 599
@@ -222,7 +222,7 @@
   "mainText": 9424
  },
  "/fr/terms": {
-  "mainText": 10289
+  "mainText": 10250
  },
  "/fr/ugc-video-agency": {
   "mainText": 15388
@@ -240,7 +240,7 @@
   "mainText": 18052
  },
  "/privacy": {
-  "mainText": 12822
+  "mainText": 14020
  },
  "/project-application": {
   "mainText": 524
@@ -264,7 +264,7 @@
   "mainText": 8332
  },
  "/terms": {
-  "mainText": 8568
+  "mainText": 8546
  },
  "/ugc-video-agency": {
   "mainText": 12837

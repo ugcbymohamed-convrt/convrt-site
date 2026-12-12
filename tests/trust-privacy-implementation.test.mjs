@@ -291,7 +291,7 @@ function PRIVACY_POLICY_URL_CHECK() {
 }
 
 test('every form and the cookie preferences link the Privacy Policy, and the footer links all five pages', () => {
-  for (const f of ['src/components/roadmap/RoadmapApplication.jsx', 'src/components/referrals/ReferralForm.jsx', 'src/components/hooks/HooksSignupCard.jsx', 'src/components/riskfree/RiskFreeApplication.jsx', 'src/components/ConsentManager.jsx']) {
+  for (const f of ['src/components/roadmap/RoadmapStart.jsx', 'src/components/referrals/ReferralForm.jsx', 'src/components/hooks/HooksSignupCard.jsx', 'src/components/riskfree/RiskFreeApplication.jsx', 'src/components/ConsentManager.jsx']) {
     assert.match(read(f), /PRIVACY_POLICY_URL/, f)
   }
   const footer = read('src/components/Footer.jsx')
@@ -404,17 +404,24 @@ function withBrowser(search, stored, fn) {
   }
 }
 
-test('click identifiers (gclid, fbclid, ttclid, wbraid, gbraid) are never written to storage; the five utm_ values still are', () => {
+// Dec 2026 (docs/roadmap-free-call.md): only the NAME of the ad network whose click id was present is kept (ads_click: google | microsoft | meta | tiktok),
+// never the identifier itself; the Privacy Policy lists it under convrt_scale_attribution.
+test('click identifiers (gclid, fbclid, ttclid, wbraid, gbraid) are never written to storage; the five utm_ values still are, plus the ad network name', () => {
   withBrowser('?utm_source=google&utm_medium=cpc&utm_campaign=spring&utm_content=a&utm_term=ugc&gclid=G1&fbclid=F1&ttclid=T1&wbraid=W1&gbraid=B1', undefined, (read) => {
     captureAttribution()
-    assert.deepEqual(read(), { utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'spring', utm_content: 'a', utm_term: 'ugc' })
+    assert.deepEqual(read(), { utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'spring', utm_content: 'a', utm_term: 'ugc', ads_click: 'google' })
   })
 })
 
-test('a visit with only click identifiers stores nothing at all', () => {
+test('a visit with only click identifiers stores only the ad network name, never an identifier', () => {
   withBrowser('?gclid=G1&fbclid=F1', undefined, (read) => {
     captureAttribution()
-    assert.equal(read(), null)
+    assert.deepEqual(read(), { ads_click: 'google' })
+    assert.ok(!/G1|F1|gclid|fbclid/.test(JSON.stringify(read())))
+  })
+  withBrowser('?fbclid=F1', undefined, (read) => {
+    captureAttribution()
+    assert.deepEqual(read(), { ads_click: 'meta' })
   })
 })
 
@@ -425,7 +432,7 @@ test('click identifiers saved by an earlier version of the site in an open tab a
   })
   withBrowser('?gclid=NEW', { gclid: 'OLD' }, (read) => {
     captureAttribution()
-    assert.equal(read(), null, 'only identifiers left → nothing is kept')
+    assert.deepEqual(read(), { ads_click: 'google' }, 'old identifiers removed; only the network name of the new click is kept')
   })
 })
 

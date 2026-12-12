@@ -5,8 +5,8 @@ import { trackEvent, withUtm } from '../../lib/analytics.js'
    Single source of truth for every primary CTA on /scale: one label, one
    destination, one tracked event. There is NO public booking calendar on this
    page (owner decision, 27 Nov 2026): the CTA opens the Free Creative Growth
-   Roadmap, whose qualification step comes first and whose booking is shown only
-   to qualified visitors (src/components/roadmap/RoadmapBooking.jsx).
+   Roadmap, where every brand can book the free strategy call or send a message
+   (docs/roadmap-free-call.md).
    The label is the Roadmap's own existing label. The event name and its
    `location` parameter are unchanged, so existing reports keep working.
 ───────────────────────────────────────────── */

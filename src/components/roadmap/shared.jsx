@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { forward } from '../../lib/rtl.js'
-import { trackEvent } from '../../lib/analytics.js'
-import { scrollToApply } from '../../lib/roadmapForm.js'
+import { roadmapTrack } from '../../lib/roadmapTracking.js'
+import { openRoadmapStart } from './RoadmapCtas.jsx'
 import { tr } from '../../i18n/tr.js'
 import { whenNear } from '../../lib/useReveal.js'
 import BrandText from '../BrandText.jsx'
@@ -73,15 +73,15 @@ export function SectionHeader({ id, eyebrow, title, children, className = '' }) 
   )
 }
 
-/* Primary lime CTA that scrolls to the application form. */
-export function ApplyButton({ location, className = '', children = 'Apply for Your Free Roadmap' }) {
+/* Primary lime CTA that opens the booking option of the conversion panel (#start, RoadmapStart.jsx). Used by the explainer video's error fallback. */
+export function ApplyButton({ location, className = '', children = 'Book my free strategy call' }) {
   return (
     <a
-      href="#apply"
+      href="#start"
       onClick={(e) => {
         e.preventDefault()
-        trackEvent('roadmap_apply_click', { location })
-        scrollToApply()
+        roadmapTrack('roadmap_apply_click', { conversion_path: 'booking', cta_location: location })
+        openRoadmapStart('booking', location)
       }}
       className={`cta-gradient group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-semibold text-canvas
                   focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime ${className}`}

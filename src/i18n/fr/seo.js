@@ -143,7 +143,7 @@ export const FR_SEO = {
   '/creative-growth-roadmap': {
     title: 'Stratégie créative offerte : 5 concepts publicitaires | CONVRT Studio',
     description:
-      'Recevez cinq concepts publicitaires pensés pour votre marque : angles créatifs, hooks et recommandations de test, présentés lors d’une session stratégique offerte.',
+      'Recevez cinq idées de publicités gratuites pour votre marque : angles créatifs, hooks et recommandations de test, présentés lors d’un appel stratégique gratuit.',
   },
   '/risk-free-trial': {
     title: '1 vidéo offerte : testez notre production | CONVRT Studio',

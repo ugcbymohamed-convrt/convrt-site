@@ -48,7 +48,8 @@ test('privacy link on the forms and footer links follow the same single flag', (
   assert.equal(PRIVACY_POLICY_URL, TRUST_PAGES_PUBLISHED ? PRIVACY_PATH : '')
   const footer = read('src/components/Footer.jsx')
   assert.ok((footer.match(/TRUST_PAGES_PUBLISHED &&/g) || []).length >= 1, 'the About, Privacy, Terms and Legal Notice links (one list, useTrustLinks) are gated by the flag')
-  for (const f of ['src/components/roadmap/RoadmapApplication.jsx', 'src/components/referrals/ReferralForm.jsx', 'src/components/hooks/HooksSignupCard.jsx']) {
+  assert.match(read('src/components/roadmap/RoadmapStart.jsx'), /if \(!PRIVACY_POLICY_URL\) return null/, 'the Roadmap forms link the policy when the URL is set')
+  for (const f of ['src/components/referrals/ReferralForm.jsx', 'src/components/hooks/HooksSignupCard.jsx']) {
     assert.match(read(f), /PRIVACY_POLICY_URL &&/, `${f} already links the policy when the URL is set (form code untouched)`)
   }
 })
@@ -94,12 +95,13 @@ test('About page says only verified things: services link to their pages, human 
 
 test('Privacy Policy describes the data flows that really exist in the code (MailerLite, Resend, Calendly, Vercel, Cloudflare, consent-gated Google analytics)', () => {
   const p = plainText(TRUST_CONTENT.privacy)
-  for (const s of ['MailerLite', 'Resend', 'Calendly', 'Vercel', 'Cloudflare', 'Google Tag Manager', 'withdraw', 'not sent to us']) assert.ok(p.includes(s), s)
+  for (const s of ['MailerLite', 'Resend', 'Calendly', 'Vercel', 'Cloudflare', 'Google Tag Manager', 'withdraw', 'Nothing is sent before you press the button', 'loads on our page only after you submit your details']) assert.ok(p.includes(s), s)
   assert.match(p, /only if you accept analytics cookies/)
   assert.match(p, /do not sell personal information/)
   // matches the real handlers
   assert.match(read('api/_lib/apply.js'), /MailerLite/); assert.match(read('api/_lib/notify.js'), /Resend/)
-  assert.match(read('src/components/roadmap/RoadmapApplication.jsx'), /stay in your browser/)
+  assert.match(read('api/_lib/roadmapLead.js'), /RESEND_ENDPOINT|deliver\(/, 'the Roadmap requests are emailed through Resend')
+  assert.ok(!/stay in your browser/.test(p), 'the old questionnaire wording is gone')
 })
 
 test('trust page head: unique title/description, within search-result lengths, canonical on www', () => {

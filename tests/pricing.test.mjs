@@ -760,7 +760,7 @@ test('service-aware CTAs: Paid keeps the Roadmap offer; Organic uses the organic
   assert.match(fin, /<div hidden=\{service !== 'organic'\}>\s*<CtaLink href=\{hrefFor\(ORGANIC_CTA\.href\)\} external=\{ORGANIC_CTA\.external\}>\{currentLocale\(\) === 'en' \? tr\(ORGANIC_CTA\.label\) : 'Discuss your strategy'\}<\/CtaLink>/)
   assert.match(read('src/CreativeTestingSprintPage.jsx'), /<PricingFinalCTA service=\{service\} \/>/)
   // The global navigation CTA is untouched.
-  assert.match(read('src/components/Nav.jsx'), /const ctaHref = onRoadmapPage \? '#apply' : action\.href/) // no public booking link on /scale any more (owner decision, 27 Nov 2026)
+  assert.match(read('src/components/Nav.jsx'), /const ctaHref = onRoadmapPage \? '#start' : action\.href/) // the Roadmap's form area is #start since Dec 2026; no public booking link on /scale any more (owner decision, 27 Nov 2026)
   assert.ok(!/mailto/.test(read('src/lib/routes/headFor.js')))
 })
 

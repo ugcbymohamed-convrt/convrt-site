@@ -45,9 +45,11 @@ test('analytics: same vsl_* events as /scale, tagged page: roadmap', () => {
   for (const e of ['vsl_play', 'vsl_progress', 'vsl_complete']) assert.ok(player.includes(`'${e}', { page: 'roadmap'`), e)
 })
 
-test('page: the video comes first, then the existing hero, form and FAQ in their original order', () => {
+// Dec 2026 (docs/roadmap-free-call.md): the page was rebuilt around the free call; the video player is kept in the codebase but is not on the page.
+test('page: hero, the one form area, benefits, example, trust, FAQ, final CTA, in that order (no video)', () => {
   const page = read('src/RoadmapPage.jsx')
-  const order = ['<RoadmapVideo />', '<RoadmapHero />', '<RoadmapApplication />', '<RoadmapFAQ />'].map((t) => page.indexOf(t))
+  assert.ok(!page.includes('<RoadmapVideo'))
+  const order = ['<RoadmapHero ', '<RoadmapStart ', '<RoadmapBenefits ', '<RoadmapExample ', '<RoadmapTrust ', '<RoadmapFAQ ', '<RoadmapFinal '].map((t) => page.indexOf(t))
   assert.ok(order.every((i) => i >= 0) && order.every((v, i) => i === 0 || v > order[i - 1]), order.join(','))
   assert.match(page, /useDocumentHead\(pageHead\(OFFER_PATHS\.roadmap\)\)/)
 })

@@ -1,5 +1,7 @@
 # Analytics, consent and conversion tracking (GTM + GA4)
 
+> **Superseded for the Roadmap (Dec 2026, branch `roadmap-free-call`):** the Roadmap no longer has a qualification step, and its calendar is embedded inline after the visitor submits name and email. Current behaviour, events and setup: `docs/roadmap-free-call.md`. The rest of this document is kept as history.
+
 **Status:** built, inactive until you set one environment variable. Nothing here has been connected to a Google account; no ID is in the code.
 
 ## How it works
@@ -66,8 +68,8 @@ Do these in tagmanager.google.com (container `GTM-W7N2RPCQ`), then publish. One 
 | 4 | same | `DLV percent` | `percent` |
 | 5 | same | `DLV page` | `page` (value `roadmap` or `scale`) |
 | 6 | same | `DLV industry` | `industry` |
-| 7 | Triggers -> New -> *Custom Event* | **CONVRT conversions** | Event name (check *Use regex matching*): `^(roadmap_(form_started\|application_submitted\|qualified\|not_ready\|different_business\|calendar_viewed\|booking_confirmed)\|risk_free_(form_started\|application_submitted\|application_success)\|hooks_(form_started\|signup_submitted\|signup_success)\|referral_(form_start\|application_submit\|application_success)\|booking_(flow_opened\|completed)\|calendar_(load_click\|newtab_click))$` |
-| 8 | Triggers -> New -> *Custom Event* | **CONVRT CTA clicks** | regex: `^(hero_creative_roadmap_click\|roadmap_apply_click\|risk_free_apply_click\|referral_cta_click\|primary_cta_click\|case_study_click\|ugc_case_study_click\|hero_see_our_work_click\|(saas\|spokesperson\|organic)_(page_cta\|pricing_link\|email)_click\|(ugc\|saas\|spokesperson\|organic)_see_all_videos_click)$` |
+| 7 | Triggers -> New -> *Custom Event* | **CONVRT conversions** | Event name (check *Use regex matching*): `^(roadmap_(form_started\|message_form_started\|booking_request_success\|message_success\|calendar_opened\|calendar_viewed\|time_selected\|booking_confirmed\|form_error\|calendar_error\|email_click)\|risk_free_(form_started\|application_submitted\|application_success)\|hooks_(form_started\|signup_submitted\|signup_success)\|referral_(form_start\|application_submit\|application_success)\|booking_(flow_opened\|completed)\|calendar_(load_click\|newtab_click))$` |
+| 8 | Triggers -> New -> *Custom Event* | **CONVRT CTA clicks** | regex: `^(hero_creative_roadmap_click\|roadmap_apply_click\|roadmap_message_click\|risk_free_apply_click\|referral_cta_click\|primary_cta_click\|case_study_click\|ugc_case_study_click\|hero_see_our_work_click\|(saas\|spokesperson\|organic)_(page_cta\|pricing_link\|email)_click\|(ugc\|saas\|spokesperson\|organic)_see_all_videos_click)$` |
 | 9 | Triggers -> New -> *Custom Event* | **CONVRT video** | regex: `^vsl_(play\|progress\|complete)$` |
 | 10 | Tags -> New -> *Google Analytics: GA4 Event* | **GA4 - CONVRT events** | Measurement ID `G-7R9WTV2XQF` (or select your Google tag). **Event Name: `{{Event}}`** |
 | 11 | same tag -> Event Parameters | add rows | `page_path` = `{{DLV page_path}}`; `landing_page` = `{{DLV landing_page}}`; `location` = `{{DLV location}}`; `percent` = `{{DLV percent}}`; `page` = `{{DLV page}}`; `industry` = `{{DLV industry}}` |

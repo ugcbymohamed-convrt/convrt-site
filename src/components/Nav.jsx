@@ -3,7 +3,8 @@ import { createPortal } from 'react-dom'
 import Logo from './Logo.jsx'
 import { OFFER_PATHS, REFERRALS_PATH, CREATOR_SHOWCASE_PATH } from '../config.js'
 import { trackEvent } from '../lib/analytics.js'
-import { scrollToApply } from '../lib/roadmapForm.js'
+import { roadmapTrack } from '../lib/roadmapTracking.js'
+import { openRoadmapStart } from './roadmap/RoadmapCtas.jsx'
 import { usePressFeedback } from '../lib/usePressFeedback.js'
 import LanguageSelector from './LanguageSelector.jsx'
 import { parsePath, localizedPath } from '../i18n/paths.js'
@@ -96,18 +97,17 @@ export default function Nav() {
   const organicItem = serviceItems.find((m) => m.href === ORGANIC_SOCIAL_HREF)
   const action = primaryAction(locale)
 
-  // On the roadmap landing page itself, the CTA scrolls to the application form
-  // instead of reloading the page it's already on.
+  // On the roadmap landing page itself, the CTA opens the page's booking option (#start, RoadmapStart.jsx) instead of reloading the page it's already on.
   const onRoadmapPage =
     typeof window !== 'undefined' ? basePath === OFFER_PATHS.roadmap : false
   // Translated pages: the primary action is the language's own flow (src/i18n/cta.js); the Contact page if a language's Roadmap flow is ever switched off.
   const localizedContact = locale !== 'en' && action.kind === 'contact'
   const ctaLabel = tr(action.label)
-  const ctaHref = onRoadmapPage ? '#apply' : action.href
+  const ctaHref = onRoadmapPage ? '#start' : action.href
   const handleCtaClick = localizedContact
     ? () => { leave(); trackEvent(action.event, { page: locale, location: 'nav' }) }
     : onRoadmapPage
-      ? (e) => { e.preventDefault(); leave(); trackEvent('roadmap_apply_click', { location: 'nav' }); scrollToApply() }
+      ? (e) => { e.preventDefault(); leave(); roadmapTrack('roadmap_apply_click', { conversion_path: 'booking', cta_location: 'nav' }); openRoadmapStart('booking', 'nav') }
       : () => { leave(); trackEvent('hero_creative_roadmap_click', { location: 'nav' }) }
 
   useEffect(() => setMounted(true), [])

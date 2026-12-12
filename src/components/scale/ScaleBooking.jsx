@@ -3,7 +3,7 @@ import { CONTACT_EMAIL } from '../../config.js'
 import ScaleCtaButton from './ScaleCtaButton.jsx'
 
 /* A strong CTA panel. There is no public booking calendar on /scale any more (owner decision, 27 Nov 2026): the button opens the Free Creative Growth Roadmap,
-   where booking is shown only to qualified visitors. */
+   where every brand can book the free strategy call (docs/roadmap-free-call.md). */
 export default function ScaleBooking() {
   const [ref, visible] = useInView(0.15)
 

@@ -14,7 +14,9 @@
    UTM capture: the five standard utm_* campaign parameters are read once on landing and kept in sessionStorage
    (this tab only) so they survive in-page navigation and can be replayed onto the booking link, which Calendly
    records against the booking. Advertising click identifiers (gclid, fbclid, ttclid, wbraid, gbraid) are NOT
-   stored: nothing on the site ever used them, and storing them before any consent is unnecessary. Google's own
+   stored. Since Dec 2026 only the NAME of the ad network whose click id was present (`ads_click`: google, microsoft,
+   meta, tiktok) and the referring site's host name (`referrer`) are kept with the UTMs, so a Roadmap request email can
+   say where the visitor came from (both listed in the Privacy Policy, docs/roadmap-free-call.md). Google's own
    tags read gclid/gbraid/wbraid from the page URL themselves, and only as far as the visitor's consent allows.
 ───────────────────────────────────────────── */
 
@@ -59,7 +61,25 @@ export function trackEvent(name, params = {}) {
 
 /* Capture the utm_* params from the current URL into sessionStorage. Call once on page mount. Safe to call
    repeatedly: only overwrites stored values when the current URL has new ones. Click identifiers are never kept
-   (and any left in storage by an earlier version are removed). */
+   (and any left in storage by an earlier version are removed).
+
+   Roadmap leads (Dec 2026, docs/roadmap-free-call.md) also need to know WHERE a visit came from when a campaign link carries no utm_* (Google Ads
+   auto-tagging adds only a gclid). Two non-identifying facts are kept, first touch only, in the same key:
+   • ads_click: WHICH network's click id was on the landing URL ('google' | 'microsoft' | 'meta' | 'tiktok'), never the identifier itself;
+   • referrer: the bare host name of an external referring site (e.g. "www.google.com"), never the full URL. */
+const CLICK_ID_NETWORK = [['gclid', 'google'], ['gbraid', 'google'], ['wbraid', 'google'], ['msclkid', 'microsoft'], ['fbclid', 'meta'], ['ttclid', 'tiktok']]
+const KEPT_KEYS = [...UTM_KEYS, 'ads_click', 'referrer']
+
+function externalReferrerHost() {
+  try {
+    if (!document.referrer) return ''
+    const host = new URL(document.referrer).hostname.toLowerCase()
+    return host && host !== window.location.hostname.toLowerCase() ? host.slice(0, 120) : ''
+  } catch {
+    return ''
+  }
+}
+
 export function captureAttribution() {
   if (typeof window === 'undefined') return
   const params = new URLSearchParams(window.location.search)
@@ -76,9 +96,18 @@ export function captureAttribution() {
     } catch {
       existing = {}
     }
+    // First touch only: the network of an ad click and the external referrer are never overwritten later in the tab.
+    if (!existing.ads_click) {
+      const network = CLICK_ID_NETWORK.find(([k]) => params.get(k))?.[1]
+      if (network) found.ads_click = network
+    }
+    if (!existing.referrer) {
+      const host = externalReferrerHost()
+      if (host) found.referrer = host
+    }
     const hadClickIds = LEGACY_CLICK_ID_KEYS.some((k) => k in existing)
     if (Object.keys(found).length === 0 && !hadClickIds) return
-    const kept = Object.fromEntries(Object.entries({ ...existing, ...found }).filter(([k]) => UTM_KEYS.includes(k)))
+    const kept = Object.fromEntries(Object.entries({ ...existing, ...found }).filter(([k]) => KEPT_KEYS.includes(k)))
     if (Object.keys(kept).length === 0) window.sessionStorage.removeItem(STORAGE_KEY)
     else window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(kept))
   } catch {
@@ -99,6 +128,16 @@ function getStoredAttribution() {
    application came from. Only the five utm_* keys: never a click identifier, never anything personal. */
 export function utmAttribution() {
   return Object.fromEntries(Object.entries(getStoredAttribution()).filter(([k, v]) => UTM_KEYS.includes(k) && typeof v === 'string'))
+}
+
+/* What a Roadmap lead may carry to the owner's email (src/lib/roadmapLead.js normalizeAttribution): the utm_* keys, the ad network of the landing click, the
+   external referrer host, and the first page of the visit ONLY when analytics consent allows it (landingPage() returns nothing otherwise, as for every form). */
+export function leadAttribution() {
+  const stored = getStoredAttribution()
+  const out = Object.fromEntries(Object.entries(stored).filter(([k, v]) => KEPT_KEYS.includes(k) && typeof v === 'string'))
+  const landing = landingPage()
+  if (landing) out.landing_page = landing
+  return out
 }
 
 /* Append captured UTM params onto a booking URL: the utm_* keys, which Calendly natively records against the booking. */
