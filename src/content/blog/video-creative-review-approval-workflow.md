@@ -10,7 +10,7 @@ translationGroup: video-creative-review-approval-workflow
 image: /blog/video-creative-review-approval-workflow/video-creative-review-approval-workflow.webp
 imageAlt: "Four people gather around a table with printed charts and phones."
 ogImage: /blog/video-creative-review-approval-workflow/video-creative-review-approval-workflow-og.webp
-related: [video-ad-deliverables-checklist, ugc-video-production-timeline, ugc-brief-template]
+related: [video-ad-deliverables-checklist, ugc-video-production-timeline, meta-ad-looks-different-after-publishing]
 seoTitle: "Video Creative Review and Approval Guide | CONVRT Studio"
 metaDescription: "Set up a video creative review process with accountable approvers, time-coded feedback, version control and a clear separation between fixes and new scope."
 faq:

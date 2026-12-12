@@ -10,7 +10,7 @@ translationGroup: organic-social-vs-paid-video-ads
 image: /blog/organic-social-vs-paid-video-ads/organic-social-vs-paid-video-ads.webp
 imageAlt: "كاميرتان إحداهما على حامل ثلاثي وشخص في مقدمة الصورة."
 ogImage: /blog/organic-social-vs-paid-video-ads/organic-social-vs-paid-video-ads-og.webp
-related: [creative-testing-playbook, ugc-vs-spokesperson-videos, youtube-video-ad-sequencing]
+related: [creative-testing-playbook, ugc-vs-spokesperson-videos, reels-vs-carousels-attract-buyers]
 seoTitle: "فيديوهات عضوية أم إعلانات مدفوعة؟ | CONVRT Studio"
 metaDescription: "تعرّف على الفرق بين الفيديوهات العضوية والإعلانات المدفوعة، واللقطات التي يمكن إعادة استخدامها وكيفية تجهيز دفعة إنتاج تناسب الهدفين."
 ---

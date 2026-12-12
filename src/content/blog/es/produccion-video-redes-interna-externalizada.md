@@ -10,7 +10,7 @@ translationGroup: in-house-vs-outsourced-social-video
 image: /blog/in-house-vs-outsourced-social-video/in-house-vs-outsourced-social-video.webp
 imageAlt: "Un grupo de personas reunidas en un estudio."
 ogImage: /blog/in-house-vs-outsourced-social-video/in-house-vs-outsourced-social-video-og.webp
-related: [agencia-ugc-vs-creadores-freelance, como-elegir-agencia-ugc, videos-organicos-vs-anuncios-de-pago]
+related: [reels-virales-no-generan-trafico-web, como-elegir-agencia-ugc, videos-organicos-vs-anuncios-de-pago]
 seoTitle: "Vídeo para redes: equipo interno o externalización | CONVRT Studio"
 metaDescription: "Compara producción interna, externalizada e híbrida de vídeos para redes sociales por capacidad, carga de aprobación, calidad y planificación realista."
 ---

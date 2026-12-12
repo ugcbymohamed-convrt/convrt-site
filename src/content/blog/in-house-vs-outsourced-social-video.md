@@ -10,7 +10,7 @@ translationGroup: in-house-vs-outsourced-social-video
 image: /blog/in-house-vs-outsourced-social-video/in-house-vs-outsourced-social-video.webp
 imageAlt: "A group of people gathered together in a studio."
 ogImage: /blog/in-house-vs-outsourced-social-video/in-house-vs-outsourced-social-video-og.webp
-related: [ugc-agency-vs-freelance-creators, how-to-choose-a-ugc-agency, organic-social-vs-paid-video-ads]
+related: [viral-reels-not-driving-website-traffic, how-to-choose-a-ugc-agency, organic-social-vs-paid-video-ads]
 seoTitle: "In-House vs Outsourced Social Video | CONVRT Studio"
 metaDescription: "Compare in-house, outsourced and hybrid social video production using capacity, approval workload, quality control and realistic delivery planning."
 ---

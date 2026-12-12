@@ -10,7 +10,7 @@ translationGroup: organic-social-vs-paid-video-ads
 image: /blog/organic-social-vs-paid-video-ads/organic-social-vs-paid-video-ads.webp
 imageAlt: "Dos cámaras, una sobre un trípode, con una persona en primer plano."
 ogImage: /blog/organic-social-vs-paid-video-ads/organic-social-vs-paid-video-ads-og.webp
-related: [guia-creative-testing, ugc-vs-videos-con-presentador, secuenciacion-anuncios-video-youtube]
+related: [guia-creative-testing, ugc-vs-videos-con-presentador, reels-vs-carruseles-atraer-compradores]
 seoTitle: "Vídeos orgánicos vs anuncios de pago | CONVRT Studio"
 metaDescription: "Entiende las diferencias entre vídeo orgánico y publicidad de pago, qué material reutilizar y cómo preparar un lote de producción para ambos objetivos."
 ---

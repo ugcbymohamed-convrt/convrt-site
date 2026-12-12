@@ -10,7 +10,7 @@ translationGroup: organic-social-vs-paid-video-ads
 image: /blog/organic-social-vs-paid-video-ads/organic-social-vs-paid-video-ads.webp
 imageAlt: "Two cameras, one on a tripod, with a person in the foreground."
 ogImage: /blog/organic-social-vs-paid-video-ads/organic-social-vs-paid-video-ads-og.webp
-related: [creative-testing-playbook, ugc-vs-spokesperson-videos, youtube-video-ad-sequencing]
+related: [creative-testing-playbook, ugc-vs-spokesperson-videos, reels-vs-carousels-attract-buyers]
 seoTitle: "Organic vs Paid Social Videos | CONVRT Studio"
 metaDescription: "Understand how organic social video and paid advertising differ, which footage can be reused and how to brief a production batch for both objectives."
 ---

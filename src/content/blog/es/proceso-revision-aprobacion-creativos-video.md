@@ -10,7 +10,7 @@ translationGroup: video-creative-review-approval-workflow
 image: /blog/video-creative-review-approval-workflow/video-creative-review-approval-workflow.webp
 imageAlt: "Cuatro personas se reúnen alrededor de una mesa con gráficos impresos y móviles."
 ogImage: /blog/video-creative-review-approval-workflow/video-creative-review-approval-workflow-og.webp
-related: [entregables-anuncios-video, plazos-produccion-videos-ugc, plantilla-brief-ugc]
+related: [entregables-anuncios-video, plazos-produccion-videos-ugc, anuncio-meta-diferente-despues-publicar]
 seoTitle: "Guía de revisión y aprobación de vídeos | CONVRT Studio"
 metaDescription: "Organiza la revisión de vídeos con responsables claros, feedback con marcas de tiempo, control de versiones y separación entre correcciones y nuevos encargos."
 faq:
