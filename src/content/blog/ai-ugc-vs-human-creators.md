@@ -128,7 +128,7 @@ A synthetic presenter cannot independently purchase a product, use it for severa
 
 Brands should therefore avoid presenting invented experiences as genuine customer testimonials.
 
-Human-led advertising also requires truthful claims and appropriate disclosure of commercial relationships.
+Human-led advertising also requires [truthful claims](/blog/video-ad-claims-evidence-checklist) and appropriate disclosure of commercial relationships.
 
 Advertising requirements vary by market and platform. Review the applicable rules before publishing synthetic or creator-led content.
 

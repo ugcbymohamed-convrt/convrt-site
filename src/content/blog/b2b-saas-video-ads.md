@@ -49,7 +49,7 @@ An introductory ad may be evaluated on relevant engagement and visits to an educ
 
 ### Does B2B SaaS advertising need a founder on camera?
 
-No. A founder, product specialist or clearly identified presenter may all be suitable. Choose the person who can communicate the verified proposition credibly and consistently.
+No. A [founder, product specialist or clearly identified presenter](/blog/founder-led-content-without-founder-on-camera) may all be suitable. Choose the person who can communicate the verified proposition credibly and consistently.
 
 ### Should the ad show every feature?
 

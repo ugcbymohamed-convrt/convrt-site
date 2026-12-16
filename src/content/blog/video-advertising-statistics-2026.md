@@ -75,7 +75,7 @@ The report projects that AI-supported assets will represent a larger proportion 
 
 However, these assets can include AI-assisted production rather than entirely synthetic videos.
 
-For marketing teams, it is useful to distinguish between AI as a production tool and AI as the primary source of the content.
+For marketing teams, it is useful to distinguish between [AI as a production tool and AI as the primary source of the content](/blog/ai-ugc-vs-human-creators).
 
 An advertisement featuring a real creator may still use AI during research, editing or visual development.
 

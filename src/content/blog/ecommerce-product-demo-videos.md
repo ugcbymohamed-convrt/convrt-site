@@ -41,7 +41,7 @@ UK consumer-protection guidance warns against misleading commercial practices. U
 
 A product-page video can answer detailed questions because viewers may already know what they are considering. A short paid ad usually has to establish a reason to care quickly. Film shared product evidence once where appropriate, then use a different sequence and opening for each objective. A single master crop is rarely enough: plan framing that leaves space for captions and interface overlays across destinations.
 
-W3C accessibility guidance encourages planning captions and descriptions of important visual information early. Narration or accompanying text should convey crucial size, care and compatibility information rather than leaving it only in a visual close-up.
+W3C accessibility guidance encourages [planning captions and descriptions of important visual information early](/blog/accessible-marketing-video-production). Narration or accompanying text should convey crucial size, care and compatibility information rather than leaving it only in a visual close-up.
 
 ## What a practical production handoff includes
 
