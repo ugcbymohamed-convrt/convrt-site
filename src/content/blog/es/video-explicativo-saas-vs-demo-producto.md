@@ -125,7 +125,7 @@ Mostrar el producto permite responder preguntas que un mensaje comercial general
 
 Para una empresa SaaS con un proceso de venta complejo, las demos centradas en funcionalidades específicas también pueden apoyar las conversaciones comerciales.
 
-En lugar de enviar el mismo vídeo general a todos los clientes potenciales, el equipo comercial puede compartir demostraciones relevantes según las necesidades de cada cliente.
+En lugar de enviar el mismo vídeo general a todos los clientes potenciales, el equipo comercial puede [compartir demostraciones relevantes](/es/blog/videos-apoyo-ventas-saas) según las necesidades de cada cliente.
 
 ## Animación frente a grabaciones reales de la interfaz
 
