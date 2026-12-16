@@ -46,7 +46,7 @@ Record the original funnel, the single change made, the dates, the affected prod
 
 ### Should I retarget everyone who adds to cart?
 
-Not automatically. Fix broken payment or delivery information first. Where permitted, a relevant reminder can answer an unresolved objection, but it should not repeat a misleading claim. Confirm your audience permissions and actual campaign settings.
+Not automatically. Fix broken payment or delivery information first. Where permitted, a [relevant reminder](/blog/retargeting-video-ads-creative-planning) can answer an unresolved objection, but it should not repeat a misleading claim. Confirm your audience permissions and actual campaign settings.
 
 ### What should a production partner receive?
 

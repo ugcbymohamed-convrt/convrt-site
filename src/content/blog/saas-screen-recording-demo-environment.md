@@ -46,7 +46,7 @@ The UK Information Commissioner's Office [guidance on data minimisation](https:/
 
 Close other tabs, disable unnecessary notifications and use a clean browser profile. Check the address bar, account menu and any autocomplete suggestions. Record each step at a pace that the intended audience can follow. Hold the final state long enough for an editor to make a cut without hiding the outcome.
 
-When a small interface will appear in a vertical advert, ask for a separate close-up or a designed enlargement that preserves the actual product behaviour. Avoid making a click appear to perform a different action. Store clean screen recordings separately from the narrated edit so that future changes can be handled without rebuilding everything.
+When a small interface will appear in a vertical advert, ask for a separate close-up or [a designed enlargement that preserves the actual product behaviour](/blog/polish-saas-screen-recording-without-fake-ui). Avoid making a click appear to perform a different action. Store clean screen recordings separately from the narrated edit so that future changes can be handled without rebuilding everything.
 
 The [W3C media planning checklist](https://www.w3.org/WAI/media/av/planning/) also encourages planning accessibility during production. Narrate meaningful actions and results, prepare captions and consider descriptive alternatives if essential information is visible but not spoken.
 

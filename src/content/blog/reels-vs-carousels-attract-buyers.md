@@ -26,7 +26,7 @@ A Reel may reach thousands of people who have no reason to become customers. A c
 Suppose a company sells storage products to small retailers. Instead of making a funny Reel and an educational carousel, start both with the question: how can a shop organise incoming stock without losing track of orders? Film a short demonstration for the Reel, and turn the same steps into a swipeable checklist. Keep the buyer, promise and offer consistent. This is a more informative comparison than comparing two unrelated topics.
 
 ## Compare discovery with buyer relevance
-Instagram's [Insights training](https://en-gb.facebook.com/business/learn/lessons/instagram-insights-course) explains account reach and follower versus non-follower reach, as well as profile activity. Use the metrics your professional account actually exposes. Not every metric will be available for every format or attribution window.
+Instagram's [Insights training](https://en-gb.facebook.com/business/learn/lessons/instagram-insights-course) explains account reach and [follower versus non-follower reach](/blog/instagram-trial-reel-sharing-decision), as well as profile activity. Use the metrics your professional account actually exposes. Not every metric will be available for every format or attribution window.
 
 | Signal | Why it matters | Limitation |
 | --- | --- | --- |

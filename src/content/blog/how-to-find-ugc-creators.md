@@ -162,4 +162,4 @@ The right UGC creator isn't necessarily the person with the largest following or
 
 Start with the customer and creative concept. Then select the creator who can bring that concept to life.
 
-**Looking for creators without managing every production detail yourself?** Explore CONVRT Studio's managed UGC production services.
+**Looking for creators without managing every production detail yourself?** Explore CONVRT Studio's [managed UGC production services](/ugc-video-agency).

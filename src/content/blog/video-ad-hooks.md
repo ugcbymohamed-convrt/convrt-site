@@ -47,7 +47,7 @@ Keep the offer, body and CTA fixed when the question is which opening works bett
 
 ## Evaluate the opening in context
 
-Ask your media team to compare versions with similar audience, placement and measurement conditions. Review early retention together with outbound clicks, relevant landing-page actions and the intended conversion event. A version with more early viewers but fewer qualified actions may attract the wrong people. Do not equate public views with sales or declare a winner from a handful of conversions. Record spend, observation window and any delivery differences so the next creative decision is interpretable.
+Ask your media team to compare versions with similar audience, placement and measurement conditions. Review early retention together with [outbound clicks](/blog/meta-outbound-clicks-vs-website-visits), relevant landing-page actions and the intended conversion event. A version with more early viewers but fewer qualified actions may attract the wrong people. Do not equate public views with sales or declare a winner from a handful of conversions. Record spend, observation window and any delivery differences so the next creative decision is interpretable.
 
 ## Frequently asked questions
 

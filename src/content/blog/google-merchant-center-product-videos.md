@@ -26,7 +26,7 @@ A retailer may already have dozens of social ads, yet none of them is ready for 
 
 Google introduced the optional `video_link` product data attribute in its 2026 specification update, with eligibility to serve beginning on 30 June 2026. Its [current documentation](https://support.google.com/merchants/answer/15216925?hl=en) explains that submitted videos can be used in free listings and Google Ads. Adding a link does not guarantee that the video will appear or change the approval status of the underlying offer.
 
-For production teams, the opportunity is to make product-specific material that remains useful beyond a short-lived paid campaign. Decide who controls the hosting, how the clip will be associated with an item and which uses the licence actually covers before filming.
+For production teams, the opportunity is to make product-specific material that remains useful beyond a short-lived paid campaign. Decide [who controls the hosting](/blog/product-page-video-vs-watch-page-seo), how the clip will be associated with an item and which uses the licence actually covers before filming.
 
 ## Build a catalogue shot list rather than a campaign montage
 

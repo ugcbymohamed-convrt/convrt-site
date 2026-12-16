@@ -32,7 +32,7 @@ Here are ten practical criteria to evaluate before hiring a UGC agency.
 
 Not every UGC agency operates in the same way.
 
-Some businesses provide access to creator marketplaces. Others coordinate production logistics, while managed creative agencies may also develop advertising concepts, scripts and testing variations.
+Some businesses provide access to [creator marketplaces](/blog/best-ugc-platforms-for-brands). Others coordinate production logistics, while managed creative agencies may also develop advertising concepts, scripts and testing variations.
 
 Ask who is responsible for:
 
@@ -137,7 +137,7 @@ The brand should provide accurate product information and appropriate evidence f
 
 ## 9. Assess communication and production capacity
 
-A partner that produces one excellent video may not necessarily have the systems required for an ongoing monthly programme.
+A partner that produces one excellent video may not necessarily have the systems required for an [ongoing monthly programme](/blog/monthly-short-form-video-production-plan).
 
 Ask how production is scheduled, how delays are communicated and whether your team will have a consistent point of contact.
 
