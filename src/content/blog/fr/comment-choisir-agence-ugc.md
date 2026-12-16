@@ -32,7 +32,7 @@ Voici dix critères pratiques à évaluer avant de choisir une agence UGC.
 
 Toutes les agences UGC ne fonctionnent pas de la même manière.
 
-Certaines entreprises donnent accès à des plateformes de créateurs. D’autres coordonnent la logistique de production, tandis que les agences créatives proposant un accompagnement complet peuvent également développer les concepts publicitaires, les scripts et les variantes à tester.
+Certaines entreprises donnent accès à des [plateformes de créateurs](/fr/blog/meilleures-plateformes-ugc-marques). D’autres coordonnent la logistique de production, tandis que les agences créatives proposant un accompagnement complet peuvent également développer les concepts publicitaires, les scripts et les variantes à tester.
 
 Demandez qui est responsable des éléments suivants :
 
@@ -137,7 +137,7 @@ La marque doit fournir des informations exactes sur le produit et les preuves ap
 
 ## 9. Évaluer la communication et la capacité de production
 
-Un partenaire capable de produire une excellente vidéo ne dispose pas nécessairement des processus requis pour un programme mensuel récurrent.
+Un partenaire capable de produire une excellente vidéo ne dispose pas nécessairement des processus requis pour un [programme mensuel récurrent](/fr/blog/plan-mensuel-production-videos-courtes).
 
 Demandez comment la production est planifiée, comment les retards sont communiqués et si votre équipe disposera d’un interlocuteur attitré.
 

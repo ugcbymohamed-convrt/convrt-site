@@ -248,7 +248,7 @@ Le bon choix dépend donc de votre besoin : du contenu, de la diffusion, ou les 
 
 Pour les marques qui recherchent des publicités incarnées par des créateurs, avec stratégie, écriture, production et tests créatifs, CONVRT Studio propose une solution gérée qui évite de devoir recruter et coordonner chaque créateur individuellement.
 
-**Découvrez nos services de production vidéo UGC.**
+**Découvrez nos [services de production vidéo UGC](/fr/ugc-video-agency).**
 
 ## Sources
 

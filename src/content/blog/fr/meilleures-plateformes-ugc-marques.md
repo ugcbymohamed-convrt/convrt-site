@@ -150,4 +150,4 @@ La meilleure façon de trouver de l’UGC n’est pas forcément celle qui offre
 
 Si vous avez besoin de contenu ponctuel et pouvez gérer le processus en interne, une marketplace, un freelance ou la prise de contact directe peuvent suffire. Si vous avez besoin d’un développement de concepts, d’un casting, d’un montage et de tests créatifs coordonnés, un partenaire de production gérée peut être mieux adapté.
 
-**Découvrez les services de production UGC et les forfaits de tests créatifs de CONVRT Studio.**
+**Découvrez les [services de production UGC et les forfaits de tests créatifs](/fr/pricing) de CONVRT Studio.**
