@@ -76,7 +76,7 @@ Renovar el creativo podría ser adecuado, especialmente si ha aumentado la expos
 
 Los clientes siguen haciendo clic, pero menos personas completan la acción deseada.
 
-Investiga el rendimiento de la landing page, los precios, los problemas durante el proceso de compra, la disponibilidad de stock y la relevancia de la oferta antes de sustituir el creativo.
+Investiga el rendimiento de la landing page, los precios, los [problemas durante el proceso de compra](/es/blog/anaden-carrito-no-compran-diagnostico-anuncios), la disponibilidad de stock y la relevancia de la oferta antes de sustituir el creativo.
 
 ### Escenario 3: aumenta el CPM, pero el CTR permanece estable
 

@@ -248,7 +248,7 @@ La elección depende de si necesitas contenido, distribución o ambas cosas.
 
 Para marcas que quieren anuncios protagonizados por creadores con estrategia creativa, guionización, producción y testing, CONVRT Studio ofrece una alternativa gestionada a contratar creadores individualmente.
 
-**Descubre nuestros servicios de producción de vídeos UGC.**
+**Descubre nuestros [servicios de producción de vídeos UGC](/es/ugc-video-agency).**
 
 ## Fuentes
 

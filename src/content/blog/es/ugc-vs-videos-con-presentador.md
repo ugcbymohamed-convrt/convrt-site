@@ -54,7 +54,7 @@ Presupuesta el alcance de cada concepto: selección de talento, guion, envío de
 - ¿Qué estilo de interpretación puede revisar y reproducir el equipo de forma coherente?
 - ¿Qué formatos, derechos, proceso de revisiones y afirmaciones aprobadas se incluyen?
 
-Si ambos formatos tienen sentido, encárgalos con hipótesis distintas en vez de preguntar cuál es universalmente mejor. Explora la producción de vídeos con presentador y la producción UGC con creadores con CONVRT Studio, o consulta la diferencia entre [UGC y marketing de influencers](/es/blog/ugc-vs-marketing-influencers).
+Si ambos formatos tienen sentido, encárgalos con hipótesis distintas en vez de preguntar cuál es universalmente mejor. Explora la [producción de vídeos con presentador](/es/spokesperson-video-production) y la [producción UGC con creadores](/es/ugc-video-agency) con CONVRT Studio, o consulta la diferencia entre [UGC y marketing de influencers](/es/blog/ugc-vs-marketing-influencers).
 
 ## Fuentes
 

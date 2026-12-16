@@ -75,7 +75,7 @@ El informe prevé que las piezas producidas con apoyo de IA representen una prop
 
 Sin embargo, estas piezas pueden incluir producción asistida por IA, y no necesariamente vídeos completamente sintéticos.
 
-Para los equipos de marketing, resulta útil distinguir entre la IA como herramienta de producción y la IA como fuente principal del contenido.
+Para los equipos de marketing, resulta útil distinguir entre [la IA como herramienta de producción y la IA como fuente principal del contenido](/es/blog/ugc-ia-vs-creadores-humanos).
 
 Un anuncio protagonizado por un creador real puede utilizar IA durante la investigación, la edición o el desarrollo visual.
 
