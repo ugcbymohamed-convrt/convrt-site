@@ -150,4 +150,4 @@ The best way to source UGC isn't necessarily the one with the largest pool of cr
 
 If you need occasional content and can manage the process internally, a marketplace, a freelancer or direct outreach may be suitable. If you need coordinated concept development, casting, editing and creative testing, a managed production partner may provide a better fit.
 
-**Explore CONVRT Studio's managed UGC production and testing packages.**
+**Explore CONVRT Studio's [managed UGC production and testing packages](/pricing).**

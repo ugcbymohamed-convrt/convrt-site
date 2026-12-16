@@ -125,7 +125,7 @@ Showing the product can answer questions that a general marketing message cannot
 
 For a SaaS business with a complex sales process, different feature-specific demos can also support sales conversations.
 
-Instead of sending every prospect the same general video, the sales team can share relevant demonstrations based on the prospect's requirements.
+Instead of sending every prospect the same general video, the sales team can [share relevant demonstrations](/blog/saas-sales-enablement-videos) based on the prospect's requirements.
 
 ## Animation vs real product screen recordings
 

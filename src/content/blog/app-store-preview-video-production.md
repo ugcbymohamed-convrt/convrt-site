@@ -70,7 +70,7 @@ Apple's guidance for previews says to show the app itself rather than film someb
 
 ### Do I need one preview per language?
 
-It depends on your supported localisations, target storefronts and whether the interface, copy or narration changes. Check Apple’s current locale and device requirements before setting the production scope.
+It depends on your [supported localisations](/blog/app-store-localisation-metadata-screenshots-previews), target storefronts and whether the interface, copy or narration changes. Check Apple’s current locale and device requirements before setting the production scope.
 
 If your team needs help planning real interface footage and separate promotional edits, explore [CONVRT Studio's SaaS and app video production](/saas-video-production). Define the destination for each asset before filming.
 

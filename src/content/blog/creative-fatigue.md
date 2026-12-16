@@ -76,7 +76,7 @@ A creative refresh could be appropriate, particularly if repeated audience expos
 
 Customers are still clicking, but fewer are completing the desired action.
 
-Investigate landing-page performance, pricing, checkout issues, stock availability and offer relevance before replacing the creative.
+Investigate landing-page performance, pricing, [checkout issues](/blog/add-to-cart-but-no-sales-ad-diagnosis), stock availability and offer relevance before replacing the creative.
 
 ### Scenario 3: CPM increases but CTR remains stable
 
