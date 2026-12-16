@@ -46,7 +46,7 @@ Les [recommandations sur la minimisation des données](https://ico.org.uk/for-or
 
 Fermez les autres onglets, désactivez les notifications inutiles et utilisez un profil de navigateur propre. Vérifiez la barre d’adresse, le menu du compte et les suggestions de saisie automatique. Enregistrez chaque étape à un rythme que le public cible peut suivre. Maintenez l’état final suffisamment longtemps pour permettre une coupe sans masquer le résultat.
 
-Si une petite interface doit apparaître dans une publicité verticale, demandez un gros plan séparé ou un agrandissement conçu pour préserver le comportement réel du produit. Évitez de donner l’impression qu’un clic effectue une autre action. Conservez les captures propres séparément du montage narré afin de gérer les futures modifications sans tout reconstruire.
+Si une petite interface doit apparaître dans une publicité verticale, demandez un gros plan séparé ou [un agrandissement conçu pour préserver le comportement réel du produit](/fr/blog/ameliorer-capture-video-saas-sans-fausse-interface). Évitez de donner l’impression qu’un clic effectue une autre action. Conservez les captures propres séparément du montage narré afin de gérer les futures modifications sans tout reconstruire.
 
 La [checklist de planification des médias du W3C](https://www.w3.org/WAI/media/av/planning/) encourage également à prévoir l’accessibilité pendant la production. Décrivez oralement les actions et résultats importants, préparez des sous-titres et envisagez des alternatives descriptives lorsque des informations essentielles sont visibles mais non prononcées.
 

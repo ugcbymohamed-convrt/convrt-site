@@ -49,7 +49,7 @@ Une publicité introductive peut être évaluée selon l'engagement pertinent et
 
 ### Le fondateur doit-il apparaître dans une publicité SaaS B2B ?
 
-Non. Un fondateur, un spécialiste produit ou un présentateur clairement identifié peuvent convenir. Choisissez la personne capable de communiquer la proposition vérifiée de manière crédible et cohérente.
+Non. [Un fondateur, un spécialiste produit ou un présentateur clairement identifié](/fr/blog/contenu-fondateur-sans-apparaitre-camera) peuvent convenir. Choisissez la personne capable de communiquer la proposition vérifiée de manière crédible et cohérente.
 
 ### La publicité doit-elle montrer toutes les fonctionnalités ?
 

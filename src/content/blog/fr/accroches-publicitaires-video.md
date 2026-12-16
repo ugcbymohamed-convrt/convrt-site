@@ -47,7 +47,7 @@ Gardez l'offre, le développement et l'appel à l'action identiques si la questi
 
 ## Évaluez l'ouverture dans son contexte
 
-Demandez à votre équipe média de comparer les variantes dans des conditions similaires de public, de placement et de mesure. Examinez la rétention initiale avec les clics sortants, les actions pertinentes sur la page de destination et l'événement de conversion visé. Une variante attirant davantage de spectateurs au début mais moins d'actions qualifiées peut attirer les mauvaises personnes. Ne confondez pas vues publiques et ventes et ne déclarez pas de gagnant après quelques conversions. Consignez les dépenses, la fenêtre d'observation et les écarts de diffusion pour interpréter la prochaine décision créative.
+Demandez à votre équipe média de comparer les variantes dans des conditions similaires de public, de placement et de mesure. Examinez la rétention initiale avec les [clics sortants](/fr/blog/clics-sortants-meta-vs-visites-site), les actions pertinentes sur la page de destination et l'événement de conversion visé. Une variante attirant davantage de spectateurs au début mais moins d'actions qualifiées peut attirer les mauvaises personnes. Ne confondez pas vues publiques et ventes et ne déclarez pas de gagnant après quelques conversions. Consignez les dépenses, la fenêtre d'observation et les écarts de diffusion pour interpréter la prochaine décision créative.
 
 ## Questions fréquentes
 

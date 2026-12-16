@@ -125,7 +125,7 @@ Montrer le produit permet de répondre à des questions auxquelles un message ma
 
 Pour une entreprise SaaS dont le cycle de vente est complexe, des démonstrations consacrées à des fonctionnalités précises peuvent également soutenir les échanges commerciaux.
 
-Plutôt que d’envoyer la même vidéo générale à tous les prospects, l’équipe commerciale peut partager les démonstrations correspondant aux besoins de chacun.
+Plutôt que d’envoyer la même vidéo générale à tous les prospects, l’équipe commerciale peut [partager les démonstrations correspondant aux besoins de chacun](/fr/blog/videos-aide-vente-saas).
 
 ## Animation ou captures réelles de l’interface ?
 

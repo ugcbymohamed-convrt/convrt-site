@@ -70,7 +70,7 @@ Les recommandations d’Apple indiquent de montrer l’application elle-même pl
 
 ### Faut-il un aperçu par langue ?
 
-Cela dépend des langues prises en charge, des boutiques visées et des éventuelles différences d’interface, de texte ou de narration. Vérifiez les exigences actuelles d’Apple par langue et appareil avant de définir le périmètre.
+Cela dépend des [langues prises en charge](/fr/blog/localisation-app-store-metadonnees-captures-apercus), des boutiques visées et des éventuelles différences d’interface, de texte ou de narration. Vérifiez les exigences actuelles d’Apple par langue et appareil avant de définir le périmètre.
 
 Si votre équipe a besoin de planifier des captures d’interface réelles et des montages promotionnels séparés, découvrez la [production vidéo SaaS et applications de CONVRT Studio](/fr/saas-video-production). Définissez la destination de chaque contenu avant le tournage.
 

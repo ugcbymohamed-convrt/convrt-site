@@ -46,7 +46,7 @@ Notez l’entonnoir initial, l’unique modification réalisée, les dates, le p
 
 ### Faut-il recibler toutes les personnes qui ajoutent au panier ?
 
-Pas automatiquement. Corrigez d’abord les problèmes de paiement ou les informations de livraison. Lorsque cela est permis, un rappel pertinent peut répondre à une objection non résolue, mais ne doit pas répéter une allégation trompeuse. Vérifiez vos autorisations relatives aux audiences et vos paramètres de campagne réels.
+Pas automatiquement. Corrigez d’abord les problèmes de paiement ou les informations de livraison. Lorsque cela est permis, un [rappel pertinent](/fr/blog/publicites-video-retargeting-planification) peut répondre à une objection non résolue, mais ne doit pas répéter une allégation trompeuse. Vérifiez vos autorisations relatives aux audiences et vos paramètres de campagne réels.
 
 ### Que transmettre à un partenaire de production ?
 
