@@ -41,7 +41,7 @@ Las directrices británicas de protección al consumidor advierten contra las pr
 
 Un vídeo en la ficha puede resolver dudas detalladas, porque el espectador quizá ya conoce el producto que está considerando. Un anuncio breve de pago suele necesitar establecer pronto por qué debe importarle. Graba una vez las pruebas visuales compartidas cuando proceda y utiliza una secuencia y apertura distintas para cada objetivo. Un solo recorte del máster rara vez basta: planifica encuadres con espacio para subtítulos y elementos de interfaz según el destino.
 
-Las orientaciones de accesibilidad del W3C aconsejan planificar pronto los subtítulos y la descripción de información visual importante. La narración o el texto de apoyo debe transmitir información esencial de tamaño, cuidado y compatibilidad en vez de dejarla únicamente en un detalle visual.
+Las orientaciones de accesibilidad del W3C aconsejan [planificar pronto los subtítulos y la descripción de información visual importante](/es/blog/produccion-videos-marketing-accesibles). La narración o el texto de apoyo debe transmitir información esencial de tamaño, cuidado y compatibilidad en vez de dejarla únicamente en un detalle visual.
 
 ## Qué incluye un traspaso de producción práctico
 

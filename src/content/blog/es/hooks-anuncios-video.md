@@ -47,7 +47,7 @@ Mantén la oferta, el desarrollo y la llamada a la acción cuando la pregunta se
 
 ## Evalúa la apertura en su contexto
 
-Pide al equipo de medios que compare variantes con condiciones similares de público, emplazamiento y medición. Revisa la retención inicial junto con los clics salientes, las acciones relevantes en la página de destino y el evento de conversión previsto. Una variante con más espectadores al inicio pero menos acciones cualificadas puede estar atrayendo a las personas equivocadas. No equipares las visualizaciones públicas con ventas ni declares un ganador por unas pocas conversiones. Registra la inversión, el periodo de observación y las diferencias de distribución para interpretar la siguiente decisión creativa.
+Pide al equipo de medios que compare variantes con condiciones similares de público, emplazamiento y medición. Revisa la retención inicial junto con los [clics salientes](/es/blog/clics-salientes-meta-vs-visitas-web), las acciones relevantes en la página de destino y el evento de conversión previsto. Una variante con más espectadores al inicio pero menos acciones cualificadas puede estar atrayendo a las personas equivocadas. No equipares las visualizaciones públicas con ventas ni declares un ganador por unas pocas conversiones. Registra la inversión, el periodo de observación y las diferencias de distribución para interpretar la siguiente decisión creativa.
 
 ## Preguntas frecuentes
 

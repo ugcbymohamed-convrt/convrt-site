@@ -26,7 +26,7 @@ Un Reel puede llegar a miles de personas que no tienen motivos para convertirse 
 Supongamos que una empresa vende productos de almacenamiento a pequeños comercios. En vez de hacer un Reel divertido y un carrusel educativo, parte en ambos de esta pregunta: ¿cómo puede una tienda organizar la mercancía que recibe sin perder de vista los pedidos? Graba una demostración breve para el Reel y convierte los mismos pasos en una lista de comprobación que se pueda deslizar. Mantén constantes el comprador, la promesa y la oferta. La comparación será más informativa que la de dos temas sin relación.
 
 ## Compara descubrimiento y relevancia comercial
-La [formación sobre estadísticas de Instagram](https://en-gb.facebook.com/business/learn/lessons/instagram-insights-course) explica el alcance de cuentas y la distinción entre seguidores y no seguidores, así como la actividad del perfil. Usa las métricas que realmente ofrece tu cuenta profesional. No todas estarán disponibles en todos los formatos o ventanas de atribución.
+La [formación sobre estadísticas de Instagram](https://en-gb.facebook.com/business/learn/lessons/instagram-insights-course) explica el alcance de cuentas y la [distinción entre seguidores y no seguidores](/es/blog/cuando-compartir-reels-prueba-instagram), así como la actividad del perfil. Usa las métricas que realmente ofrece tu cuenta profesional. No todas estarán disponibles en todos los formatos o ventanas de atribución.
 
 | Indicador | Por qué importa | Limitación |
 | --- | --- | --- |
