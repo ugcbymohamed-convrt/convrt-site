@@ -76,7 +76,7 @@ Un renouvellement créatif pourrait être pertinent, en particulier si l’expos
 
 Les clients continuent de cliquer, mais sont moins nombreux à effectuer l’action souhaitée.
 
-Avant de remplacer la créa, examinez les performances de la page de destination, les prix, les problèmes de paiement, la disponibilité des stocks et la pertinence de l’offre.
+Avant de remplacer la créa, examinez les performances de la page de destination, les prix, les [problèmes de paiement](/fr/blog/ajouts-panier-sans-ventes-diagnostic-publicite), la disponibilité des stocks et la pertinence de l’offre.
 
 ### Scénario 3 : le CPM augmente, mais le CTR reste stable
 

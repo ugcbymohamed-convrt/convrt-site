@@ -128,7 +128,7 @@ Un présentateur synthétique ne peut pas acheter un produit de manière autonom
 
 Les marques doivent donc éviter de présenter des expériences inventées comme de véritables témoignages clients.
 
-Les publicités réalisées avec des personnes réelles exigent elles aussi des affirmations véridiques et une divulgation appropriée des relations commerciales.
+Les publicités réalisées avec des personnes réelles exigent elles aussi des [affirmations véridiques](/fr/blog/checklist-preuves-allegations-publicitaires-video) et une divulgation appropriée des relations commerciales.
 
 Les exigences publicitaires varient selon les marchés et les plateformes. Consultez les règles applicables avant de publier des contenus synthétiques ou réalisés avec des créateurs.
 

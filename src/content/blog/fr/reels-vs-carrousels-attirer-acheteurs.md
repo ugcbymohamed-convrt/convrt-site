@@ -26,7 +26,7 @@ Un Reel peut toucher des milliers de personnes qui n’ont aucune raison de deve
 Supposons qu’une entreprise vende des produits de rangement aux petits commerces. Plutôt qu’un Reel humoristique et un carrousel pédagogique, partez de la même question : comment un magasin peut-il organiser les marchandises reçues sans perdre le suivi des commandes ? Filmez une courte démonstration pour le Reel et transformez les mêmes étapes en checklist à faire défiler. Gardez le même acheteur, la même promesse et la même offre. Cette comparaison est plus instructive que celle de deux sujets sans rapport.
 
 ## Comparez la découverte et la pertinence commerciale
-La [formation Instagram Insights](https://en-gb.facebook.com/business/learn/lessons/instagram-insights-course) explique la portée des comptes, la distinction entre abonnés et non-abonnés ainsi que l’activité du profil. Utilisez les indicateurs réellement disponibles sur votre compte professionnel. Tous ne seront pas accessibles pour chaque format ou fenêtre d’attribution.
+La [formation Instagram Insights](https://en-gb.facebook.com/business/learn/lessons/instagram-insights-course) explique la portée des comptes, [la distinction entre abonnés et non-abonnés](/fr/blog/quand-partager-reel-essai-instagram) ainsi que l’activité du profil. Utilisez les indicateurs réellement disponibles sur votre compte professionnel. Tous ne seront pas accessibles pour chaque format ou fenêtre d’attribution.
 
 | Indicateur | Intérêt | Limite |
 | --- | --- | --- |

@@ -75,7 +75,7 @@ Le rapport prévoit que les contenus réalisés avec l’aide de l’IA représe
 
 Cependant, ces contenus peuvent relever d’une production assistée par IA plutôt que de vidéos entièrement synthétiques.
 
-Pour les équipes marketing, il est utile de distinguer l’IA utilisée comme outil de production de l’IA utilisée comme source principale du contenu.
+Pour les équipes marketing, il est utile de distinguer [l’IA utilisée comme outil de production de l’IA utilisée comme source principale du contenu](/fr/blog/ugc-ia-vs-createurs-humains).
 
 Une publicité mettant en scène un véritable créateur peut néanmoins utiliser l’IA lors de la recherche, du montage ou du développement visuel.
 

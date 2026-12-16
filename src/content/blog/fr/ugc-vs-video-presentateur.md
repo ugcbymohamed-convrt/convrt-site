@@ -54,7 +54,7 @@ Prévoyez le périmètre de chaque concept : casting, script, expédition du pro
 - Quel style l’équipe peut-elle valider et reproduire de façon cohérente ?
 - Quels formats, droits, processus de révision et affirmations validées sont inclus ?
 
-Si les deux formats ont une utilité plausible, commandez-les selon des hypothèses distinctes plutôt que de demander lequel est universellement supérieur. Découvrez la production vidéo avec présentateur et la production UGC avec créateurs avec CONVRT Studio, ou lisez la différence entre [UGC et marketing d’influence](/fr/blog/ugc-vs-marketing-influence).
+Si les deux formats ont une utilité plausible, commandez-les selon des hypothèses distinctes plutôt que de demander lequel est universellement supérieur. Découvrez la [production vidéo avec présentateur](/fr/spokesperson-video-production) et la [production UGC avec créateurs](/fr/ugc-video-agency) avec CONVRT Studio, ou lisez la différence entre [UGC et marketing d’influence](/fr/blog/ugc-vs-marketing-influence).
 
 ## Sources
 

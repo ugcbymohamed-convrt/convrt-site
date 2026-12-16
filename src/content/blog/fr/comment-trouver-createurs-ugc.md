@@ -242,4 +242,4 @@ Commencez par le client et le concept créatif. Choisissez ensuite la personne c
 
 **Vous cherchez des créateurs sans devoir superviser chaque détail de production ?**
 
-Découvrez les services de production UGC gérée de CONVRT Studio.
+Découvrez les [services de production UGC gérée](/fr/ugc-video-agency) de CONVRT Studio.
