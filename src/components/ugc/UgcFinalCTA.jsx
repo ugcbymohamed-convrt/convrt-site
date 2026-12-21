@@ -23,7 +23,8 @@ export default function UgcFinalCTA({ config: configProp = UGC_CTA }) {
   const esCta = editorial()?.finalCta?.[config.id]
   return (
     <Section id="get-started" label={config.id} className="!pt-4 !pb-12 md:!pb-16">
-      <Reveal>
+      {/* fade={false}: the headline and buttons are visible and usable the moment the section enters the viewport, even on a fast scroll or a jump to the bottom (website audit 2026-12-21) */}
+      <Reveal fade={false}>
         <div className="relative overflow-hidden rounded-[32px] border border-hairline-strong bg-surface-1 px-6 py-9 text-center md:px-10 md:py-12">
           <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/2 h-[320px] w-[700px] -translate-x-1/2 rounded-full bg-lime/10 blur-[120px]" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 right-[-8%] h-[260px] w-[420px] rounded-full bg-violet/[0.12] blur-[110px]" />

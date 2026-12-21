@@ -614,7 +614,10 @@ body {
 @keyframes reveal-enter { from { opacity: 0; transform: translateY(1.25rem); } to { opacity: 1; transform: none; } }
 .reveal-enter { animation: reveal-enter 500ms ease-out both; }
 .reveal-enter-early { animation-duration: 300ms; }
-@media (prefers-reduced-motion: reduce) { .reveal-enter { animation: none; } }
+/* Rise-only variant (Reveal fade={false}): never transparent, so the block is readable and clickable from its first frame. */
+@keyframes reveal-rise { from { transform: translateY(1.25rem); } to { transform: none; } }
+.reveal-rise { animation: reveal-rise 500ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .reveal-enter, .reveal-rise { animation: none; } }
 
 /* Lightweight collapsible regions (the mobile menu, the language selector): the row height animates through grid-template-rows (no JavaScript measuring), the content is hidden from the accessibility tree
    and the tab order while closed (visibility + inert), and reduced motion removes the animation. */

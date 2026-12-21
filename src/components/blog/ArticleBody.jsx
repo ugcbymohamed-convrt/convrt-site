@@ -2,6 +2,9 @@ import { Fragment, useEffect, useRef, useState } from 'react'
 import { trimDesktopNativeControls } from '../../lib/fullscreen.js'
 import Img from '../ui/Img.jsx'
 
+/* Article links use overflow-wrap: anywhere, so a long bare source URL wraps inside the reading column instead of widening the page on a phone
+   (website audit 2026-12-21: 16 article pages were up to 951 px wide on a 390 px viewport). The destination (href) is unchanged. */
+
 /* Renders the AST from lib/blog/markdown.js as semantic React elements with the blog's
    reading typography. Article text can't inject markup: everything is an element or text node,
    and link/media URLs were already restricted by `safeUrl`. */
@@ -27,7 +30,7 @@ function Inline({ nodes }) {
             href={n.href}
             title={n.title}
             {...(isExternal(n.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            className="font-medium text-lime underline decoration-lime/40 underline-offset-[5px] transition-colors hover:decoration-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+            className="font-medium text-lime underline decoration-lime/40 underline-offset-[5px] [overflow-wrap:anywhere] transition-colors hover:decoration-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
           >
             <Inline nodes={n.c} />
           </a>
@@ -181,7 +184,8 @@ function ScrollTable({ b }) {
   return (
     <div className="relative my-8">
       <div ref={box} className="overflow-x-auto rounded-2xl border border-hairline" tabIndex={0} role="region" aria-label="Table">
-        <table className="w-full border-collapse text-left text-[12.5px] leading-snug sm:min-w-[32rem] sm:text-[15px]">
+        {/* Links inside a table keep normal wrapping, so a wide table still scrolls inside its own box instead of squeezing its columns (article links elsewhere may break anywhere: website audit 2026-12-21) */}
+        <table className="w-full border-collapse [&_a]:[overflow-wrap:normal] text-left text-[12.5px] leading-snug sm:min-w-[32rem] sm:text-[15px]">
           <thead className="bg-surface-2 text-ink">
             <tr>
               {b.header.map((h, i) => (

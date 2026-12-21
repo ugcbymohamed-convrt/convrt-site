@@ -15,8 +15,11 @@ import BrandText from '../BrandText.jsx'
    • after hydration the block is measured: already on screen (or within `early`'s margin) → left as it is; below the fold → hidden ('hidden') and revealed with the
      original transition when it scrolls into view. A block that is off screen cannot flash, because nobody can see it while its state changes.
    `early`: for the application form's intro — begins fading in while the block is still ~30% of a screen below the fold and fades faster, so it is already visible
-   when a CTA's scroll lands. */
-export function Reveal({ children, delay = 0, className = '', early = false }) {
+   when a CTA's scroll lands.
+   `fade={false}`: for blocks that must be readable and clickable the moment they enter the viewport (the service pages' final CTA, website audit 2026-12-21: on a fast
+   scroll or a jump to the bottom it could look blank while it faded in from opacity 0). The content keeps full opacity in every state and only rises into place
+   (transform only, which never blocks reading or clicks); reduced motion gets no movement at all. */
+export function Reveal({ children, delay = 0, className = '', early = false, fade = true }) {
   const ref = useRef(null)
   const [state, setState] = useState('initial') // 'initial' (server + first paint) | 'hidden' (far below the fold, waiting) | 'shown'
   useEffect(() => {
@@ -36,8 +39,8 @@ export function Reveal({ children, delay = 0, className = '', early = false }) {
       style={state === 'initial' ? { animationDelay: `${Math.min(delay, 120)}ms` } : { transitionDelay: shown ? `${Math.min(delay, 120)}ms` : '0ms' }}
       className={`${
         state === 'initial'
-          ? `reveal-enter${early ? ' reveal-enter-early' : ''}`
-          : `transition-[opacity,transform] ${early ? 'duration-300' : 'duration-500'} ease-out ${shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`
+          ? `${fade ? 'reveal-enter' : 'reveal-rise'}${early ? ' reveal-enter-early' : ''}`
+          : `${fade ? 'transition-[opacity,transform]' : 'transition-transform'} ${early ? 'duration-300' : 'duration-500'} ease-out ${shown ? 'opacity-100 translate-y-0' : `${fade ? 'opacity-0 ' : ''}translate-y-4`}`
       } motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${className}`}
     >
       {children}
