@@ -44,7 +44,7 @@ Choose placements where the comparison makes sense. If the formats cannot use eq
 
 A static ad that earns cheap clicks but few useful visits has not necessarily validated the claim. A video with longer attention but no qualified action has not necessarily demonstrated better business value. Compare cost per relevant outcome, downstream conversion quality, spend and the amount of evidence collected. If one version barely delivers, treat it as untested, not as a loser.
 
-Use the result to commission a focused next step. If both versions fail to attract relevant buyers, investigate the offer or message before making more edits. If the video helps the buyer understand the mechanism, commission more demonstration angles. If the static already answers the question, reserve filming for objections that motion can genuinely resolve. Insufficient data warrants another test, not a confident conclusion.
+Use the result to commission a focused next step. If both versions fail to attract relevant buyers, [investigate the offer or message](/blog/show-price-in-video-ad-test) before making more edits. If the video helps the buyer understand the mechanism, commission more demonstration angles. If the static already answers the question, reserve filming for objections that motion can genuinely resolve. Insufficient data warrants another test, not a confident conclusion.
 
 Share your matched-pair brief and business outcome with [CONVRT Studio](/ugc-video-agency) if you need production built around a specific question rather than a volume of unrelated edits.
 

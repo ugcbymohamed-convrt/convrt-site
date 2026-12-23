@@ -29,13 +29,13 @@ Le contenu organique capte l’attention grâce à une idée pertinente, une exp
 | Mesure | Portée pertinente, visionnage et engagement | Coûts liés à l’objectif et résultats ultérieurs |
 | Itération | Comparer les thèmes et formats récurrents | Comparer des hypothèses créatives définies |
 
-Une publication organique très vue peut attirer des personnes hors de votre cible commerciale. Une vidéo pédagogique plus discrète peut être plus utile aux acheteurs potentiels. De même, les conversions d’une campagne payante ne révèlent pas si ce format construira une audience organique engagée.
+Une publication organique [très vue peut attirer des personnes hors de votre cible commerciale](/fr/blog/reels-viraux-peu-trafic-site-web). Une vidéo pédagogique plus discrète peut être plus utile aux acheteurs potentiels. De même, les conversions d’une campagne payante ne révèlent pas si ce format construira une audience organique engagée.
 
 ## Réutilisez le tournage, pas nécessairement le montage final
 
 Imaginez un tournage illustratif pour une marque d’accessoires de bureau. Filmez un tutoriel utile sur l’organisation des câbles pour une publication organique. Dans la même session, capturez l’installation du produit, un gros plan du mécanisme et trois accroches publicitaires alternatives. La vidéo organique peut enseigner une tâche complète ; la publicité peut montrer pourquoi le produit particulier est pertinent et proposer une prochaine étape adaptée.
 
-Tenez un registre des plans pour savoir quels éléments appartiennent à chaque concept. Filmez des plans propres du produit sans filigrane ni musique intégrée lorsqu’ils peuvent être licenciés pour plusieurs destinations. Enregistrez séparément les accroches et prévoyez textes et recadrages pour les emplacements. Évitez un profil répétitif rempli de variantes presque identiques si la série organique doit répondre à des questions différentes.
+Tenez un registre des plans pour savoir quels éléments appartiennent à chaque concept. Filmez des plans propres du produit sans filigrane ni [musique intégrée](/fr/blog/licences-musique-publicites-video) lorsqu’ils peuvent être licenciés pour plusieurs destinations. Enregistrez séparément les accroches et prévoyez textes et recadrages pour les emplacements. Évitez un profil répétitif rempli de variantes presque identiques si la série organique doit répondre à des questions différentes.
 
 ## Intégrez droits et transparence au brief
 
@@ -51,7 +51,7 @@ Pour l’organique, examinez l’audience et la pertinence des commentaires en c
 
 Demandez qui développe les idées, sélectionne les présentateurs, filme, monte les variantes, valide les affirmations, planifie les publications, modère les réponses et gère le budget publicitaire. Un contrat de production n’est pas nécessairement un contrat de gestion des réseaux sociaux ou d’achat média. Précisez les prestations incluses et la responsabilité de l’étape suivante après livraison.
 
-Si vous avez besoin d’un flux créatif régulier, découvrez la production vidéo pour les réseaux sociaux et la production publicitaire vidéo avec CONVRT Studio. Utilisez le [guide des tests créatifs](/fr/blog/guide-tests-creatifs-publicitaires) pour définir ce que les variantes payantes doivent vous apprendre.
+Si vous avez besoin d’un flux créatif régulier, découvrez la [production vidéo pour les réseaux sociaux](/fr/social-media-video-production) et la [production publicitaire vidéo](/fr/ugc-video-agency) avec CONVRT Studio. Utilisez le [guide des tests créatifs](/fr/blog/guide-tests-creatifs-publicitaires) pour définir ce que les variantes payantes doivent vous apprendre.
 
 ## Sources
 

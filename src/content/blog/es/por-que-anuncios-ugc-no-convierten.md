@@ -142,7 +142,7 @@ En e-commerce, pueden surgir preguntas sobre durabilidad, compatibilidad, entreg
 
 En SaaS, quizá preocupen la configuración, las integraciones o la dificultad de cambiar desde la solución actual.
 
-En servicios, los clientes pueden necesitar confianza en el proceso, los entregables o la experiencia del proveedor.
+En servicios, los clientes pueden necesitar [confianza en el proceso, los entregables o la experiencia del proveedor](/es/blog/que-grabar-anuncios-empresa-servicios).
 
 ### Qué probar
 
@@ -328,7 +328,7 @@ Investiga el problema y utiliza lo aprendido para orientar la siguiente prueba c
 
 **¿Necesitas ideas publicitarias nuevas en lugar de otra tanda de vídeos parecidos?**
 
-Descubre los paquetes de testing creativo de CONVRT Studio.
+Descubre los [paquetes de testing creativo](/es/pricing) de CONVRT Studio.
 
 ## Fuentes
 

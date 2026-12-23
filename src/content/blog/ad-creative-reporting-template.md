@@ -23,7 +23,7 @@ This guide focuses on that handoff, rather than prescribing campaign settings or
 
 Give every concept and version a stable identifier before it goes live. Record the opening, main message, creator, proof element, offer and destination. Use the same identifier in the delivery folder and media reporting so that a result can be traced to the exact edit.
 
-Include the date range, platform, campaign objective, attribution settings, spend and relevant event definitions. If a team changes its reporting window or switches from purchase to lead optimisation, mark the change explicitly. Without this context a comparison can be misleading.
+Include the date range, platform, campaign objective, [attribution settings](/blog/meta-reports-more-purchases-than-orders), spend and relevant event definitions. If a team changes its reporting window or switches from purchase to lead optimisation, mark the change explicitly. Without this context a comparison can be misleading.
 
 ## Separate observation, explanation and action
 
@@ -37,7 +37,7 @@ TikTok [Video Insights](https://ads.tiktok.com/resources/help/article/video-insi
 | Control | What should stay comparable |
 | Decision | Who approves, and when to review |
 
-A high click-through rate followed by a low purchase rate does not prove that the video is misleading or that the landing page is broken. It indicates that several possible explanations deserve investigation. Look at the actual message, customer journey, event tracking and offer before selecting an action.
+A high click-through rate followed by a low purchase rate does not prove that the video is misleading or that the landing page is broken. It indicates that several possible explanations deserve investigation. Look at the actual message, customer journey, [event tracking](/blog/meta-purchase-event-no-ad-conversion) and offer before selecting an action.
 
 ## Worked example: a fictional kitchen accessory campaign
 

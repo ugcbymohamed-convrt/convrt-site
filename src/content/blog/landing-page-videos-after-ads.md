@@ -47,7 +47,7 @@ Ask the producer for a script that starts where the advert ends. Give the web de
 
 For example, a fictional project management app could open with an unfinished task list, show one colleague assigning a task and finish with the completed team view. The written page can separately explain pricing, permissions and trial conditions. This avoids cramming the entire website into a single video.
 
-Plan captions and a usable text alternative from the start, using [W3C's media planning guidance](https://www.w3.org/WAI/media/av/planning/). Make playback optional, avoid unexpected sound, and check that controls work. Ask the web team to test actual load behaviour, especially on slower mobile connections. A high-resolution export is not a reason to ignore page performance.
+Plan captions and a usable text alternative from the start, using [W3C's media planning guidance](https://www.w3.org/WAI/media/av/planning/). Make playback optional, avoid unexpected sound, and check that controls work. Ask the web team to [test actual load behaviour](/blog/product-videos-mobile-store-performance), especially on slower mobile connections. A high-resolution export is not a reason to ignore page performance.
 
 ## Measure the contribution without confusing it with causation
 

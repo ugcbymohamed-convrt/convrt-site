@@ -63,7 +63,7 @@ Not necessarily. If the visual is integral to the promise, treat the words and o
 
 Yes, if the buying situation and proof remain relevant. Adapt phrasing, product context and delivery rather than translating wordplay literally.
 
-If you need new openings for an existing campaign, CONVRT Studio can help turn your buyer questions into a focused set of filmable hook ideas. Ask about the free hooks offer before commissioning a larger batch.
+If you need new openings for an existing campaign, CONVRT Studio can help turn your buyer questions into a focused set of filmable hook ideas. Ask about the [free hooks offer](/free-hooks) before commissioning a larger batch.
 
 ## Sources
 

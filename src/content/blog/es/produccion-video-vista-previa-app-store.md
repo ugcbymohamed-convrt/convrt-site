@@ -28,7 +28,7 @@ Las [especificaciones técnicas](https://developer.apple.com/help/app-store-conn
 | Material | Objetivo | Qué capturar |
 | --- | --- | --- |
 | Vista previa de app | Mostrar la experiencia real en la tienda | Grabación nativa de la interfaz |
-| Vídeo de pago para redes | Presentar un beneficio y atraer usuarios adecuados | Planos del creador, interfaz o gráficos aprobados |
+| [Vídeo de pago para redes](/es/blog/videos-publicitarios-apps) | Presentar un beneficio y atraer usuarios adecuados | Planos del creador, interfaz o gráficos aprobados |
 | Vídeo de onboarding | Ayudar al usuario a completar una tarea tras la instalación | Pasos reales e instrucciones claras |
 
 Son entregables distintos. Compartir una biblioteca de material original puede reducir grabaciones repetidas, pero el montaje y la revisión de cumplimiento deben ajustarse a cada ubicación.
@@ -60,7 +60,7 @@ Pide al editor una versión limpia del material, las exportaciones finales por i
 
 La función de [optimización de páginas de producto](https://developer.apple.com/app-store/product-page-optimization/) de Apple permite comparar variantes elegibles de materiales de la ficha, incluidas las vistas previas. Un vídeo que parece convincente en una reunión puede no mejorar las conversiones de la tienda. Define el experimento antes de cambiar otros elementos, compara los resultados en las herramientas analíticas disponibles y no ocultes la incertidumbre de los datos.
 
-El equipo de creativos de pago puede utilizar mensajes diferentes para captar tráfico, pero debe coordinarse con el equipo de la tienda para que la experiencia que se muestra tras el clic coincida con el anuncio. No compares la tasa de conversión de una ficha con la tasa de clics de un anuncio como si midieran lo mismo.
+El equipo de creativos de pago puede utilizar mensajes diferentes para captar tráfico, pero debe coordinarse con el equipo de la tienda para que [la experiencia que se muestra tras el clic coincida con el anuncio](/es/blog/anuncios-app-fichas-personalizadas-tiendas). No compares la tasa de conversión de una ficha con la tasa de clics de un anuncio como si midieran lo mismo.
 
 ## Preguntas frecuentes
 

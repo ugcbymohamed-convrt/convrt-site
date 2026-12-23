@@ -45,7 +45,7 @@ Son situaciones ilustrativas, no afirmaciones sobre resultados reales de cliente
 
 Para comparar estilos, usa un mensaje central común, pruebas equivalentes del producto, la misma oferta y un siguiente paso comparable. Mantén condiciones lo más parecidas posible. Prueba la demo con creador frente a la presentación profesional sin cambiar a la vez la propuesta de valor. De lo contrario, una diferencia de rendimiento puede deberse al mensaje o la segmentación, no a quien lo comunica.
 
-Presupuesta el alcance de cada concepto: selección de talento, guion, envío de producto cuando sea necesario, recursos de apoyo, edición y derechos de uso. Confirma por escrito canales, duración y territorio. Si quieres anunciarte desde la identidad de un creador, trátalo como una cuestión independiente de permisos y condiciones comerciales, no como una ventaja automática de la producción UGC.
+[Presupuesta el alcance de cada concepto](/es/blog/precio-video-profesional-presentador): selección de talento, guion, envío de producto cuando sea necesario, recursos de apoyo, edición y derechos de uso. Confirma por escrito canales, duración y territorio. Si quieres anunciarte desde la identidad de un creador, trátalo como una cuestión independiente de permisos y condiciones comerciales, no como una ventaja automática de la producción UGC.
 
 ## Preguntas antes de encargar los vídeos
 

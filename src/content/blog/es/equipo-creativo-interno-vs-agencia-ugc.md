@@ -39,13 +39,13 @@ Distingue conceptos (motivos diferentes para comprar) de variantes (ejecuciones 
 
 ## Compara tres modelos de trabajo
 
-Mantén el trabajo interno cuando tengas acceso recurrente a talento, un editor dedicado y alguien capaz de interpretar los resultados. Contrata solo producción cuando tus briefings sean sólidos y necesites casting, rodaje o edición fiables. Valora un socio creativo integral cuando también falten capacidad de investigación, coordinación y aprendizaje. Un modelo híbrido permite conservar las decisiones de mensaje y contratar tanto apoyo de investigación como producción.
+Mantén el trabajo interno cuando tengas acceso recurrente a talento, un editor dedicado y alguien capaz de interpretar los resultados. Contrata solo producción cuando tus briefings sean sólidos y necesites casting, rodaje o edición fiables. Valora un socio creativo integral cuando también falten capacidad de investigación, coordinación y aprendizaje. Un [modelo híbrido](/es/blog/produccion-video-redes-interna-externalizada) permite conservar las decisiones de mensaje y contratar tanto apoyo de investigación como producción.
 
 La guía de Meta sobre colaboraciones distingue los permisos del creador de los acuerdos comerciales. Si los anuncios van a difundirse con la identidad del creador, acuerda por separado consentimiento, elegibilidad, permisos y duración. Pregunta si los brutos, las revisiones, los nuevos rodajes, la localización y las renovaciones de derechos están incluidos o son adicionales. No des por hecho que el presupuesto de producción incluye inversión publicitaria.
 
 ## Prueba el flujo de trabajo antes de comprometerte
 
-Facilita a todos los proveedores la misma audiencia, evidencias, afirmaciones aprobadas y prueba prevista. Solicita una matriz de conceptos, una convención de nombres para las entregas y un ejemplo de cómo el feedback se transforma en un nuevo briefing. Tras el piloto, compara los recursos aprobados y utilizables, el tiempo de tu equipo y si las hipótesis recibieron evidencias útiles. Una entrega atractiva que no puede probarse no es una buena entrega.
+Facilita a todos los proveedores la misma audiencia, evidencias, afirmaciones aprobadas y prueba prevista. Solicita una matriz de conceptos, una convención de nombres para las entregas y un ejemplo de cómo el feedback se transforma en un nuevo briefing. [Tras el piloto](/es/blog/evaluar-agencia-ugc-proyecto-piloto), compara los recursos aprobados y utilizables, el tiempo de tu equipo y si las hipótesis recibieron evidencias útiles. Una entrega atractiva que no puede probarse no es una buena entrega.
 
 Si necesitas separar la responsabilidad creativa de la ejecución, consulta la [producción UGC](/es/ugc-video-agency), la [guía de pruebas creativas](/es/blog/guia-creative-testing) y las [tarifas de producción](/es/pricing) de CONVRT Studio. Confirma el alcance en tu propia propuesta.
 

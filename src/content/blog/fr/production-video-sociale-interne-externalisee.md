@@ -55,7 +55,7 @@ Non. Choisissez les tâches pour lesquelles votre équipe manque de capacité ou
 
 Commandez un petit lot défini avec des critères de réception clairs. Examinez le temps passé, les assets exploitables, la cohérence avec la marque et la qualité des retours avant d'étendre le dispositif. Ne jugez pas uniquement d'après les vues d'une publication.
 
-CONVRT Studio propose un accompagnement créatif et une production vidéo gérés. Si votre équipe interne est surchargée, discutez des parties de votre charge de contenu régulière qui pourraient être déléguées sans perdre le contrôle de votre marque.
+CONVRT Studio propose un [accompagnement créatif et une production vidéo gérés](/fr/social-media-video-production). Si votre équipe interne est surchargée, discutez des parties de votre charge de contenu régulière qui pourraient être déléguées sans perdre le contrôle de votre marque.
 
 ## Sources
 

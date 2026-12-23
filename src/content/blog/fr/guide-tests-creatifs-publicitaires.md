@@ -74,7 +74,7 @@ Cette distinction est importante : une marque peut produire des dizaines de cré
 
 Avant de rédiger les scripts, identifiez les raisons pour lesquelles les clients achètent votre produit et les objections qui les empêchent de passer à l’achat.
 
-Les sources utiles comprennent les avis clients, les échanges avec le service client, les appels commerciaux, les requêtes de recherche, les publicités concurrentes et les discussions pertinentes au sein des communautés.
+Les sources utiles comprennent les [avis clients](/fr/blog/avis-clients-concepts-publicites-video), les échanges avec le service client, les appels commerciaux, les requêtes de recherche, les publicités concurrentes et les discussions pertinentes au sein des communautés.
 
 Un document de recherche utile répartit les observations en quatre catégories :
 
@@ -133,7 +133,7 @@ Supposons que votre coût d’acquisition cible soit de 40 £ et que vous consac
 
 Au coût d’acquisition cible, ce budget correspond à 20 acquisitions pour l’ensemble de la série de tests.
 
-Le répartir entre 20 publicités laisserait très peu de données de conversion par publicité.
+Le répartir entre 20 publicités laisserait [très peu de données de conversion](/fr/blog/evaluer-publicites-peu-leads-qualifies) par publicité.
 
 Cela ne signifie pas que chaque créa doit bénéficier du même budget. Cet exemple montre que produire davantage de contenus ne revient pas toujours à apprendre davantage.
 
@@ -164,7 +164,7 @@ Lorsqu’une publicité sous-performe, la solution n’est pas toujours de comma
 
 Une faible rétention initiale peut signaler une ouverture inefficace. Un fort engagement accompagné de peu de clics peut indiquer que la pertinence du produit manque de clarté. Un taux de clics élevé associé à peu de conversions peut révéler un décalage entre la publicité et la page de destination.
 
-La fatigue créative est une autre possibilité, notamment lorsque les performances diminuent au fil du temps. Mais les évolutions de la concurrence, la saisonnalité, les prix, la composition de l’audience et les performances du site peuvent produire des symptômes similaires.
+La [fatigue créative](/fr/blog/fatigue-creative-publicitaire) est une autre possibilité, notamment lorsque les performances diminuent au fil du temps. Mais les évolutions de la concurrence, la saisonnalité, les prix, la composition de l’audience et les performances du site peuvent produire des symptômes similaires.
 
 Appuyez-vous sur les données du compte publicitaire avant de décider des changements nécessaires.
 
@@ -184,7 +184,7 @@ C’est plus exploitable que de simplement noter que la vidéo numéro sept a ga
 
 Un système de production durable relie la recherche, la rédaction des scripts, le casting, le tournage, le montage et les retours sur les performances.
 
-Lorsque ces étapes fonctionnent indépendamment, des enseignements utiles peuvent se perdre entre le media buyer et l’équipe de production.
+Lorsque ces étapes fonctionnent indépendamment, des enseignements utiles peuvent se perdre entre [le media buyer et l’équipe de production](/fr/blog/agence-creative-media-buyer-achat-prestations).
 
 Chez CONVRT Studio, notre approche créative entièrement pilotée vise à relier les décisions de production aux objectifs de test, plutôt que de traiter chaque vidéo comme un livrable isolé.
 

@@ -101,7 +101,7 @@ El dominio del idioma es importante, pero también lo son la naturalidad al comu
 
 Los clientes de diferentes mercados pueden tener preocupaciones distintas.
 
-Las condiciones de envío, los métodos de pago, la compatibilidad, la disponibilidad y la confianza en una marca desconocida pueden influir en las decisiones de compra.
+Las condiciones de envío, los métodos de pago, la compatibilidad, la disponibilidad y la [confianza en una marca desconocida](/es/blog/generar-confianza-tienda-online-sin-resenas) pueden influir en las decisiones de compra.
 
 Investiga estas cuestiones en lugar de basarte en suposiciones sobre las audiencias de cada país.
 
@@ -187,7 +187,7 @@ Mantén un registro centralizado de los conceptos y sus variantes para que tu eq
 
 Uno de los errores más comunes es recurrir a traducciones literales que resultan difíciles de interpretar de manera natural.
 
-Otro consiste en modificar innecesariamente todos los aspectos de un concepto que ya funciona, aumentando los costes de producción y dificultando la interpretación de los resultados.
+Otro consiste en modificar innecesariamente todos los aspectos de un concepto que ya funciona, [aumentando los costes de producción](/es/blog/presupuesto-anuncios-video-multilingues) y dificultando la interpretación de los resultados.
 
 Las marcas también deben evitar publicar anuncios con monedas incorrectas, afirmaciones locales sin respaldo u ofertas que no están disponibles en el mercado correspondiente.
 

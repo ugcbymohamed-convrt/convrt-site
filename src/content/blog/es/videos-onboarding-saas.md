@@ -19,7 +19,7 @@ Un vídeo de onboarding cumple una función distinta de un anuncio de producto. 
 
 ## Identifica el primer resultado significativo
 
-Acuerda con los equipos de producto y éxito del cliente qué aspecto tiene un primer resultado útil. En una herramienta de facturación podría ser crear un borrador de factura; en un producto de analítica, conectar una fuente de datos y abrir el primer informe. En una herramienta colaborativa, podría consistir en invitar a un compañero y compartir un documento.
+Acuerda con los equipos de producto y éxito del cliente qué aspecto tiene un [primer resultado útil](/es/blog/registros-saas-sin-activacion-video-bienvenida). En una herramienta de facturación podría ser crear un borrador de factura; en un producto de analítica, conectar una fuente de datos y abrir el primer informe. En una herramienta colaborativa, podría consistir en invitar a un compañero y compartir un documento.
 
 Elige un resultado que pueda alcanzarse con los permisos y el plan del usuario. Si una función requiere un administrador, una integración o una mejora de pago, explica ese requisito en lugar de mostrar un proceso que la mayoría de los nuevos usuarios no pueden reproducir.
 
@@ -48,7 +48,7 @@ La Iniciativa de Accesibilidad Web del W3C recomienda planificar la accesibilida
 
 Entrega el guion y la captura de pantalla a un responsable de producto para que compruebe su exactitud. Pide a una persona que no conozca la tarea que siga el vídeo en el producto real. Registra cualquier paso omitido, etiqueta ambigua o interfaz desactualizada. Cuando el producto varíe según el plan o el idioma, crea únicamente las versiones que los usuarios necesiten.
 
-Acuerda qué recibirás: vídeos finales, subtítulos, guiones aprobados y, cuando se contrate, archivos editables del proyecto o grabaciones de pantalla de sustitución. Conserva un registro de versiones con la versión del producto y la fecha de revisión. El responsable debe saber qué vídeos necesitan cambios al actualizar la interfaz.
+Acuerda qué recibirás: vídeos finales, subtítulos, guiones aprobados y, cuando se contrate, archivos editables del proyecto o grabaciones de pantalla de sustitución. Conserva un registro de versiones con la versión del producto y la fecha de revisión. El responsable debe saber [qué vídeos necesitan cambios al actualizar la interfaz](/es/blog/coste-actualizar-demo-saas-parche-o-rodaje).
 
 ## Mide la siguiente acción
 

@@ -39,7 +39,7 @@ Provide a demo account with realistic fictional data, approved UI screens, a lis
 
 Capture the task at a scale that remains legible on a phone. Record a presenter track separately from the screen where possible, so the editor can replace outdated interface footage without recording an entire new explanation. Keep subtitles clear and avoid forcing a viewer to read tiny software labels while listening to a dense explanation.
 
-[LinkedIn's video ad guidance](https://business.linkedin.com/advertise/ads/sponsored-content/video-ads/tips) recommends bringing important content forward, considering silent viewing and testing duration against objectives. It is channel guidance, not a prediction of lead quality for a particular SaaS company.
+[LinkedIn's video ad guidance](https://business.linkedin.com/advertise/ads/sponsored-content/video-ads/tips) recommends bringing important content forward, considering silent viewing and testing duration against objectives. It is channel guidance, not a prediction of [lead quality](/blog/google-ads-lead-quality-crm-diagnosis) for a particular SaaS company.
 
 ## Agree on a measurement plan
 
@@ -59,7 +59,7 @@ Usually no. Focus on the one workflow or buying question relevant to the objecti
 
 Yes, with agreed modular openings, independent screen recordings and matching transitions. Distinguish variants of one message from genuinely different concepts.
 
-CONVRT Studio combines presenter-led production, product visuals and creative planning. If you are preparing a software campaign, discuss the roles and objections you want the next video batch to address.
+CONVRT Studio combines presenter-led production, product visuals and creative planning. If you are preparing a [software campaign](/saas-video-production), discuss the roles and objections you want the next video batch to address.
 
 ## Sources
 

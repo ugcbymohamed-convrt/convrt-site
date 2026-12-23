@@ -156,7 +156,7 @@ Une publicité payante présentant un bénéfice logiciel ne répond pas aux mê
 
 Commencez par définir l’emplacement prévu et l’objectif de communication.
 
-Supprimez les informations qui ne servent pas cet objectif plutôt que de chercher à atteindre une durée arbitraire.
+Supprimez les informations qui ne servent pas cet objectif plutôt que de chercher à atteindre une [durée arbitraire](/fr/blog/duree-publicite-video).
 
 Les recommandations de Google en matière de publicité vidéo distinguent également les approches créatives selon des objectifs tels que la notoriété, la considération et l’action.
 
@@ -177,7 +177,7 @@ Une seule vidéo n’a pas besoin d’expliquer toutes les fonctionnalités, de 
 
 ## Comment préparer un brief pour un partenaire de production vidéo SaaS ?
 
-Avant de demander un devis, rassemblez les éléments suivants :
+Avant de [demander un devis](/fr/blog/prix-video-explicative-saas), rassemblez les éléments suivants :
 
 - Audience visée et niveau de connaissance du produit.
 - Problème principal résolu par le logiciel.
@@ -187,7 +187,7 @@ Avant de demander un devis, rassemblez les éléments suivants :
 - Charte de marque et règles relatives à l’interface.
 - Langues, emplacements et formats vidéo nécessaires.
 
-Un partenaire de production doit s’appuyer sur ces informations pour proposer l’approche créative appropriée.
+Un [partenaire de production](/fr/blog/choisir-agence-production-video-saas) doit s’appuyer sur ces informations pour proposer l’approche créative appropriée.
 
 Chez CONVRT Studio, nos services de production vidéo SaaS associent, selon les besoins, présentation humaine, démonstrations produit et explications animées.
 

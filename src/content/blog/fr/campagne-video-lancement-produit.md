@@ -61,7 +61,7 @@ Uniquement si le produit, les concepts et les dispositifs pratiques sont prêts.
 
 ### Peut-on lancer sans témoignages clients ?
 
-Oui. Utilisez des démonstrations authentiques, des faits documentés et des explications claires. Ajoutez plus tard des preuves de véritables clients si elles deviennent disponibles et si les autorisations appropriées sont obtenues ; n’inventez pas d’expérience client pour compléter un contenu de lancement.
+Oui. Utilisez des démonstrations authentiques, des faits documentés et des explications claires. Ajoutez plus tard des [preuves de véritables clients](/fr/blog/videos-temoignages-clients) si elles deviennent disponibles et si les autorisations appropriées sont obtenues ; n’inventez pas d’expérience client pour compléter un contenu de lancement.
 
 Si une sortie approche, découvrez la [production de vidéos avec créateurs de CONVRT Studio](/fr/ugc-video-agency) et préparez la liste des questions auxquelles vos contenus de lancement doivent répondre. Un brief clair facilite l’évaluation du périmètre avant la production.
 

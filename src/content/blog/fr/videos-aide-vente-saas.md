@@ -24,7 +24,7 @@ Les vidéos d’aide à la vente aident un prospect à prendre une décision apr
 
 ## Identifiez la question qui bloque la prochaine décision
 
-Demandez à l’équipe commerciale d’examiner les échanges récents et d’identifier les questions récurrentes plutôt que de partir d’une liste de fonctionnalités. Un responsable de service peut avoir besoin de comprendre le travail quotidien de son équipe. Un évaluateur technique peut vouloir voir comment fonctionnent les autorisations. Un responsable budgétaire peut chercher à comprendre l’effort de déploiement. Chaque public nécessite des preuves différentes.
+Demandez à l’équipe commerciale d’examiner les échanges récents et d’identifier les questions récurrentes plutôt que de partir d’une liste de fonctionnalités. Un responsable de service peut avoir besoin de comprendre le travail quotidien de son équipe. Un [évaluateur technique peut vouloir voir](/fr/blog/ugc-saas-b2b-credibilite-acheteur-technique) comment fonctionnent les autorisations. Un responsable budgétaire peut chercher à comprendre l’effort de déploiement. Chaque public nécessite des preuves différentes.
 
 Ne transformez pas chaque question en projet de production. Si la réponse change chaque semaine, une ressource écrite ou un appel en direct peut être préférable. Commandez des vidéos lorsque voir un parcours, un véritable présentateur ou une courte démonstration aide davantage l’acheteur que lire un autre paragraphe.
 

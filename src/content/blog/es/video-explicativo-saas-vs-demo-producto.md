@@ -156,7 +156,7 @@ Un anuncio de pago que presenta un beneficio del software tiene requisitos difer
 
 Empieza por definir dónde se utilizará el vídeo y cuál es su objetivo comunicativo.
 
-Elimina la información que no contribuya a ese objetivo, en lugar de intentar alcanzar una duración arbitraria.
+Elimina la información que no contribuya a ese objetivo, en lugar de intentar alcanzar una [duración arbitraria](/es/blog/duracion-anuncios-video).
 
 Las recomendaciones de Google sobre publicidad en vídeo también distinguen diferentes enfoques creativos en función de objetivos como el reconocimiento de marca, la consideración y la acción.
 
@@ -177,7 +177,7 @@ Un único vídeo no tiene por qué explicar todas las funcionalidades, resolver 
 
 ## Cómo preparar un brief para una empresa de producción de vídeos SaaS
 
-Antes de solicitar un presupuesto, prepara la siguiente información:
+Antes de [solicitar un presupuesto](/es/blog/precio-video-explicativo-saas), prepara la siguiente información:
 
 - Audiencia objetivo y su nivel de conocimiento del producto.
 - Problema principal que resuelve tu software.
@@ -187,7 +187,7 @@ Antes de solicitar un presupuesto, prepara la siguiente información:
 - Directrices de marca e interfaz.
 - Idiomas, emplazamientos y formatos de vídeo necesarios.
 
-Un proveedor de producción debería utilizar esta información para recomendar un enfoque creativo adecuado.
+Un [proveedor de producción](/es/blog/como-elegir-agencia-produccion-video-saas) debería utilizar esta información para recomendar un enfoque creativo adecuado.
 
 En CONVRT Studio, nuestros servicios de producción de vídeos SaaS combinan presentadores reales, demostraciones de producto y explicaciones animadas cuando resulta apropiado.
 

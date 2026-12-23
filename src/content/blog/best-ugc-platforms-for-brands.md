@@ -28,7 +28,7 @@ faq:
 
 You've decided to invest in UGC advertising. Now comes the next question: where should you get the videos?
 
-A quick search reveals numerous UGC platforms, creator marketplaces, freelance networks and agencies. Some let you purchase individual videos. Others provide creator discovery, campaign tools or more comprehensive production services.
+A quick search reveals numerous UGC platforms, creator marketplaces, [freelance networks and agencies](/blog/ugc-agency-vs-freelance-creators). Some let you purchase individual videos. Others provide creator discovery, campaign tools or more comprehensive production services.
 
 While their websites may look similar, the services behind them can be very different. The right choice depends on whether you need someone to film a video or someone to help build a repeatable advertising production process.
 

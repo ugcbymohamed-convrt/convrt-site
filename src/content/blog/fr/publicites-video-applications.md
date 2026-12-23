@@ -51,7 +51,7 @@ Analysez les résultats par étapes : visionnage et clics, coût par installatio
 
 Transmettez une version du produit ou des identifiants de test, l’offre réelle, le parcours utilisateur actuel, les règles de marque, les affirmations interdites, les marchés visés, les ratios et les droits d’utilisation. Joignez les captures ou un accès permettant de les réaliser en sécurité. Définissez qui validera l’interface et les montages finaux. Prévoyez une marge pour les mises à jour avant le lancement.
 
-Si vous préparez des publicités avec des créateurs pour un produit numérique, découvrez la production vidéo SaaS et applications ou le [guide des tests créatifs](/fr/blog/guide-tests-creatifs-publicitaires). CONVRT Studio peut vous aider à définir un brief autour de l’expérience que vous souhaitez présenter à vos acheteurs.
+Si vous préparez des publicités avec des créateurs pour un produit numérique, découvrez la [production vidéo SaaS et applications](/fr/saas-video-production) ou le [guide des tests créatifs](/fr/blog/guide-tests-creatifs-publicitaires). CONVRT Studio peut vous aider à définir un brief autour de l’expérience que vous souhaitez présenter à vos acheteurs.
 
 ## Sources
 

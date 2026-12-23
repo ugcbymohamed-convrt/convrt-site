@@ -71,7 +71,7 @@ International projects introduce additional language, product-delivery and local
 
 ### Stage 4: Product delivery and preparation
 
-Physical products need to reach creators before filming. Shipping can therefore affect the schedule. Some products also require preparation, assembly or testing.
+Physical products need to reach creators before filming. [Shipping can therefore affect the schedule](/blog/sending-products-to-ugc-creators). Some products also require preparation, assembly or testing.
 
 For SaaS campaigns, this stage may instead involve providing a demonstration account, product documentation and approved interface recordings.
 
@@ -117,7 +117,7 @@ Share specifications, approved claims, relevant customer objections and prohibit
 
 ### Establish one clear decision-maker
 
-When several stakeholders provide conflicting feedback, revisions can become difficult to coordinate. A consolidated approval process is generally more efficient.
+When several stakeholders provide conflicting feedback, revisions can become difficult to coordinate. A [consolidated approval process](/blog/video-creative-review-approval-workflow) is generally more efficient.
 
 ### Approve concepts before filming
 
@@ -157,4 +157,4 @@ UGC production timelines depend on creative complexity, creator availability, re
 
 Rather than asking only how quickly the videos can be filmed, establish the entire scope. A clear process helps you plan launches, coordinate stakeholders and receive creative assets ready for their intended use.
 
-**Need predictable delivery for your next creative testing batch?** Explore CONVRT Studio's published production packages.
+**Need predictable delivery for your next creative testing batch?** Explore CONVRT Studio's [published production packages](/pricing).

@@ -74,7 +74,7 @@ This distinction matters because a brand can produce dozens of assets without me
 
 Before writing scripts, identify the reasons people purchase your product and the objections that prevent them from buying.
 
-Useful research sources include customer reviews, support conversations, sales calls, search queries, competitor advertisements and relevant community discussions.
+Useful research sources include [customer reviews](/blog/customer-reviews-to-video-ad-concepts), support conversations, sales calls, search queries, competitor advertisements and relevant community discussions.
 
 A useful research document separates customer observations into four categories:
 
@@ -133,7 +133,7 @@ Suppose your target cost per acquisition is £40 and you allocate £800 to testi
 
 At the target acquisition cost, that budget corresponds to 20 acquisitions across the entire testing batch.
 
-Dividing it among 20 advertisements would leave very little conversion information per advertisement.
+Dividing it among 20 advertisements would leave [very little conversion information](/blog/evaluate-ads-low-qualified-lead-volume) per advertisement.
 
 This does not mean every creative must receive equal spend. It illustrates why producing more assets is not always equivalent to learning more.
 
@@ -164,7 +164,7 @@ When an advertisement underperforms, the solution is not always to commission an
 
 Weak early retention may suggest an ineffective opening. Strong engagement with few clicks could indicate unclear product relevance. High click-through rates with weak conversions might reveal a mismatch between the advertisement and the landing page.
 
-Creative fatigue is another possibility, particularly when an advertisement's performance declines over time. But changes in competition, seasonality, pricing, audience composition and website performance can produce similar symptoms.
+[Creative fatigue](/blog/creative-fatigue) is another possibility, particularly when an advertisement's performance declines over time. But changes in competition, seasonality, pricing, audience composition and website performance can produce similar symptoms.
 
 Use account-level evidence before deciding what needs to change.
 
@@ -184,7 +184,7 @@ That is more actionable than simply recording that video number seven won.
 
 A sustainable production system connects research, scripting, casting, filming, editing and performance feedback.
 
-When these stages operate independently, useful insights can disappear between the media buyer and the production team.
+When these stages operate independently, useful insights can disappear between [the media buyer and the production team](/blog/creative-agency-vs-media-buyer-procurement).
 
 At CONVRT Studio, our managed creative approach is designed to connect production decisions with testing objectives, rather than treating every video as an isolated deliverable.
 

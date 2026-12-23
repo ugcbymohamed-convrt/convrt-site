@@ -69,7 +69,7 @@ Pregunta también cuánto costaría [ampliar el plazo](/es/blog/ugc-usage-rights
 
 ## ¿Cuánto cuesta producir anuncios UGC con CONVRT Studio?
 
-Las tarifas de Creative Testing incluyen investigación, desarrollo de conceptos y guiones, selección de creadores, rodaje, montaje y entrega. Puedes encargar un lote para una campaña concreta o elegir una colaboración mensual si necesitas probar nuevos enfoques de forma regular.
+Las tarifas de Creative Testing incluyen investigación, desarrollo de conceptos y guiones, selección de creadores, rodaje, montaje y entrega. Puedes [encargar un lote para una campaña concreta o elegir una colaboración mensual](/es/blog/coste-ugc-proyecto-cuota-mensual) si necesitas probar nuevos enfoques de forma regular.
 
 | Paquete | Conceptos originales | Versiones finales | Proyecto puntual | Mensual |
 |---|---:|---:|---:|---:|

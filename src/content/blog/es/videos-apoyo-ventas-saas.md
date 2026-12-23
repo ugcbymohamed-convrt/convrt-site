@@ -24,7 +24,7 @@ Los vídeos de apoyo a ventas ayudan a un cliente potencial a tomar una decisió
 
 ## Identifica la pregunta que bloquea la siguiente decisión
 
-Pide al equipo comercial que revise conversaciones recientes e identifique preguntas repetidas en vez de partir de una lista de funciones. Un responsable de departamento puede necesitar entender el flujo diario de su equipo. Un evaluador técnico quizá quiera ver cómo funcionan los permisos. Quien controla el presupuesto puede querer entender el esfuerzo de implementación. Cada público necesita pruebas distintas.
+Pide al equipo comercial que revise conversaciones recientes e identifique preguntas repetidas en vez de partir de una lista de funciones. Un responsable de departamento puede necesitar entender el flujo diario de su equipo. Un [evaluador técnico quizá quiera ver](/es/blog/ugc-saas-b2b-credibilidad-comprador-tecnico) cómo funcionan los permisos. Quien controla el presupuesto puede querer entender el esfuerzo de implementación. Cada público necesita pruebas distintas.
 
 No conviertas todas las preguntas en oportunidades de producción. Si una respuesta cambia cada semana, quizá sea mejor un documento o una llamada en directo. Encarga vídeos cuando ver un flujo, un presentador real o un recorrido breve ayude al comprador más que leer otro párrafo.
 

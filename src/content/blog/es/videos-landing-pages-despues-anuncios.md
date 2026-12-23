@@ -47,7 +47,7 @@ Pide al productor un guion que comience donde termina el anuncio. Entrega al dis
 
 Por ejemplo, una aplicación ficticia de gestión de proyectos podría empezar con una lista de tareas sin terminar, mostrar a un compañero asignando una tarea y finalizar con la vista del equipo completada. La página escrita puede explicar por separado el precio, los permisos y las condiciones de la prueba. Así se evita meter toda la web en un único vídeo.
 
-Planifica desde el principio subtítulos y una alternativa textual útil, tomando como referencia la [guía de planificación de medios del W3C](https://www.w3.org/WAI/media/av/planning/). Haz que la reproducción sea opcional, evita sonidos inesperados y comprueba los controles. Pide al equipo web que pruebe la carga real, especialmente con conexiones móviles lentas. Exportar a alta resolución no justifica descuidar el rendimiento de la página.
+Planifica desde el principio subtítulos y una alternativa textual útil, tomando como referencia la [guía de planificación de medios del W3C](https://www.w3.org/WAI/media/av/planning/). Haz que la reproducción sea opcional, evita sonidos inesperados y comprueba los controles. Pide al equipo web que [pruebe la carga real](/es/blog/videos-producto-rendimiento-tienda-movil), especialmente con conexiones móviles lentas. Exportar a alta resolución no justifica descuidar el rendimiento de la página.
 
 ## Mide la aportación sin confundirla con causalidad
 

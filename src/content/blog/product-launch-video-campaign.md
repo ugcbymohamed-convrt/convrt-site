@@ -61,7 +61,7 @@ Only if the product, concepts and practical setups are ready. Shared footage can
 
 ### Can we launch without customer testimonials?
 
-Yes. Use genuine product demonstrations, documented facts and clear explanations. Add real customer evidence later if it becomes available and appropriate permissions are obtained; do not fabricate customer experience to fill a launch asset.
+Yes. Use genuine product demonstrations, documented facts and clear explanations. Add [real customer evidence](/blog/customer-testimonial-videos) later if it becomes available and appropriate permissions are obtained; do not fabricate customer experience to fill a launch asset.
 
 If you have a release coming up, explore [CONVRT Studio's creator-led video production](/ugc-video-agency) and prepare a list of the questions your launch content should answer. A clear brief makes the scope easier to evaluate before production begins.
 

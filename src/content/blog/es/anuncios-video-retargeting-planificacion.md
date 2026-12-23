@@ -39,7 +39,7 @@ Imagina una tienda online de organizadores compactos de cocina. El anuncio de ad
 | ¿Qué incluye la caja? | Mostrar cada componente incluido | Configuración actual del producto |
 | ¿Es adecuado para mi situación? | Demostrar un caso de uso realista | Capacidad real del producto |
 
-Son conceptos hipotéticos, no resultados de campañas. En SaaS, el equivalente podría ser una demo específica de integración, una explicación transparente de la configuración o una historia de cliente autorizada. En una app, podría ser una demostración clara de la siguiente acción útil.
+Son conceptos hipotéticos, no resultados de campañas. En SaaS, el equivalente podría ser una [demo específica de integración](/es/blog/video-demo-integracion-software), una explicación transparente de la configuración o una historia de cliente autorizada. En una app, podría ser una demostración clara de la siguiente acción útil.
 
 ## Produce materiales que respeten al comprador
 
@@ -49,7 +49,7 @@ No inventes urgencia ni reseñas ni introduzcas un descuento que el destino no r
 
 ## Evalúa la siguiente decisión
 
-Acuerda con tu comprador de medios la comparación, el resultado y la evidencia suficiente antes de encargar variantes adicionales. Una audiencia de retargeting y otra de prospección difieren en exposición previa e intención, por lo que un coste por adquisición menor en una no demuestra automáticamente que el creativo sea mejor. Compara alternativas adecuadas en condiciones comparables y considera la incrementalidad con el responsable de medición cuando sea viable.
+Acuerda con tu comprador de medios la comparación, el resultado y la evidencia suficiente antes de encargar variantes adicionales. Una audiencia de retargeting y otra de prospección difieren en exposición previa e intención, por lo que un coste por adquisición menor en una no demuestra automáticamente que el creativo sea mejor. Compara alternativas adecuadas en condiciones comparables y considera la [incrementalidad](/es/blog/incrementalidad-demand-gen-nueva-demanda) con el responsable de medición cuando sea viable.
 
 Documenta la pregunta a la que responde cada vídeo y lo aprendido. Si las pruebas no son concluyentes, no produzcas diez variantes del mismo mensaje no validado solo porque un montaje ha recibido más visualizaciones.
 

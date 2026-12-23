@@ -74,7 +74,7 @@ Esta distinción es importante porque una marca puede producir decenas de piezas
 
 Antes de escribir los guiones, identifica los motivos por los que las personas compran tu producto y las objeciones que les impiden hacerlo.
 
-Entre las fuentes de investigación útiles se encuentran las reseñas de clientes, las conversaciones con atención al cliente, las llamadas comerciales, las consultas de búsqueda, los anuncios de la competencia y los debates relevantes en comunidades online.
+Entre las fuentes de investigación útiles se encuentran las [reseñas de clientes](/es/blog/convertir-resenas-clientes-conceptos-video-publicitario), las conversaciones con atención al cliente, las llamadas comerciales, las consultas de búsqueda, los anuncios de la competencia y los debates relevantes en comunidades online.
 
 Un documento de investigación útil clasifica las observaciones sobre los clientes en cuatro categorías:
 
@@ -133,7 +133,7 @@ Supongamos que tu coste por adquisición objetivo es de 40 £ y destinas 800 £ 
 
 Con ese coste por adquisición objetivo, el presupuesto equivale a 20 adquisiciones en todo el lote de pruebas.
 
-Si lo repartieras entre 20 anuncios, obtendrías muy poca información sobre conversiones por anuncio.
+Si lo repartieras entre 20 anuncios, obtendrías [muy poca información sobre conversiones](/es/blog/evaluar-anuncios-pocos-leads-cualificados) por anuncio.
 
 Esto no significa que todos los creativos deban recibir la misma inversión. Sirve para ilustrar por qué producir más piezas no siempre equivale a aprender más.
 
@@ -164,7 +164,7 @@ Cuando un anuncio no alcanza los resultados esperados, la solución no siempre c
 
 Una retención inicial baja puede indicar que el inicio no es eficaz. Una interacción elevada con pocos clics podría señalar que la relevancia del producto no queda clara. Un CTR alto con pocas conversiones podría revelar una falta de coherencia entre el anuncio y la landing page.
 
-La fatiga creativa es otra posibilidad, especialmente cuando el rendimiento de un anuncio disminuye con el tiempo. Pero los cambios en la competencia, la estacionalidad, los precios, la composición de la audiencia y el rendimiento de la web pueden producir síntomas similares.
+La [fatiga creativa](/es/blog/fatiga-creativa) es otra posibilidad, especialmente cuando el rendimiento de un anuncio disminuye con el tiempo. Pero los cambios en la competencia, la estacionalidad, los precios, la composición de la audiencia y el rendimiento de la web pueden producir síntomas similares.
 
 Utiliza los datos de la cuenta publicitaria antes de decidir qué debe cambiar.
 
@@ -184,7 +184,7 @@ Eso es más útil para actuar que limitarse a registrar que ganó el vídeo núm
 
 Un sistema de producción sostenible conecta la investigación, la escritura de guiones, el casting, la grabación, la edición y la información sobre el rendimiento.
 
-Cuando estas etapas funcionan de forma independiente, los aprendizajes útiles pueden perderse entre el responsable de medios de pago y el equipo de producción.
+Cuando estas etapas funcionan de forma independiente, los aprendizajes útiles pueden perderse entre [el responsable de medios de pago y el equipo de producción](/es/blog/agencia-creativa-vs-media-buyer-contratacion).
 
 En CONVRT Studio, nuestro enfoque de gestión creativa está diseñado para conectar las decisiones de producción con los objetivos de testing, en lugar de tratar cada vídeo como un entregable aislado.
 

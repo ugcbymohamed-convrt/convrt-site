@@ -259,6 +259,6 @@ Les retours créatifs doivent être précis et liés au brief.
 
 Un bon brief UGC relie la compréhension du client à une direction créative claire et à des exigences de production concrètes.
 
-Donnez aux créateurs un message pertinent à transmettre, précisez l’utilisation prévue du contenu et laissez assez de souplesse pour une réalisation naturelle.
+Donnez aux créateurs un message pertinent à transmettre, précisez l’utilisation prévue du contenu et laissez assez de [souplesse pour une réalisation naturelle](/fr/blog/ecrire-scripts-ugc-naturels).
 
 Si votre équipe marketing a besoin de davantage qu’un tournage et un montage, découvrez les [services de production vidéo UGC entièrement pilotée de CONVRT Studio](/fr/ugc-video-agency).

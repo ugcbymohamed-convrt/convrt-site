@@ -28,7 +28,7 @@ Les [spécifications techniques](https://developer.apple.com/help/app-store-conn
 | Contenu | Objectif | Que capturer |
 | --- | --- | --- |
 | Aperçu de l’application | Montrer l’expérience réelle sur la boutique | Images natives de l’interface |
-| Vidéo publicitaire sociale | Présenter un avantage et attirer les utilisateurs pertinents | Images de créateur, interface ou graphismes approuvés |
+| [Vidéo publicitaire sociale](/fr/blog/publicites-video-applications) | Présenter un avantage et attirer les utilisateurs pertinents | Images de créateur, interface ou graphismes approuvés |
 | Vidéo de prise en main | Aider l’utilisateur installé à accomplir une tâche | Étapes réelles et instructions claires |
 
 Ce sont des livrables distincts. Une bibliothèque d’images commune peut limiter les captures répétées, mais le montage et le contrôle de conformité doivent correspondre à chaque emplacement.
@@ -60,7 +60,7 @@ Demandez au monteur une version source sans surimpressions, les exports finaux p
 
 La fonction d’[optimisation de page produit](https://developer.apple.com/app-store/product-page-optimization/) d’Apple permet de comparer des contenus alternatifs admissibles, notamment les aperçus. Une vidéo convaincante en réunion n’améliore pas forcément les conversions sur la boutique. Définissez l’expérience avant de modifier d’autres éléments, comparez les résultats avec les données analytiques disponibles et respectez l’incertitude éventuelle.
 
-L’équipe publicitaire peut utiliser différents messages pour acquérir du trafic, mais doit se coordonner avec l’équipe de la boutique afin que l’expérience présentée après le clic corresponde à la publicité. Ne comparez pas le taux de conversion de la fiche au taux de clics publicitaire comme s’ils mesuraient la même chose.
+L’équipe publicitaire peut utiliser différents messages pour acquérir du trafic, mais doit se coordonner avec l’équipe de la boutique afin que [l’expérience présentée après le clic corresponde à la publicité](/fr/blog/publicites-app-fiches-store-personnalisees). Ne comparez pas le taux de conversion de la fiche au taux de clics publicitaire comme s’ils mesuraient la même chose.
 
 ## Questions fréquentes
 

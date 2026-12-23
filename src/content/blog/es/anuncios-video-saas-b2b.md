@@ -39,7 +39,7 @@ Proporciona una cuenta de demostración con datos ficticios realistas, pantallas
 
 Captura la tarea a un tamaño que siga siendo legible en un móvil. Si es posible, graba al presentador por separado de la pantalla para que el editor pueda sustituir imágenes obsoletas de la interfaz sin volver a grabar toda la explicación. Mantén los subtítulos claros y evita que el espectador tenga que leer etiquetas diminutas mientras escucha una explicación densa.
 
-La [guía de anuncios en vídeo de LinkedIn](https://business.linkedin.com/advertise/ads/sponsored-content/video-ads/tips) recomienda adelantar el contenido importante, tener en cuenta el visionado sin sonido y probar la duración según el objetivo. Es orientación para ese canal, no una predicción de la calidad de los leads de un SaaS concreto.
+La [guía de anuncios en vídeo de LinkedIn](https://business.linkedin.com/advertise/ads/sponsored-content/video-ads/tips) recomienda adelantar el contenido importante, tener en cuenta el visionado sin sonido y probar la duración según el objetivo. Es orientación para ese canal, no una predicción de la [calidad de los leads](/es/blog/calidad-leads-google-ads-crm) de un SaaS concreto.
 
 ## Acuerda un plan de medición
 
@@ -59,7 +59,7 @@ Normalmente no. Céntrate en el flujo o la pregunta de compra relevante para el 
 
 Sí, con aperturas modulares acordadas, grabaciones de pantalla independientes y transiciones compatibles. Distingue las variantes de un mensaje de conceptos realmente diferentes.
 
-CONVRT Studio combina producción con presentadores, imágenes del producto y planificación creativa. Si preparas una campaña de software, plantea qué perfiles y objeciones quieres abordar con el próximo lote de vídeos.
+CONVRT Studio combina producción con presentadores, imágenes del producto y planificación creativa. Si preparas una [campaña de software](/es/saas-video-production), plantea qué perfiles y objeciones quieres abordar con el próximo lote de vídeos.
 
 ## Fuentes
 

@@ -23,7 +23,7 @@ Ce guide traite de cette transmission, et non de la prescription de paramètres 
 
 Attribuez un identifiant stable à chaque concept et version avant sa diffusion. Notez l’ouverture, le message principal, le créateur, l’élément de preuve, l’offre et la destination. Utilisez le même identifiant dans le dossier de livraison et le reporting média afin de relier le résultat au montage exact.
 
-Indiquez les dates, la plateforme, l’objectif de campagne, les paramètres d’attribution, les dépenses et les définitions des événements pertinents. Si l’équipe modifie sa période de reporting ou passe d’une optimisation des achats à celle des prospects, signalez-le explicitement. Sans ce contexte, la comparaison peut induire en erreur.
+Indiquez les dates, la plateforme, l’objectif de campagne, les [paramètres d’attribution](/fr/blog/meta-plus-achats-que-commandes), les dépenses et les définitions des événements pertinents. Si l’équipe modifie sa période de reporting ou passe d’une optimisation des achats à celle des prospects, signalez-le explicitement. Sans ce contexte, la comparaison peut induire en erreur.
 
 ## Distinguer observation, explication et action
 
@@ -37,7 +37,7 @@ Indiquez les dates, la plateforme, l’objectif de campagne, les paramètres d�
 | Contrôle | Les éléments à garder comparables |
 | Décision | Qui valide, et quand réexaminer |
 
-Un taux de clics élevé suivi d’un faible taux d’achat ne prouve pas que la vidéo est trompeuse ou que la page de destination est défaillante. Plusieurs explications méritent d’être explorées. Examinez le message, le parcours client, le suivi des événements et l’offre avant de choisir une action.
+Un taux de clics élevé suivi d’un faible taux d’achat ne prouve pas que la vidéo est trompeuse ou que la page de destination est défaillante. Plusieurs explications méritent d’être explorées. Examinez le message, le parcours client, le [suivi des événements](/fr/blog/meta-evenement-achat-sans-conversion-publicitaire) et l’offre avant de choisir une action.
 
 ## Exemple chiffré : campagne fictive pour un accessoire de cuisine
 

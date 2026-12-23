@@ -101,7 +101,7 @@ La maîtrise de la langue compte, mais la fluidité de l’expression, la pronon
 
 Les clients de différents marchés peuvent avoir des préoccupations distinctes.
 
-Les conditions de livraison, les moyens de paiement, la compatibilité, la disponibilité et la confiance accordée à une marque inconnue peuvent influencer les décisions d’achat.
+Les conditions de livraison, les moyens de paiement, la compatibilité, la disponibilité et la [confiance accordée à une marque inconnue](/fr/blog/confiance-nouvelle-boutique-sans-avis) peuvent influencer les décisions d’achat.
 
 Étudiez ces questions au lieu de vous reposer sur des suppositions concernant les audiences nationales.
 
@@ -187,7 +187,7 @@ Conservez un registre centralisé des concepts et des variantes afin que l’éq
 
 Une erreur fréquente consiste à utiliser des traductions littérales difficiles à prononcer naturellement.
 
-Une autre consiste à modifier inutilement chaque élément d’un concept performant, ce qui augmente les coûts de production et complique l’analyse des résultats.
+Une autre consiste à modifier inutilement chaque élément d’un concept performant, ce qui [augmente les coûts de production](/fr/blog/budget-publicites-video-multilingues) et complique l’analyse des résultats.
 
 Les marques doivent aussi éviter de publier des publicités affichant une mauvaise devise, des affirmations locales non étayées ou des offres indisponibles.
 

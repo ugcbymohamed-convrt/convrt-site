@@ -39,7 +39,7 @@ Start with products where movement helps explain a feature that photographs cann
 | Establish scale | Place everyday objects inside |
 | Provide a clean ending | Show the closed bag without an expiring discount |
 
-Use a shared set of shots for closely related variants only when the footage accurately represents them. If a smaller size lacks a feature shown in the larger model, commission a separate take rather than disguising that difference in the edit.
+Use a shared set of shots for [closely related variants](/blog/product-gallery-images-by-colour-variant) only when the footage accurately represents them. If a smaller size lacks a feature shown in the larger model, commission a separate take rather than disguising that difference in the edit.
 
 ## Prepare a feed-ready delivery
 
