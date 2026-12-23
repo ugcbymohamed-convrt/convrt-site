@@ -28,7 +28,7 @@ Apple's published [technical specifications](https://developer.apple.com/help/ap
 | Asset | Purpose | What to capture |
 | --- | --- | --- |
 | App preview | Show the real app experience on the store | Native interface footage |
-| Paid social video | Introduce a benefit and attract relevant users | Creator footage, interface or approved graphics |
+| [Paid social video](/blog/app-video-ads-creative-guide) | Introduce a benefit and attract relevant users | Creator footage, interface or approved graphics |
 | Onboarding video | Help installed users complete a task | Actual steps and clear guidance |
 
 These are different deliverables. Sharing a source library can reduce repeat capture, but the edit and compliance review need to match each placement.
@@ -60,7 +60,7 @@ Ask the editor to provide a clean source version, the final locale-specific expo
 
 Apple's [product page optimisation](https://developer.apple.com/app-store/product-page-optimization/) feature supports comparing eligible alternate product page assets, including previews. A video that seems persuasive in a meeting may not improve store conversion. Define the experiment before changing other elements, compare the outcomes through the available analytics and treat uncertain results as uncertain.
 
-The paid creative team can use different messages to acquire traffic, but should coordinate with the store team so that the experience shown after a click matches the advertisement. Avoid comparing a store-page conversion rate with a paid ad click-through rate as though they measure the same thing.
+The paid creative team can use different messages to acquire traffic, but should coordinate with the store team so that [the experience shown after a click matches the advertisement](/blog/app-ads-custom-store-product-pages). Avoid comparing a store-page conversion rate with a paid ad click-through rate as though they measure the same thing.
 
 ## Frequently asked questions
 

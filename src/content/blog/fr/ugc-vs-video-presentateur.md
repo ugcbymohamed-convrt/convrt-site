@@ -45,7 +45,7 @@ Ces situations sont illustratives, pas des affirmations sur les résultats de cl
 
 Pour comparer les styles, utilisez un message central commun, des preuves produit équivalentes, la même offre et une prochaine étape comparable. Maintenez des conditions aussi proches que possible. Testez une démonstration avec créateur face à une présentation professionnelle sans changer simultanément la proposition. Sinon, l’écart de performance pourrait provenir du message ou du ciblage plutôt que de la personne.
 
-Prévoyez le périmètre de chaque concept : casting, script, expédition du produit si nécessaire, plans complémentaires, montage et droits d’utilisation. Confirmez par écrit les canaux, la durée et les territoires. Si vous souhaitez diffuser des publicités via l’identité d’un créateur, traitez cela comme une question distincte d’autorisation et d’accord commercial, pas comme un avantage automatique de la production UGC.
+[Prévoyez le périmètre de chaque concept](/fr/blog/prix-video-presentateur-professionnel) : casting, script, expédition du produit si nécessaire, plans complémentaires, montage et droits d’utilisation. Confirmez par écrit les canaux, la durée et les territoires. Si vous souhaitez diffuser des publicités via l’identité d’un créateur, traitez cela comme une question distincte d’autorisation et d’accord commercial, pas comme un avantage automatique de la production UGC.
 
 ## Questions à poser avant de commander
 

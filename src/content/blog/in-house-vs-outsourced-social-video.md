@@ -55,7 +55,7 @@ No. Choose the work your team lacks the capacity or expertise to handle. Documen
 
 Commission a small, defined batch with clear acceptance criteria. Review time spent, usable assets, brand fit and quality of feedback before expanding. Do not judge solely by one post's views.
 
-CONVRT Studio provides managed creative and video production. If your internal team is stretched, discuss which parts of your recurring content workload could be handed over without losing control of your brand.
+CONVRT Studio provides [managed creative and video production](/social-media-video-production). If your internal team is stretched, discuss which parts of your recurring content workload could be handed over without losing control of your brand.
 
 ## Sources
 

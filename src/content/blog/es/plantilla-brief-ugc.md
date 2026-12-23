@@ -259,6 +259,6 @@ Los comentarios sobre el contenido creativo deben ser específicos y estar relac
 
 Un brief UGC útil conecta el conocimiento del cliente con una dirección creativa clara y unos requisitos prácticos de producción.
 
-Proporciona a los creadores un mensaje relevante que comunicar, establece cómo se utilizará el contenido y conserva suficiente flexibilidad para conseguir una ejecución natural.
+Proporciona a los creadores un mensaje relevante que comunicar, establece cómo se utilizará el contenido y conserva suficiente [flexibilidad para conseguir una ejecución natural](/es/blog/escribir-guiones-ugc-naturales).
 
 Si tu equipo de marketing necesita apoyo más allá de la grabación y la edición, descubre los [servicios integrales de producción de vídeos UGC de CONVRT Studio](/es/ugc-video-agency).

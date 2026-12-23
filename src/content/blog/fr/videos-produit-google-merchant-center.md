@@ -39,7 +39,7 @@ Commencez par les produits dont le mouvement aide à expliquer une fonctionnalit
 | Donner une idée de l’échelle | Placer des objets du quotidien à l’intérieur |
 | Prévoir une fin neutre | Montrer la valise fermée sans remise temporaire |
 
-Mutualisez les plans de variantes proches uniquement si les images les représentent fidèlement. Si le petit modèle ne possède pas une fonction visible sur le grand, commandez une prise spécifique plutôt que de masquer la différence au montage.
+Mutualisez les plans de [variantes proches](/fr/blog/images-produit-par-variante-couleur) uniquement si les images les représentent fidèlement. Si le petit modèle ne possède pas une fonction visible sur le grand, commandez une prise spécifique plutôt que de masquer la différence au montage.
 
 ## Préparez une livraison prête pour le flux produit
 

@@ -39,7 +39,7 @@ Imagine an online retailer selling compact kitchen storage. The acquisition ad d
 | What comes in the box? | Show every included component | Current product configuration |
 | Is it right for my situation? | Demonstrate a realistic use case | Actual product capability |
 
-These are hypothetical concepts, not reported campaign results. For SaaS, the equivalent might be a focused integration demo, a transparent explanation of setup or an authorised customer story. For an app, it might be a clear demonstration of the next useful action.
+These are hypothetical concepts, not reported campaign results. For SaaS, the equivalent might be a [focused integration demo](/blog/software-integration-product-demo-video), a transparent explanation of setup or an authorised customer story. For an app, it might be a clear demonstration of the next useful action.
 
 ## Produce assets that respect the buyer
 
@@ -49,7 +49,7 @@ Do not invent urgency, fabricate reviews or introduce a discount that the destin
 
 ## Evaluate the next decision
 
-Agree with your media buyer on the comparison, outcome and sufficient evidence before ordering extra variations. A retargeting audience and a prospecting audience differ in prior exposure and intent, so a lower cost per acquisition in one does not automatically prove the creative is better. Compare suitable alternatives within a comparable setup and consider incrementality with the measurement lead where feasible.
+Agree with your media buyer on the comparison, outcome and sufficient evidence before ordering extra variations. A retargeting audience and a prospecting audience differ in prior exposure and intent, so a lower cost per acquisition in one does not automatically prove the creative is better. Compare suitable alternatives within a comparable setup and consider [incrementality](/blog/demand-gen-incrementality-new-demand) with the measurement lead where feasible.
 
 Document the question answered by each video and what you learnt. If the evidence is inconclusive, do not produce ten variations of the same unproven message simply because one edit received more views.
 

@@ -88,7 +88,7 @@ The first expresses enthusiasm. The second introduces a specific problem and an 
 
 Imagine your product looks excellent, but customers worry that it's difficult to use. Your advertising focuses entirely on its appearance. The video may generate interest, but it doesn't resolve the issue preventing people from buying.
 
-Different products have different objections. For an e-commerce brand, customers may question durability, compatibility, delivery or value for money. For SaaS, they may worry about setup, integration or switching from their current solution. For a service business, they may need reassurance about process, deliverables or expertise.
+Different products have different objections. For an e-commerce brand, customers may question durability, compatibility, delivery or value for money. For SaaS, they may worry about setup, integration or switching from their current solution. For a service business, they may need [reassurance about process, deliverables or expertise](/blog/what-to-film-service-business-video-ads).
 
 ### What to test
 
@@ -201,7 +201,7 @@ UGC doesn't convert simply because it looks natural. It needs to attract the rig
 
 If your videos generate attention but not sales, don't immediately produce more of the same. Investigate the problem and use the findings to guide your next creative test.
 
-**Need fresh advertising concepts rather than another batch of similar videos?** Explore CONVRT Studio's creative testing packages.
+**Need fresh advertising concepts rather than another batch of similar videos?** Explore CONVRT Studio's [creative testing packages](/pricing).
 
 ## Sources
 

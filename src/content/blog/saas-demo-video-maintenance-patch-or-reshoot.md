@@ -19,7 +19,7 @@ Your demo is already on the homepage and in the sales team's emails. A product r
 
 ## Audit the release against the scene log
 
-Create a register containing video ID, release version, timestamp, feature shown, narration, captions, language versions and destinations. Ask the product owner to classify each changed screen as cosmetic, functional or claim-sensitive. A moved button may still be understandable; a removed permission requirement may make the demonstration misleading. Review actual current behaviour rather than relying on a release note alone.
+Create a register containing video ID, release version, timestamp, feature shown, narration, captions, language versions and destinations. Ask the product owner to classify each changed screen as cosmetic, functional or claim-sensitive. A moved button may still be understandable; a removed permission requirement may make the demonstration misleading. Review actual current behaviour rather than relying on a [release note](/blog/product-update-video-announcement) alone.
 
 ## Price three options for each scene
 

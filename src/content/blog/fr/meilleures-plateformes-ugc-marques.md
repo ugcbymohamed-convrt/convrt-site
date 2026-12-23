@@ -28,7 +28,7 @@ faq:
 
 Vous avez décidé d’investir dans la publicité UGC. Reste la question suivante : où trouver vos vidéos ?
 
-Une recherche rapide fait apparaître de nombreuses plateformes UGC, marketplaces de créateurs, réseaux de freelances et agences. Certains permettent d’acheter des vidéos à l’unité. D’autres proposent la recherche de créateurs, des outils de campagne ou des services de production plus complets.
+Une recherche rapide fait apparaître de nombreuses plateformes UGC, marketplaces de créateurs, [réseaux de freelances et agences](/fr/blog/agence-ugc-vs-createurs-freelances). Certains permettent d’acheter des vidéos à l’unité. D’autres proposent la recherche de créateurs, des outils de campagne ou des services de production plus complets.
 
 Leurs sites peuvent se ressembler, mais les prestations qui se cachent derrière sont parfois très différentes. Le bon choix dépend de ce dont vous avez besoin : quelqu’un pour filmer une vidéo, ou un partenaire pour construire un processus de production publicitaire reproductible.
 

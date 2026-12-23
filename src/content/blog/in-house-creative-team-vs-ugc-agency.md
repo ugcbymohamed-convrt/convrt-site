@@ -39,13 +39,13 @@ Separate concepts (different reasons to buy) from variants (different executions
 
 ## Compare three operating models
 
-Keep work internal when you have repeatable access to talent, a dedicated editor and someone who can interpret the results. Buy production only when your briefs are strong and you need reliable casting, filming or editing. Consider managed creative when research, coordination and the learning loop are also constrained. A hybrid arrangement can retain the brand's messaging decisions while commissioning both research support and production.
+Keep work internal when you have repeatable access to talent, a dedicated editor and someone who can interpret the results. Buy production only when your briefs are strong and you need reliable casting, filming or editing. Consider managed creative when research, coordination and the learning loop are also constrained. A [hybrid arrangement](/blog/in-house-vs-outsourced-social-video) can retain the brand's messaging decisions while commissioning both research support and production.
 
 Meta's creator collaboration guidance distinguishes creator permissions from commercial agreements. If ads will run under a creator's identity, agree consent, eligibility, permissions and term separately. Ask whether raw footage, revisions, replacement shoots, localisation and usage renewals are included or additional. Never assume a production quote covers media spend.
 
 ## Trial the workflow before committing
 
-Give vendors the same audience, evidence, approved claims and intended test. Request a sample concept matrix, delivery naming convention and example of how feedback becomes a revised brief. After the pilot, compare usable approved assets, time spent by your team and whether the agreed hypotheses received useful evidence. A batch that is beautiful but cannot be tested is not a successful handoff.
+Give vendors the same audience, evidence, approved claims and intended test. Request a sample concept matrix, delivery naming convention and example of how feedback becomes a revised brief. [After the pilot](/blog/ugc-agency-paid-pilot-scorecard), compare usable approved assets, time spent by your team and whether the agreed hypotheses received useful evidence. A batch that is beautiful but cannot be tested is not a successful handoff.
 
 If you need to separate creative ownership from execution, explore [UGC production](/ugc-video-agency), the [creative testing playbook](/blog/creative-testing-playbook) and [production pricing](/pricing) at CONVRT Studio. Confirm the scope in your own proposal.
 

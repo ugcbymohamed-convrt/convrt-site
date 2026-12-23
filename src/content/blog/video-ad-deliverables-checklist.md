@@ -32,13 +32,13 @@ The intended placement determines what a viewer can see and which interface elem
 
 ## Reframe instead of blindly cropping
 
-A person framed on one side of a horizontal shot may disappear from a vertical crop. An interface demonstration may become unreadable. Plan enough space around faces, products and hands, capture important cutaways separately and place graphics after reframing. Check final assets in placement previews, particularly where captions, account names and buttons overlap the picture.
+A person framed on one side of a horizontal shot may disappear from a vertical crop. An interface demonstration may become unreadable. Plan enough space around faces, products and hands, capture important cutaways separately and place graphics after reframing. Check final assets in [placement previews](/blog/meta-ad-looks-different-after-publishing), particularly where captions, account names and buttons overlap the picture.
 
 Decide whether each version needs embedded subtitles, a clean copy without text, or a separate caption file. Embedded subtitles travel with the video; a separate file can be edited or toggled where supported. Agree on language, spelling, caption timing and whether meaningful sounds require description. The [University of Bath's procurement guide](https://www.bath.ac.uk/guides/requesting-video-and-audio-content-from-external-agencies/) provides a useful example of specifying captions, resolution and file formats when commissioning video; its institutional ownership rules are not general commercial terms.
 
 ## Give every asset an identity
 
-Use a predictable naming scheme, for example `C02_H03_EN_9x16_v01.mp4`. Here C02 is the second concept, H03 the third hook and v01 the edit version. Accompany the files with a register listing the concept, hook, language, ratio, length, approval status and intended placement. Record usage permissions, restrictions and expiry separately. A clean export is not the same thing as source footage or an editable project; agree on access and modification permissions before assuming either is included.
+Use a predictable naming scheme, for example `C02_H03_EN_9x16_v01.mp4`. Here C02 is the second concept, H03 the third hook and v01 the edit version. Accompany the files with a register listing the concept, hook, language, ratio, length, approval status and intended placement. Record usage permissions, restrictions and expiry separately. A clean export is not the same thing as source footage or an [editable project](/blog/switch-video-agencies-creative-handover); agree on access and modification permissions before assuming either is included.
 
 ## Acceptance checks before delivery
 

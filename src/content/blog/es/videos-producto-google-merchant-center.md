@@ -39,7 +39,7 @@ Empieza por productos cuyo movimiento permite explicar una función que resulta 
 | Mostrar la escala | Introducir objetos cotidianos |
 | Preparar un final limpio | Mostrar la maleta cerrada sin descuentos temporales |
 
-Utiliza planos compartidos para variantes similares solo cuando el material las represente fielmente. Si el tamaño pequeño carece de una función presente en el grande, encarga una toma independiente en vez de ocultar esa diferencia durante la edición.
+Utiliza planos compartidos para [variantes similares](/es/blog/imagenes-producto-por-variante-color) solo cuando el material las represente fielmente. Si el tamaño pequeño carece de una función presente en el grande, encarga una toma independiente en vez de ocultar esa diferencia durante la edición.
 
 ## Prepara una entrega lista para el feed
 

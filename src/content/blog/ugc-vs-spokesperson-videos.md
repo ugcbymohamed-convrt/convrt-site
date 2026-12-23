@@ -45,7 +45,7 @@ These are illustrative scenarios, not claims about actual customer outcomes. A p
 
 If you want to compare delivery styles, use a common core message, equivalent product evidence, the same offer and a comparable next step. Keep the conditions as similar as reasonably possible. Test a creator-led demonstration against a spokesperson presentation without simultaneously changing the proposition. Otherwise, a performance difference may reflect the message or targeting rather than the person delivering it.
 
-Budget for the scope of each concept: talent selection, script development, product shipping where necessary, supporting footage, editing and usage rights. Confirm the channels, term and territory of use in writing. If paid advertising through a creator identity is desired, treat it as a separate permission and commercial question, not an automatic benefit of UGC production.
+[Budget for the scope of each concept](/blog/professional-spokesperson-video-cost): talent selection, script development, product shipping where necessary, supporting footage, editing and usage rights. Confirm the channels, term and territory of use in writing. If paid advertising through a creator identity is desired, treat it as a separate permission and commercial question, not an automatic benefit of UGC production.
 
 ## Questions to ask before commissioning
 

@@ -61,7 +61,7 @@ Solo si están preparados el producto, los conceptos y los montajes prácticos. 
 
 ### ¿Podemos lanzar el producto sin testimonios de clientes?
 
-Sí. Utiliza demostraciones reales, datos documentados y explicaciones claras. Añade pruebas de clientes reales cuando estén disponibles y se obtengan los permisos adecuados; no inventes experiencias para rellenar un vídeo de lanzamiento.
+Sí. Utiliza demostraciones reales, datos documentados y explicaciones claras. Añade [pruebas de clientes reales](/es/blog/videos-testimonios-clientes) cuando estén disponibles y se obtengan los permisos adecuados; no inventes experiencias para rellenar un vídeo de lanzamiento.
 
 Si tienes un próximo lanzamiento, consulta la [producción de vídeos con creadores de CONVRT Studio](/es/ugc-video-agency) y prepara una lista de las preguntas que debe responder el contenido. Un brief claro facilita valorar el alcance antes de comenzar la producción.
 

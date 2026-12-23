@@ -70,7 +70,7 @@ Also ask what happens if the ad is still working when the licence expires. If yo
 
 ## What does CONVRT Studio charge for UGC ad production?
 
-Our Creative Testing packages cover research, concept and script development, creator selection, filming, editing, and delivery. Choose a one-off batch for a defined campaign or a monthly package when you need a recurring supply of concepts and versions to test.
+Our Creative Testing packages cover research, concept and script development, creator selection, filming, editing, and delivery. Choose [a one-off batch for a defined campaign or a monthly package](/blog/ugc-ads-project-vs-monthly-retainer-cost) when you need a recurring supply of concepts and versions to test.
 
 | Package | Original concepts | Finished ad versions | One-off | Monthly |
 |---|---:|---:|---:|---:|

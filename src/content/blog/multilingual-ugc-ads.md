@@ -101,7 +101,7 @@ Language ability is important, but so are natural communication, pronunciation, 
 
 Customers in different markets may have different concerns.
 
-Shipping arrangements, payment methods, compatibility, availability and trust in an unfamiliar brand can all influence purchasing decisions.
+Shipping arrangements, payment methods, compatibility, availability and [trust in an unfamiliar brand](/blog/build-trust-new-online-store-without-reviews) can all influence purchasing decisions.
 
 Research these questions rather than relying on assumptions about national audiences.
 
@@ -187,7 +187,7 @@ Maintain a central record of concepts and variations so that your team can under
 
 One common mistake is relying on literal translations that are difficult to deliver naturally.
 
-Another is changing every aspect of a successful concept unnecessarily, increasing production costs and making results harder to interpret.
+Another is changing every aspect of a successful concept unnecessarily, [increasing production costs](/blog/budget-multilingual-video-ads) and making results harder to interpret.
 
 Brands should also avoid publishing advertisements containing incorrect currencies, unsupported local claims or unavailable offers.
 

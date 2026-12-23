@@ -24,7 +24,7 @@ faq:
 
 L’intelligence artificielle a changé l’économie de la production vidéo.
 
-Les marques peuvent désormais générer des présentateurs virtuels, développer des scripts alternatifs, produire des scènes animées et créer des variantes publicitaires sans organiser un tournage traditionnel pour chaque contenu.
+Les marques peuvent désormais générer des présentateurs virtuels, développer des scripts alternatifs, [produire des scènes animées](/fr/blog/animation-photos-produit-ou-video-reelle) et créer des variantes publicitaires sans organiser un tournage traditionnel pour chaque contenu.
 
 Pour les équipes marketing, cela soulève une question importante : doivent-elles continuer à investir dans de véritables créateurs UGC ou se tourner vers des contenus générés par IA ?
 

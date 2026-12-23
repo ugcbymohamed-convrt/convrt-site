@@ -47,7 +47,7 @@ Demandez au producteur un script qui débute là où la publicité s’arrête. 
 
 Par exemple, une application fictive de gestion de projet pourrait s’ouvrir sur une liste de tâches inachevée, montrer un collègue qui attribue une tâche et se terminer sur la vue d’équipe complétée. La page écrite peut expliquer séparément le prix, les autorisations et les conditions d’essai. Cela évite de condenser tout le site dans une seule vidéo.
 
-Prévoyez dès le départ les sous-titres et une alternative textuelle exploitable, en vous appuyant sur le [guide de planification des médias du W3C](https://www.w3.org/WAI/media/av/planning/). Rendez la lecture facultative, évitez les sons inattendus et vérifiez les commandes. Demandez à l’équipe web de tester les conditions réelles de chargement, notamment sur les connexions mobiles lentes. Un export haute résolution ne justifie pas de négliger les performances de la page.
+Prévoyez dès le départ les sous-titres et une alternative textuelle exploitable, en vous appuyant sur le [guide de planification des médias du W3C](https://www.w3.org/WAI/media/av/planning/). Rendez la lecture facultative, évitez les sons inattendus et vérifiez les commandes. Demandez à l’équipe web de [tester les conditions réelles de chargement](/fr/blog/videos-produit-performance-boutique-mobile), notamment sur les connexions mobiles lentes. Un export haute résolution ne justifie pas de négliger les performances de la page.
 
 ## Mesurez la contribution sans la confondre avec la causalité
 

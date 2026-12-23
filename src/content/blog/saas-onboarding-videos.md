@@ -19,7 +19,7 @@ An onboarding video has a different job from a product advertisement. The viewer
 
 ## Identify the first meaningful result
 
-Agree with your product and customer success teams what a useful first result looks like. For an invoicing tool it could be creating a draft invoice; for an analytics product, connecting a data source and opening the first report. For a team collaboration tool it might be inviting a colleague and sharing a document.
+Agree with your product and customer success teams what a [useful first result](/blog/saas-signups-no-activation-welcome-video) looks like. For an invoicing tool it could be creating a draft invoice; for an analytics product, connecting a data source and opening the first report. For a team collaboration tool it might be inviting a colleague and sharing a document.
 
 Choose a result that is achievable with the user's permissions and plan. If a feature requires an administrator, integration or paid upgrade, explain that prerequisite rather than showing a workflow that most new users cannot reproduce.
 
@@ -48,7 +48,7 @@ The W3C Web Accessibility Initiative recommends planning media accessibility dur
 
 Give the script and screen capture to a product owner for factual review. Ask a person unfamiliar with the task to follow the video in the actual product. Record any missing step, ambiguous label or outdated interface. Where the product differs across plans or languages, create only the variants that users need.
 
-Agree what you will receive: final videos, captions, approved scripts and, where contracted, editable project files or replacement screen recordings. Keep a version log noting the product release and review date. The owner should know which videos require changes when the interface is updated.
+Agree what you will receive: final videos, captions, approved scripts and, where contracted, editable project files or replacement screen recordings. Keep a version log noting the product release and review date. The owner should know [which videos require changes when the interface is updated](/blog/saas-demo-video-maintenance-patch-or-reshoot).
 
 ## Measure the next action
 

@@ -32,13 +32,13 @@ Les [exigences de Google Ads](https://support.google.com/google-ads/answer/17091
 
 ## Recadrez intelligemment plutôt que de rogner à l'aveugle
 
-Une personne placée sur un côté d'une image horizontale peut disparaître dans un recadrage vertical. Une démonstration d'interface peut devenir illisible. Prévoyez de l'espace autour des visages, des produits et des mains, filmez séparément les plans de coupe importants et positionnez les graphismes après recadrage. Vérifiez les assets finaux dans les aperçus des placements, notamment lorsque les sous-titres, noms de comptes et boutons se superposent à l'image.
+Une personne placée sur un côté d'une image horizontale peut disparaître dans un recadrage vertical. Une démonstration d'interface peut devenir illisible. Prévoyez de l'espace autour des visages, des produits et des mains, filmez séparément les plans de coupe importants et positionnez les graphismes après recadrage. Vérifiez les assets finaux dans les [aperçus des placements](/fr/blog/publicite-meta-differente-apres-publication), notamment lorsque les sous-titres, noms de comptes et boutons se superposent à l'image.
 
 Décidez si chaque version nécessite des sous-titres incrustés, une version sans texte ou un fichier de sous-titres séparé. Les premiers restent associés à la vidéo ; les seconds peuvent être modifiés ou activés et désactivés lorsque cela est possible. Convenez de la langue, de l'orthographe, du minutage et de la nécessité de décrire les sons significatifs. Le [guide de commande vidéo de l'université de Bath](https://www.bath.ac.uk/guides/requesting-video-and-audio-content-from-external-agencies/) constitue un exemple utile pour spécifier les sous-titres, la résolution et les formats ; ses règles institutionnelles de propriété ne sont pas des conditions commerciales générales.
 
 ## Identifiez chaque asset
 
-Adoptez une nomenclature prévisible, par exemple `C02_H03_EN_9x16_v01.mp4`. C02 désigne le deuxième concept, H03 la troisième accroche et v01 la version du montage. Joignez un registre précisant le concept, l'accroche, la langue, le ratio, la durée, le statut de validation et le placement prévu. Consignez séparément les autorisations, restrictions et dates d'expiration. Un export sans texte ne correspond ni aux rushes ni au projet modifiable ; convenez de l'accès et des droits de modification avant de supposer qu'ils sont inclus.
+Adoptez une nomenclature prévisible, par exemple `C02_H03_EN_9x16_v01.mp4`. C02 désigne le deuxième concept, H03 la troisième accroche et v01 la version du montage. Joignez un registre précisant le concept, l'accroche, la langue, le ratio, la durée, le statut de validation et le placement prévu. Consignez séparément les autorisations, restrictions et dates d'expiration. Un export sans texte ne correspond ni aux rushes ni au [projet modifiable](/fr/blog/changer-agence-video-passation-creatifs) ; convenez de l'accès et des droits de modification avant de supposer qu'ils sont inclus.
 
 ## Contrôles de réception avant livraison
 

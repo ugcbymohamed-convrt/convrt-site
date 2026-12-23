@@ -259,6 +259,6 @@ Creative feedback should be specific and linked to the brief.
 
 A useful UGC brief connects customer understanding with clear creative direction and practical production requirements.
 
-Give creators a meaningful message to communicate, establish how the content will be used and maintain enough flexibility for natural execution.
+Give creators a meaningful message to communicate, establish how the content will be used and maintain enough [flexibility for natural execution](/blog/write-natural-ugc-video-scripts).
 
 If your marketing team needs support beyond filming and editing, explore [CONVRT Studio's managed UGC video production services](/ugc-video-agency).

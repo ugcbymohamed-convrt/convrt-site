@@ -108,7 +108,7 @@ Los proyectos internacionales pueden añadir factores relacionados con el idioma
 
 Los productos físicos deben llegar a los creadores antes de grabar.
 
-Por eso, los tiempos de envío pueden afectar al calendario de producción.
+Por eso, los [tiempos de envío pueden afectar al calendario de producción](/es/blog/envio-productos-creadores-ugc).
 
 Algunos productos también necesitan preparación, montaje o pruebas.
 
@@ -182,7 +182,7 @@ Comparte las especificaciones, las afirmaciones aprobadas, las objeciones releva
 
 Cuando varios participantes envían comentarios contradictorios, puede ser difícil coordinar las revisiones.
 
-Un proceso de aprobación con feedback consolidado suele ser más eficiente.
+Un [proceso de aprobación con feedback consolidado](/es/blog/proceso-revision-aprobacion-creativos-video) suele ser más eficiente.
 
 ### Aprueba los conceptos antes de grabar
 
@@ -240,4 +240,4 @@ Un proceso claro te ayuda a planificar lanzamientos publicitarios, coordinar a l
 
 **¿Necesitas plazos previsibles para tu próxima tanda de testing creativo?**
 
-Descubre los paquetes de producción publicados de CONVRT Studio.
+Descubre los [paquetes de producción publicados](/es/pricing) de CONVRT Studio.

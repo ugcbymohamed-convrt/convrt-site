@@ -51,7 +51,7 @@ Read results in layers: viewing and click behaviour, cost per install, cost per 
 
 Provide a product build or test credentials, the actual offer, current user journey, brand rules, prohibited claims, target markets, required ratios and usage rights. Include screen recordings or access to capture them safely. Agree who will validate the interface and review the final cuts. Reserve time for app updates before launch.
 
-If you are planning creator-led ads for a digital product, explore SaaS and app video production or review the [creative testing playbook](/blog/creative-testing-playbook). CONVRT Studio can help define a production brief around the experience you want buyers to see.
+If you are planning creator-led ads for a digital product, explore [SaaS and app video production](/saas-video-production) or review the [creative testing playbook](/blog/creative-testing-playbook). CONVRT Studio can help define a production brief around the experience you want buyers to see.
 
 ## Sources
 

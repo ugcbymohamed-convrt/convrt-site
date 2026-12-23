@@ -36,7 +36,7 @@ Faites le même calcul pour le tournage, le montage et la publication. La plus f
 
 Ce plan de dix vidéos est une hypothèse de départ. Une équipe SaaS peut privilégier les parcours produit, tandis qu'un commerçant peut avoir besoin de davantage de guides pratiques d'achat. Une marque avec une campagne saisonnière peut modifier le mix sans augmenter le volume total.
 
-Notez les vidéos qui correspondent à des idées originales distinctes et celles qui sont des versions courtes, des traductions ou des accroches alternatives. Publier le même original sur trois canaux ne représente pas trois nouveaux concepts. Cette distinction aide à comparer les devis mensuels de production.
+Notez les vidéos qui correspondent à des idées originales distinctes et celles qui sont des versions courtes, des traductions ou des accroches alternatives. Publier le même original sur trois canaux ne représente pas trois nouveaux concepts. Cette distinction aide à [comparer les devis mensuels de production](/fr/blog/prix-forfait-mensuel-reels-espagne).
 
 ## Organisez le calendrier autour de la qualité et des retours
 

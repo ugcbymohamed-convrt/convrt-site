@@ -51,7 +51,7 @@ Lee los resultados por niveles: visualizaciones y clics, coste por instalación,
 
 Facilita una versión del producto o credenciales de prueba, la oferta real, el recorrido de usuario vigente, normas de marca, afirmaciones prohibidas, mercados objetivo, formatos y derechos de uso. Incluye grabaciones de pantalla o acceso seguro para obtenerlas. Acuerda quién validará la interfaz y revisará las ediciones finales. Reserva margen para actualizaciones de la app antes del lanzamiento.
 
-Si planeas anuncios con creadores para un producto digital, consulta la producción de vídeos para SaaS y apps o la [guía de creative testing](/es/blog/guia-creative-testing). CONVRT Studio puede ayudarte a definir un brief centrado en la experiencia que quieres mostrar al comprador.
+Si planeas anuncios con creadores para un producto digital, consulta la [producción de vídeos para SaaS y apps](/es/saas-video-production) o la [guía de creative testing](/es/blog/guia-creative-testing). CONVRT Studio puede ayudarte a definir un brief centrado en la experiencia que quieres mostrar al comprador.
 
 ## Fuentes
 

@@ -24,7 +24,7 @@ faq:
 
 Artificial intelligence has changed the economics of video production.
 
-Brands can now generate synthetic presenters, develop alternative scripts, produce animated scenes and create advertising variations without arranging a conventional filming session for every asset.
+Brands can now generate synthetic presenters, develop alternative scripts, [produce animated scenes](/blog/animate-product-photos-vs-real-footage) and create advertising variations without arranging a conventional filming session for every asset.
 
 For marketing teams, this creates an important question: should they continue investing in human UGC creators or move towards AI-generated content?
 

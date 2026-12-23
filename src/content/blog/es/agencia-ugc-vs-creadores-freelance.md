@@ -40,7 +40,7 @@ La contratación directa puede ofrecer una comunicación cercana y mayor flexibi
 
 Puede resultar especialmente eficaz cuando tu equipo de marketing sabe exactamente qué quiere producir.
 
-Sin embargo, contratar a varios creadores introduce responsabilidades adicionales que alguien dentro de la empresa debe gestionar.
+Sin embargo, [contratar a varios creadores](/es/blog/presupuesto-uno-o-varios-creadores-ugc) introduce responsabilidades adicionales que alguien dentro de la empresa debe gestionar.
 
 ## ¿Qué hace una agencia de producción integral de UGC?
 

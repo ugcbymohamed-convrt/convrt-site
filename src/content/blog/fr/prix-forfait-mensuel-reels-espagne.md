@@ -32,7 +32,7 @@ Demandez si les déplacements, les heures de tournage supplémentaires et les ta
 
 Pour le montage seul, budgétez le temps interne de sélection des sujets, de tournage et de transfert des rushes. Pour le tournage, demandez le nombre d'heures et de lieux, les frais de déplacement et les dispositions en cas d'indisponibilité d'un intervenant. Pour la publication, distinguez programmation des posts, gestion de communauté, analyse et publicité payante. Une agence qui publie vos Reels ne répond pas nécessairement aux messages et ne gère pas forcément les annonces.
 
-Précisez si un livrable désigne une vidéo originale ou plusieurs versions de la même vidéo. Vérifiez sous-titres, droits musicaux, formats, corrections, fichiers sources et usage publicitaire. Si les images servent à des annonces, confirmez les droits des talents et les droits médias plutôt que de supposer qu'un forfait organique les couvre.
+Précisez si un livrable désigne une vidéo originale ou plusieurs versions de la même vidéo. Vérifiez sous-titres, droits musicaux, formats, corrections, fichiers sources et usage publicitaire. Si les images [servent à des annonces](/fr/blog/videos-organiques-vs-publicites-payantes), confirmez les droits des talents et les droits médias plutôt que de supposer qu'un forfait organique les couvre.
 
 ## Calculer le coût du travail restant
 

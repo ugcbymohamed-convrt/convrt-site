@@ -32,7 +32,7 @@ Pregunta si el precio incluye desplazamientos, horas extra de rodaje e impuestos
 
 Si solo contratas edición, presupuesta tu tiempo para elegir temas, grabar material útil y subirlo. Si incluye grabación, pregunta cuántas horas y localizaciones, si el desplazamiento se cobra aparte y qué ocurre si un presentador no está disponible. Si incluye publicación, distingue programar posts de gestionar la comunidad, analizar resultados y llevar publicidad de pago. Publicar tus Reels no implica responder mensajes ni gestionar anuncios.
 
-Aclara si una pieza entregada es un vídeo original o varias versiones del mismo. Pregunta por subtítulos, permisos de música, formatos, revisiones, archivos fuente y uso publicitario. Si reutilizarás material en anuncios, confirma derechos de imagen y de medios; no des por hecho que un pack orgánico los incluye.
+Aclara si una pieza entregada es un vídeo original o varias versiones del mismo. Pregunta por subtítulos, permisos de música, formatos, revisiones, archivos fuente y uso publicitario. Si [reutilizarás material en anuncios](/es/blog/videos-organicos-vs-anuncios-de-pago), confirma derechos de imagen y de medios; no des por hecho que un pack orgánico los incluye.
 
 ## Calcula el coste del trabajo que falta
 

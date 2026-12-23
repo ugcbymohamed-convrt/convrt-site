@@ -19,7 +19,7 @@ Tu demo ya está en la web y en los correos de ventas. Una actualización cambia
 
 ## Contrasta la actualización con el registro de escenas
 
-Crea un registro con ID de vídeo, versión del producto, marca de tiempo, función mostrada, locución, subtítulos, idiomas y destinos. Pide al responsable de producto que clasifique cada cambio como cosmético, funcional o sensible por las afirmaciones. Un botón desplazado quizá se entienda; eliminar un requisito de permisos puede hacer engañosa la demostración. Revisa el comportamiento actual, no solo las notas de versión.
+Crea un registro con ID de vídeo, versión del producto, marca de tiempo, función mostrada, locución, subtítulos, idiomas y destinos. Pide al responsable de producto que clasifique cada cambio como cosmético, funcional o sensible por las afirmaciones. Un botón desplazado quizá se entienda; eliminar un requisito de permisos puede hacer engañosa la demostración. Revisa el comportamiento actual, no solo las [notas de versión](/es/blog/anunciar-novedades-producto-video).
 
 ## Presupuesta tres opciones para cada escena
 

@@ -19,7 +19,7 @@ Une vidéo d'onboarding n'a pas la même fonction qu'une publicité produit. Le 
 
 ## Identifiez le premier résultat significatif
 
-Définissez avec les équipes produit et réussite client ce qu'est un premier résultat utile. Pour un outil de facturation, il pourrait s'agir de créer un brouillon de facture ; pour un logiciel d'analyse, de connecter une source de données puis d'ouvrir le premier rapport. Pour un outil collaboratif, cela pourrait être d'inviter un collègue et de partager un document.
+Définissez avec les équipes produit et réussite client ce qu'est un [premier résultat utile](/fr/blog/inscriptions-saas-sans-activation-video-bienvenue). Pour un outil de facturation, il pourrait s'agir de créer un brouillon de facture ; pour un logiciel d'analyse, de connecter une source de données puis d'ouvrir le premier rapport. Pour un outil collaboratif, cela pourrait être d'inviter un collègue et de partager un document.
 
 Choisissez un résultat réalisable avec les droits et l'abonnement de l'utilisateur. Si une fonctionnalité exige un administrateur, une intégration ou une offre payante supérieure, expliquez ce prérequis plutôt que de montrer un parcours que la plupart des nouveaux utilisateurs ne peuvent pas reproduire.
 
@@ -48,7 +48,7 @@ La Web Accessibility Initiative du W3C recommande d'anticiper l'accessibilité d
 
 Soumettez le script et la capture à un responsable produit pour vérification factuelle. Demandez à une personne qui ne connaît pas la tâche de suivre la vidéo dans le véritable logiciel. Notez chaque étape manquante, libellé ambigu ou interface obsolète. Lorsque le produit varie selon l'offre ou la langue, ne réalisez que les variantes nécessaires aux utilisateurs.
 
-Convenez des livrables : vidéos finales, sous-titres, scripts validés et, si cela est contractuel, fichiers de projet modifiables ou nouvelles captures d'écran. Tenez un registre des versions avec la version du produit et la date de validation. Le responsable doit savoir quelles vidéos modifier lors d'une mise à jour de l'interface.
+Convenez des livrables : vidéos finales, sous-titres, scripts validés et, si cela est contractuel, fichiers de projet modifiables ou nouvelles captures d'écran. Tenez un registre des versions avec la version du produit et la date de validation. Le responsable doit savoir [quelles vidéos modifier lors d'une mise à jour de l'interface](/fr/blog/cout-maintenance-demo-saas-retouche-retournage).
 
 ## Mesurez l'action suivante
 
