@@ -142,7 +142,7 @@ En e-commerce, les clients peuvent s’interroger sur la durabilité, la compati
 
 Dans le SaaS, ils peuvent redouter la configuration, les intégrations ou le passage depuis leur solution actuelle.
 
-Pour un service, ils peuvent avoir besoin de comprendre le processus, les livrables ou l’expertise du prestataire.
+Pour un service, ils peuvent avoir besoin de [comprendre le processus, les livrables ou l’expertise du prestataire](/fr/blog/que-filmer-publicite-entreprise-services).
 
 ### Que tester ?
 
@@ -328,7 +328,7 @@ Analysez le problème et utilisez vos observations pour orienter le prochain tes
 
 **Vous avez besoin de nouveaux concepts publicitaires plutôt que de vidéos qui se ressemblent toutes ?**
 
-Découvrez les offres de tests créatifs de CONVRT Studio.
+Découvrez les [offres de tests créatifs](/fr/pricing) de CONVRT Studio.
 
 ## Sources
 

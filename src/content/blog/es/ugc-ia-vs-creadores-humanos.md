@@ -24,7 +24,7 @@ faq:
 
 La inteligencia artificial ha cambiado la economía de la producción de vídeo.
 
-Las marcas pueden generar presentadores sintéticos, desarrollar guiones alternativos, producir escenas animadas y crear variantes publicitarias sin organizar una sesión de grabación convencional para cada pieza.
+Las marcas pueden generar presentadores sintéticos, desarrollar guiones alternativos, [producir escenas animadas](/es/blog/animar-fotos-producto-vs-video-real) y crear variantes publicitarias sin organizar una sesión de grabación convencional para cada pieza.
 
 Para los equipos de marketing, esto plantea una pregunta importante: ¿deberían seguir invirtiendo en creadores UGC humanos o apostar por el contenido generado con IA?
 

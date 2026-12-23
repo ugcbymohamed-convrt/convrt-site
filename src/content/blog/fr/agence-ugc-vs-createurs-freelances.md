@@ -40,7 +40,7 @@ Le recrutement direct peut offrir une communication de proximité et davantage d
 
 Il peut être particulièrement efficace lorsque votre équipe marketing sait exactement ce qu’elle souhaite produire.
 
-Cependant, recruter plusieurs créateurs entraîne des responsabilités supplémentaires que quelqu’un dans l’entreprise doit assumer.
+Cependant, [recruter plusieurs créateurs](/fr/blog/budget-un-ou-plusieurs-createurs-ugc) entraîne des responsabilités supplémentaires que quelqu’un dans l’entreprise doit assumer.
 
 ## Que fait une agence UGC proposant une prise en charge complète ?
 

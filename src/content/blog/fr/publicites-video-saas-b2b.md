@@ -39,7 +39,7 @@ Fournissez un compte de démonstration avec des données fictives réalistes, de
 
 Capturez la tâche à une échelle qui reste lisible sur téléphone. Lorsque c'est possible, enregistrez le présentateur séparément de l'écran afin que le monteur puisse remplacer des images obsolètes de l'interface sans refaire toute l'explication. Gardez des sous-titres clairs et évitez d'obliger le spectateur à lire de minuscules libellés pendant une explication dense.
 
-Les [conseils vidéo de LinkedIn](https://business.linkedin.com/advertise/ads/sponsored-content/video-ads/tips) préconisent de placer le contenu important tôt, de tenir compte du visionnage sans son et de tester la durée selon l'objectif. Il s'agit de recommandations propres au canal, pas d'une prévision de qualité des leads d'une entreprise SaaS particulière.
+Les [conseils vidéo de LinkedIn](https://business.linkedin.com/advertise/ads/sponsored-content/video-ads/tips) préconisent de placer le contenu important tôt, de tenir compte du visionnage sans son et de tester la durée selon l'objectif. Il s'agit de recommandations propres au canal, pas d'une prévision de [qualité des leads](/fr/blog/qualite-leads-google-ads-crm) d'une entreprise SaaS particulière.
 
 ## Convenez d'un plan de mesure
 
@@ -59,7 +59,7 @@ En général, non. Concentrez-vous sur le processus ou la question d'achat perti
 
 Oui, avec des ouvertures modulaires convenues, des captures d'écran indépendantes et des transitions compatibles. Distinguez les variantes d'un message des concepts réellement différents.
 
-CONVRT Studio associe production avec présentateurs, images produit et planification créative. Si vous préparez une campagne logicielle, discutez des rôles et des objections que votre prochain lot vidéo devra couvrir.
+CONVRT Studio associe production avec présentateurs, images produit et planification créative. Si vous préparez une [campagne logicielle](/fr/saas-video-production), discutez des rôles et des objections que votre prochain lot vidéo devra couvrir.
 
 ## Sources
 

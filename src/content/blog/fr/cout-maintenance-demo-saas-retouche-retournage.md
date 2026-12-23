@@ -19,7 +19,7 @@ Votre démo est déjà sur le site et dans les e-mails de l'équipe commerciale.
 
 ## Confrontez la version au registre des scènes
 
-Créez un registre contenant l'identifiant vidéo, la version produit, le minutage, la fonctionnalité montrée, la narration, les sous-titres, les langues et les destinations. Demandez au responsable produit de classer chaque changement : cosmétique, fonctionnel ou sensible pour les allégations. Un bouton déplacé peut rester compréhensible ; la suppression d'une permission requise peut rendre la démonstration trompeuse. Vérifiez le comportement actuel plutôt que de vous fier uniquement aux notes de version.
+Créez un registre contenant l'identifiant vidéo, la version produit, le minutage, la fonctionnalité montrée, la narration, les sous-titres, les langues et les destinations. Demandez au responsable produit de classer chaque changement : cosmétique, fonctionnel ou sensible pour les allégations. Un bouton déplacé peut rester compréhensible ; la suppression d'une permission requise peut rendre la démonstration trompeuse. Vérifiez le comportement actuel plutôt que de vous fier uniquement aux [notes de version](/fr/blog/annoncer-mise-a-jour-produit-video).
 
 ## Chiffrez trois options pour chaque scène
 

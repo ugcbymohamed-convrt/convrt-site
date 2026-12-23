@@ -32,13 +32,13 @@ Los [requisitos de formato de Google Ads](https://support.google.com/google-ads/
 
 ## Reencuadra en lugar de recortar sin revisar
 
-Una persona encuadrada en un lado de un plano horizontal puede desaparecer en un recorte vertical. Una demostración de interfaz puede resultar ilegible. Deja suficiente espacio alrededor de caras, productos y manos, graba planos de recurso importantes por separado y sitúa los gráficos después de reencuadrar. Revisa las piezas finales en las vistas previas de cada emplazamiento, especialmente donde los subtítulos, nombres de cuentas y botones se superponen a la imagen.
+Una persona encuadrada en un lado de un plano horizontal puede desaparecer en un recorte vertical. Una demostración de interfaz puede resultar ilegible. Deja suficiente espacio alrededor de caras, productos y manos, graba planos de recurso importantes por separado y sitúa los gráficos después de reencuadrar. Revisa las piezas finales en las [vistas previas de cada emplazamiento](/es/blog/anuncio-meta-diferente-despues-publicar), especialmente donde los subtítulos, nombres de cuentas y botones se superponen a la imagen.
 
 Decide si cada versión necesita subtítulos integrados, una copia limpia sin texto o un archivo de subtítulos independiente. Los integrados acompañan al vídeo; los independientes pueden editarse o activarse y desactivarse cuando la plataforma lo admite. Acuerda idioma, ortografía, sincronización y si deben describirse sonidos relevantes. La [guía de contratación de vídeo de la Universidad de Bath](https://www.bath.ac.uk/guides/requesting-video-and-audio-content-from-external-agencies/) es un ejemplo útil de cómo especificar subtítulos, resolución y formatos al encargar vídeos; sus condiciones institucionales de propiedad no son términos comerciales generales.
 
 ## Identifica cada pieza
 
-Utiliza una nomenclatura predecible, por ejemplo `C02_H03_EN_9x16_v01.mp4`. C02 es el segundo concepto, H03 el tercer hook y v01 la versión de edición. Acompaña los archivos con un registro del concepto, hook, idioma, relación de aspecto, duración, estado de aprobación y emplazamiento previsto. Registra aparte permisos, restricciones y caducidad de uso. Una exportación limpia no equivale a los brutos ni al proyecto editable; acuerda el acceso y los permisos de modificación antes de dar por hecho que están incluidos.
+Utiliza una nomenclatura predecible, por ejemplo `C02_H03_EN_9x16_v01.mp4`. C02 es el segundo concepto, H03 el tercer hook y v01 la versión de edición. Acompaña los archivos con un registro del concepto, hook, idioma, relación de aspecto, duración, estado de aprobación y emplazamiento previsto. Registra aparte permisos, restricciones y caducidad de uso. Una exportación limpia no equivale a los brutos ni al [proyecto editable](/es/blog/cambiar-agencia-video-traspaso-creativos); acuerda el acceso y los permisos de modificación antes de dar por hecho que están incluidos.
 
 ## Comprobaciones de aceptación antes de entregar
 

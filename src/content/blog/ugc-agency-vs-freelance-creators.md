@@ -40,7 +40,7 @@ Hiring directly can offer close communication and greater flexibility when worki
 
 It can be particularly effective when your marketing team knows exactly what it wants to produce.
 
-However, hiring multiple creators introduces additional responsibilities that somebody within the business must manage.
+However, [hiring multiple creators](/blog/one-vs-multiple-ugc-creators-first-budget) introduces additional responsibilities that somebody within the business must manage.
 
 ## What does a managed UGC agency do?
 

@@ -29,13 +29,13 @@ El contenido orgánico capta atención mediante una idea relevante, una explicac
 | Medición | Alcance relevante, tiempo de visionado e interacción | Costes según objetivo y resultados posteriores |
 | Iteración | Comparar temas y formatos recurrentes | Comparar hipótesis creativas definidas |
 
-Una publicación orgánica con muchas vistas puede atraer a personas ajenas al público comercial. Un vídeo educativo con menos ruido puede resultar más útil para los compradores potenciales. Del mismo modo, las conversiones de una campaña de pago no indican si ese formato construirá una audiencia orgánica participativa.
+Una publicación orgánica con [muchas vistas puede atraer a personas ajenas al público comercial](/es/blog/reels-virales-no-generan-trafico-web). Un vídeo educativo con menos ruido puede resultar más útil para los compradores potenciales. Del mismo modo, las conversiones de una campaña de pago no indican si ese formato construirá una audiencia orgánica participativa.
 
 ## Reutiliza el rodaje, no necesariamente la edición final
 
 Imagina un rodaje ilustrativo para una marca de accesorios de escritorio. Graba un tutorial útil sobre organización de cables para publicación orgánica. En la misma sesión, captura la instalación del producto concreto, un detalle de su mecanismo y tres aperturas publicitarias alternativas. El vídeo orgánico puede enseñar una tarea completa; el anuncio puede demostrar por qué ese producto puede ser relevante y ofrecer un siguiente paso adecuado.
 
-Mantén un registro de planos para saber qué material corresponde a cada concepto. Graba recursos limpios del producto sin marcas de agua ni música incrustada cuando puedan licenciarse para varios destinos. Registra las aperturas por separado y planifica textos y recortes para los emplazamientos previstos. Evita un perfil repetitivo repleto de variantes casi idénticas si la serie orgánica pretende responder distintas preguntas.
+Mantén un registro de planos para saber qué material corresponde a cada concepto. Graba recursos limpios del producto sin marcas de agua ni [música incrustada](/es/blog/licencias-musica-anuncios-video) cuando puedan licenciarse para varios destinos. Registra las aperturas por separado y planifica textos y recortes para los emplazamientos previstos. Evita un perfil repetitivo repleto de variantes casi idénticas si la serie orgánica pretende responder distintas preguntas.
 
 ## Incluye derechos y transparencia en el brief
 
@@ -51,7 +51,7 @@ Para contenido orgánico, analiza la audiencia y relevancia de los comentarios j
 
 Pregunta quién desarrolla ideas, selecciona presentadores, graba, edita versiones, aprueba afirmaciones, programa publicaciones, modera respuestas y gestiona la inversión publicitaria. Un acuerdo de producción no equivale necesariamente a gestión de redes o compra de medios. Especifica qué se incluye y quién se encarga del siguiente paso tras la entrega.
 
-Si buscas un flujo creativo constante, explora la producción de vídeo para redes sociales y la producción de anuncios de vídeo con CONVRT Studio. Utiliza la [guía de creative testing](/es/blog/guia-creative-testing) para definir qué quieres aprender con las variantes de pago.
+Si buscas un flujo creativo constante, explora la [producción de vídeo para redes sociales](/es/social-media-video-production) y la [producción de anuncios de vídeo](/es/ugc-video-agency) con CONVRT Studio. Utiliza la [guía de creative testing](/es/blog/guia-creative-testing) para definir qué quieres aprender con las variantes de pago.
 
 ## Fuentes
 

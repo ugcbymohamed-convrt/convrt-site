@@ -39,13 +39,13 @@ Distinguez les concepts (des raisons différentes d'acheter) des variantes (des 
 
 ## Comparez trois modèles de collaboration
 
-Gardez la production en interne si vous disposez régulièrement de talents, d'un monteur dédié et d'une personne capable d'interpréter les résultats. Achetez uniquement la production si vos briefs sont solides et que vous avez besoin d'un casting, d'un tournage ou d'un montage fiable. Envisagez un partenaire créatif global si la recherche, la coordination et la boucle d'apprentissage sont aussi limitées. Un modèle hybride permet de garder les décisions relatives aux messages tout en commandant recherche et production.
+Gardez la production en interne si vous disposez régulièrement de talents, d'un monteur dédié et d'une personne capable d'interpréter les résultats. Achetez uniquement la production si vos briefs sont solides et que vous avez besoin d'un casting, d'un tournage ou d'un montage fiable. Envisagez un partenaire créatif global si la recherche, la coordination et la boucle d'apprentissage sont aussi limitées. Un [modèle hybride](/fr/blog/production-video-sociale-interne-externalisee) permet de garder les décisions relatives aux messages tout en commandant recherche et production.
 
 Le guide de Meta sur les collaborations distingue les autorisations des créateurs des accords commerciaux. Pour diffuser sous l'identité d'un créateur, convenez séparément du consentement, de l'éligibilité, des autorisations et de la durée. Demandez si les rushes, les révisions, les tournages de remplacement, la localisation et les renouvellements de droits sont inclus ou facturés séparément. Ne supposez jamais que le devis de production comprend le budget média.
 
 ## Testez le fonctionnement avant de vous engager
 
-Donnez aux prestataires la même audience, les mêmes preuves, les mêmes allégations validées et le même test prévu. Demandez une matrice de concepts, une convention de nommage et un exemple de transformation des retours en brief révisé. Après le pilote, comparez les ressources validées et utilisables, le temps consacré par votre équipe et les preuves obtenues pour les hypothèses convenues. Une belle livraison impossible à tester n'est pas une livraison réussie.
+Donnez aux prestataires la même audience, les mêmes preuves, les mêmes allégations validées et le même test prévu. Demandez une matrice de concepts, une convention de nommage et un exemple de transformation des retours en brief révisé. [Après le pilote](/fr/blog/tester-agence-ugc-projet-pilote), comparez les ressources validées et utilisables, le temps consacré par votre équipe et les preuves obtenues pour les hypothèses convenues. Une belle livraison impossible à tester n'est pas une livraison réussie.
 
 Pour séparer la responsabilité créative de l'exécution, découvrez la [production UGC](/fr/ugc-video-agency), le [guide des tests créatifs](/fr/blog/guide-tests-creatifs-publicitaires) et les [tarifs](/fr/pricing) de CONVRT Studio. Confirmez le périmètre dans votre proposition.
 

@@ -15,7 +15,7 @@ seoTitle: "E-commerce Product Demo Video Guide | CONVRT Studio"
 metaDescription: "Plan e-commerce product demonstration videos that answer real buying questions, show accurate product details and create reusable advertising footage."
 ---
 
-A beautiful product video can still leave a shopper with the same questions they had before watching. Does the bag fit their laptop? Is the item easy to assemble? What exactly arrives in the box? An effective demonstration makes the information visible, then allows the customer to decide whether the product fits their needs.
+A beautiful product video can still leave a shopper with the same questions they had before watching. Does the bag fit their laptop? Is the item easy to assemble? [What exactly arrives in the box](/blog/show-product-bundle-contents)? An effective demonstration makes the information visible, then allows the customer to decide whether the product fits their needs.
 
 ## Turn buyer uncertainty into a shot list
 
@@ -53,7 +53,7 @@ Before approval, watch the exported file on a phone. Compare product colour, cop
 
 Choose metrics that match the placement: ad engagement and conversion for acquisition, and product-page interactions or purchase behaviour for commerce. Where possible, test with a consistent page, audience and offer. A change in returns may have other causes, so investigate the reasons rather than assigning causation to one video.
 
-For a reusable filming plan, explore e-commerce video production with CONVRT Studio. The [UGC brief guide](/blog/ugc-brief-template) and usage rights guide can help clarify deliverables before you commission a shoot.
+For a reusable filming plan, explore [e-commerce video production](/ugc-video-agency) with CONVRT Studio. The [UGC brief guide](/blog/ugc-brief-template) and [usage rights guide](/blog/ugc-usage-rights) can help clarify deliverables before you commission a shoot.
 
 ## Sources
 

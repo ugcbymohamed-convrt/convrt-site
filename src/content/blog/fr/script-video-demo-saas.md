@@ -19,7 +19,7 @@ Une vidéo de démonstration n’est pas un enregistrement de toutes les possibi
 
 ## Commencez par la question de l’acheteur
 
-Choisissez le profil, la situation et la décision que la vidéo doit faciliter. Un directeur financier qui compare des outils de gestion des dépenses n’a pas les mêmes questions qu’un salarié qui transmet son premier justificatif. Une démo sur la page d’accueil peut présenter la valeur du produit ; une vidéo de suivi commercial peut répondre à une objection précise. Avant d’enregistrer l’écran, écrivez une phrase : « Après cette vidéo, cette personne doit comprendre comment accomplir cette tâche et pourquoi elle est importante. »
+Choisissez le profil, la situation et la décision que la vidéo doit faciliter. Un directeur financier qui compare des outils de gestion des dépenses n’a pas les mêmes questions qu’un salarié qui transmet son premier justificatif. Une [démo sur la page d’accueil](/fr/blog/accueil-saas-video-vs-demo-interactive) peut présenter la valeur du produit ; une vidéo de suivi commercial peut répondre à une objection précise. Avant d’enregistrer l’écran, écrivez une phrase : « Après cette vidéo, cette personne doit comprendre comment accomplir cette tâche et pourquoi elle est importante. »
 
 Utilisez un parcours réel, et non une fonctionnalité imaginaire. Demandez à l’équipe produit de confirmer l’état initial, les prérequis, les autorisations, l’interface actuelle et le résultat concret. Si une intégration ou un abonnement payant est nécessaire, ne faites pas disparaître cette dépendance au montage.
 
@@ -62,7 +62,7 @@ Une version pour le site peut nécessiter davantage de temps de lecture et une t
 
 En général, non. Si l’acheteur souhaite davantage de détails, réalisez une vidéo complémentaire plutôt que de comprimer toutes les fonctionnalités dans l’introduction. Conservez l’enregistrement maître et organisez les fichiers pour faciliter les futures modifications d’interface sans tout refaire.
 
-Si vous préparez une démonstration, découvrez la production vidéo SaaS ou comparez les [vidéos explicatives et les démonstrations produit](/fr/blog/video-explicative-saas-vs-demo-produit) avant de définir ce que vous souhaitez filmer avec CONVRT Studio.
+Si vous préparez une démonstration, découvrez la [production vidéo SaaS](/fr/saas-video-production) ou comparez les [vidéos explicatives et les démonstrations produit](/fr/blog/video-explicative-saas-vs-demo-produit) avant de définir ce que vous souhaitez filmer avec CONVRT Studio.
 
 ## Sources
 

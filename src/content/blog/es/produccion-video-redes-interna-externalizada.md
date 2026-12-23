@@ -55,7 +55,7 @@ No. Elige el trabajo para el que tu equipo carece de tiempo o experiencia. Docum
 
 Encarga un lote pequeño y definido con criterios claros de aceptación. Revisa el tiempo empleado, las piezas utilizables, la adecuación a la marca y la calidad del feedback antes de ampliar. No juzgues solo por las visualizaciones de una publicación.
 
-CONVRT Studio ofrece producción creativa y de vídeo gestionada. Si tu equipo interno tiene demasiada carga, plantea qué partes de tu trabajo recurrente de contenidos podrían delegarse sin perder el control de tu marca.
+CONVRT Studio ofrece [producción creativa y de vídeo gestionada](/es/social-media-video-production). Si tu equipo interno tiene demasiada carga, plantea qué partes de tu trabajo recurrente de contenidos podrían delegarse sin perder el control de tu marca.
 
 ## Fuentes
 

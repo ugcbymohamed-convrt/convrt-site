@@ -36,7 +36,7 @@ Haz el mismo cálculo para el rodaje, la edición y la publicación. La menor ca
 
 Este plan de diez vídeos es una hipótesis inicial. Un equipo SaaS puede priorizar flujos de trabajo del producto, mientras que un comercio puede necesitar más guías prácticas de compra. Una marca con campaña estacional puede cambiar la combinación sin aumentar el volumen total.
 
-Registra qué vídeos son ideas originales distintas y cuáles son recortes, traducciones o hooks alternativos. Publicar el mismo original en tres canales no equivale a tres conceptos nuevos. Esta diferencia ayuda a comparar presupuestos mensuales de producción.
+Registra qué vídeos son ideas originales distintas y cuáles son recortes, traducciones o hooks alternativos. Publicar el mismo original en tres canales no equivale a tres conceptos nuevos. Esta diferencia ayuda a [comparar presupuestos mensuales de producción](/es/blog/precio-pack-mensual-reels-espana).
 
 ## Organiza el calendario en torno a la calidad y el feedback
 

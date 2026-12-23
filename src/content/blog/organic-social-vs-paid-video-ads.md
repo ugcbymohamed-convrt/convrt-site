@@ -29,13 +29,13 @@ Organic content earns attention through a relevant idea, useful explanation, ent
 | Measurement | Relevant reach, watch time and engagement | Objective-aligned costs and downstream results |
 | Iteration | Compare topics and recurring formats | Compare defined creative hypotheses |
 
-An organic post with high views may attract viewers outside your commercial audience. A quieter educational video may be more useful to prospective buyers. Equally, a paid campaign's conversion performance does not tell you whether the same format will build an engaged organic audience.
+An organic post with [high views may attract viewers outside your commercial audience](/blog/viral-reels-not-driving-website-traffic). A quieter educational video may be more useful to prospective buyers. Equally, a paid campaign's conversion performance does not tell you whether the same format will build an engaged organic audience.
 
 ## Reuse the production session, not necessarily the final edit
 
 Imagine an illustrative shoot for a brand selling a desk accessory. Record a useful tutorial about organising cables for organic publishing. In the same session capture the specific product installation, a close-up of its mechanism and three alternative advertising openings. The organic video can teach a complete task; the ad can demonstrate why this particular product may be relevant and offer an appropriate next step.
 
-Keep a shot log so you know which material belongs to each concept. Record clean product footage without watermarks or embedded music when it may be licensed for multiple destinations. Capture each opening separately, and plan text and cropping for the intended placements. Avoid a repetitive profile full of near-identical variants when the organic series is supposed to cover different questions.
+Keep a shot log so you know which material belongs to each concept. Record clean product footage without watermarks or [embedded music](/blog/music-licensing-for-video-ads) when it may be licensed for multiple destinations. Capture each opening separately, and plan text and cropping for the intended placements. Avoid a repetitive profile full of near-identical variants when the organic series is supposed to cover different questions.
 
 ## Make rights and disclosure part of the brief
 
@@ -51,7 +51,7 @@ For organic content, examine the audience and relevance of comments alongside vi
 
 Ask who develops ideas, casts presenters, records footage, edits versions, approves claims, schedules organic posts, moderates responses and manages advertising spend. A production agreement is not necessarily a social-management or media-buying agreement. Specify which services are included and who owns the next step after delivery.
 
-If you need a consistent creative pipeline, explore social media video production and video ad production with CONVRT Studio. Use the [creative testing playbook](/blog/creative-testing-playbook) to define what the paid variations are intended to teach you.
+If you need a consistent creative pipeline, explore [social media video production](/social-media-video-production) and [video ad production](/ugc-video-agency) with CONVRT Studio. Use the [creative testing playbook](/blog/creative-testing-playbook) to define what the paid variations are intended to teach you.
 
 ## Sources
 

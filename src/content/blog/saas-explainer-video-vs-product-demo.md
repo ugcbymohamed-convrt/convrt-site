@@ -156,7 +156,7 @@ A paid advertisement introducing a software benefit has different requirements f
 
 Start with the intended placement and communication objective.
 
-Remove information that does not support that objective, rather than trying to reach an arbitrary duration.
+Remove information that does not support that objective, rather than trying to reach an [arbitrary duration](/blog/video-ad-length-guide).
 
 Google's video advertising guidance similarly distinguishes creative approaches according to objectives such as awareness, consideration and action.
 
@@ -177,7 +177,7 @@ A single video does not have to explain every feature, overcome every objection 
 
 ## How to brief a SaaS video production partner
 
-Before requesting a quote, prepare the following information:
+Before [requesting a quote](/blog/saas-explainer-video-cost), prepare the following information:
 
 - Target audience and its level of product awareness.
 - The main problem your software solves.
@@ -187,7 +187,7 @@ Before requesting a quote, prepare the following information:
 - Brand and interface guidelines.
 - Required languages, placements and video formats.
 
-A production partner should use this information to recommend an appropriate creative approach.
+A [production partner should](/blog/how-to-choose-saas-video-production-agency) use this information to recommend an appropriate creative approach.
 
 At CONVRT Studio, our SaaS video production capabilities combine human presentation, product demonstrations and animated explanations where appropriate.
 

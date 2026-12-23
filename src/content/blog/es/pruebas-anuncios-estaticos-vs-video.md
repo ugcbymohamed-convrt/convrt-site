@@ -44,7 +44,7 @@ Elige ubicaciones donde la comparación tenga sentido. Si los formatos no pueden
 
 Un estático con clics baratos pero pocas visitas útiles no ha validado necesariamente el mensaje. Un vídeo con mayor atención pero ninguna acción cualificada tampoco ha demostrado mayor valor comercial. Compara el coste por resultado relevante, calidad de conversiones posteriores, inversión y cantidad de evidencia. Si apenas se distribuye una versión, considérala no probada, no perdedora.
 
-Utiliza el resultado para encargar un siguiente paso concreto. Si ambas versiones no atraen compradores relevantes, investiga la oferta o mensaje antes de editar más. Si el vídeo ayuda a entender el mecanismo, encarga más ángulos de demostración. Si el estático ya resuelve la duda, reserva el rodaje para objeciones que el movimiento pueda aclarar. Con datos insuficientes, haz otra prueba en vez de sacar conclusiones firmes.
+Utiliza el resultado para encargar un siguiente paso concreto. Si ambas versiones no atraen compradores relevantes, [investiga la oferta o mensaje](/es/blog/mostrar-precio-anuncio-video-test) antes de editar más. Si el vídeo ayuda a entender el mecanismo, encarga más ángulos de demostración. Si el estático ya resuelve la duda, reserva el rodaje para objeciones que el movimiento pueda aclarar. Con datos insuficientes, haz otra prueba en vez de sacar conclusiones firmes.
 
 Comparte el brief comparativo y objetivo comercial con [CONVRT Studio](/es/ugc-video-agency) si necesitas una producción orientada a una pregunta concreta y no a muchas versiones inconexas.
 

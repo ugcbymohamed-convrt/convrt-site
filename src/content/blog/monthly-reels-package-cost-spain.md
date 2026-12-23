@@ -32,7 +32,7 @@ Ask whether travel, extra filming hours and taxes are included. A lower quote is
 
 For editing only, budget your own time to choose topics, record usable footage and upload it. For filming, ask how many hours and locations are included, whether travel is extra and what happens if a speaker is unavailable. For managed publishing, distinguish scheduling posts from community management, analytics and paid advertising. An agency that posts your Reels may not answer messages or manage ads.
 
-Clarify whether a delivered piece means one original video or several versions of the same video. Ask about captions, music permissions, aspect ratios, revisions, source files and paid usage. If footage will be reused as advertisements, confirm the applicable talent and media rights rather than assuming an organic package covers them.
+Clarify whether a delivered piece means one original video or several versions of the same video. Ask about captions, music permissions, aspect ratios, revisions, source files and paid usage. If footage will be [reused as advertisements](/blog/organic-social-vs-paid-video-ads), confirm the applicable talent and media rights rather than assuming an organic package covers them.
 
 ## Calculate the cost of the missing work
 

@@ -19,7 +19,7 @@ A product demo is not a recording of everything your software can do. It is an e
 
 ## Start with the buyer's question
 
-Choose the role, the situation and the decision the video should support. A finance lead comparing expense tools has different questions from a new employee submitting a receipt. A homepage demo may establish value, while a sales follow-up can address a detailed objection. Write one sentence before you open the screen recorder: “After watching, this person should understand how to complete this task and why it matters.”
+Choose the role, the situation and the decision the video should support. A finance lead comparing expense tools has different questions from a new employee submitting a receipt. A [homepage demo](/blog/saas-homepage-video-vs-interactive-demo) may establish value, while a sales follow-up can address a detailed objection. Write one sentence before you open the screen recorder: “After watching, this person should understand how to complete this task and why it matters.”
 
 Use a real workflow, not an imaginary capability. Ask your product team to confirm the starting state, prerequisites, permissions, current interface and what the result actually looks like. If a workflow requires an integration or paid plan, do not edit that dependency out of the story.
 
@@ -62,7 +62,7 @@ A website version may need longer reading time and a transcript; a short adverti
 
 Usually not. If a buyer needs more depth, create a follow-up video for that question rather than compressing every feature into the introduction. Keep the master recording and organise the project files so future UI changes can be handled without rebuilding everything.
 
-If you are planning a demo, explore SaaS video production or compare [explainer videos and product demos](/blog/saas-explainer-video-vs-product-demo) before deciding what to film with CONVRT Studio.
+If you are planning a demo, explore [SaaS video production](/saas-video-production) or compare [explainer videos and product demos](/blog/saas-explainer-video-vs-product-demo) before deciding what to film with CONVRT Studio.
 
 ## Sources
 

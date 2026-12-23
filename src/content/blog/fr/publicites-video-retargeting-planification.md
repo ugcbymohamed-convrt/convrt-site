@@ -39,7 +39,7 @@ Imaginez un vendeur en ligne de rangements compacts pour la cuisine. La publicit
 | Que contient la boîte ? | Montrer tous les éléments inclus | Composition actuelle du produit |
 | Est-ce adapté à ma situation ? | Démontrer un usage réaliste | Capacité réelle du produit |
 
-Ces concepts sont hypothétiques et ne représentent pas des résultats de campagne. Pour un SaaS, l’équivalent pourrait être une démo ciblée d’intégration, une explication transparente de la configuration ou un témoignage client autorisé. Pour une application, il pourrait s’agir d’une démonstration claire de la prochaine action utile.
+Ces concepts sont hypothétiques et ne représentent pas des résultats de campagne. Pour un SaaS, l’équivalent pourrait être une [démo ciblée d’intégration](/fr/blog/video-demonstration-integration-logicielle), une explication transparente de la configuration ou un témoignage client autorisé. Pour une application, il pourrait s’agir d’une démonstration claire de la prochaine action utile.
 
 ## Produisez des contenus respectueux de l’acheteur
 
@@ -49,7 +49,7 @@ N’inventez ni urgence ni avis, et ne proposez pas une remise que la destinatio
 
 ## Évaluez la prochaine décision
 
-Convenez avec votre media buyer de la comparaison, de l’indicateur et des preuves suffisantes avant de commander des variantes supplémentaires. Une audience de retargeting et une audience de prospection diffèrent par l’exposition préalable et l’intention. Un coût d’acquisition inférieur dans l’une ne démontre donc pas automatiquement que la créa est meilleure. Comparez des alternatives dans des conditions comparables et envisagez l’incrémentalité avec le responsable mesure lorsque c’est possible.
+Convenez avec votre media buyer de la comparaison, de l’indicateur et des preuves suffisantes avant de commander des variantes supplémentaires. Une audience de retargeting et une audience de prospection diffèrent par l’exposition préalable et l’intention. Un coût d’acquisition inférieur dans l’une ne démontre donc pas automatiquement que la créa est meilleure. Comparez des alternatives dans des conditions comparables et envisagez l’[incrémentalité](/fr/blog/incrementalite-demand-gen-nouvelle-demande) avec le responsable mesure lorsque c’est possible.
 
 Documentez la question traitée par chaque vidéo et les enseignements obtenus. Si les preuves sont insuffisantes, ne produisez pas dix variantes du même message non validé uniquement parce qu’un montage a obtenu davantage de vues.
 

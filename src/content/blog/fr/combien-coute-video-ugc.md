@@ -69,7 +69,7 @@ Demandez aussi comment [prolonger les droits](/fr/blog/ugc-usage-rights) si la p
 
 ## Quels sont les tarifs de CONVRT Studio pour produire des publicités UGC ?
 
-Nos offres Creative Testing couvrent la recherche, les concepts, l’écriture des scripts, le casting, le tournage, le montage et la livraison. La prestation ponctuelle convient à une campagne définie. La formule mensuelle permet de tester régulièrement de nouveaux angles et de nouvelles versions.
+Nos offres Creative Testing couvrent la recherche, les concepts, l’écriture des scripts, le casting, le tournage, le montage et la livraison. La prestation ponctuelle convient à une campagne définie. [La formule mensuelle](/fr/blog/cout-ugc-projet-forfait-mensuel) permet de tester régulièrement de nouveaux angles et de nouvelles versions.
 
 | Offre | Concepts originaux | Versions finalisées | Ponctuel | Mensuel |
 |---|---:|---:|---:|---:|

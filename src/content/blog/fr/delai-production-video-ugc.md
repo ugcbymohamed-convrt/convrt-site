@@ -108,7 +108,7 @@ Les projets internationaux ajoutent parfois des contraintes de langue, d’expé
 
 Les produits physiques doivent parvenir aux créateurs avant le tournage.
 
-Les délais d’expédition peuvent donc avoir un impact sur le projet.
+Les [délais d’expédition peuvent donc avoir un impact sur le projet](/fr/blog/envoyer-produits-createurs-ugc).
 
 Certains produits nécessitent également une préparation, un assemblage ou des essais.
 
@@ -182,7 +182,7 @@ Transmettez les caractéristiques, les affirmations approuvées, les objections 
 
 Lorsque plusieurs parties prenantes transmettent des remarques contradictoires, les révisions deviennent difficiles à coordonner.
 
-Une validation consolidée est généralement plus efficace.
+Une [validation consolidée](/fr/blog/processus-validation-creas-video) est généralement plus efficace.
 
 ### Validez les concepts avant de filmer
 
@@ -240,4 +240,4 @@ Un processus clair aide à planifier les lancements, à coordonner les parties p
 
 **Besoin de délais prévisibles pour votre prochaine série de tests créatifs ?**
 
-Découvrez les forfaits de production de CONVRT Studio.
+Découvrez les [forfaits de production de CONVRT Studio](/fr/pricing).

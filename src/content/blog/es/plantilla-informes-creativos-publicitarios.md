@@ -23,7 +23,7 @@ Esta guía se centra en ese traspaso de información, no en recomendar configura
 
 Asigna un identificador estable a cada concepto y versión antes de su lanzamiento. Registra la apertura, el mensaje principal, el creador, el elemento de prueba, la oferta y la página de destino. Utiliza el mismo identificador en la carpeta de entrega y en los informes de medios para vincular cada resultado con el montaje exacto.
 
-Incluye el periodo, la plataforma, el objetivo, los ajustes de atribución, el gasto y las definiciones de los eventos relevantes. Si el equipo cambia el periodo del informe o pasa de optimizar compras a optimizar leads, indícalo expresamente. Sin ese contexto, la comparación puede inducir a error.
+Incluye el periodo, la plataforma, el objetivo, los [ajustes de atribución](/es/blog/meta-registra-mas-compras-que-pedidos), el gasto y las definiciones de los eventos relevantes. Si el equipo cambia el periodo del informe o pasa de optimizar compras a optimizar leads, indícalo expresamente. Sin ese contexto, la comparación puede inducir a error.
 
 ## Separa la observación, la explicación y la acción
 
@@ -37,7 +37,7 @@ Incluye el periodo, la plataforma, el objetivo, los ajustes de atribución, el g
 | Control | Qué debe seguir siendo comparable |
 | Decisión | Quién aprueba y cuándo revisar |
 
-Una tasa de clics alta seguida de una tasa de compra baja no demuestra que el vídeo sea engañoso ni que falle la página de destino. Indica que conviene investigar varias explicaciones. Analiza el mensaje real, el proceso de compra, el seguimiento de eventos y la oferta antes de decidir.
+Una tasa de clics alta seguida de una tasa de compra baja no demuestra que el vídeo sea engañoso ni que falle la página de destino. Indica que conviene investigar varias explicaciones. Analiza el mensaje real, el proceso de compra, el [seguimiento de eventos](/es/blog/meta-evento-compra-sin-conversion-anuncio) y la oferta antes de decidir.
 
 ## Ejemplo: una campaña ficticia de un accesorio de cocina
 

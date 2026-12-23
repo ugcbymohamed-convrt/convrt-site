@@ -24,7 +24,7 @@ Sales enablement videos help a prospect make a decision after an initial express
 
 ## Identify the question blocking the next decision
 
-Ask the sales team to review recent conversations and identify repeated questions rather than relying on a list of product features. A department lead may need to understand the team's daily workflow. A technical reviewer may want to see how permissions work. A budget holder may want to understand the implementation effort. Each audience needs different evidence.
+Ask the sales team to review recent conversations and identify repeated questions rather than relying on a list of product features. A department lead may need to understand the team's daily workflow. A [technical reviewer may want to see](/blog/b2b-saas-ugc-technical-buyer-credibility) how permissions work. A budget holder may want to understand the implementation effort. Each audience needs different evidence.
 
 Do not treat every question as a production opportunity. If an answer changes weekly, a written resource or a live call may be better. Commission videos where seeing a workflow, a real presenter or a short walkthrough helps the buyer more than reading another paragraph.
 

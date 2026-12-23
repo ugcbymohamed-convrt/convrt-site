@@ -36,7 +36,7 @@ Do the same calculation for filming, editing and publishing. The smallest capaci
 
 This ten-video plan is a starting hypothesis. A SaaS team might prioritise product workflows, while a retailer may need more practical buying guides. A brand with a seasonal campaign can shift the mix without increasing total output.
 
-Record which videos are distinct original ideas and which are cutdowns, translations or alternative hooks. Posting the same original in three channels is not three new concepts. This distinction helps when comparing monthly production quotes.
+Record which videos are distinct original ideas and which are cutdowns, translations or alternative hooks. Posting the same original in three channels is not three new concepts. This distinction helps when [comparing monthly production quotes](/blog/monthly-reels-package-cost-spain).
 
 ## Schedule around quality and feedback
 
