@@ -49,7 +49,7 @@ Un anuncio introductorio puede evaluarse por interacciones relevantes y visitas 
 
 ### ¿Hace falta que el fundador salga en cámara en la publicidad SaaS B2B?
 
-No. El fundador, un especialista de producto o un presentador identificado con claridad pueden ser adecuados. Elige a quien pueda comunicar la propuesta verificada de manera creíble y coherente.
+No. [El fundador, un especialista de producto o un presentador identificado con claridad](/es/blog/contenido-fundador-sin-aparecer-en-camara) pueden ser adecuados. Elige a quien pueda comunicar la propuesta verificada de manera creíble y coherente.
 
 ### ¿Debe mostrar el anuncio todas las funciones?
 

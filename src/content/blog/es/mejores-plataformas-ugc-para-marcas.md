@@ -150,4 +150,4 @@ La mejor forma de conseguir UGC no es necesariamente la que tiene la mayor base 
 
 Si necesitas contenido ocasional y puedes gestionar el proceso internamente, un marketplace, un freelance o la captación directa pueden funcionar. Si necesitas desarrollo de conceptos, selección de creadores, edición y testing creativo coordinados, un partner de producción gestionada puede encajar mejor.
 
-**Descubre los paquetes de producción UGC y testing creativo gestionado de CONVRT Studio.**
+**Descubre los [paquetes de producción UGC y testing creativo gestionado](/es/pricing) de CONVRT Studio.**

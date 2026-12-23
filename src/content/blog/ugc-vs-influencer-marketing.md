@@ -150,7 +150,7 @@ UGC and influencer marketing aren't competing solutions to exactly the same prob
 
 The right choice depends on whether you need content, distribution or both. For brands wanting creator-led advertising supported by creative strategy, scripting, production and testing, CONVRT Studio provides a managed alternative to sourcing individual creators.
 
-**Explore our UGC video production services.**
+**Explore our [UGC video production services](/ugc-video-agency).**
 
 ## Sources
 

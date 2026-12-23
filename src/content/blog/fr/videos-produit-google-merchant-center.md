@@ -26,7 +26,7 @@ Un commerçant peut disposer de dizaines de publicités sociales sans avoir une 
 
 Google a introduit l’attribut facultatif `video_link` lors de la mise à jour 2026 de ses spécifications, avec une diffusion possible à partir du 30 juin 2026. Sa [documentation actuelle](https://support.google.com/merchants/answer/15216925?hl=en) explique que les vidéos soumises peuvent être utilisées dans les fiches gratuites et Google Ads. Ajouter un lien ne garantit pas la diffusion de la vidéo et ne modifie pas le statut d’approbation de l’offre sous-jacente.
 
-Pour les équipes de production, c’est l’occasion de créer des contenus spécifiques à un produit, utiles au-delà d’une campagne éphémère. Avant de filmer, définissez qui contrôle l’hébergement, comment le clip sera associé à une référence et quels usages la licence couvre réellement.
+Pour les équipes de production, c’est l’occasion de créer des contenus spécifiques à un produit, utiles au-delà d’une campagne éphémère. Avant de filmer, définissez [qui contrôle l’hébergement](/fr/blog/seo-video-fiche-produit-page-visionnage), comment le clip sera associé à une référence et quels usages la licence couvre réellement.
 
 ## Préparez une liste de plans pour le catalogue, pas un montage de campagne
 

@@ -46,7 +46,7 @@ La [guía de minimización de datos](https://ico.org.uk/for-organisations/uk-gdp
 
 Cierra otras pestañas, desactiva notificaciones innecesarias y utiliza un perfil limpio del navegador. Revisa la barra de direcciones, el menú de cuenta y las sugerencias de autocompletado. Graba cada paso a un ritmo que el público pueda seguir. Mantén el estado final el tiempo suficiente para que el editor pueda cortar sin ocultar el resultado.
 
-Si una interfaz pequeña aparecerá en un anuncio vertical, pide un plano ampliado independiente o un acercamiento diseñado que respete el comportamiento real del producto. Evita que parezca que un clic realiza una acción distinta. Guarda las capturas limpias por separado del montaje narrado para poder gestionar cambios futuros sin reconstruirlo todo.
+Si una interfaz pequeña aparecerá en un anuncio vertical, pide un plano ampliado independiente o [un acercamiento diseñado que respete el comportamiento real del producto](/es/blog/mejorar-grabacion-pantalla-saas-sin-inventar-interfaz). Evita que parezca que un clic realiza una acción distinta. Guarda las capturas limpias por separado del montaje narrado para poder gestionar cambios futuros sin reconstruirlo todo.
 
 La [checklist de planificación de medios del W3C](https://www.w3.org/WAI/media/av/planning/) también recomienda planificar la accesibilidad durante la producción. Narra las acciones y resultados importantes, prepara subtítulos y considera alternativas descriptivas si hay información esencial visible que no se verbaliza.
 

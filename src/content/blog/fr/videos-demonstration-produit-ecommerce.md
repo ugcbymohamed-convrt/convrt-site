@@ -41,7 +41,7 @@ Les orientations britanniques de protection des consommateurs mettent en garde c
 
 Une vidéo de fiche produit peut répondre à des questions détaillées, car les spectateurs connaissent peut-être déjà l’article envisagé. Une publicité courte doit généralement établir rapidement son intérêt. Filmez une seule fois les preuves communes lorsque c’est pertinent, puis construisez une séquence et une accroche distinctes pour chaque objectif. Un seul recadrage du master suffit rarement : prévoyez un cadre laissant de la place aux sous-titres et éléments d’interface selon la destination.
 
-Les recommandations d’accessibilité du W3C encouragent la préparation précoce des sous-titres et des descriptions des informations visuelles importantes. La narration ou le texte associé doit transmettre les informations essentielles de taille, d’entretien et de compatibilité plutôt que de les laisser seulement dans un gros plan.
+Les recommandations d’accessibilité du W3C encouragent [la préparation précoce des sous-titres et des descriptions des informations visuelles importantes](/fr/blog/production-videos-marketing-accessibles). La narration ou le texte associé doit transmettre les informations essentielles de taille, d’entretien et de compatibilité plutôt que de les laisser seulement dans un gros plan.
 
 ## Le contenu d’un brief de production pratique
 

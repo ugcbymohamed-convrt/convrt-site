@@ -128,7 +128,7 @@ Un presentador sintético no puede comprar un producto por sí mismo, utilizarlo
 
 Por tanto, las marcas deben evitar presentar experiencias inventadas como testimonios auténticos de clientes.
 
-La publicidad protagonizada por personas reales también requiere afirmaciones veraces y una divulgación adecuada de las relaciones comerciales.
+La publicidad protagonizada por personas reales también requiere [afirmaciones veraces](/es/blog/checklist-pruebas-afirmaciones-anuncios-video) y una divulgación adecuada de las relaciones comerciales.
 
 Los requisitos publicitarios varían según el mercado y la plataforma. Revisa las normas aplicables antes de publicar contenido sintético o protagonizado por creadores.
 

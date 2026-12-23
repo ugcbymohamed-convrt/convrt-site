@@ -32,7 +32,7 @@ Estos son diez criterios prácticos que conviene evaluar antes de contratar una 
 
 No todas las agencias UGC trabajan de la misma manera.
 
-Algunas empresas ofrecen acceso a plataformas de creadores. Otras coordinan la logística de producción, mientras que las agencias que ofrecen una gestión creativa integral también pueden desarrollar conceptos publicitarios, guiones y variantes para las pruebas.
+Algunas empresas ofrecen acceso a [plataformas de creadores](/es/blog/mejores-plataformas-ugc-para-marcas). Otras coordinan la logística de producción, mientras que las agencias que ofrecen una gestión creativa integral también pueden desarrollar conceptos publicitarios, guiones y variantes para las pruebas.
 
 Pregunta quién se responsabiliza de:
 
@@ -137,7 +137,7 @@ La marca debe proporcionar información precisa sobre el producto y pruebas adec
 
 ## 9. Valora la comunicación y la capacidad de producción
 
-Un partner que produce un vídeo excelente no dispone necesariamente de los sistemas necesarios para gestionar un programa mensual continuo.
+Un partner que produce un vídeo excelente no dispone necesariamente de los sistemas necesarios para gestionar un [programa mensual continuo](/es/blog/plan-mensual-produccion-videos-cortos).
 
 Pregunta cómo se planifica la producción, cómo se comunican los retrasos y si tu equipo dispondrá de un interlocutor habitual.
 

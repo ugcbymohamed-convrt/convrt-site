@@ -242,4 +242,4 @@ Empieza por el cliente y el concepto creativo. Después, elige a la persona capa
 
 **¿Quieres trabajar con creadores sin gestionar personalmente cada detalle de la producción?**
 
-Descubre los servicios de producción UGC gestionada de CONVRT Studio.
+Descubre los [servicios de producción UGC gestionada](/es/ugc-video-agency) de CONVRT Studio.

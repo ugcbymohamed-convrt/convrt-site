@@ -70,7 +70,7 @@ Las recomendaciones de Apple indican que se debe mostrar la propia app, no graba
 
 ### ¿Necesito una vista previa por idioma?
 
-Depende de los idiomas compatibles, las tiendas objetivo y de si cambian la interfaz, el texto o la locución. Comprueba los requisitos actuales de idioma y dispositivo de Apple antes de definir el alcance.
+Depende de los [idiomas compatibles](/es/blog/localizacion-app-store-metadatos-capturas-previews), las tiendas objetivo y de si cambian la interfaz, el texto o la locución. Comprueba los requisitos actuales de idioma y dispositivo de Apple antes de definir el alcance.
 
 Si tu equipo necesita planificar capturas reales de la interfaz y montajes promocionales independientes, consulta la [producción de vídeos SaaS y apps de CONVRT Studio](/es/saas-video-production). Define el destino de cada material antes de grabar.
 

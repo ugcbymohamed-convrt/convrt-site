@@ -26,7 +26,7 @@ Una tienda puede tener decenas de anuncios para redes sociales y, aun así, ning
 
 Google introdujo el atributo opcional `video_link` en su actualización de especificaciones de 2026, con posibilidad de publicación a partir del 30 de junio de 2026. Su [documentación actual](https://support.google.com/merchants/answer/15216925?hl=en) explica que los vídeos enviados pueden utilizarse en fichas gratuitas y Google Ads. Añadir un enlace no garantiza que se muestre el vídeo ni cambia el estado de aprobación de la oferta subyacente.
 
-Para los equipos de producción, la oportunidad consiste en crear materiales específicos de producto que sigan siendo útiles después de una campaña breve. Antes de grabar, decidid quién controla el alojamiento, cómo se asociará el clip a un artículo y qué usos cubre realmente la licencia.
+Para los equipos de producción, la oportunidad consiste en crear materiales específicos de producto que sigan siendo útiles después de una campaña breve. Antes de grabar, decidid [quién controla el alojamiento](/es/blog/seo-video-ficha-producto-vs-pagina-video), cómo se asociará el clip a un artículo y qué usos cubre realmente la licencia.
 
 ## Prepara una lista de planos de catálogo, no un montaje de campaña
 

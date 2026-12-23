@@ -46,7 +46,7 @@ Registra el embudo original, el único cambio realizado, las fechas, el producto
 
 ### ¿Debería hacer retargeting a todos los que añaden al carrito?
 
-No automáticamente. Corrige primero los fallos de pago o la información de entrega. Cuando esté permitido, un recordatorio pertinente puede resolver una objeción pendiente, pero no debería repetir una afirmación engañosa. Confirma los permisos de audiencia y la configuración real de la campaña.
+No automáticamente. Corrige primero los fallos de pago o la información de entrega. Cuando esté permitido, un [recordatorio pertinente](/es/blog/anuncios-video-retargeting-planificacion) puede resolver una objeción pendiente, pero no debería repetir una afirmación engañosa. Confirma los permisos de audiencia y la configuración real de la campaña.
 
 ### ¿Qué debería recibir un partner de producción?
 

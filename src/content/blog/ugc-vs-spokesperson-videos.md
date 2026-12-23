@@ -54,7 +54,7 @@ Budget for the scope of each concept: talent selection, script development, prod
 - Which delivery style can the team review and reproduce consistently?
 - What formats, rights, revision process and approved claims are included?
 
-If both formats have a plausible role, commission them against distinct hypotheses rather than asking which is universally better. Explore spokesperson video production and creator-led UGC production with CONVRT Studio, or read the distinction between [UGC and influencer marketing](/blog/ugc-vs-influencer-marketing).
+If both formats have a plausible role, commission them against distinct hypotheses rather than asking which is universally better. Explore [spokesperson video production](/spokesperson-video-production) and [creator-led UGC production](/ugc-video-agency) with CONVRT Studio, or read the distinction between [UGC and influencer marketing](/blog/ugc-vs-influencer-marketing).
 
 ## Sources
 
