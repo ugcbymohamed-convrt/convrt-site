@@ -14,8 +14,9 @@ import { LIMITS } from './config.mjs'
 export const MANIFEST_VERSION = 1
 /* The fingerprint FORMAT. Bump it whenever buildManifest or the diff rules change what a fingerprint means: the automatic run then rebuilds the saved
    baseline's commit with the current code (scripts/indexnow/reference.mjs) instead of comparing two incompatible formats, which is what once produced
-   false "updated" pages. 2 = `full` fingerprint (Day3, 4 Dec 2026). A manifest saved before this field existed counts as outdated. */
-export const DETECTOR_VERSION = 2
+   false "updated" pages. 2 = `full` fingerprint (Day3, 4 Dec 2026). A manifest saved before this field existed counts as outdated.
+   3 = inline markup adds no whitespace to the visible text (24 Dec 2026). */
+export const DETECTOR_VERSION = 3
 export const COMPONENTS = ['title', 'description', 'canonical', 'robots', 'hreflang', 'social', 'headings', 'text', 'media', 'jsonld']
 
 export const hash = (v) => crypto.createHash('sha256').update(typeof v === 'string' ? v : JSON.stringify(v)).digest('hex').slice(0, 16)

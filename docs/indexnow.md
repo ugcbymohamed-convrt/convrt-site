@@ -162,6 +162,10 @@ A baseline written by an older fingerprint format cannot be compared fairly with
 
 Rule for future changes: **whenever the fingerprint format or the diff rules change what a fingerprint means, bump `DETECTOR_VERSION`.** The next run then heals itself. A manual `since_ref` still works and still wins over the saved baseline.
 
+### Linking existing words is not a text change (24 Dec 2026, detector 3)
+
+The reader used to put a space between every two text nodes, so wrapping existing words in a link next to punctuation (`pricing.` → `<a>pricing</a>.`) or an attached Arabic letter changed the text fingerprint although no word changed. An internal-linking batch reported 111 "updated" pages, all of them this artefact. Text nodes are now joined as a browser joins them. Link targets are not part of a fingerprint, so a link-only edit sends nothing; search engines find those links when they next crawl the page. Any real wording change is still detected. `DETECTOR_VERSION` is 3, so the first run after the release rebuilds the saved baseline once by itself.
+
 ### Why 60 (validated 4 Dec 2026)
 
 The detector was compared with the real HTML of five production commit pairs (asset hashes normalised): Day1 (24 candidates), Day2 (46), an 8-page edit (8), Day3 (36) and a data-only commit (0). In every pair every candidate was a page whose HTML really changed and every changed indexable page was a candidate: **no false positives, no misses** (the only other changed files were the four `noindex` blog index pages, never candidates). Changes to the shared JavaScript/CSS bundle filename are not part of any fingerprint (`tests/indexnow-self-healing.test.mjs`). Day2 alone was 46 URLs, over the old limit of 40, which is why 60 is the normal ceiling: 5 articles x 4 languages = 20 new URLs plus up to 2 reciprocal related-link edits per article per language = 40 updated pages.

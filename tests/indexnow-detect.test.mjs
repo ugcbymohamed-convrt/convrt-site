@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { runIndexNow, emptyState, submitManual } from '../scripts/indexnow/run.mjs'
 import { LIMITS } from '../scripts/indexnow/config.mjs'
-import { readInventory } from '../scripts/indexnow/inventory.mjs'
+import { extractPage, readInventory } from '../scripts/indexnow/inventory.mjs'
 import { buildManifest } from '../scripts/indexnow/manifest.mjs'
 import { diffManifests } from '../scripts/indexnow/diff.mjs'
 import { makeDist, makeVercel, baseSpec, apiFetch, liveFetch, combinedFetch } from './helpers/indexnow-site.mjs'
@@ -43,6 +43,20 @@ test('a deployment with no meaningful change submits nothing (formatting, hashed
 test('whitespace-only edits to the text are not a change', async () => {
   const { report } = await deploy(baseSpec({ '/about': { paragraphs: ['Copy for /about.'] } }), baseSpec({ '/about': { paragraphs: ['  Copy   for\n /about.  '] } }))
   assert.equal(report.status, 'no-changes')
+})
+
+test('linking existing words is not a text change, with or without punctuation or an attached Arabic letter; a wording change still is', () => {
+  const text = (body) => extractPage(`<html><body><main>${body}</main></body></html>`).text
+  const same = [
+    ['<p>See our pricing.</p>', '<p>See our <a href="/pricing">pricing</a>.</p>'],
+    ['<p>Compare (creative testing) first, then film.</p>', '<p>Compare (<a href="/x">creative testing</a>) first, then <strong>film</strong>.</p>'],
+    ['<p>هدف الحملة وإعدادات الإسناد، ثم الإنفاق</p>', '<p>هدف الحملة و<a href="/ar/x">إعدادات الإسناد</a>، ثم الإنفاق</p>'],
+  ]
+  for (const [plain, linked] of same) assert.deepEqual(text(linked), text(plain))
+  assert.notDeepEqual(text('<p>See our <a href="/pricing">prices</a>.</p>'), text('<p>See our pricing.</p>'))
+  assert.notDeepEqual(text('<p>See our <a href="/pricing">pricing</a> today.</p>'), text('<p>See our pricing.</p>'))
+  // Separate blocks stay separate units, and real spaces around inline elements are kept.
+  assert.deepEqual(text('<p>One</p><p>Two <em>three</em> four</p>'), ['One', 'Two three four'])
 })
 
 test('meta description change: only that URL, reason names the component', async () => {

@@ -61,8 +61,10 @@ export function extractPage(html) {
   // Body: visible text in block-sized units, headings, and media/accessibility attributes. Header, nav and footer are site chrome and are ignored here.
   const body = find(doc, (n) => n.tag === 'body')[0]
   let buf = []
+  // Text nodes are joined exactly as a browser does, with nothing between them. A separator here would put a space where an inline element starts or ends
+  // ("pricing." vs "<a>pricing</a>."), so linking existing words would look like a rewritten paragraph (24 Dec 2026).
   const flush = () => {
-    const t = squish(buf.join(' '))
+    const t = squish(buf.join(''))
     if (t) page.text.push(t)
     buf = []
   }
