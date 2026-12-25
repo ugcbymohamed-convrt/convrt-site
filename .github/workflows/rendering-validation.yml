@@ -7,6 +7,10 @@
 #   3. npm test                 the whole test suite, including tests/rendering-integrity.test.mjs
 #   4. audit-rendering          a real Chromium loads every built page: content must be present with JavaScript on and off, and must NOT disappear when a lazily loaded
 #                               chunk fails, the language dictionary fails, every script is blocked, or a browser API is missing
+#
+# Jobs: `build` runs 1-3 once and hands its dist to 4 parallel `audit` shards (step 4; one job needed over 30 minutes from about 500 pages). `rendering` is the gate: it passes only
+# if every eligible page of that same dist was audited exactly once under every condition that applies to it. A missing, cancelled or failed shard fails it.
+# To change the number of shards, change SHARDS and the matrix together (tests/rendering-audit-shards.test.mjs compares them).
 name: Rendering validation
 
 on:
@@ -22,8 +26,13 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  SHARDS: 4
+  # One definition of what is audited, shared by the page list, every shard and the gate.
+  AUDIT: --urls dist --dist dist --conditions js,nojs --faults --exclude ^/creator-
+
 jobs:
-  rendering:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -44,8 +53,48 @@ jobs:
       - name: Validate rendered content of every page
         run: node scripts/validate-dist.mjs --dist dist
 
+      - name: List the pages to audit
+        run: node scripts/audit-rendering.mjs $AUDIT --shards $SHARDS --commit $GITHUB_SHA --roster-out rendering-roster.json
+
+      - name: Hand the build to the audit shards
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendering-dist
+          path: dist
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+      - name: Upload the page list
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendering-roster
+          path: rendering-roster.json
+          if-no-files-found: error
+          overwrite: true
+
       - name: Tests
         run: npm test
+
+  audit:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: rendering-dist
+          path: dist
 
       - name: Install a browser
         run: |
@@ -58,12 +107,61 @@ jobs:
           for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:4871/ && break; sleep 1; done
 
       - name: Browser audit (content survives JavaScript, failed chunks, a missing browser API)
-        run: node scripts/audit-rendering.mjs --base http://localhost:4871 --urls dist --dist dist --conditions js,nojs --faults --exclude '^/creator-' --concurrency 4 --out rendering-audit.json
+        run: node scripts/audit-rendering.mjs --base http://localhost:4871 $AUDIT --shard ${{ matrix.shard }}/$SHARDS --commit $GITHUB_SHA --concurrency 4 --out rendering-audit-shard-${{ matrix.shard }}.json
 
-      - name: Upload the audit
+      - name: Upload this shard's report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendering-audit-shard-${{ matrix.shard }}
+          path: rendering-audit-shard-${{ matrix.shard }}.json
+          if-no-files-found: ignore
+          overwrite: true
+
+  rendering:
+    needs: [build, audit]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: rendering-dist
+          path: dist
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: rendering-roster
+          path: roster
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rendering-audit-shard-*
+          path: shard-reports
+
+      - name: Coverage gate (every eligible page audited exactly once, every condition passed)
+        run: node scripts/audit-rendering.mjs $AUDIT --shards $SHARDS --commit $GITHUB_SHA --roster roster/rendering-roster.json --verify-shards shard-reports --out rendering-audit.json
+
+      - name: Upload the merged audit
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: rendering-audit
           path: rendering-audit.json
           if-no-files-found: ignore
+          overwrite: true
+
+      - name: Every job must have succeeded
+        if: always()
+        env:
+          BUILD: ${{ needs.build.result }}
+          AUDITS: ${{ needs.audit.result }}
+        run: |
+          echo "build: $BUILD, audit shards: $AUDITS"
+          [ "$BUILD" = success ] && [ "$AUDITS" = success ]

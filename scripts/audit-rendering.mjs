@@ -13,11 +13,20 @@
                    content in each case (a failed nonessential resource or a runtime error must never blank a page)
    --concurrency   pages in parallel (default 4)
 
+   Sharding (CI; needs --urls dist). The sorted list of eligible pages is dealt out like cards, page i to shard i mod n, so shards are disjoint, equally sized and mix the languages.
+   Every condition of one page stays in one shard. The three modes below take the same --dist, --conditions, --faults and --exclude, so "eligible" is decided by one piece of code.
+   --shard 2/4     audit only that shard's pages; the report also records the page list, the commit (--commit) and a fingerprint of dist
+   --roster-out f  no browser: write the complete list of eligible pages of this build (with --shards n) and exit
+   --verify-shards dir   no browser: the coverage gate. Rebuilds the list from dist, compares it with --roster f, reads the --shards n reports in dir and fails unless every
+                   eligible page was audited exactly once, against this build and commit, with every condition that applies to it present and passing. Anything missing, repeated,
+                   unfinished, unreadable or unexpected is a failure. Writes the merged report to --out.
+
    Why it exists (4 Dec 2026): Search Console rendered /ar/case-studies/graspo as a black page. The raw HTML was complete; React removed it after a route chunk failed to
    load, because nothing caught the error. This script measures both halves of that story for every URL and fails (exit 1) on any URL where content is missing or disappears.
 
    Needs playwright-core (not a project dependency: `npm i --no-save playwright-core`, or PLAYWRIGHT_CORE=/path/to/playwright-core) and a Chromium
    (default: Playwright's own; CHROME_PATH overrides, e.g. the macOS Google Chrome). Output: one JSON record per URL plus a summary on stdout. */
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -32,6 +41,18 @@ const conditions = new Set(arg('conditions', 'raw,js,mobile,nojs').split(','))
 const faults = flag('faults')
 const concurrency = Number(arg('concurrency', '4'))
 const exclude = arg('exclude', '') ? new RegExp(arg('exclude')) : null
+const commit = arg('commit', '')
+const shardArg = arg('shard', '')
+const rosterOut = arg('roster-out', '')
+const verifyDir = arg('verify-shards', '')
+const shardCount = Number(shardArg ? shardArg.split('/')[1] : arg('shards', '0'))
+const shardIndex = shardArg ? Number(shardArg.split('/')[0]) : 0
+const usage = (m) => { console.error(m); process.exit(2) }
+if (shardArg || rosterOut || verifyDir) {
+  if (urlsArg !== 'dist') usage('Sharding needs --urls dist.')
+  if (!Number.isInteger(shardCount) || shardCount < 1) usage('Give the number of shards (--shard i/n or --shards n).')
+  if (shardArg && !(Number.isInteger(shardIndex) && shardIndex >= 1 && shardIndex <= shardCount)) usage(`--shard ${shardArg} is not a shard.`)
+}
 const GOOGLEBOT = 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
 
 /* ── URL list ─────────────────────────────────────────────────────────────────────────── */
@@ -197,8 +218,114 @@ function verdict(rec) {
   return problems
 }
 
+/* ── sharding and the coverage gate ───────────────────────────────────────────────────── */
+const KINDS = ['raw', 'js', 'mobile', 'nojs', 'fault-chunks', 'fault-dictionary', 'fault-all-scripts', 'fault-runtime-error']
+/* The conditions a page of this language must have been audited under: exactly what the worker below runs for a page that answers 200. */
+const applicable = (lang) => KINDS.filter((k) => k === 'raw' || conditions.has(k) || (faults && k.startsWith('fault-') && (k !== 'fault-dictionary' || Boolean(lang && lang !== 'en'))))
+const shardOf = (paths, index, count) => paths.filter((_, i) => i % count === index - 1)
+const settings = () => ({ conditions: [...conditions].sort(), faults, exclude: exclude?.source ?? '' })
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
+
+/* One hash over every file of the build, so a report from another build can never count. */
+function distFingerprint() {
+  const files = fs.readdirSync(dist, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => path.relative(dist, path.join(e.parentPath, e.name)).replace(/\\/g, '/')).sort()
+  const h = crypto.createHash('sha256')
+  for (const f of files) h.update(`${f}\0${crypto.createHash('sha256').update(fs.readFileSync(path.join(dist, f))).digest('hex')}\n`)
+  return h.digest('hex')
+}
+function buildRoster(paths) {
+  const routes = paths.map((p) => ({ path: p, lang: rawMetrics(fs.readFileSync(path.join(dist, p, 'index.html'), 'utf8')).htmlLang }))
+  return { commit, dist: distFingerprint(), settings: settings(), shards: shardCount, total: routes.length, routes }
+}
+
+function verifyShards(roster) {
+  const failures = []
+  const fail = (m) => failures.push(m)
+  const paths = roster.routes.map((r) => r.path)
+  if (!paths.length) fail('no eligible page in dist')
+  if (new Set(paths).size !== paths.length) fail('the list of eligible pages repeats a page')
+  try {
+    if (!same(JSON.parse(fs.readFileSync(arg('roster', ''), 'utf8')), roster)) fail('the list written by the build job differs from the one rebuilt from dist')
+  } catch (e) { fail(`the build job's list cannot be read: ${e.message}`) }
+
+  const files = fs.existsSync(verifyDir) ? fs.readdirSync(verifyDir, { recursive: true }).map(String).filter((f) => f.endsWith('.json')).sort() : []
+  const byShard = new Map()
+  for (const f of files) {
+    try {
+      const r = JSON.parse(fs.readFileSync(path.join(verifyDir, f), 'utf8'))
+      const id = r.shard?.index
+      if (!Number.isInteger(id) || id < 1 || id > shardCount) fail(`${f}: not a report of one of the ${shardCount} shards`)
+      else if (byShard.has(id)) fail(`shard ${id}: more than one report`)
+      else byShard.set(id, r)
+    } catch (e) { fail(`${f}: unreadable report (${e.message})`) }
+  }
+  const seen = new Map()
+  const records = []
+  const shards = []
+  for (let id = 1; id <= shardCount; id++) {
+    const r = byShard.get(id)
+    if (!r) { fail(`shard ${id}: no report (failed, cancelled or never ran)`); continue }
+    const s = r.shard
+    const recs = Array.isArray(r.records) ? r.records : []
+    if (s.complete !== true || !r.summary) fail(`shard ${id}: the audit did not finish`)
+    if (s.count !== shardCount) fail(`shard ${id}: ran as one of ${s.count} shards, expected ${shardCount}`)
+    if (s.commit !== roster.commit) fail(`shard ${id}: commit ${s.commit || '(none)'}, expected ${roster.commit || '(none)'}`)
+    if (s.dist !== roster.dist) fail(`shard ${id}: audited a different build`)
+    if (!same(s.settings, roster.settings)) fail(`shard ${id}: different conditions or exclusions`)
+    if (!same(s.paths, shardOf(paths, id, shardCount))) fail(`shard ${id}: its page list is not the one assigned to it`)
+    if (r.summary && (r.summary.affected !== 0 || r.summary.audited !== recs.length)) fail(`shard ${id}: ${r.summary.affected} affected, ${r.summary.audited} audited, ${recs.length} records`)
+    for (const rec of recs) {
+      if (!seen.has(rec?.path)) seen.set(rec?.path, [])
+      seen.get(rec?.path).push(id)
+      records.push(rec)
+    }
+    shards.push({ index: id, audited: recs.length, startedAt: s.startedAt, seconds: s.seconds })
+  }
+
+  const eligible = new Map(roster.routes.map((r) => [r.path, r.lang]))
+  for (const p of paths) {
+    const by = seen.get(p) ?? []
+    if (!by.length) fail(`${p}: not audited`)
+    else if (by.length > 1) fail(`${p}: audited ${by.length} times (shards ${by.join(', ')})`)
+  }
+  const passed = Object.fromEntries(KINDS.map((k) => [k, 0]))
+  for (const rec of records) {
+    if (!eligible.has(rec?.path)) { fail(`${rec?.path}: audited but not eligible`); continue }
+    const want = applicable(eligible.get(rec.path))
+    const have = KINDS.filter((k) => rec[k])
+    for (const k of want.filter((x) => !have.includes(x))) fail(`${rec.path}: ${k} was not run`)
+    for (const k of have.filter((x) => !want.includes(x))) fail(`${rec.path}: ${k} does not apply to this page`)
+    if (rec.error || !Array.isArray(rec.problems) || rec.problems.length) { fail(`${rec.path}: ${rec.error ?? rec.problems?.join('; ') ?? 'no verdict'}`); continue }
+    // The verdict is worked out again from the recorded measurements, so a report cannot simply claim success.
+    let again
+    try { again = verdict(rec) } catch (e) { again = [`unusable measurements (${e.message})`] }
+    if (again.length) fail(`${rec.path}: ${again.join('; ')}`)
+    else for (const k of have) passed[k]++
+  }
+  const expected = Object.fromEntries(KINDS.map((k) => [k, roster.routes.filter((r) => applicable(r.lang).includes(k)).length]))
+  if (!same(passed, expected)) fail(`conditions passed ${JSON.stringify(passed)}, expected ${JSON.stringify(expected)}`)
+  records.sort((a, b) => String(a?.path).localeCompare(String(b?.path)))
+  return { summary: { ok: !failures.length, commit, dist: roster.dist, eligible: paths.length, audited: records.length, distinct: seen.size, settings: roster.settings, expected, passed, shards, failures }, records }
+}
+
 /* ── main ──────────────────────────────────────────────────────────────────────────────── */
-const paths = (await listUrls()).filter((p) => !(exclude && exclude.test(p)))
+const eligiblePaths = (await listUrls()).filter((p) => !(exclude && exclude.test(p)))
+if (rosterOut) {
+  const roster = buildRoster(eligiblePaths)
+  fs.writeFileSync(rosterOut, JSON.stringify(roster, null, 1))
+  console.log(`${roster.total} eligible pages, ${shardCount} shards of ${Array.from({ length: shardCount }, (_, i) => shardOf(eligiblePaths, i + 1, shardCount).length).join(' + ')}`)
+  process.exit(0)
+}
+if (verifyDir) {
+  const result = verifyShards(buildRoster(eligiblePaths))
+  if (out) fs.writeFileSync(out, JSON.stringify(result, null, 1))
+  console.log(JSON.stringify({ ...result.summary, failures: result.summary.failures.length }, null, 1))
+  for (const f of result.summary.failures) console.log(`COVERAGE FAILURE ${f}`)
+  process.exit(result.summary.ok ? 0 : 1)
+}
+const paths = shardArg ? shardOf(eligiblePaths, shardIndex, shardCount) : eligiblePaths
+const startedMs = Date.now()
+const shard = shardArg ? { index: shardIndex, count: shardCount, commit, dist: distFingerprint(), settings: settings(), paths, startedAt: new Date(startedMs).toISOString(), complete: false } : null
 const needBrowser = [...conditions].some((c) => c !== 'raw') || faults
 let browser
 if (needBrowser) {
@@ -231,6 +358,8 @@ async function worker() {
     } catch (e) { rec.error = String(e.message).slice(0, 200) }
     rec.problems = rec.error ? [rec.error] : verdict(rec)
     records.push(rec)
+    // A cancelled shard still leaves evidence of what it did; `complete: false` keeps the gate from accepting it.
+    if (shard && out) fs.writeFileSync(out, JSON.stringify({ shard, records }, null, 1))
     console.error(`${rec.problems.length ? '✗' : '✓'} ${p}${rec.problems.length ? '  ' + rec.problems[0] : ''}`)
   }
 }
@@ -240,7 +369,8 @@ records.sort((a, b) => a.path.localeCompare(b.path))
 
 const bad = records.filter((r) => r.problems.length)
 const summary = { base, audited: records.length, affected: bad.length, conditions: [...conditions], faults, at: new Date().toISOString() }
-if (out) fs.writeFileSync(out, JSON.stringify({ summary, records }, null, 1))
+if (shard) Object.assign(shard, { complete: records.length === paths.length, seconds: Math.round((Date.now() - startedMs) / 1000) })
+if (out) fs.writeFileSync(out, JSON.stringify({ ...(shard ? { shard } : {}), summary, records }, null, 1))
 console.log(JSON.stringify(summary))
 for (const r of bad) console.log(`AFFECTED ${r.path}\n    ${r.problems.join('\n    ')}`)
 process.exit(bad.length ? 1 : 0)
