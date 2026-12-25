@@ -6,10 +6,10 @@ status: published
 author: CONVRT Studio
 authorType: organization
 publishedAt: 2026-12-25
-translationGroup: meta-ad-library-competitor-video-research
-image: /blog/meta-ad-library-competitor-video-research/meta-ad-library-competitor-video-research.webp
+translationGroup: meta-ad-library-competitor-video-analysis
+image: /blog/meta-ad-library-competitor-video-analysis/meta-ad-library-competitor-video-analysis.webp
 imageAlt: "يدان تكتبان بقلم أبيض في دفتر حلزوني مفتوح."
-ogImage: /blog/meta-ad-library-competitor-video-research/meta-ad-library-competitor-video-research-og.webp
+ogImage: /blog/meta-ad-library-competitor-video-analysis/meta-ad-library-competitor-video-analysis-og.webp
 related: [creative-testing-playbook]
 seoTitle: "تحليل المنافسين عبر مكتبة إعلانات Meta | CONVRT Studio"
 metaDescription: "تعلّم كيف تحلل عينة مؤرخة من إعلانات المنافسين، وتفصل الملاحظات عن الافتراضات، وتحول النتائج إلى موجز إبداعي أصيل لعلامتك التجارية."

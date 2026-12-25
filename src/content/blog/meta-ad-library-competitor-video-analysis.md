@@ -6,10 +6,10 @@ status: published
 author: CONVRT Studio
 authorType: organization
 publishedAt: 2026-12-25
-translationGroup: meta-ad-library-competitor-video-research
-image: /blog/meta-ad-library-competitor-video-research/meta-ad-library-competitor-video-research.webp
+translationGroup: meta-ad-library-competitor-video-analysis
+image: /blog/meta-ad-library-competitor-video-analysis/meta-ad-library-competitor-video-analysis.webp
 imageAlt: "Hands writing in an open spiral notebook with a white pen."
-ogImage: /blog/meta-ad-library-competitor-video-research/meta-ad-library-competitor-video-research-og.webp
+ogImage: /blog/meta-ad-library-competitor-video-analysis/meta-ad-library-competitor-video-analysis-og.webp
 related: [creative-testing-playbook]
 seoTitle: "Meta Ad Library Competitor Research | CONVRT Studio"
 metaDescription: "Audit competitor video ads using a dated sample, separate observations from assumptions and turn the findings into an original creative brief."

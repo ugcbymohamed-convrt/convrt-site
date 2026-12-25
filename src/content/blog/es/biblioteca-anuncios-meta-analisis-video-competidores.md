@@ -6,10 +6,10 @@ status: published
 author: CONVRT Studio
 authorType: organization
 publishedAt: 2026-12-25
-translationGroup: meta-ad-library-competitor-video-research
-image: /blog/meta-ad-library-competitor-video-research/meta-ad-library-competitor-video-research.webp
+translationGroup: meta-ad-library-competitor-video-analysis
+image: /blog/meta-ad-library-competitor-video-analysis/meta-ad-library-competitor-video-analysis.webp
 imageAlt: "Manos escribiendo en un cuaderno de espiral abierto con un bolígrafo blanco."
-ogImage: /blog/meta-ad-library-competitor-video-research/meta-ad-library-competitor-video-research-og.webp
+ogImage: /blog/meta-ad-library-competitor-video-analysis/meta-ad-library-competitor-video-analysis-og.webp
 related: [guia-creative-testing]
 seoTitle: "Analiza competidores con Meta Ad Library | CONVRT Studio"
 metaDescription: "Analiza anuncios de vídeo de competidores con una muestra fechada, separa hechos de hipótesis y convierte tus observaciones en un briefing original."
