@@ -29,7 +29,8 @@ permissions:
 env:
   SHARDS: 4
   # One definition of what is audited, shared by the page list, every shard and the gate.
-  AUDIT: --urls dist --dist dist --conditions js,nojs --faults --exclude ^/creator-
+  # Excluded: the private creator pages (/creator-admin, /creator-onboarding...). /creator-showcase is a public page and is audited like its translations.
+  AUDIT: --urls dist --dist dist --conditions js,nojs --faults --exclude ^/creator-(?!showcase$)
 
 jobs:
   build:

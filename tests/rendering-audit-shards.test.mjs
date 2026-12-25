@@ -12,16 +12,20 @@ const ROOT = new URL('..', import.meta.url).pathname
 const CLI = path.join(ROOT, 'scripts/audit-rendering.mjs')
 const COMMIT = 'abc1234'
 const SHARDS = 4
-const PAGES = ['/', '/about', '/ar', '/ar/pricing', '/blog/a', '/blog/b', '/es', '/es/pricing', '/fr', '/fr/pricing', '/pricing']
+const WORKFLOW = fs.readFileSync(path.join(ROOT, '.github/workflows/rendering-validation.yml'), 'utf8')
+/* The exclusion CI really uses, so these tests cover that exact pattern. */
+const EXCLUDE = WORKFLOW.match(/^ {2}AUDIT: .* --exclude (\S+)$/m)[1]
+const PAGES = ['/', '/about', '/ar', '/ar/creator-showcase', '/ar/pricing', '/blog/a', '/creator-showcase', '/es', '/es/creator-showcase', '/fr', '/fr/creator-showcase', '/pricing']
+const PRIVATE = ['/creator-admin', '/creator-onboarding', '/creator-onboarding/agreement', '/creator-onboarding/privacy']
 const langOf = (p) => (p.match(/^\/(ar|es|fr)(\/|$)/) || [])[1] ?? 'en'
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
-const audit = (dist, ...args) => spawnSync('node', [CLI, '--urls', 'dist', '--dist', dist, '--conditions', 'js,nojs', '--faults', '--exclude', '^/creator-', '--commit', COMMIT, ...args], { encoding: 'utf8' })
+const audit = (dist, ...args) => spawnSync('node', [CLI, '--urls', 'dist', '--dist', dist, '--conditions', 'js,nojs', '--faults', '--exclude', EXCLUDE, '--commit', COMMIT, ...args], { encoding: 'utf8' })
 
-/* A small build: 11 eligible pages, one excluded page, one HTML file that is not a page. */
+/* A small build: 12 eligible pages, the private creator pages, two made-up neighbours of /creator-showcase, one HTML file that is not a page. */
 function setup() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'audit-shards-'))
   const dist = path.join(dir, 'dist')
-  for (const p of [...PAGES, '/creator-admin', '/assets/x']) {
+  for (const p of [...PAGES, ...PRIVATE, '/creator-showcase-draft', '/creator-showcase/private', '/assets/x']) {
     fs.mkdirSync(path.join(dist, p), { recursive: true })
     fs.writeFileSync(path.join(dist, p, 'index.html'), `<html lang="${langOf(p)}"><head><title>${p}</title></head><body><div id="root"></div></body></html>`)
   }
@@ -70,15 +74,24 @@ test('the page list is every index.html except assets and the excluded pages, so
   const list = read(s.roster)
   assert.deepEqual(list.routes, PAGES.map((p) => ({ path: p, lang: langOf(p) })))
   const shards = [1, 2, 3, 4].map((i) => read(fileOf(s.reports, i)).shard.paths)
-  assert.deepEqual(shards.map((x) => x.length), [3, 3, 3, 2])
+  assert.deepEqual(shards.map((x) => x.length), [3, 3, 3, 3])
   assert.deepEqual(shards.flat().sort(), PAGES)
 })
+
+test('the exclusion lets in exactly the public /creator-showcase; every private creator path stays out', () => {
+  const now = new RegExp(EXCLUDE), before = /^\/creator-/
+  const generated = [...PAGES, ...PRIVATE, '/creator-showcase-draft', '/creator-showcase/private', '/creators']
+  assert.deepEqual(generated.filter((p) => before.test(p) !== now.test(p)), ['/creator-showcase'])
+  for (const p of PRIVATE) assert.ok(now.test(p), p)
+})
+
+breaks('the English showcase was not audited', (s, edit) => edit(3, (d) => { d.records = d.records.filter((r) => r.path !== '/creator-showcase'); d.summary.audited = d.records.length }), /\/creator-showcase: not audited/)
 
 test('gate passes on complete reports, counts every condition and merges the records', () => {
   const r = gate(setup())
   assert.equal(r.status, 0, r.text)
   assert.deepEqual(r.merged.records.map((x) => x.path).sort(), PAGES)
-  assert.deepEqual(r.merged.summary.passed, { raw: 11, js: 11, mobile: 0, nojs: 11, 'fault-chunks': 11, 'fault-dictionary': 6, 'fault-all-scripts': 11, 'fault-runtime-error': 11 })
+  assert.deepEqual(r.merged.summary.passed, { raw: 12, js: 12, mobile: 0, nojs: 12, 'fault-chunks': 12, 'fault-dictionary': 7, 'fault-all-scripts': 12, 'fault-runtime-error': 12 })
 })
 
 breaks('a shard has no report', (s) => fs.rmSync(path.dirname(fileOf(s.reports, 3)), { recursive: true }), /shard 3: no report/)
@@ -114,11 +127,11 @@ test('an invalid shard is refused instead of auditing nothing', () => {
   for (const bad of ['0/4', '5/4', 'x/4', '1/0', '1']) assert.equal(audit(s.dist, '--shard', bad).status, 2, bad)
 })
 
-test('workflow: the matrix is exactly 1..SHARDS, the audited set is unchanged, and the gate always runs and needs every job', () => {
-  const yml = fs.readFileSync(path.join(ROOT, '.github/workflows/rendering-validation.yml'), 'utf8')
+test('workflow: the matrix is exactly 1..SHARDS, the audited set is pinned, and the gate always runs and needs every job', () => {
+  const yml = WORKFLOW
   const n = Number(yml.match(/^ {2}SHARDS: (\d+)$/m)[1])
   assert.deepEqual(JSON.parse(yml.match(/shard: (\[[^\]]+\])/)[1]), Array.from({ length: n }, (_, i) => i + 1))
-  assert.match(yml, /^ {2}AUDIT: --urls dist --dist dist --conditions js,nojs --faults --exclude \^\/creator-$/m)
+  assert.match(yml, /^ {2}AUDIT: --urls dist --dist dist --conditions js,nojs --faults --exclude \^\/creator-\(\?!showcase\$\)$/m)
   assert.equal(yml.match(/audit-rendering\.mjs (--base \S+ )?\$AUDIT /g).length, 3)
   const last = yml.slice(yml.indexOf('\n  rendering:\n'))
   assert.match(last, /needs: \[build, audit\]\n {4}if: always\(\)/)
