@@ -15,16 +15,21 @@ export const MANIFEST_VERSION = 1
 /* The fingerprint FORMAT. Bump it whenever buildManifest or the diff rules change what a fingerprint means: the automatic run then rebuilds the saved
    baseline's commit with the current code (scripts/indexnow/reference.mjs) instead of comparing two incompatible formats, which is what once produced
    false "updated" pages. 2 = `full` fingerprint (Day3, 4 Dec 2026). A manifest saved before this field existed counts as outdated.
-   3 = inline markup adds no whitespace to the visible text (24 Dec 2026). */
-export const DETECTOR_VERSION = 3
-export const COMPONENTS = ['title', 'description', 'canonical', 'robots', 'hreflang', 'social', 'headings', 'text', 'media', 'jsonld']
+   3 = inline markup adds no whitespace to the visible text (24 Dec 2026).
+   4 = omit verified automatically filled related cards from change fingerprints; keep curated links and the full live integrity check. */
+export const DETECTOR_VERSION = 4
+export const COMPONENTS = ['title', 'description', 'canonical', 'robots', 'hreflang', 'social', 'headings', 'text', 'media', 'jsonld', 'curatedRelated']
 
 export const hash = (v) => crypto.createHash('sha256').update(typeof v === 'string' ? v : JSON.stringify(v)).digest('hex').slice(0, 16)
 
 export function buildManifest({ pages, redirects = [] }, { sharedMinPages = LIMITS.sharedMinPages } = {}) {
   // How many pages of each language carry each unit?
   const freq = new Map()
-  const unitKeys = (p) => [['headings', p.headings], ['text', p.text], ['media', p.media], ['jsonld', p.jsonld]]
+  const detectorPage = (p) => p.changeContent ? { ...p, ...p.changeContent } : p
+  const unitKeys = (p) => {
+    const visible = detectorPage(p)
+    return [['headings', visible.headings], ['text', visible.text], ['media', visible.media], ['jsonld', visible.jsonld]]
+  }
   const counted = Object.values(pages).filter((p) => p.kind !== 'notfound')
   for (const p of counted) {
     for (const [kind, units] of unitKeys(p)) {
@@ -61,11 +66,12 @@ export function buildManifest({ pages, redirects = [] }, { sharedMinPages = LIMI
         text: hash(own.text),
         media: hash(own.media),
         jsonld: hash(own.jsonld),
+        curatedRelated: hash(p.curatedRelated ?? null),
       },
       shared: { n: sharedCount, h: hash(sharedUnits.sort()) },
-      // Everything the page shows, shared blocks included. A page whose own parts changed only because a block crossed the sharedMinPages line
+      // All detector-visible content, shared blocks included (not auto-filled related cards). A page whose own parts changed only because a block crossed the sharedMinPages line
       // (other pages started or stopped carrying it) keeps the same `full`, and is therefore NOT a change to that page (see diff.mjs).
-      full: fullFingerprint(p),
+      full: hash([fullFingerprint(detectorPage(p)), p.curatedRelated ?? null]),
     }
   }
   return {

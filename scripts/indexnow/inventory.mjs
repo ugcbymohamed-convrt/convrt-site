@@ -6,6 +6,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { parseHtml, walk, find, rawText, squish } from './html.mjs'
 import { SITE_URL } from './config.mjs'
+import { parseFrontmatter } from '../../src/lib/blog/frontmatter.js'
+import { SLUG_RE } from '../../src/lib/blog/schema.js'
 
 const SKIP_TEXT = new Set(['script', 'style', 'noscript', 'template', 'svg', 'head'])
 const BLOCK = new Set(['address', 'article', 'aside', 'blockquote', 'body', 'button', 'caption', 'dd', 'details', 'dialog', 'div', 'dl', 'dt', 'fieldset', 'figcaption', 'figure', 'footer', 'form', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hr', 'li', 'main', 'nav', 'ol', 'option', 'p', 'pre', 'section', 'summary', 'table', 'tbody', 'td', 'tfoot', 'th', 'thead', 'tr', 'ul', 'br', 'label', 'select', 'textarea'])
@@ -23,7 +25,7 @@ const stable = (v) => (Array.isArray(v) ? v.map(stable) : v && typeof v === 'obj
 
 const attr = (n, k) => squish(n.attrs?.[k] ?? '')
 
-export function extractPage(html) {
+export function extractPage(html, { relatedPins = null } = {}) {
   const doc = parseHtml(html)
   const metaOf = (sel) => find(doc, (n) => n.tag === 'meta' && (n.attrs.name === sel || n.attrs.property === sel))[0]?.attrs.content?.trim() ?? ''
   const links = find(doc, (n) => n.tag === 'link')
@@ -60,14 +62,6 @@ export function extractPage(html) {
 
   // Body: visible text in block-sized units, headings, and media/accessibility attributes. Header, nav and footer are site chrome and are ignored here.
   const body = find(doc, (n) => n.tag === 'body')[0]
-  let buf = []
-  // Text nodes are joined exactly as a browser does, with nothing between them. A separator here would put a space where an inline element starts or ends
-  // ("pricing." vs "<a>pricing</a>."), so linking existing words would look like a rewritten paragraph (24 Dec 2026).
-  const flush = () => {
-    const t = squish(buf.join(''))
-    if (t) page.text.push(t)
-    buf = []
-  }
   const mediaUnit = (n) => {
     const t = n.tag
     const label = attr(n, 'aria-label')
@@ -81,33 +75,98 @@ export function extractPage(html) {
     if (label || title) return `${t}|label=${label}|title=${title}`
     return null
   }
-  const visit = (node, chrome) => {
-    if (node.text !== undefined) {
-      if (!chrome) buf.push(node.text)
-      return
+  const collectBody = (skip = new Set()) => {
+    const result = { headings: [], text: [], media: [], h1: false }
+    let buf = []
+    // Join text nodes exactly as displayed; inline markup itself is not a copy edit.
+    const flush = () => {
+      const t = squish(buf.join(''))
+      if (t) result.text.push(t)
+      buf = []
     }
-    const t = node.tag
-    if (SKIP_TEXT.has(t)) return
-    const inChrome = chrome || CHROME.has(t)
-    if (t === 'h1' && !page.h1 && squish(rawText(node))) page.h1 = true
-    if (!inChrome) {
-      const mu = mediaUnit(node)
-      if (mu) page.media.push(mu)
+    const visit = (node, chrome) => {
+      if (skip.has(node)) { flush(); return }
+      if (node.text !== undefined) {
+        if (!chrome) buf.push(node.text)
+        return
+      }
+      const t = node.tag
+      if (SKIP_TEXT.has(t)) return
+      const inChrome = chrome || CHROME.has(t)
+      if (t === 'h1' && !result.h1 && squish(rawText(node))) result.h1 = true
+      if (!inChrome) {
+        const mu = mediaUnit(node)
+        if (mu) result.media.push(mu)
+      }
+      if (HEADING.test(t) && !inChrome) {
+        flush()
+        const text = squish(rawText(node))
+        if (text) result.headings.push(`${t}:${text}`)
+        return
+      }
+      const block = BLOCK.has(t)
+      if (block) flush()
+      for (const c of node.children) visit(c, inChrome)
+      if (block) flush()
     }
-    if (HEADING.test(t) && !inChrome) {
-      flush()
-      const text = squish(rawText(node))
-      if (text) page.headings.push(`${t}:${text}`)
-      return
-    }
-    const block = BLOCK.has(t)
-    if (block) flush()
-    for (const c of node.children) visit(c, inChrome)
-    if (block) flush()
+    if (body) visit(body, false)
+    flush()
+    return result
   }
-  if (body) visit(body, false)
-  flush()
+  Object.assign(page, collectBody())
+  // The rendered recommendation section is intentionally unchanged. Only the change detector
+  // receives the filtered view; the live check continues to fingerprint every rendered card.
+  const recommendation = relatedPins && classifyRelatedCards(doc, relatedPins)
+  if (recommendation) {
+    page.changeContent = collectBody(recommendation.fallback)
+    page.curatedRelated = recommendation.curated
+  }
   return page
+}
+
+/* Pin information must come from the source of THIS build, including when rebuilding an old
+   reference commit. Without matching published source or an exact card structure, skip nothing.
+   Do not rely on translated heading text or infer pins from the order of rendered cards. */
+function readRelatedPins(distDir, key) {
+  const m = key.match(/^\/(?:(es|fr|ar)\/)?blog\/([a-z0-9-]+)$/)
+  if (!m || !SLUG_RE.test(m[2])) return null
+  const [, locale, slug] = m
+  const dir = path.join(path.dirname(path.resolve(distDir)), 'src', 'content', 'blog', ...(locale ? [locale] : []))
+  const file = path.join(dir, `${slug}.md`)
+  if (!fs.existsSync(file)) return null
+  try {
+    const { data } = parseFrontmatter(fs.readFileSync(file, 'utf8'))
+    const pins = data.related ?? []
+    if (data.status !== 'published' || (data.slug ?? slug) !== slug || !Array.isArray(pins) || pins.some((pin) => typeof pin !== 'string' || !SLUG_RE.test(pin))) return null
+    const prefix = locale ? `/${locale}/blog/` : '/blog/'
+    return { prefix, slug, pins: pins.map((pin) => `${prefix}${pin}`) }
+  } catch { return null }
+}
+
+/* The single RelatedArticles component renders a section with an H2 and a UL of at most
+   three LI > ARTICLE cards. Validate every card before excluding any; a template change
+   or unexpected markup fails conservatively. Pinned cards and their hrefs are retained. */
+function classifyRelatedCards(doc, { prefix, slug, pins }) {
+  const matches = find(doc, (n) => n.tag === 'section' && n.attrs['aria-labelledby'] === 'related-articles')
+  if (matches.length !== 1) return null
+  const children = (n) => n.children.filter((c) => c.tag || (c.text && c.text.trim()))
+  const [heading, list, ...rest] = children(matches[0])
+  if (rest.length || heading?.tag !== 'h2' || heading.attrs.id !== 'related-articles' || list?.tag !== 'ul') return null
+  const cards = children(list)
+  if (!cards.length || cards.length > 3) return null
+  const fallback = new Set(), curated = [], seen = new Set()
+  const explicit = new Set(pins)
+  for (const card of cards) {
+    const nodes = children(card)
+    if (card.tag !== 'li' || nodes.length !== 1 || nodes[0].tag !== 'article') return null
+    const anchors = find(nodes[0], (n) => n.tag === 'a')
+    const href = anchors[0]?.attrs.href
+    if (anchors.length !== 1 || !href?.startsWith(prefix) || !SLUG_RE.test(href.slice(prefix.length)) || href === `${prefix}${slug}` || seen.has(href)) return null
+    seen.add(href)
+    if (explicit.has(href)) curated.push(href)
+    else fallback.add(card)
+  }
+  return { fallback, curated }
 }
 
 /* dist/es/pricing/index.html → '/es/pricing'; dist/index.html → '/'. Keys never carry a trailing slash (except the root). */
@@ -154,12 +213,12 @@ export function readInventory(distDir, { vercelJson } = {}) {
   const pages = {}
   for (const rel of listPages(distDir)) {
     const html = fs.readFileSync(path.join(distDir, rel), 'utf8')
-    const p = extractPage(html)
+    const key = routeKeyFromFile(rel)
+    const p = extractPage(html, { relatedPins: rel === '404.html' ? null : readRelatedPins(distDir, key) })
     if (rel === '404.html') {
       pages['/404'] = { key: '/404', file: rel, kind: 'notfound', url: '', ...p }
       continue
     }
-    const key = routeKeyFromFile(rel)
     const hdrNoindex = headerNoindex(key, rules.noindexSources)
     const noindex = p.robots.includes('noindex') || hdrNoindex
     const selfCanonical = p.canonical && urlKey(p.canonical) === key && p.canonical.startsWith(`${SITE_URL}/`)
