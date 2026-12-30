@@ -7,6 +7,7 @@ import { currentLocale } from '../../i18n/locale.js'
 import { localizeStat } from '../../i18n/format.js'
 import { GRASPO_IG_COUNTRIES as IG_COUNTRIES, GRASPO_FB_COUNTRIES as FB_COUNTRIES, GRASPO_DEMOGRAPHICS as DEMO } from '../../caseStudies/data.js'
 import { esGraspoFollowing } from '../../i18n/es/casestudies.js'
+import { frGraspoFollowing } from '../../i18n/fr/casestudies.js'
 import { stat, pct, isEnglish } from '../caseStudies/format.js'
 
 /* ─────────────────────────────────────────────
@@ -83,7 +84,7 @@ export default function GraspoAudience() {
           </p>
         ) : (
           <p className="mt-6 text-[13px] text-ink-subtle leading-relaxed max-w-2xl mx-auto text-center">
-            {tr('Working-age adults, overwhelmingly male, concentrated in the 25–44 range, the demographic most likely to hold purchasing or procurement decisions for a printing project, not a passive consumer audience.')} {esGraspoFollowing(GRASPO_FOLLOWING)}
+            {tr('Working-age adults, overwhelmingly male, concentrated in the 25–44 range, the demographic most likely to hold purchasing or procurement decisions for a printing project, not a passive consumer audience.')} {locale === 'fr' ? frGraspoFollowing(GRASPO_FOLLOWING) : esGraspoFollowing(GRASPO_FOLLOWING)}
           </p>
         )}
       </div>

@@ -25,6 +25,7 @@ import { SITE_SEO } from '../src/seo/siteSeo.js'
 import { SITE_URL } from '../src/config.js'
 import { localizedSitemapPaths, buildSitemap } from '../src/lib/seo/sitemap.js'
 import { missingFor } from '../scripts/i18n-check.mjs'
+import { frGraspoFollowing, frGraspoOrganicProof } from '../src/i18n/fr/casestudies.js'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SPK = '/spokesperson-video-production'
@@ -336,4 +337,32 @@ test('English and Spanish pages keep their own canonical and language; the Frenc
     assert.ok(!/en anglais/.test(text(en)) && !/en anglais/.test(text(es)), `${bp}: no French note on English or Spanish pages`)
     assert.ok(/<html lang="es"/.test(es.slice(0, 400)))
   }
+})
+
+/* Graspo's two data-built paragraphs (GraspoDistribution, GraspoAudience) once fell through to the Spanish helpers on the French pages. Wording approved by the owner, 30 Dec 2026. */
+const plainSpaces = (s) => s.replace(/[\u00a0\u202f\s]+/g, ' ')
+const GRASPO_NOTES = {
+  fr: [
+    'Les 6,27 millions de vues sur Instagram ont toutes été obtenues grâce à la diffusion organique, sans dépense de promotion payante pour ces contenus.',
+    'Depuis la période étudiée, les communautés Facebook et Instagram ont continué de grandir. Les comptes réunissent désormais 22 000 abonnés sur Facebook, 8 000 sur Instagram et 1 000 sur TikTok, soit plus de 30 000 au total.',
+  ],
+  es: [
+    'Las 6,27 M de visualizaciones de Instagram procedieron del alcance orgánico, con 0 USD invertidos en promoción de pago para esa distribución.',
+    'Ambas comunidades han seguido creciendo desde el periodo analizado: hoy suman 22 mil seguidores en Facebook, 8 mil en Instagram y 1 mil en TikTok (más de 30 mil en total).',
+  ],
+}
+
+test('Graspo (both French routes and both Spanish ones): each data-built note appears exactly once in its own language and never in the other', () => {
+  for (const [lang, other] of [['fr', 'es'], ['es', 'fr']]) for (const bp of ['/case-studies', '/case-studies/graspo']) {
+    const t = plainSpaces(text(page(`/${lang}${bp}`)))
+    for (const s of GRASPO_NOTES[lang]) assert.equal(t.split(s).length - 1, 1, `/${lang}${bp}: "${s.slice(0, 50)}"`)
+    for (const s of GRASPO_NOTES[other]) assert.ok(!t.includes(s), `/${lang}${bp} must not show the ${other} sentence "${s.slice(0, 50)}"`)
+    if (lang === 'fr') assert.ok(!/visualizaciones|seguidores|comunidades|promoción/.test(t), `/fr${bp}: Spanish words`)
+  }
+})
+
+test('the French Graspo notes follow the data: other figures give other text, and an unknown notation throws instead of printing a wrong number', () => {
+  assert.match(plainSpaces(frGraspoOrganicProof('7.5M')), /^Les 7,5 millions de vues /)
+  assert.match(plainSpaces(frGraspoFollowing({ facebook: '125K', instagram: '9K', tiktok: '2K', combined: '136K' })), /125 000 abonnés sur Facebook, 9 000 sur Instagram et 2 000 sur TikTok, soit 136 000 au total\.$/)
+  assert.throws(() => frGraspoOrganicProof('627K')); assert.throws(() => frGraspoFollowing({ facebook: '22', instagram: '8K', tiktok: '1K', combined: '30K+' }))
 })
