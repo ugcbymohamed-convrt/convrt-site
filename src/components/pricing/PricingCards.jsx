@@ -86,7 +86,7 @@ function EndToEnd({ tone }) {
   )
 }
 
-function PricingCard({ tone, id, label, badge, description, price, sub, features, note, application, tallSub = false, descMin = 'lg:min-h-[69px]', subMin, className = '', endToEnd = false, endToEndSpace = false }) {
+function PricingCard({ tone, id, label, badge, description, price, sub, features, featureLinks = {}, note, application, tallSub = false, descMin = 'lg:min-h-[69px]', subMin, className = '', endToEnd = false, endToEndSpace = false }) {
   const t = TONES[tone]
   const en = currentLocale() === 'en'
   // The package CTA: the project application with the package (and billing option) already selected. Only identifiers travel in the URL: never a price.
@@ -127,7 +127,11 @@ function PricingCard({ tone, id, label, badge, description, price, sub, features
         {features.map((f) => (
           <li key={f} className="flex items-start gap-3 text-[14px] leading-snug">
             <CheckIcon className={t.check} />
-            <span>{tr(f)}</span>
+            <span>
+              {featureLinks[f]
+                ? <a href={localHref(featureLinks[f], locale)} className="underline underline-offset-2 transition-colors hover:text-lime">{tr(f)}</a>
+                : tr(f)}
+            </span>
           </li>
         ))}
       </ul>
@@ -204,6 +208,9 @@ const days = (n) => `${n} business days turnaround`
 const usage = (m) => `${m} months of worldwide usage rights`
 const revisions = (n) => `${n} revision rounds per creative concept`
 
+/* A checklist line that names a service with its own page links to that page (same language). Keyed by the exact line in CUSTOM_PACKAGES.paid.features. */
+const PAID_CUSTOM_LINKS = { 'SaaS and app demos and explainers': '/saas-video-production' }
+
 export function PaidCards({ billing }) {
   const appBilling = billing === 'oneOff' ? 'one-time' : 'monthly' // the URL's name for the one-off price
   const sprintFeatures = [
@@ -249,7 +256,7 @@ export function PaidCards({ billing }) {
       <PricingCard
         tone="dark" id="card-custom" label={custom.name} description={custom.description}
         price={<LetsTalk />} sub={<Supporting tone="dark">{custom.supportingLabel}</Supporting>}
-        features={custom.features} note={custom.note} application={{ packageId: 'custom-paid', custom: true }} descMin={PAID_DESC} subMin={PAID_SUB} endToEndSpace
+        features={custom.features} featureLinks={PAID_CUSTOM_LINKS} note={custom.note} application={{ packageId: 'custom-paid', custom: true }} descMin={PAID_DESC} subMin={PAID_SUB} endToEndSpace
         className="md:col-span-2 lg:col-span-1"
       />
     </div>

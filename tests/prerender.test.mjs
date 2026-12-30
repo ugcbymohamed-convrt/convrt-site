@@ -764,3 +764,12 @@ test('audit: every published offer price is USD and equals the constants; one JS
     for (const n of [SPRINT.monthly.amount, SPRINT.oneOff.amount, SPRINT_PLUS.monthly.amount, SPRINT_PLUS.oneOff.amount]) assert.ok(prices.includes(n), `${route}: JSON-LD carries ${n}`)
   }
 })
+
+test('pricing (en/es/fr/ar): the SaaS and app line of the Custom card is a crawlable link to the SaaS service page of the same language', () => {
+  for (const pre of ['', '/es', '/fr', '/ar']) {
+    const h = page(`${pre}/pricing`)
+    const card = h.slice(h.indexOf('id="card-custom-label"'), h.indexOf('id="service-panel-organic"'))
+    const links = [...card.matchAll(/<a href="([^"]*)"[^>]*>([^<]*SaaS[^<]*)<\/a>/g)]
+    assert.deepEqual(links.map((m) => m[1]), [`${pre}/saas-video-production`], `${pre}/pricing`)
+  }
+})
