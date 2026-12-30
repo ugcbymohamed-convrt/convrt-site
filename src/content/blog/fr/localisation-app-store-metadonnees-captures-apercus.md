@@ -43,7 +43,7 @@ Prenons l'exemple illustratif d'une application britannique de gestion de budget
 
 Si les images fixes expliquent la tâche centrale, améliorez-les d'abord. Si le mouvement clarifie un processus, comme catégoriser une transaction ou terminer une configuration, un aperçu peut être utile. Les [directives de validation d'Apple, section 2.3.4](https://developer.apple.com/app-store/review/guidelines/) exigent des captures vidéo de l'application réelle pour les aperçus, avec narration ou éléments explicatifs superposés autorisés. Ne réutilisez pas une publicité avec créateur comme aperçu App Store sans vérifier les règles.
 
-Pour une localisation en arabe, vérifiez l'affichage de droite à gauche sur l'appareil réel, les retours à la ligne et les libellés mélangeant arabe et caractères latins. Demandez à une personne de langue maternelle de valider la langue et les captures, pas seulement le fichier de sous-titres.
+Pour une localisation en arabe, vérifiez [l'affichage de droite à gauche](/fr/blog/filmer-demo-application-arabe-interface-droite-gauche) sur l'appareil réel, les retours à la ligne et les libellés mélangeant arabe et caractères latins. Demandez à une personne de langue maternelle de valider la langue et les captures, pas seulement le fichier de sous-titres.
 
 ## Mesurez l'étape que vous avez modifiée
 

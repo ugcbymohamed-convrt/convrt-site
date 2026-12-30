@@ -26,7 +26,7 @@ For an illustrative workflow, imagine a scheduling app that routes an appointmen
 | Format | Illustrative base quote | Main work |
 |---|---:|---|
 | Screen recording | £1,500 | Demo environment, capture, narration and editing |
-| Presenter plus screen | £2,500 | Casting, filming, capture and editing |
+| [Presenter plus screen](/blog/saas-demo-presenter-vs-voiceover) | £2,500 | Casting, filming, capture and editing |
 | Bespoke animation | £4,500 | Storyboard, original designs, motion and sound |
 
 The table is a hypothetical procurement worksheet, not observed prices or a recommendation that one style always costs more. A complex capture can cost more than simple animation; a presenter may need specialist technical direction.

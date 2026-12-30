@@ -38,7 +38,7 @@ La campaña A parece más barata hasta incorporar la cualificación comercial. E
 
 ## Localiza el origen de la discrepancia
 
-Lee las consultas y agrupa los motivos de descarte. Si abundan las solicitudes de empleo, el anuncio puede parecer una oferta laboral o la segmentación ser demasiado amplia. Si esperan un servicio gratuito, compara la oferta verbal, la llamada a la acción en pantalla y el formulario. Si son contactos relevantes pero nadie responde a tiempo, corrige el seguimiento antes de culpar a la producción.
+Lee las consultas y agrupa los motivos de descarte. Si abundan las solicitudes de empleo, el anuncio puede parecer una oferta laboral o la segmentación ser demasiado amplia. Si esperan un servicio gratuito, compara la oferta verbal, la llamada a la acción en pantalla y el formulario. Si son contactos relevantes pero [nadie responde a tiempo](/es/blog/anuncios-mensajes-dubai-consultas-cualificadas), corrige el seguimiento antes de culpar a la producción.
 
 Pide un nuevo guion únicamente cuando los indicios apunten a un problema de comunicación. Un vídeo de servicios puede identificar al comprador, mostrar un entregable representativo y explicar qué sucede tras la consulta. No tiene por qué revelar precios confidenciales ni añadir barreras innecesarias para buenos prospectos.
 

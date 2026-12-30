@@ -28,7 +28,7 @@ A primera vista, contratar directamente a los creadores parece la opción más e
 
 Pero los dos enfoques suelen implicar responsabilidades distintas. Un creador puede encargarse de grabar y editar, mientras que una agencia también puede gestionar la investigación creativa, los guiones, el casting, la coordinación de la producción y el control de calidad.
 
-La decisión adecuada depende de las capacidades de las que ya dispone tu negocio internamente.
+La decisión adecuada depende de [las capacidades de las que ya dispone tu negocio internamente](/es/blog/equipo-creativo-interno-vs-agencia-ugc).
 
 ## ¿Qué hace un creador UGC freelance?
 

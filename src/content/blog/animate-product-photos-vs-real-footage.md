@@ -15,7 +15,7 @@ seoTitle: "Animate Product Photos vs Film Real Products | CONVRT Studio"
 metaDescription: "Choose between motion from catalogue photos and real product footage using a practical accuracy checklist for e-commerce creative."
 ---
 
-A catalogue photograph can become a useful moving visual without another shoot. But the decision changes when the buyer needs to understand how a product works, what it feels like or how large it is. Motion is not automatically evidence. Decide what your video must prove before choosing an animation workflow.
+A catalogue photograph can become a useful moving visual [without another shoot](/blog/shopify-professional-product-video-cost). But the decision changes when the buyer needs to understand how a product works, what it feels like or how large it is. Motion is not automatically evidence. Decide what your video must prove before choosing an animation workflow.
 
 ## Separate decorative movement from product evidence
 

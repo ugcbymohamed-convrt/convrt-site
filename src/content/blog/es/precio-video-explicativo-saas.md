@@ -26,7 +26,7 @@ Imagina una aplicación de citas que deriva una solicitud, confirma la disponibi
 | Formato | Presupuesto base ilustrativo | Trabajo principal |
 |---|---:|---|
 | Grabación de pantalla | 1.500 £ | Entorno de demo, captura, locución y edición |
-| Presentador más pantalla | 2.500 £ | Casting, rodaje, captura y edición |
+| [Presentador más pantalla](/es/blog/demo-saas-presentador-o-voz-en-off) | 2.500 £ | Casting, rodaje, captura y edición |
 | Animación a medida | 4.500 £ | Storyboard, diseños originales, animación y sonido |
 
 La tabla es un ejemplo hipotético de compra, no precios observados ni una recomendación de que un estilo siempre sea más caro. Una captura compleja puede costar más que una animación sencilla; un presentador puede requerir dirección técnica especializada.

@@ -138,7 +138,7 @@ There are different levels of creative change.
 | Hook refresh | The opening seconds |
 | Editing refresh | Pacing, shot order or visual presentation |
 | Creator variation | The person delivering the message |
-| Format variation | Demonstration, storytelling or presentation style |
+| [Format variation](/blog/static-vs-video-ad-testing) | Demonstration, storytelling or presentation style |
 | Concept replacement | The underlying advertising message |
 
 If customers still respond to a product's core benefit, changing the entire concept may discard valuable information.

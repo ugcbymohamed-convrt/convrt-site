@@ -41,7 +41,7 @@ Budget total illustratif de production : 2 320 UB. Si un créateur arabophone du
 
 ## Demandez un devis détaillé par livrable
 
-Indiquez le nombre de concepts, de versions, de marchés, de formats et de locuteurs natifs. Demandez ce que comprend le montage de base, qui valide les allégations dans chaque langue, si les fichiers sources sont fournis et quels droits s'appliquent à chaque version. Notez le début et la fin de l'usage publicitaire payant et les éventuelles autorisations de diffusion depuis le compte du créateur. Vérifiez si les voix, sous-titres et graphismes peuvent être modifiés indépendamment lorsque l'offre évolue. Pour l'arabe, vérifiez le dialecte, la mise en page de droite à gauche et la lisibilité des chiffres ; pour l'Espagne et la France, les termes et conditions de l'offre locale.
+Indiquez le nombre de concepts, de versions, de marchés, de formats et de locuteurs natifs. Demandez ce que comprend le montage de base, qui valide les allégations dans chaque langue, si les fichiers sources sont fournis et quels droits s'appliquent à chaque version. Notez le début et la fin de l'usage publicitaire payant et les éventuelles autorisations de diffusion depuis le compte du créateur. Vérifiez si les voix, sous-titres et graphismes peuvent être modifiés indépendamment lorsque l'offre évolue. Pour l'arabe, [vérifiez le dialecte](/fr/blog/publicite-video-arabe-saoudien-dialectal-ou-standard), la mise en page de droite à gauche et la lisibilité des chiffres ; pour l'Espagne et la France, les termes et conditions de l'offre locale.
 
 Pour organiser le processus d’adaptation dans son ensemble, consultez notre [guide des publicités UGC multilingues](/fr/blog/publicites-ugc-multilingues).
 

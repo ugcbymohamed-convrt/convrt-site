@@ -20,7 +20,7 @@ faq:
     a: "Test an opt-in player first; if you use motion automatically, account for accessibility, loading and a clear way to stop it. Do not assume autoplay engagement means deliberate interest."
 ---
 
-Your homepage needs to help a new visitor decide whether the product is relevant. The choice here is not between an explainer and a recorded product demo: both are linear videos. It is between watching a curated story and actively choosing steps in a guided product tour. A video lets you control the pace and context. An interactive demo gives the visitor an opportunity to explore a task. Neither replaces a real trial or a sales conversation when those are needed.
+Your homepage needs to help a new visitor decide whether the product is relevant. The choice here is not between an explainer and a recorded product demo: both are linear videos. It is between watching a curated story and actively choosing steps in a guided product tour. A video lets you control the pace and context. An interactive demo gives the visitor an opportunity to explore a task. Neither replaces a real trial or [a sales conversation](/blog/saas-demo-video-before-sales-call) when those are needed.
 
 ## Match the format to the visitor's decision
 | Visitor question | First format to pilot | Why |

@@ -39,7 +39,7 @@ Avoid repeating the full introduction in every video. Keep the product recognisa
 
 ## Make every film understandable by itself
 
-Some viewers may skip an earlier ad, remember only part of it or encounter a video through a different campaign. A connected film should still identify the brand or product, establish the situation and provide a coherent message when watched on its own. Avoid starting with “as you saw yesterday” or expecting the viewer to remember an unexplained claim.
+Some viewers [may skip an earlier ad](/blog/skippable-youtube-ad-brand-timing), remember only part of it or encounter a video through a different campaign. A connected film should still identify the brand or product, establish the situation and provide a coherent message when watched on its own. Avoid starting with “as you saw yesterday” or expecting the viewer to remember an unexplained claim.
 
 Give each script a common brand cue, consistent product representation and a clear next step. Write the necessary disclosures and qualifications into the relevant film rather than hiding them in another step.
 

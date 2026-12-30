@@ -39,7 +39,7 @@ La séquence est une proposition éditoriale, pas un modèle obligatoire de la p
 
 ## Rendez chaque film compréhensible isolément
 
-Certains spectateurs peuvent passer une publicité précédente, n'en retenir qu'une partie ou découvrir la vidéo dans une autre campagne. Un film lié doit quand même identifier la marque ou le produit, établir la situation et transmettre un message cohérent à lui seul. Évitez de commencer par « comme vous l'avez vu hier » ou d'attendre que le spectateur se souvienne d'une affirmation inexpliquée.
+Certains spectateurs [peuvent passer une publicité précédente](/fr/blog/quand-montrer-marque-publicite-youtube-desactivable), n'en retenir qu'une partie ou découvrir la vidéo dans une autre campagne. Un film lié doit quand même identifier la marque ou le produit, établir la situation et transmettre un message cohérent à lui seul. Évitez de commencer par « comme vous l'avez vu hier » ou d'attendre que le spectateur se souvienne d'une affirmation inexpliquée.
 
 Intégrez à chaque script un repère de marque commun, une représentation cohérente du produit et une prochaine étape claire. Inscrivez les mentions et précisions nécessaires dans le film concerné, plutôt que de les dissimuler dans une autre étape.
 

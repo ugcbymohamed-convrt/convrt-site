@@ -29,7 +29,7 @@ Imagina una mochila compacta ficticia. Un plano de un portátil entrando en el b
 | ¿Cómo funciona? | Secuencia continua de montaje o uso | Instrucciones y requisitos |
 | ¿Qué llega? | Contenido del paquete desplegado | Elementos incluidos y opcionales |
 | ¿Qué aspecto tiene? | Detalles de material y acabado | Fidelidad de color e iluminación |
-| ¿Cómo se cuida? | Demostración de limpieza aprobada | Instrucciones de mantenimiento |
+| ¿Cómo se cuida? | [Demostración de limpieza aprobada](/es/blog/videos-poscompra-primer-pedido) | Instrucciones de mantenimiento |
 
 ## Graba pruebas, no solo decoración
 

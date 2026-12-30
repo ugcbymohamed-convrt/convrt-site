@@ -74,7 +74,7 @@ Cette distinction est importante : une marque peut produire des dizaines de cré
 
 Avant de rédiger les scripts, identifiez les raisons pour lesquelles les clients achètent votre produit et les objections qui les empêchent de passer à l’achat.
 
-Les sources utiles comprennent les [avis clients](/fr/blog/avis-clients-concepts-publicites-video), les échanges avec le service client, les appels commerciaux, les requêtes de recherche, les publicités concurrentes et les discussions pertinentes au sein des communautés.
+Les sources utiles comprennent les [avis clients](/fr/blog/avis-clients-concepts-publicites-video), les échanges avec le service client, les appels commerciaux, les requêtes de recherche, [les publicités concurrentes](/fr/blog/bibliotheque-publicitaire-meta-analyse-videos-concurrents) et les discussions pertinentes au sein des communautés.
 
 Un document de recherche utile répartit les observations en quatre catégories :
 

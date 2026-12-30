@@ -76,7 +76,7 @@ Entrega al equipo de producción un registro de escenas, en lugar de concentrar 
 | Rótulo de fecha límite de entrega | Diseñar un espacio de texto editable | Cuando cambien el plazo, las ciudades cubiertas o la capacidad |
 | Recogida u otra modalidad de entrega | Grabar únicamente un servicio que exista | Cuando cambien los establecimientos, el horario o el servicio |
 
-Graba versiones limpias sin textos estacionales, tomas de locución separadas, sonido ambiente y primeros planos con espacio para subtítulos en árabe. Si el vídeo será vertical, comprueba los rótulos en un móvil y en el emplazamiento previsto; no te fíes únicamente del monitor de edición. Ten la referencia definitiva del producto junto a la lista de planos para contrastar lo que se graba con la ficha de venta.
+Graba versiones limpias sin textos estacionales, tomas de locución separadas, sonido ambiente y primeros planos con espacio para subtítulos en árabe. Si el vídeo será vertical, [comprueba los rótulos en un móvil](/es/blog/primer-anuncio-snapchat-arabia-saudi-plan-rodaje) y en el emplazamiento previsto; no te fíes únicamente del monitor de edición. Ten la referencia definitiva del producto junto a la lista de planos para contrastar lo que se graba con la ficha de venta.
 
 A diferencia de un [plan general de vídeo para el lanzamiento de un producto](https://www.convrt.studio/es/blog/campana-video-lanzamiento-producto), este material estacional necesita reglas de caducidad para las afirmaciones que dependen de la operativa de entrega, aunque el producto siga siendo idéntico.
 

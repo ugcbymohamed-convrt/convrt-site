@@ -30,7 +30,7 @@ Ninguna etiqueta convierte el vídeo automáticamente en un testimonio independi
 | Tarea habitual | Mostrar uso en un entorno reconocible | Explicar producto, servicio u oferta |
 | Interpretación | Conversacional, con acciones visuales | Presentación verbal clara y constante |
 | Casting | Encaje con el producto y credibilidad | Comunicación y conocimiento del tema |
-| Material visual | Manejo del producto y escenas cotidianas | Presentador, diagramas, pantalla o recursos de apoyo |
+| Material visual | [Manejo del producto y escenas cotidianas](/es/blog/anuncios-ugc-sin-mostrar-cara) | Presentador, diagramas, pantalla o recursos de apoyo |
 | Prioridad de revisión | Naturalidad y demostración fiel | Precisión, ritmo y veracidad |
 
 Son usos habituales, no categorías rígidas. Un fundador puede presentar de manera informal y un creador puede realizar una demo técnicamente precisa. Selecciona al talento mediante una prueba de la tarea real, no suponiendo que un estilo garantiza resultados.

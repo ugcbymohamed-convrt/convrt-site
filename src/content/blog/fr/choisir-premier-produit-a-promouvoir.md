@@ -21,7 +21,7 @@ Si votre boutique ne vend que deux produits, il peut être tentant de répartir 
 
 Estimez la contribution par commande avant publicité : prix de vente net moins coût du produit, préparation et livraison, frais de paiement, provision raisonnable pour les retours attendus et autres coûts variables. Excluez la TVA ou les taxes équivalentes qui ne constituent pas du chiffre d’affaires. Il s’agit d’une estimation de planification, distincte du bénéfice comptable.
 
-Les rapports de bénéfices de Shopify peuvent aider à déterminer les coûts et marges brutes lorsque les coûts concernés ont été renseignés. Les rapports d’inventaire permettent aussi d’évaluer les stocks. Vérifiez séparément la quantité réellement disponible à la vente et le délai de réapprovisionnement ; toutes les unités en stock ne sont pas forcément disponibles pour de nouvelles commandes.
+Les rapports de bénéfices de Shopify peuvent aider à déterminer les coûts et marges brutes lorsque les coûts concernés ont été renseignés. Les rapports d’inventaire permettent aussi d’évaluer les stocks. Vérifiez séparément la quantité réellement disponible à la vente et le délai de réapprovisionnement ; [toutes les unités en stock ne sont pas forcément disponibles pour de nouvelles commandes](/fr/blog/rupture-stock-produit-reutiliser-publicites-video).
 
 | Chiffre illustratif | Produit A | Produit B |
 | --- | --- | --- |

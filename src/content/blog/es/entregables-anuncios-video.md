@@ -58,7 +58,7 @@ Solo si tienes un plan de reutilización claro y permisos adecuados. Solicita po
 
 Es una opción práctica en muchos procesos, pero confirma requisitos de codificación, tamaño y subida de cada emplazamiento. Un proyecto editable y un MP4 terminado tienen objetivos diferentes.
 
-Antes de encargar tu próximo lote creativo, pide a CONVRT Studio que relacione los entregables acordados con tus emplazamientos, idiomas y plan de pruebas.
+Antes de [encargar tu próximo lote creativo](/es/ugc-video-agency), pide a CONVRT Studio que relacione los entregables acordados con tus emplazamientos, idiomas y plan de pruebas.
 
 ## Fuentes
 

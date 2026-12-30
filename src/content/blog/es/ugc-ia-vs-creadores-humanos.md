@@ -46,7 +46,7 @@ El informe de IAB sobre publicidad en vídeo digital de julio de 2026 indica que
 
 El informe también prevé que la IA generativa contribuya a aproximadamente un tercio de las piezas publicitarias durante 2026.
 
-Estas cifras demuestran una adopción creciente.
+Estas cifras demuestran [una adopción creciente](/es/blog/estadisticas-publicidad-video-2026).
 
 No demuestran que los vídeos con creadores totalmente sintéticos superen en rendimiento a los anuncios protagonizados por personas reales.
 

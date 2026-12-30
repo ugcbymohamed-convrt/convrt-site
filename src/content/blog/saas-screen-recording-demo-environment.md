@@ -20,7 +20,7 @@ faq:
     a: "Identify the screens that are likely to change and capture them as separate clips. Keep the approved script and screen map so that a later update can replace the affected sequence without requiring a new narrative."
 ---
 
-A beautiful script can fail during filming if the product team supplies an empty account, an unstable test environment or a dashboard containing real customer information. Preparing a SaaS screen recording is a product and production task, not just a matter of pressing the record button. A clear demo environment lets the editor focus on explaining the workflow rather than repairing preventable mistakes.
+A beautiful script can fail during filming if the product team supplies an empty account, an unstable test environment or a dashboard containing real customer information. Preparing a SaaS screen recording is [a product and production task](/blog/saas-demo-diy-vs-specialist-production), not just a matter of pressing the record button. A clear demo environment lets the editor focus on explaining the workflow rather than repairing preventable mistakes.
 
 ## Decide what the recording must prove
 

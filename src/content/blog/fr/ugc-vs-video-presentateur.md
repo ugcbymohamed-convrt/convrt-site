@@ -30,7 +30,7 @@ Aucune de ces appellations ne garantit un témoignage indépendant. Si la person
 | Tâche habituelle | Montrer l’usage en situation familière | Expliquer un produit, service ou offre |
 | Prise de parole | Conversationnelle, avec actions visuelles | Présentation verbale claire et cohérente |
 | Casting | Adéquation au produit et crédibilité | Communication et connaissance du sujet |
-| Visuels | Manipulation du produit et scènes de vie | Présentateur, schémas, écran ou plans d’illustration |
+| Visuels | [Manipulation du produit et scènes de vie](/fr/blog/publicites-ugc-sans-visage) | Présentateur, schémas, écran ou plans d’illustration |
 | Priorité de validation | Naturel et démonstration fidèle | Précision, rythme et exactitude |
 
 Il s’agit d’usages typiques, pas de catégories rigides. Un fondateur peut présenter dans un style informel, et un créateur peut réaliser une démonstration techniquement précise. Auditionnez les talents sur la tâche réelle au lieu de supposer qu’un style garantit des résultats.

@@ -33,7 +33,7 @@ An organic post with [high views may attract viewers outside your commercial aud
 
 ## Reuse the production session, not necessarily the final edit
 
-Imagine an illustrative shoot for a brand selling a desk accessory. Record a useful tutorial about organising cables for organic publishing. In the same session capture the specific product installation, a close-up of its mechanism and three alternative advertising openings. The organic video can teach a complete task; the ad can demonstrate why this particular product may be relevant and offer an appropriate next step.
+Imagine an illustrative shoot for a brand selling a desk accessory. Record a useful tutorial about organising cables for organic publishing. [In the same session](/blog/plan-month-reels-one-filming-day) capture the specific product installation, a close-up of its mechanism and three alternative advertising openings. The organic video can teach a complete task; the ad can demonstrate why this particular product may be relevant and offer an appropriate next step.
 
 Keep a shot log so you know which material belongs to each concept. Record clean product footage without watermarks or [embedded music](/blog/music-licensing-for-video-ads) when it may be licensed for multiple destinations. Capture each opening separately, and plan text and cropping for the intended placements. Avoid a repetitive profile full of near-identical variants when the organic series is supposed to cover different questions.
 

@@ -88,7 +88,7 @@ The first expresses enthusiasm. The second introduces a specific problem and an 
 
 Imagine your product looks excellent, but customers worry that it's difficult to use. Your advertising focuses entirely on its appearance. The video may generate interest, but it doesn't resolve the issue preventing people from buying.
 
-Different products have different objections. For an e-commerce brand, customers may question durability, compatibility, delivery or value for money. For SaaS, they may worry about setup, integration or switching from their current solution. For a service business, they may need [reassurance about process, deliverables or expertise](/blog/what-to-film-service-business-video-ads).
+Different products have different objections. For an e-commerce brand, customers may question durability, compatibility, delivery or value for money. For SaaS, they may worry about setup, integration or [switching from their current solution](/blog/software-migration-demo-video). For a service business, they may need [reassurance about process, deliverables or expertise](/blog/what-to-film-service-business-video-ads).
 
 ### What to test
 

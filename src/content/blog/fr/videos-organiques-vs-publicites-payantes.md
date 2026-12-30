@@ -33,7 +33,7 @@ Une publication organique [très vue peut attirer des personnes hors de votre ci
 
 ## Réutilisez le tournage, pas nécessairement le montage final
 
-Imaginez un tournage illustratif pour une marque d’accessoires de bureau. Filmez un tutoriel utile sur l’organisation des câbles pour une publication organique. Dans la même session, capturez l’installation du produit, un gros plan du mécanisme et trois accroches publicitaires alternatives. La vidéo organique peut enseigner une tâche complète ; la publicité peut montrer pourquoi le produit particulier est pertinent et proposer une prochaine étape adaptée.
+Imaginez un tournage illustratif pour une marque d’accessoires de bureau. Filmez un tutoriel utile sur l’organisation des câbles pour une publication organique. [Dans la même session](/fr/blog/planifier-mois-reels-journee-tournage), capturez l’installation du produit, un gros plan du mécanisme et trois accroches publicitaires alternatives. La vidéo organique peut enseigner une tâche complète ; la publicité peut montrer pourquoi le produit particulier est pertinent et proposer une prochaine étape adaptée.
 
 Tenez un registre des plans pour savoir quels éléments appartiennent à chaque concept. Filmez des plans propres du produit sans filigrane ni [musique intégrée](/fr/blog/licences-musique-publicites-video) lorsqu’ils peuvent être licenciés pour plusieurs destinations. Enregistrez séparément les accroches et prévoyez textes et recadrages pour les emplacements. Évitez un profil répétitif rempli de variantes presque identiques si la série organique doit répondre à des questions différentes.
 

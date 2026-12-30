@@ -39,7 +39,7 @@ Le rôle de l'intervenant doit être clair. Un présentateur rémunéré n'est p
 
 ## Recueillez la réflexion du fondateur une fois, puis produisez autour d'elle
 
-Demandez au fondateur un court échange enregistré sur un problème rencontré par les acheteurs, une conviction qu'il conteste et un exemple qu'il peut étayer. Extrayez son argument dans un brief de message. Un extrait du fondateur peut l'introduire, un spécialiste produit peut le démontrer et une vidéo explicative visuelle peut résumer le parcours. Préservez l'attribution lorsque vous reprenez ses propos ; n'inventez pas de citations et ne clonez pas la voix d'une personne sans autorisation.
+Demandez au fondateur [un court échange enregistré](/fr/blog/processus-montage-clips-webinaires-podcasts) sur un problème rencontré par les acheteurs, une conviction qu'il conteste et un exemple qu'il peut étayer. Extrayez son argument dans un brief de message. Un extrait du fondateur peut l'introduire, un spécialiste produit peut le démontrer et une vidéo explicative visuelle peut résumer le parcours. Préservez l'attribution lorsque vous reprenez ses propos ; n'inventez pas de citations et ne clonez pas la voix d'une personne sans autorisation.
 
 ### Un test illustratif de deux semaines
 
@@ -49,7 +49,7 @@ Supposons qu'une entreprise SaaS aide des équipes opérationnelles à approuver
 
 ## Planifiez séparément l'identité et la diffusion
 
-Une page entreprise peut publier plusieurs formats même si le fondateur est indisponible. Si vous souhaitez sponsoriser la publication LinkedIn d'une personne, le [guide Thought Leader Ads de LinkedIn](https://business.linkedin.com/advertise/ads/sponsored-content/thought-leader-ads) décrit les publications éligibles de membres et l'autorisation de l'auteur. Cela diffère de la publication d'une vidéo de marque ; confirmez l'éligibilité et le consentement avant de planifier une diffusion payante.
+[Une page entreprise peut publier plusieurs formats](/fr/blog/linkedin-video-profil-fondateur-ou-page-entreprise) même si le fondateur est indisponible. Si vous souhaitez sponsoriser la publication LinkedIn d'une personne, le [guide Thought Leader Ads de LinkedIn](https://business.linkedin.com/advertise/ads/sponsored-content/thought-leader-ads) décrit les publications éligibles de membres et l'autorisation de l'auteur. Cela diffère de la publication d'une vidéo de marque ; confirmez l'éligibilité et le consentement avant de planifier une diffusion payante.
 
 Pour distinguer les rôles de créateur et de présentateur, consultez [UGC ou vidéo avec présentateur](/fr/blog/ugc-vs-video-presentateur).
 

@@ -39,7 +39,7 @@ Evita repetir toda la introducción en cada vídeo. Mantén el producto reconoci
 
 ## Haz que cada pieza se entienda por sí sola
 
-Algunos espectadores pueden saltarse un anuncio anterior, recordar solo una parte o ver el vídeo en otra campaña. Una pieza conectada debe seguir identificando a la marca o el producto, plantear la situación y transmitir un mensaje coherente por sí sola. Evita empezar con «como viste ayer» o esperar que el espectador recuerde una afirmación sin explicación.
+Algunos espectadores [pueden saltarse un anuncio anterior](/es/blog/cuando-mostrar-marca-anuncio-youtube-saltable), recordar solo una parte o ver el vídeo en otra campaña. Una pieza conectada debe seguir identificando a la marca o el producto, plantear la situación y transmitir un mensaje coherente por sí sola. Evita empezar con «como viste ayer» o esperar que el espectador recuerde una afirmación sin explicación.
 
 Incluye en cada guion una señal de marca común, una representación coherente del producto y un siguiente paso claro. Escribe las aclaraciones y condiciones necesarias en la pieza correspondiente, en lugar de ocultarlas en otro paso.
 

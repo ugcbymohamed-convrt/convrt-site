@@ -59,7 +59,7 @@ Use a specific, truthful qualitative account or show a permitted workflow. Do no
 
 Only if the permissions, commercial arrangements and applicable rules cover that use. Check separately before distribution.
 
-If your brand has genuine customer evidence but needs help turning it into clear video creative, discuss the available footage and approval boundaries with CONVRT Studio before filming.
+If your brand has genuine customer evidence but needs help [turning it into clear video creative](/ugc-video-agency), discuss the available footage and approval boundaries with CONVRT Studio before filming.
 
 ## Sources
 

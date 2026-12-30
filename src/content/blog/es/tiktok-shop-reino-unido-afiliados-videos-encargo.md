@@ -137,7 +137,7 @@ Con igual volumen de pedidos válidos, la diferencia de costes fijos es 700 € 
 
 Con 60 pedidos, por ejemplo, la contribución común es 60 × 18 € = 1.080 €. Resta los costes aplicables de la campaña. Si difieren los costes de medios, reembolsos u otros cargos variables, vuelve a calcular con los importes reales. Si el creador genera más o menos pedidos válidos, la comparación a igual volumen ya no describe los resultados observados.
 
-Ambas modalidades pueden combinar comisiones y pagos fijos de maneras distintas. Introduce el acuerdo real en la hoja de cálculo en vez de tratar esas columnas como condiciones predeterminadas de la plataforma. Lo importante es la contribución que queda después de la campaña, no qué honorario individual parece más barato.
+Ambas modalidades pueden combinar [comisiones y pagos fijos](/es/blog/tarifa-fija-creador-ugc-vs-bonus-rendimiento) de maneras distintas. Introduce el acuerdo real en la hoja de cálculo en vez de tratar esas columnas como condiciones predeterminadas de la plataforma. Lo importante es la contribución que queda después de la campaña, no qué honorario individual parece más barato.
 
 ## Haz una pequeña comparación comercial antes de ampliar la inversión
 

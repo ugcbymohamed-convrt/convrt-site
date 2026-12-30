@@ -20,7 +20,7 @@ faq:
     a: "Identifica las pantallas que probablemente cambien y grábalas en clips independientes. Conserva el guion y el mapa de pantallas aprobados para que una actualización pueda sustituir la secuencia afectada sin rehacer toda la narrativa."
 ---
 
-Un buen guion puede fracasar durante el rodaje si el equipo de producto proporciona una cuenta vacía, un entorno de pruebas inestable o un panel con datos reales de clientes. Preparar una grabación de pantalla SaaS es una tarea de producto y producción, no solo pulsar grabar. Un entorno demo claro permite que el editor se centre en explicar el flujo en lugar de reparar errores evitables.
+Un buen guion puede fracasar durante el rodaje si el equipo de producto proporciona una cuenta vacía, un entorno de pruebas inestable o un panel con datos reales de clientes. Preparar una grabación de pantalla SaaS es [una tarea de producto y producción](/es/blog/demo-saas-interna-o-especialista), no solo pulsar grabar. Un entorno demo claro permite que el editor se centre en explicar el flujo en lugar de reparar errores evitables.
 
 ## Decide qué debe demostrar la grabación
 

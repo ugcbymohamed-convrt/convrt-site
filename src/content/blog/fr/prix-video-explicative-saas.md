@@ -26,7 +26,7 @@ Imaginons une application de rendez-vous qui achemine une demande, confirme la d
 | Format | Devis de base illustratif | Travail principal |
 |---|---:|---|
 | Capture d'écran vidéo | 1 500 £ | Environnement de démo, capture, narration et montage |
-| Présentateur et écran | 2 500 £ | Casting, tournage, capture et montage |
+| [Présentateur et écran](/fr/blog/demo-saas-presentateur-ou-voix-off) | 2 500 £ | Casting, tournage, capture et montage |
 | Animation sur mesure | 4 500 £ | Storyboard, créations originales, animation et son |
 
 Ce tableau est un exemple hypothétique d'achat, pas des prix observés ni la preuve qu'un style coûte toujours plus cher. Une capture complexe peut coûter davantage qu'une animation simple ; un présentateur peut nécessiter une direction technique spécialisée.

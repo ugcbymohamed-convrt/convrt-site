@@ -41,7 +41,7 @@ These are planning examples, not mandatory timings. A kitchen organiser might ne
 
 ## Film for cutdowns instead of cutting randomly
 
-Write a modular script: opening, product proof, optional explanation and close. Record transitions that allow each block to stand alone. Capture a clean product shot that works when a longer presenter passage is removed. If you want a six-second cut as well as a thirty-second version, storyboard both before filming rather than expecting the editor to rescue a single long recording.
+Write a modular script: opening, product proof, optional explanation and close. Record transitions that allow each block to stand alone. Capture a clean product shot that works when a longer presenter passage is removed. If you want a six-second cut as well as a thirty-second version, storyboard both before filming rather than expecting the editor to [rescue a single long recording](/blog/saas-demo-to-three-video-ads).
 
 For a fictional stain-removing product, the short cut could show the application and the observed result under stated test conditions. The longer cut could explain preparation, suitable surfaces and limitations. Do not imply that the demonstration applies to every stain or material. If the necessary context cannot fit, choose another message for the shorter version.
 

@@ -43,7 +43,7 @@ For an illustrative UK budgeting app entering Spain, start with terminology that
 
 If still images explain the core task, improve them first. If motion clarifies a process, such as categorising a transaction or completing a setup flow, a preview may be useful. Apple's [review guidelines, section 2.3.4](https://developer.apple.com/app-store/review/guidelines/) require previews to use screen captures of the actual app, with explanatory narration or overlays permitted. Do not repurpose a creator advertisement as an App Store preview without checking the rules.
 
-For an Arabic localisation, check right-to-left layout on the real device, text wrapping and mixed Arabic and Latin labels. Ask a native reviewer to confirm the language and screenshots, not merely the subtitle file.
+For an Arabic localisation, check [right-to-left layout](/blog/arabic-app-demo-right-to-left-filming) on the real device, text wrapping and mixed Arabic and Latin labels. Ask a native reviewer to confirm the language and screenshots, not merely the subtitle file.
 
 ## Measure the step that you changed
 

@@ -33,7 +33,7 @@ Una publicación orgánica con [muchas vistas puede atraer a personas ajenas al 
 
 ## Reutiliza el rodaje, no necesariamente la edición final
 
-Imagina un rodaje ilustrativo para una marca de accesorios de escritorio. Graba un tutorial útil sobre organización de cables para publicación orgánica. En la misma sesión, captura la instalación del producto concreto, un detalle de su mecanismo y tres aperturas publicitarias alternativas. El vídeo orgánico puede enseñar una tarea completa; el anuncio puede demostrar por qué ese producto puede ser relevante y ofrecer un siguiente paso adecuado.
+Imagina un rodaje ilustrativo para una marca de accesorios de escritorio. Graba un tutorial útil sobre organización de cables para publicación orgánica. [En la misma sesión](/es/blog/planificar-mes-reels-un-dia-rodaje), captura la instalación del producto concreto, un detalle de su mecanismo y tres aperturas publicitarias alternativas. El vídeo orgánico puede enseñar una tarea completa; el anuncio puede demostrar por qué ese producto puede ser relevante y ofrecer un siguiente paso adecuado.
 
 Mantén un registro de planos para saber qué material corresponde a cada concepto. Graba recursos limpios del producto sin marcas de agua ni [música incrustada](/es/blog/licencias-musica-anuncios-video) cuando puedan licenciarse para varios destinos. Registra las aperturas por separado y planifica textos y recortes para los emplazamientos previstos. Evita un perfil repetitivo repleto de variantes casi idénticas si la serie orgánica pretende responder distintas preguntas.
 

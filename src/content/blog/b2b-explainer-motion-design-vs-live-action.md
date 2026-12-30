@@ -23,7 +23,7 @@ Motion design means animated graphics, illustration or typography; live action m
 
 Motion design is useful when the process itself is invisible: data moving between systems, a work order travelling through departments, or a complex relationship between teams. An animated sequence can simplify the picture without asking viewers to study a real interface. Keep the sequence faithful to the actual workflow and label conceptual illustrations rather than passing them off as product screens.
 
-Live action is useful when the buyer needs to see something that exists in the real world: an engineer inspecting a machine, the condition of a facility, or how a team interacts with a customer. Real footage is not automatically proof; what is filmed must be representative, and any claimed qualification or result must be verified separately.
+Live action is useful when the buyer needs to see something that exists in the real world: [an engineer inspecting a machine](/blog/manufacturer-b2b-video-what-to-film), the condition of a facility, or how a team interacts with a customer. Real footage is not automatically proof; what is filmed must be representative, and any claimed qualification or result must be verified separately.
 
 ### Two real French format references
 

@@ -20,7 +20,7 @@ faq:
     a: "Identifiez les écrans susceptibles de changer et capturez-les sous forme de clips distincts. Conservez le script et la cartographie des écrans validés afin qu’une mise à jour puisse remplacer la séquence concernée sans refaire tout le récit."
 ---
 
-Un excellent script peut échouer au tournage si l’équipe produit fournit un compte vide, un environnement de test instable ou un tableau de bord contenant des informations de vrais clients. Préparer une capture vidéo SaaS relève autant du produit que de la production, et ne consiste pas simplement à lancer l’enregistrement. Un environnement de démonstration bien préparé permet au monteur de se concentrer sur l’explication du parcours au lieu de corriger des erreurs évitables.
+Un excellent script peut échouer au tournage si l’équipe produit fournit un compte vide, un environnement de test instable ou un tableau de bord contenant des informations de vrais clients. Préparer une capture vidéo SaaS [relève autant du produit que de la production](/fr/blog/demo-saas-interne-ou-specialiste), et ne consiste pas simplement à lancer l’enregistrement. Un environnement de démonstration bien préparé permet au monteur de se concentrer sur l’explication du parcours au lieu de corriger des erreurs évitables.
 
 ## Déterminez ce que l’enregistrement doit démontrer
 

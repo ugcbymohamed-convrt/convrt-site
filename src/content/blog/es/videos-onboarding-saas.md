@@ -23,7 +23,7 @@ Acuerda con los equipos de producto y éxito del cliente qué aspecto tiene un [
 
 Elige un resultado que pueda alcanzarse con los permisos y el plan del usuario. Si una función requiere un administrador, una integración o una mejora de pago, explica ese requisito en lugar de mostrar un proceso que la mayoría de los nuevos usuarios no pueden reproducir.
 
-Utiliza las preguntas de soporte, las entrevistas de onboarding y la analítica de tu propio producto para priorizar tareas. Una pregunta recurrente de soporte es una pista de investigación útil, no una prueba de que un vídeo resolverá el problema de usabilidad subyacente. Corrige también las dificultades evitables de la interfaz.
+Utiliza [las preguntas de soporte](/es/blog/priorizar-preguntas-soporte-tutoriales-video), las entrevistas de onboarding y la analítica de tu propio producto para priorizar tareas. Una pregunta recurrente de soporte es una pista de investigación útil, no una prueba de que un vídeo resolverá el problema de usabilidad subyacente. Corrige también las dificultades evitables de la interfaz.
 
 ## Encarga una biblioteca, no un único recorrido largo
 

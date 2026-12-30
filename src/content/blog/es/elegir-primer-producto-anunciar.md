@@ -21,7 +21,7 @@ Si tu tienda solo vende dos productos, puede resultar tentador dividir por igual
 
 Calcula la contribución prevista por pedido antes de publicidad: precio neto de venta menos coste del producto, preparación y envío, comisiones de pago y una provisión razonable para devoluciones y otros costes variables. Excluye el IVA o los impuestos equivalentes que no sean ingresos. Es una estimación de planificación, no lo mismo que el beneficio contable.
 
-Los informes de beneficios de Shopify pueden ayudar a conocer costes y márgenes brutos cuando se han introducido los costes pertinentes. Los de inventario también permiten evaluar las existencias. Comprueba por separado la cantidad realmente disponible para vender y el plazo de reposición; no todas las unidades existentes están disponibles para nuevos pedidos.
+Los informes de beneficios de Shopify pueden ayudar a conocer costes y márgenes brutos cuando se han introducido los costes pertinentes. Los de inventario también permiten evaluar las existencias. Comprueba por separado la cantidad realmente disponible para vender y el plazo de reposición; [no todas las unidades existentes están disponibles para nuevos pedidos](/es/blog/producto-agotado-reutilizar-anuncios-video).
 
 | Cifra ilustrativa | Producto A | Producto B |
 | --- | --- | --- |

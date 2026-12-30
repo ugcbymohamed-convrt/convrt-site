@@ -41,7 +41,7 @@ Presupuesto ilustrativo total de producción: 2.320 UP. Si un creador de árabe 
 
 ## Pide un presupuesto desglosado por entregables
 
-Especifica número de conceptos, versiones, mercados, formatos y hablantes nativos. Pregunta qué incluye el montaje base, quién aprueba las afirmaciones en cada idioma, si se entregan los archivos fuente y qué derechos de uso tiene cada versión. Registra el inicio y fin del uso publicitario de pago y los permisos opcionales de publicidad desde cuentas de creadores. Confirma si se pueden revisar por separado las voces, los subtítulos y los gráficos cuando cambie la oferta. Para árabe, comprueba el dialecto, la composición de derecha a izquierda y la legibilidad de cifras; para España y Francia, la terminología y las condiciones locales de la oferta.
+Especifica número de conceptos, versiones, mercados, formatos y hablantes nativos. Pregunta qué incluye el montaje base, quién aprueba las afirmaciones en cada idioma, si se entregan los archivos fuente y qué derechos de uso tiene cada versión. Registra el inicio y fin del uso publicitario de pago y los permisos opcionales de publicidad desde cuentas de creadores. Confirma si se pueden revisar por separado las voces, los subtítulos y los gráficos cuando cambie la oferta. Para árabe, [comprueba el dialecto](/es/blog/anuncios-video-arabe-saudi-dialectal-o-estandar), la composición de derecha a izquierda y la legibilidad de cifras; para España y Francia, la terminología y las condiciones locales de la oferta.
 
 Para organizar el proceso general de adaptación, consulta nuestra [guía de anuncios UGC multilingües](/es/blog/anuncios-ugc-multilingues).
 

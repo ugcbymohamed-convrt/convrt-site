@@ -140,7 +140,7 @@ Cada producto tiene objeciones distintas.
 
 En e-commerce, pueden surgir preguntas sobre durabilidad, compatibilidad, entrega o relación calidad-precio.
 
-En SaaS, quizá preocupen la configuración, las integraciones o la dificultad de cambiar desde la solución actual.
+En SaaS, quizá preocupen la configuración, las integraciones o la dificultad de [cambiar desde la solución actual](/es/blog/video-demo-migracion-software).
 
 En servicios, los clientes pueden necesitar [confianza en el proceso, los entregables o la experiencia del proveedor](/es/blog/que-grabar-anuncios-empresa-servicios).
 

@@ -76,7 +76,7 @@ Give your production team a scene register, rather than one script containing al
 | Delivery cutoff card | Design editable text area | Deadline, city coverage or capacity changes |
 | Collection or alternative fulfilment | Film only an actual available service | Branch, hours or collection service change |
 
-Capture clean versions without seasonal text, clean narration takes, room tone and close-ups that leave space for Arabic captions. For a vertical deliverable, check caption placement on a phone in the intended placement rather than relying on an editing monitor. Keep the final approved product reference next to the shot list so the filmed items can be checked against the listing.
+Capture clean versions without seasonal text, clean narration takes, room tone and close-ups that leave space for Arabic captions. For a vertical deliverable, [check caption placement on a phone](/blog/first-snapchat-ad-saudi-brand-shot-list) in the intended placement rather than relying on an editing monitor. Keep the final approved product reference next to the shot list so the filmed items can be checked against the listing.
 
 This is more specific than a general [product-launch video plan](https://www.convrt.studio/blog/product-launch-video-campaign): the seasonal master needs an expiry rule for claims that depend on the fulfilment operation, even when the underlying product remains unchanged.
 

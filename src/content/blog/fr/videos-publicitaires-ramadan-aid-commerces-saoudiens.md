@@ -76,7 +76,7 @@ Plutôt qu’un script contenant toutes les conditions commerciales, transmettez
 | Écran de date limite | Prévoir une zone de texte modifiable | L’échéance, la couverture géographique ou la capacité changent |
 | Retrait ou autre mode de remise | Filmer uniquement un service existant | Le point de vente, ses horaires ou son service changent |
 
-Conservez des versions sans texte saisonnier, des prises de voix propres, une ambiance sonore du lieu et des gros plans laissant suffisamment de place aux sous-titres arabes. Pour un format vertical, vérifiez l’emplacement des textes sur un téléphone, dans le placement publicitaire prévu, plutôt que de vous fier uniquement à l’écran de montage. Gardez la référence produit finale validée à côté de la liste des plans pour vérifier que les articles filmés correspondent bien à la fiche de vente.
+Conservez des versions sans texte saisonnier, des prises de voix propres, une ambiance sonore du lieu et des gros plans laissant suffisamment de place aux sous-titres arabes. Pour un format vertical, [vérifiez l’emplacement des textes sur un téléphone](/fr/blog/premiere-publicite-snapchat-arabie-saoudite), dans le placement publicitaire prévu, plutôt que de vous fier uniquement à l’écran de montage. Gardez la référence produit finale validée à côté de la liste des plans pour vérifier que les articles filmés correspondent bien à la fiche de vente.
 
 Ce travail va au-delà d’un [plan vidéo général de lancement de produit](https://www.convrt.studio/fr/blog/campagne-video-lancement-produit) : chaque affirmation qui dépend de la logistique saisonnière doit avoir sa propre règle d’expiration, même si le produit lui-même ne change pas.
 

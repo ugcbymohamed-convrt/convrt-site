@@ -46,7 +46,7 @@ Le rapport de juillet 2026 de l’IAB sur la publicité vidéo numérique indiqu
 
 Le rapport prévoit également que l’IA générative contribuera à la création d’environ un tiers des contenus publicitaires en 2026.
 
-Ces chiffres témoignent d’une adoption croissante.
+Ces chiffres témoignent d’[une adoption croissante](/fr/blog/statistiques-publicite-video-2026).
 
 Ils ne démontrent pas que les vidéos mettant en scène des créateurs entièrement synthétiques surpassent les publicités réalisées avec des personnes réelles.
 

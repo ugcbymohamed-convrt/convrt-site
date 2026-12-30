@@ -74,7 +74,7 @@ Esta distinción es importante porque una marca puede producir decenas de piezas
 
 Antes de escribir los guiones, identifica los motivos por los que las personas compran tu producto y las objeciones que les impiden hacerlo.
 
-Entre las fuentes de investigación útiles se encuentran las [reseñas de clientes](/es/blog/convertir-resenas-clientes-conceptos-video-publicitario), las conversaciones con atención al cliente, las llamadas comerciales, las consultas de búsqueda, los anuncios de la competencia y los debates relevantes en comunidades online.
+Entre las fuentes de investigación útiles se encuentran las [reseñas de clientes](/es/blog/convertir-resenas-clientes-conceptos-video-publicitario), las conversaciones con atención al cliente, las llamadas comerciales, las consultas de búsqueda, [los anuncios de la competencia](/es/blog/biblioteca-anuncios-meta-analisis-video-competidores) y los debates relevantes en comunidades online.
 
 Un documento de investigación útil clasifica las observaciones sobre los clientes en cuatro categorías:
 

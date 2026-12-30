@@ -46,7 +46,7 @@ Normalmente, prioriza la comprensión del producto frente a la explicación deta
 
 Los vídeos explicativos pueden utilizar:
 
-- Animación y motion graphics.
+- [Animación y motion graphics](/es/blog/video-explicativo-b2b-motion-graphics-rodaje).
 - Presentadores reales.
 - Elementos visuales de la interfaz del producto.
 - Narración mediante voz en off.

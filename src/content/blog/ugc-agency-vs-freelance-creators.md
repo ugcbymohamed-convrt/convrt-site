@@ -28,7 +28,7 @@ At first glance, hiring creators directly appears to be the more economical opti
 
 But the two approaches often involve different responsibilities. A creator may be responsible for filming and editing, while an agency may also manage creative research, scripting, casting, production coordination and quality control.
 
-The right decision depends on which capabilities your business already has internally.
+The right decision depends on [which capabilities your business already has internally](/blog/in-house-creative-team-vs-ugc-agency).
 
 ## What does a freelance UGC creator do?
 

@@ -127,7 +127,7 @@ The observed hypothetical difference is 60 additional orders at equal exposure, 
 
 This accounting does not prove a causal effect or predict a later rollout. Even a well-designed experiment needs an appropriate sample size, uncertainty estimates, reliable assignment and enough time for returns and cancellations to mature. If the test window is too short or there are too few outcomes, report an inconclusive finding rather than selecting whichever page has the higher point estimate. Avoid projecting the same difference across future traffic if the product, audience or offer changes.
 
-The experiment also helps you separate the cost decision from intermediate creative indicators. Video starts, completion rates and product-page interactions can suggest where to investigate, but the business case depends on contribution from the target orders. A video may be useful for support or wholesale conversations as well; measure those benefits separately instead of assigning the same sale to several channels.
+The experiment also helps you separate the cost decision from intermediate creative indicators. Video starts, completion rates and product-page interactions can suggest where to investigate, but the business case depends on contribution from the target orders. A video may be useful for support or [wholesale conversations](/blog/wholesale-collection-video-retail-buyers) as well; measure those benefits separately instead of assigning the same sale to several channels.
 
 For a broader approach to comparing creative treatments, see [our creative testing playbook](https://www.convrt.studio/blog/creative-testing-playbook).
 

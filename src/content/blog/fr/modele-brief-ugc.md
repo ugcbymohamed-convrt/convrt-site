@@ -99,7 +99,7 @@ Le créateur comprend mieux pourquoi le produit compte.
 
 Chaque concept doit reposer sur un message de fond clair.
 
-Une publicité de soins de la peau pourrait montrer que le produit simplifie une routine matinale compliquée.
+[Une publicité de soins de la peau](/fr/blog/brief-ugc-cosmetique-protection-solaire-maquillage) pourrait montrer que le produit simplifie une routine matinale compliquée.
 
 Une publicité SaaS pourrait montrer comment le logiciel réduit les tâches administratives répétitives.
 

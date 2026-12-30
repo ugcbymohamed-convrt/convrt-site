@@ -59,7 +59,7 @@ Utilisez un récit qualitatif précis et sincère ou montrez un processus autori
 
 Uniquement si les autorisations, les accords commerciaux et les règles applicables couvrent cet usage. Vérifiez-le séparément avant la diffusion.
 
-Si votre marque dispose de véritables preuves clients mais souhaite les transformer en créations vidéo claires, discutez des images disponibles et des limites de validation avec CONVRT Studio avant de filmer.
+Si votre marque dispose de véritables preuves clients mais souhaite [les transformer en créations vidéo claires](/fr/ugc-video-agency), discutez des images disponibles et des limites de validation avec CONVRT Studio avant de filmer.
 
 ## Sources
 

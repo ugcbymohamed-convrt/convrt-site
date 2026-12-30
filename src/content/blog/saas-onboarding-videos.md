@@ -23,7 +23,7 @@ Agree with your product and customer success teams what a [useful first result](
 
 Choose a result that is achievable with the user's permissions and plan. If a feature requires an administrator, integration or paid upgrade, explain that prerequisite rather than showing a workflow that most new users cannot reproduce.
 
-Use support questions, onboarding interviews and your own product analytics to prioritise tasks. A repeated support question is a useful research lead, not proof that a video will solve the underlying usability problem. Fix avoidable friction in the interface as well.
+Use [support questions](/blog/support-question-video-tutorial-prioritisation), onboarding interviews and your own product analytics to prioritise tasks. A repeated support question is a useful research lead, not proof that a video will solve the underlying usability problem. Fix avoidable friction in the interface as well.
 
 ## Commission a library, not one long tour
 

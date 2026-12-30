@@ -137,7 +137,7 @@ Voici une comparaison volontairement simplifiée pour notre pochette fictive. Le
 
 À 60 commandes, par exemple, la contribution commune des commandes est de 60 × 18 € = 1 080 €. Déduisez ensuite les coûts propres à chaque campagne. Si les dépenses média, les remboursements ou les charges variables diffèrent, refaites le calcul avec les montants réels. Si le créateur génère davantage ou moins de commandes éligibles, la comparaison à volume égal ne décrit plus les résultats observés.
 
-Les deux modèles peuvent aussi combiner commissions et forfaits de différentes façons. Renseignez l’accord réel dans le tableau au lieu de prendre ces colonnes pour les conditions standard de la plateforme. La question essentielle est la contribution qui reste après la campagne, pas le poste de coût qui paraît le moins cher.
+Les deux modèles peuvent aussi combiner [commissions et forfaits](/fr/blog/remuneration-createur-ugc-forfait-prime-performance) de différentes façons. Renseignez l’accord réel dans le tableau au lieu de prendre ces colonnes pour les conditions standard de la plateforme. La question essentielle est la contribution qui reste après la campagne, pas le poste de coût qui paraît le moins cher.
 
 ## Réaliser une petite comparaison commerciale avant d’investir davantage
 

@@ -39,7 +39,7 @@ The speaker's role should be clear. A hired presenter is not a customer, and a s
 
 ## Capture the founder's thinking once, then produce around it
 
-Ask the founder for a short recorded conversation about one problem buyers face, a belief they disagree with and an example they can substantiate. Extract the argument into a message brief. A founder clip can introduce it, a product specialist can demonstrate it, and a separate visual explainer can summarise the workflow. Preserve attribution when using a founder's words; do not invent quotations or clone a person's voice without permission.
+Ask the founder for [a short recorded conversation](/blog/webinar-podcast-clipping-workflow) about one problem buyers face, a belief they disagree with and an example they can substantiate. Extract the argument into a message brief. A founder clip can introduce it, a product specialist can demonstrate it, and a separate visual explainer can summarise the workflow. Preserve attribution when using a founder's words; do not invent quotations or clone a person's voice without permission.
 
 ### A two-week illustrative test
 
@@ -49,7 +49,7 @@ Assess meaningful replies from relevant job roles, qualified website visits, dem
 
 ## Plan identity and distribution separately
 
-A company page may publish several formats even when the founder is not available. If you want to sponsor an individual's LinkedIn post, [LinkedIn's Thought Leader Ads guidance](https://business.linkedin.com/advertise/ads/sponsored-content/thought-leader-ads) describes eligible member posts and author permission. This is different from publishing a brand video; confirm eligibility and consent before planning paid distribution.
+[A company page may publish several formats](/blog/linkedin-video-founder-profile-vs-company-page) even when the founder is not available. If you want to sponsor an individual's LinkedIn post, [LinkedIn's Thought Leader Ads guidance](https://business.linkedin.com/advertise/ads/sponsored-content/thought-leader-ads) describes eligible member posts and author permission. This is different from publishing a brand video; confirm eligibility and consent before planning paid distribution.
 
 For the distinction between creator and presenter roles, see [UGC versus spokesperson videos](/blog/ugc-vs-spokesperson-videos).
 

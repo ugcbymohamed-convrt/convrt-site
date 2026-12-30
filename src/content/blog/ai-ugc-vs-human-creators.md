@@ -46,7 +46,7 @@ The IAB's July 2026 digital video advertising report indicates that approximatel
 
 The report also projects that generative AI will contribute to roughly one-third of advertising assets during 2026.
 
-These figures demonstrate growing adoption.
+These figures demonstrate [growing adoption](/blog/video-advertising-statistics-2026).
 
 They do not establish that fully synthetic creator videos outperform human-led advertisements.
 

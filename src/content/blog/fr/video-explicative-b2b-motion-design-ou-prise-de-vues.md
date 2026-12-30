@@ -23,7 +23,7 @@ Le motion design désigne ici l'animation de graphismes, d'illustrations ou de t
 
 Le motion design est intéressant lorsque le processus lui-même est invisible : des données qui transitent entre systèmes, un ordre d'intervention qui circule entre services, ou une relation complexe entre équipes. Une séquence animée peut simplifier la représentation sans obliger le spectateur à étudier une interface réelle. Veillez à ce qu'elle reste fidèle au fonctionnement effectif, et identifiez les illustrations conceptuelles comme telles au lieu de les présenter comme des écrans du produit.
 
-Les prises de vues réelles sont utiles lorsque l'acheteur doit voir ce qui existe physiquement : un ingénieur qui inspecte une machine, l'état d'une installation ou la manière dont une équipe interagit avec un client. Une image réelle ne constitue pas automatiquement une preuve. La scène doit être représentative, et les qualifications ou résultats revendiqués doivent être vérifiés séparément.
+Les prises de vues réelles sont utiles lorsque l'acheteur doit voir ce qui existe physiquement : [un ingénieur qui inspecte une machine](/fr/blog/video-b2b-industrie-que-filmer), l'état d'une installation ou la manière dont une équipe interagit avec un client. Une image réelle ne constitue pas automatiquement une preuve. La scène doit être représentative, et les qualifications ou résultats revendiqués doivent être vérifiés séparément.
 
 ### Deux références françaises de formats vidéo
 

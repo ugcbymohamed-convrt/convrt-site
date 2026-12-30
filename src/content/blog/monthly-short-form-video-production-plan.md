@@ -34,7 +34,7 @@ Do the same calculation for filming, editing and publishing. The smallest capaci
 | Brand perspective | 2 | Share expertise or an approach with context |
 | Timely or experimental formats | 2 | Respond to a relevant question or test a new style |
 
-This ten-video plan is a starting hypothesis. A SaaS team might prioritise product workflows, while a retailer may need more practical buying guides. A brand with a seasonal campaign can shift the mix without increasing total output.
+This ten-video plan is a starting hypothesis. A SaaS team might prioritise product workflows, while a retailer may need more practical buying guides. A brand with [a seasonal campaign](/blog/saudi-ramadan-eid-retail-video-ads) can shift the mix without increasing total output.
 
 Record which videos are distinct original ideas and which are cutdowns, translations or alternative hooks. Posting the same original in three channels is not three new concepts. This distinction helps when [comparing monthly production quotes](/blog/monthly-reels-package-cost-spain).
 
@@ -58,7 +58,7 @@ Not as a universal rule. A reliable plan that matches your resources and audienc
 
 ### Does a monthly video package include publishing?
 
-It depends on the agreement. Compare original content counts, editing, platform adaptation, scheduling and engagement separately. CONVRT Studio's [pricing page](/pricing) distinguishes its paid creative and organic content plans. Use that comparison to discuss a realistic cadence for your brand, not to assume that more posts will guarantee growth.
+It depends on the agreement. Compare original content counts, editing, platform adaptation, scheduling and engagement separately. CONVRT Studio's [pricing page](/pricing) distinguishes its paid creative and organic content plans. Use that comparison to discuss a realistic cadence for your brand, not to assume that [more posts will guarantee growth](/blog/organic-social-content-growth-stalled-audit).
 
 ## Sources
 

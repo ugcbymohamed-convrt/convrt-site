@@ -41,7 +41,7 @@ Total illustrative production budget: 2,320 BU. If a Gulf Arabic creator must fi
 
 ## Ask for a deliverable-level quote
 
-Specify the number of concepts, versions, markets, formats and native speakers. Ask what is included in the base edit, who approves claims in each language, whether source files are supplied and which usage rights apply to each version. Record the start and end of paid usage and any optional creator-account advertising permissions. Confirm whether voice recordings, captions and graphics can be revised independently if the offer changes. For Arabic, check dialect, right-to-left layouts and number readability; for Spain and France, verify local terminology and offer conditions.
+Specify the number of concepts, versions, markets, formats and native speakers. Ask what is included in the base edit, who approves claims in each language, whether source files are supplied and which usage rights apply to each version. Record the start and end of paid usage and any optional creator-account advertising permissions. Confirm whether voice recordings, captions and graphics can be revised independently if the offer changes. For Arabic, [check dialect](/blog/saudi-video-ad-dialect-vs-standard-arabic), right-to-left layouts and number readability; for Spain and France, verify local terminology and offer conditions.
 
 For the wider adaptation workflow, see our [multilingual UGC ads guide](/blog/multilingual-ugc-ads).
 

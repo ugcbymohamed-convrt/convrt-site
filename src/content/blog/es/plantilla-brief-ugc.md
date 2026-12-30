@@ -99,7 +99,7 @@ El creador puede comprender mejor por qué el producto es relevante.
 
 Cada concepto debe tener un mensaje de fondo claro.
 
-Un anuncio de productos para el cuidado de la piel podría comunicar que el producto simplifica una rutina matinal complicada.
+[Un anuncio de productos para el cuidado de la piel](/es/blog/brief-ugc-cosmetica-protector-solar-maquillaje) podría comunicar que el producto simplifica una rutina matinal complicada.
 
 Un anuncio SaaS podría demostrar cómo el software reduce las tareas administrativas repetitivas.
 

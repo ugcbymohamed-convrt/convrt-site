@@ -43,7 +43,7 @@ Reserva material limpio, sin mensajes temporales de oferta, cuando tenga sentido
 
 ## Planifica hacia atrás desde la fecha de lanzamiento
 
-Empieza por la fecha en la que los vídeos aprobados deben llegar al equipo de medios o publicación. Reserva tiempo para muestras de producto, casting, revisión de guiones, rodaje, edición, localización, controles técnicos y aprobación final. Acuerda una alternativa si el producto definitivo no está disponible para grabar. No sugieras que un prototipo es el producto que recibirá el cliente sin aclarar esa diferencia.
+Empieza por la fecha en la que los vídeos aprobados deben llegar al equipo de medios o publicación. Reserva tiempo para muestras de producto, casting, revisión de guiones, rodaje, edición, localización, controles técnicos y aprobación final. Acuerda una alternativa si el producto definitivo no está disponible para grabar. No sugieras que [un prototipo es el producto que recibirá el cliente](/es/blog/video-kickstarter-demostracion-prototipo) sin aclarar esa diferencia.
 
 Decide quién gestiona los cambios de disponibilidad, ofertas y páginas de destino. Si cambia la fecha de lanzamiento, actualiza los materiales afectados y conserva un registro de versiones preciso. De lo contrario, un buen anuncio puede dirigir al comprador a un producto que todavía no se puede pedir.
 

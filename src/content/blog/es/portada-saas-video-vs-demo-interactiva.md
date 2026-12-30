@@ -20,7 +20,7 @@ faq:
     a: "Prueba primero un reproductor de activación voluntaria; si usas movimiento automático, ten en cuenta accesibilidad, carga y un modo claro de detenerlo. No presupongas que la interacción con reproducción automática implique interés deliberado."
 ---
 
-Tu página de inicio debe ayudar al visitante nuevo a decidir si el producto le interesa. Aquí no se trata de elegir entre un vídeo explicativo y una demo grabada: ambos son vídeos lineales. Se trata de ver una historia preparada o elegir activamente pasos dentro de un recorrido guiado. El vídeo permite controlar ritmo y contexto. La demo interactiva permite explorar una tarea. Ninguno sustituye una prueba real o una conversación comercial cuando son necesarias.
+Tu página de inicio debe ayudar al visitante nuevo a decidir si el producto le interesa. Aquí no se trata de elegir entre un vídeo explicativo y una demo grabada: ambos son vídeos lineales. Se trata de ver una historia preparada o elegir activamente pasos dentro de un recorrido guiado. El vídeo permite controlar ritmo y contexto. La demo interactiva permite explorar una tarea. Ninguno sustituye una prueba real o [una conversación comercial](/es/blog/video-demo-saas-antes-llamada-comercial) cuando son necesarias.
 
 ## Adapta el formato a la decisión del visitante
 | Pregunta del visitante | Primer formato que probar | Por qué |

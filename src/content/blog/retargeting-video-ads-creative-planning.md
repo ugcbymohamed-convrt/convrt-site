@@ -45,7 +45,7 @@ These are hypothetical concepts, not reported campaign results. For SaaS, the eq
 
 Write each script around one unresolved question. Brief the presenter to explain a relevant fact or demonstrate the real product rather than implying personal knowledge of the viewer's browsing history. A generic message such as “Not sure whether this fits your drawer?” can be useful without telling a viewer that you know which page they visited.
 
-Do not invent urgency, fabricate reviews or introduce a discount that the destination does not honour. If a new message requires proof, gather it before filming. Agree the relevant usage permissions and exclusions with your team. Whether a platform allows a particular audience or claim depends on applicable policy and circumstances; have the responsible specialist check them.
+Do not invent urgency, fabricate reviews or [introduce a discount](/blog/video-ad-discount-gift-free-shipping) that the destination does not honour. If a new message requires proof, gather it before filming. Agree the relevant usage permissions and exclusions with your team. Whether a platform allows a particular audience or claim depends on applicable policy and circumstances; have the responsible specialist check them.
 
 ## Evaluate the next decision
 

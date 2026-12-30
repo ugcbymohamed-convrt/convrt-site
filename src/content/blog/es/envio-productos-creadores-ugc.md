@@ -38,7 +38,7 @@ Un partner de producción puede coordinar la logística, pero el presupuesto deb
 
 ## Las muestras internacionales requieren sus propias comprobaciones
 
-Enviar una muestra gratuitamente no la exime automáticamente de los requisitos aduaneros. Las guías del Gobierno británico explican los pasos de la exportación y los documentos que pueden exigirse para los envíos al extranjero. Antes de enviar una muestra, confirma qué valor y descripción debes declarar según la ruta concreta. Son ejemplos británicos, no normas universales para todos los destinos.
+[Enviar una muestra gratuitamente](/es/blog/gifting-vs-ugc-remunerado-lanzamiento-producto) no la exime automáticamente de los requisitos aduaneros. Las guías del Gobierno británico explican los pasos de la exportación y los documentos que pueden exigirse para los envíos al extranjero. Antes de enviar una muestra, confirma qué valor y descripción debes declarar según la ruta concreta. Son ejemplos británicos, no normas universales para todos los destinos.
 
 Pide al transportista o a un asesor aduanero cualificado que confirme la declaración aplicable, clasificación del producto, método de envío permitido, restricciones y quién paga los gastos de importación. Los productos con baterías, líquidos o ingredientes regulados pueden requerir comprobaciones adicionales. Nunca declares muestras comerciales como regalos personales simplemente para evitar un cargo.
 

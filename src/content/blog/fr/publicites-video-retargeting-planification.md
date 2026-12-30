@@ -45,7 +45,7 @@ Ces concepts sont hypothétiques et ne représentent pas des résultats de campa
 
 Écrivez chaque script autour d’une seule question non résolue. Demandez au présentateur d’expliquer un fait pertinent ou de démontrer le produit réel, plutôt que de laisser entendre qu’il connaît personnellement l’historique de navigation du spectateur. Un message générique tel que « Vous vous demandez si cela tient dans votre tiroir ? » peut aider sans dire au spectateur que vous savez quelle page il a visitée.
 
-N’inventez ni urgence ni avis, et ne proposez pas une remise que la destination n’honore pas. Si un message nécessite une preuve, recueillez-la avant de filmer. Convenez des permissions d’utilisation et exclusions pertinentes avec votre équipe. L’autorisation d’une audience ou d’une allégation dépend des règles applicables et des circonstances ; faites-les vérifier par le spécialiste responsable.
+N’inventez ni urgence ni avis, et ne [proposez pas une remise](/fr/blog/publicite-video-remise-cadeau-livraison-gratuite) que la destination n’honore pas. Si un message nécessite une preuve, recueillez-la avant de filmer. Convenez des permissions d’utilisation et exclusions pertinentes avec votre équipe. L’autorisation d’une audience ou d’une allégation dépend des règles applicables et des circonstances ; faites-les vérifier par le spécialiste responsable.
 
 ## Évaluez la prochaine décision
 

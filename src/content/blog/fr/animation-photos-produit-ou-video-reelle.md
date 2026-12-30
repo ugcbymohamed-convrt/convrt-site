@@ -15,7 +15,7 @@ seoTitle: "Animation de photos produit ou vidéo réelle | CONVRT Studio"
 metaDescription: "Choisissez entre animation de photos de catalogue et tournage réel à l'aide d'une grille de vérification de la fidélité pour le e-commerce."
 ---
 
-Une photo de catalogue peut devenir un visuel animé utile sans nouveau tournage. Mais la décision change quand l'acheteur doit comprendre le fonctionnement, le toucher ou la taille du produit. Le mouvement n'est pas automatiquement une preuve. Déterminez ce que la vidéo doit démontrer avant de choisir un procédé d'animation.
+Une photo de catalogue peut devenir un visuel animé utile [sans nouveau tournage](/fr/blog/rentabilite-video-produit-professionnelle-shopify). Mais la décision change quand l'acheteur doit comprendre le fonctionnement, le toucher ou la taille du produit. Le mouvement n'est pas automatiquement une preuve. Déterminez ce que la vidéo doit démontrer avant de choisir un procédé d'animation.
 
 ## Distinguez mouvement décoratif et preuve produit
 

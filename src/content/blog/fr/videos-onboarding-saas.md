@@ -23,7 +23,7 @@ Définissez avec les équipes produit et réussite client ce qu'est un [premier 
 
 Choisissez un résultat réalisable avec les droits et l'abonnement de l'utilisateur. Si une fonctionnalité exige un administrateur, une intégration ou une offre payante supérieure, expliquez ce prérequis plutôt que de montrer un parcours que la plupart des nouveaux utilisateurs ne peuvent pas reproduire.
 
-Utilisez les questions au support, les entretiens d'onboarding et vos propres données d'utilisation pour hiérarchiser les tâches. Une question fréquente au support est une piste de recherche, pas une preuve qu'une vidéo résoudra le problème d'ergonomie sous-jacent. Corrigez également les frictions évitables de l'interface.
+Utilisez [les questions au support](/fr/blog/prioriser-questions-support-client-tutoriels-video), les entretiens d'onboarding et vos propres données d'utilisation pour hiérarchiser les tâches. Une question fréquente au support est une piste de recherche, pas une preuve qu'une vidéo résoudra le problème d'ergonomie sous-jacent. Corrigez également les frictions évitables de l'interface.
 
 ## Commandez une bibliothèque plutôt qu'une longue visite
 

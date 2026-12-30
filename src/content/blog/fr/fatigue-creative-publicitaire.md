@@ -138,7 +138,7 @@ Il existe plusieurs niveaux de modification :
 | Nouvelle accroche | Les premières secondes |
 | Nouveau montage | Le rythme, l’ordre des plans ou la présentation visuelle |
 | Variante de créateur | La personne qui transmet le message |
-| Variante de format | La démonstration, la narration ou le style de présentation |
+| [Variante de format](/fr/blog/tests-publicites-statiques-vs-video) | La démonstration, la narration ou le style de présentation |
 | Remplacement du concept | Le message publicitaire de fond |
 
 Si les clients réagissent toujours au bénéfice principal du produit, changer tout le concept risque de faire perdre des enseignements précieux.

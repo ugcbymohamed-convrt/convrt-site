@@ -140,7 +140,7 @@ Les objections varient selon le produit.
 
 En e-commerce, les clients peuvent s’interroger sur la durabilité, la compatibilité, la livraison ou le rapport qualité-prix.
 
-Dans le SaaS, ils peuvent redouter la configuration, les intégrations ou le passage depuis leur solution actuelle.
+Dans le SaaS, ils peuvent redouter la configuration, les intégrations ou [le passage depuis leur solution actuelle](/fr/blog/video-demo-migration-logicielle).
 
 Pour un service, ils peuvent avoir besoin de [comprendre le processus, les livrables ou l’expertise du prestataire](/fr/blog/que-filmer-publicite-entreprise-services).
 

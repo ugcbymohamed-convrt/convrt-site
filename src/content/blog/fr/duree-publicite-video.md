@@ -41,7 +41,7 @@ Ce sont des exemples de planification, pas des durées obligatoires. Un rangemen
 
 ## Tournez en prévoyant les déclinaisons plutôt que de couper au hasard
 
-Rédigez un script modulaire : ouverture, preuve produit, explication facultative et conclusion. Enregistrez des transitions qui permettent à chaque bloc de fonctionner seul. Filmez un plan produit propre qui reste exploitable lorsque vous retirez une longue intervention du présentateur. Si vous souhaitez un montage de six secondes et un autre de trente, préparez les deux storyboards avant le tournage plutôt que d’attendre du monteur qu’il sauve un seul enregistrement long.
+Rédigez un script modulaire : ouverture, preuve produit, explication facultative et conclusion. Enregistrez des transitions qui permettent à chaque bloc de fonctionner seul. Filmez un plan produit propre qui reste exploitable lorsque vous retirez une longue intervention du présentateur. Si vous souhaitez un montage de six secondes et un autre de trente, préparez les deux storyboards avant le tournage plutôt que d’attendre du monteur qu’il [sauve un seul enregistrement long](/fr/blog/transformer-demo-saas-en-trois-publicites-video).
 
 Pour un détachant fictif, le montage court pourrait montrer l’application et le résultat observé dans des conditions de test précisées. La version longue pourrait expliquer la préparation, les surfaces adaptées et les limites. Ne laissez pas entendre que la démonstration s’applique à toutes les taches ou matières. Si le contexte nécessaire ne tient pas, choisissez un autre message pour la version courte.
 

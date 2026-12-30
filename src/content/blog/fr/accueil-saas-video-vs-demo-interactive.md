@@ -20,7 +20,7 @@ faq:
     a: "Testez d’abord un lecteur à déclenchement volontaire ; si vous utilisez un mouvement automatique, prévoyez l’accessibilité, le chargement et un moyen clair de l’arrêter. N’assimilez pas l’engagement lié à la lecture automatique à un intérêt volontaire."
 ---
 
-Votre page d’accueil doit aider un nouveau visiteur à déterminer si le produit lui convient. Il ne s’agit pas ici d’opposer vidéo explicative et démonstration enregistrée : les deux sont des vidéos linéaires. Il s’agit de choisir entre regarder un récit préparé et sélectionner activement des étapes dans une visite guidée. La vidéo permet de contrôler le rythme et le contexte. La démo interactive permet au visiteur d’explorer une tâche. Aucune ne remplace un essai réel ou une discussion commerciale lorsque ceux-ci sont nécessaires.
+Votre page d’accueil doit aider un nouveau visiteur à déterminer si le produit lui convient. Il ne s’agit pas ici d’opposer vidéo explicative et démonstration enregistrée : les deux sont des vidéos linéaires. Il s’agit de choisir entre regarder un récit préparé et sélectionner activement des étapes dans une visite guidée. La vidéo permet de contrôler le rythme et le contexte. La démo interactive permet au visiteur d’explorer une tâche. Aucune ne remplace un essai réel ou [une discussion commerciale](/fr/blog/video-demo-saas-avant-rendez-vous-commercial) lorsque ceux-ci sont nécessaires.
 
 ## Adaptez le format à la décision du visiteur
 | Question du visiteur | Premier format à tester | Pourquoi |

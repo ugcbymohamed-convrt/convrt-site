@@ -45,7 +45,7 @@ Son conceptos hipotéticos, no resultados de campañas. En SaaS, el equivalente 
 
 Escribe cada guion sobre una pregunta sin resolver. Pide al presentador que explique un hecho relevante o demuestre el producto real, en vez de insinuar que conoce personalmente el historial de navegación del espectador. Un mensaje genérico como «¿No sabes si cabe en tu cajón?» puede resultar útil sin decirle que sabes qué página visitó.
 
-No inventes urgencia ni reseñas ni introduzcas un descuento que el destino no respeta. Si un nuevo mensaje necesita pruebas, recógelas antes de grabar. Acuerda los permisos de uso y exclusiones pertinentes con tu equipo. Que una plataforma admita una audiencia o afirmación depende de sus políticas y de las circunstancias aplicables; pide al especialista responsable que las compruebe.
+No inventes urgencia ni reseñas ni [introduzcas un descuento](/es/blog/video-anuncio-descuento-regalo-envio-gratis) que el destino no respeta. Si un nuevo mensaje necesita pruebas, recógelas antes de grabar. Acuerda los permisos de uso y exclusiones pertinentes con tu equipo. Que una plataforma admita una audiencia o afirmación depende de sus políticas y de las circunstancias aplicables; pide al especialista responsable que las compruebe.
 
 ## Evalúa la siguiente decisión
 

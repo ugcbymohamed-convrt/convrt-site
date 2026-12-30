@@ -26,9 +26,9 @@ A landing page video should answer the question a buyer has after clicking an ad
 
 Google Ads' [landing page guidance](https://support.google.com/google-ads/answer/6238826?hl=en) recommends aligning the destination and call to action with the advert. Treat that as a message-matching principle, not as evidence that adding a video will automatically increase conversions.
 
-Write down three things: the exact promise made in your strongest advert, the question that remains unanswered and the next action the page supports. If the advert offers a product comparison, the video can help a visitor interpret that comparison. If it promises a software trial, show the first useful step and make the conditions clear. Do not promise that the product is free when only a limited trial is free.
+Write down three things: the exact promise made in your strongest advert, the question that remains unanswered and the next action the page supports. If the advert offers a product comparison, the video can help a visitor interpret that comparison. If it [promises a software trial](/blog/saas-video-ads-free-trial-vs-demo-cta), show the first useful step and make the conditions clear. Do not promise that the product is free when only a limited trial is free.
 
-The written headline and offer must still make sense without pressing play. A visitor should never have to watch a video to discover essential terms or find the next step.
+The written headline and offer must still make sense [without pressing play](/blog/website-demo-video-low-play-rate). A visitor should never have to watch a video to discover essential terms or find the next step.
 
 ## Choose the video that fits the buyer's next question
 

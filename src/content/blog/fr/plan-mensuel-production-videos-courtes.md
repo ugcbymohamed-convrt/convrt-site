@@ -34,7 +34,7 @@ Faites le même calcul pour le tournage, le montage et la publication. La plus f
 | Point de vue de marque | 2 | Partager une expertise ou une approche contextualisée |
 | Formats d'actualité ou expérimentaux | 2 | Répondre à une question pertinente ou tester un nouveau style |
 
-Ce plan de dix vidéos est une hypothèse de départ. Une équipe SaaS peut privilégier les parcours produit, tandis qu'un commerçant peut avoir besoin de davantage de guides pratiques d'achat. Une marque avec une campagne saisonnière peut modifier le mix sans augmenter le volume total.
+Ce plan de dix vidéos est une hypothèse de départ. Une équipe SaaS peut privilégier les parcours produit, tandis qu'un commerçant peut avoir besoin de davantage de guides pratiques d'achat. Une marque avec [une campagne saisonnière](/fr/blog/videos-publicitaires-ramadan-aid-commerces-saoudiens) peut modifier le mix sans augmenter le volume total.
 
 Notez les vidéos qui correspondent à des idées originales distinctes et celles qui sont des versions courtes, des traductions ou des accroches alternatives. Publier le même original sur trois canaux ne représente pas trois nouveaux concepts. Cette distinction aide à [comparer les devis mensuels de production](/fr/blog/prix-forfait-mensuel-reels-espagne).
 
@@ -58,7 +58,7 @@ Pas comme règle universelle. Un plan fiable adapté aux ressources et au public
 
 ### Une offre mensuelle vidéo comprend-elle la publication ?
 
-Cela dépend de l'accord. Comparez séparément le nombre de contenus originaux, le montage, l'adaptation aux plateformes, la programmation et l'engagement. La [page des tarifs](/fr/pricing) de CONVRT Studio distingue ses offres de création publicitaire payante et de contenu organique. Utilisez cette comparaison pour définir une cadence réaliste, pas pour supposer que davantage de publications garantiront la croissance.
+Cela dépend de l'accord. Comparez séparément le nombre de contenus originaux, le montage, l'adaptation aux plateformes, la programmation et l'engagement. La [page des tarifs](/fr/pricing) de CONVRT Studio distingue ses offres de création publicitaire payante et de contenu organique. Utilisez cette comparaison pour définir une cadence réaliste, pas pour supposer que [davantage de publications garantiront la croissance](/fr/blog/audit-stagnation-contenu-organique).
 
 ## Sources
 

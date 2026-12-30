@@ -137,7 +137,7 @@ At equal qualifying order volume, the production-route cost difference is $700 -
 
 At 60 orders, for example, the common order contribution is 60 × $18 = $1,080. Subtract the applicable campaign costs. If there are different media costs, refunds or variable charges, recalculate with the actual amounts. If the creator produces more or fewer qualifying orders, the equal-volume comparison no longer describes the observed outcomes.
 
-Both routes can also use commission or fixed fees in different combinations. Enter the actual agreement in the worksheet rather than treating those cost columns as platform defaults. The key question is how much contribution remains after the campaign, not which individual fee sounds cheaper.
+Both routes can also use [commission or fixed fees](/blog/ugc-creator-flat-fee-vs-performance-bonus) in different combinations. Enter the actual agreement in the worksheet rather than treating those cost columns as platform defaults. The key question is how much contribution remains after the campaign, not which individual fee sounds cheaper.
 
 ## Run a small commercial comparison before scaling
 

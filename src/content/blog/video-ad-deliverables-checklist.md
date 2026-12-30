@@ -58,7 +58,7 @@ Only if you have a clear reuse plan and suitable permissions. Request the scope,
 
 It is a practical delivery choice in many workflows, but confirm encoding, file-size and upload requirements for each intended placement. An editable project and a finished MP4 serve different purposes.
 
-Before commissioning your next creative batch, ask CONVRT Studio to map the agreed deliverables to your placements, languages and testing plan.
+Before [commissioning your next creative batch](/ugc-video-agency), ask CONVRT Studio to map the agreed deliverables to your placements, languages and testing plan.
 
 ## Sources
 

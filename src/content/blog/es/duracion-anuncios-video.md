@@ -41,7 +41,7 @@ Son ejemplos de planificación, no tiempos obligatorios. Un organizador de cocin
 
 ## Graba pensando en las versiones reducidas, no recortes al azar
 
-Escribe un guion modular: apertura, prueba del producto, explicación opcional y cierre. Graba transiciones que permitan usar cada bloque por separado. Captura un plano limpio del producto que funcione al eliminar un pasaje largo del presentador. Si quieres una versión de seis segundos y otra de treinta, planifica ambas con storyboard antes del rodaje en lugar de esperar que el editor rescate una sola grabación larga.
+Escribe un guion modular: apertura, prueba del producto, explicación opcional y cierre. Graba transiciones que permitan usar cada bloque por separado. Captura un plano limpio del producto que funcione al eliminar un pasaje largo del presentador. Si quieres una versión de seis segundos y otra de treinta, planifica ambas con storyboard antes del rodaje en lugar de esperar que el editor [rescate una sola grabación larga](/es/blog/convertir-demo-saas-tres-anuncios-video).
 
 En un quitamanchas ficticio, el corte breve podría mostrar la aplicación y el resultado observado bajo condiciones de prueba indicadas. El largo podría explicar preparación, superficies adecuadas y limitaciones. No insinúes que la demostración se aplica a todas las manchas o materiales. Si el contexto necesario no cabe, elige otro mensaje para el corte breve.
 

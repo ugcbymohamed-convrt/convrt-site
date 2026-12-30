@@ -74,7 +74,7 @@ This distinction matters because a brand can produce dozens of assets without me
 
 Before writing scripts, identify the reasons people purchase your product and the objections that prevent them from buying.
 
-Useful research sources include [customer reviews](/blog/customer-reviews-to-video-ad-concepts), support conversations, sales calls, search queries, competitor advertisements and relevant community discussions.
+Useful research sources include [customer reviews](/blog/customer-reviews-to-video-ad-concepts), support conversations, sales calls, search queries, [competitor advertisements](/blog/meta-ad-library-competitor-video-analysis) and relevant community discussions.
 
 A useful research document separates customer observations into four categories:
 

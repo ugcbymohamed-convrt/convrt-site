@@ -99,7 +99,7 @@ The creator can better understand why the product matters.
 
 Every concept should have a clear underlying message.
 
-A skincare advertisement might communicate that the product simplifies a complicated morning routine.
+[A skincare advertisement](/blog/skincare-ugc-brief-sunscreen-under-makeup) might communicate that the product simplifies a complicated morning routine.
 
 A SaaS advertisement might demonstrate how the software reduces repetitive administrative work.
 

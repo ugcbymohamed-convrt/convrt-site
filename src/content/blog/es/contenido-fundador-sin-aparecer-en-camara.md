@@ -39,7 +39,7 @@ El papel del interlocutor debe estar claro. Un presentador contratado no es un c
 
 ## Recoge las ideas del fundador una vez y produce a partir de ellas
 
-Pide al fundador una breve conversación grabada sobre un problema del comprador, una creencia con la que no esté de acuerdo y un ejemplo que pueda demostrar. Extrae su argumento en un brief de mensaje. Un fragmento del fundador puede introducirlo, un especialista puede demostrarlo y un vídeo explicativo visual puede resumir el proceso. Conserva la atribución al utilizar sus palabras; no inventes citas ni clones la voz de una persona sin permiso.
+Pide al fundador [una breve conversación grabada](/es/blog/flujo-edicion-clips-webinars-podcasts) sobre un problema del comprador, una creencia con la que no esté de acuerdo y un ejemplo que pueda demostrar. Extrae su argumento en un brief de mensaje. Un fragmento del fundador puede introducirlo, un especialista puede demostrarlo y un vídeo explicativo visual puede resumir el proceso. Conserva la atribución al utilizar sus palabras; no inventes citas ni clones la voz de una persona sin permiso.
 
 ### Una prueba ilustrativa de dos semanas
 
@@ -49,7 +49,7 @@ Valora las respuestas relevantes de profesionales con perfiles adecuados, las vi
 
 ## Planifica por separado la identidad y la distribución
 
-Una página de empresa puede publicar distintos formatos aunque el fundador no esté disponible. Si quieres patrocinar una publicación individual en LinkedIn, la [guía de Thought Leader Ads de LinkedIn](https://business.linkedin.com/advertise/ads/sponsored-content/thought-leader-ads) describe las publicaciones de miembros elegibles y el permiso del autor. No es lo mismo que publicar un vídeo de marca; confirma elegibilidad y consentimiento antes de planificar la difusión de pago.
+[Una página de empresa puede publicar distintos formatos](/es/blog/linkedin-video-perfil-fundador-pagina-empresa) aunque el fundador no esté disponible. Si quieres patrocinar una publicación individual en LinkedIn, la [guía de Thought Leader Ads de LinkedIn](https://business.linkedin.com/advertise/ads/sponsored-content/thought-leader-ads) describe las publicaciones de miembros elegibles y el permiso del autor. No es lo mismo que publicar un vídeo de marca; confirma elegibilidad y consentimiento antes de planificar la difusión de pago.
 
 Para distinguir las funciones de creador y presentador, consulta [UGC frente a vídeos con presentador](/es/blog/ugc-vs-videos-con-presentador).
 

@@ -59,7 +59,7 @@ Utiliza un relato cualitativo concreto y veraz o muestra un proceso autorizado. 
 
 Solo si los permisos, acuerdos comerciales y normas aplicables abarcan ese uso. Compruébalo por separado antes de distribuirlo.
 
-Si tu marca dispone de pruebas reales de clientes pero necesita ayuda para convertirlas en creativos claros, habla con CONVRT Studio sobre el material disponible y los límites de aprobación antes de grabar.
+Si tu marca dispone de pruebas reales de clientes pero necesita ayuda para [convertirlas en creativos claros](/es/ugc-video-agency), habla con CONVRT Studio sobre el material disponible y los límites de aprobación antes de grabar.
 
 ## Fuentes
 

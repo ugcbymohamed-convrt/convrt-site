@@ -26,9 +26,9 @@ Une vidéo de landing page doit répondre à la question que se pose l’acheteu
 
 Les [recommandations de Google Ads sur les pages de destination](https://support.google.com/google-ads/answer/6238826?hl=en) préconisent d’aligner la destination et l’appel à l’action sur la publicité. Considérez cela comme un principe de cohérence du message, et non comme la preuve qu’ajouter une vidéo augmentera automatiquement les conversions.
 
-Notez trois éléments : la promesse exacte de votre meilleure publicité, la question restée sans réponse et la prochaine action proposée par la page. Si la publicité annonce un comparatif de produits, la vidéo peut aider le visiteur à l’interpréter. Si elle promet un essai logiciel, montrez la première étape utile et précisez les conditions. Ne présentez pas le produit comme gratuit si seul un essai limité l’est.
+Notez trois éléments : la promesse exacte de votre meilleure publicité, la question restée sans réponse et la prochaine action proposée par la page. Si la publicité annonce un comparatif de produits, la vidéo peut aider le visiteur à l’interpréter. Si elle [promet un essai logiciel](/fr/blog/publicites-video-saas-cta-essai-gratuit-demo), montrez la première étape utile et précisez les conditions. Ne présentez pas le produit comme gratuit si seul un essai limité l’est.
 
-Le titre et l’offre rédigés doivent rester compréhensibles sans lancer la vidéo. Un visiteur ne devrait jamais devoir la visionner pour découvrir des conditions essentielles ou trouver l’étape suivante.
+Le titre et l’offre rédigés doivent rester compréhensibles [sans lancer la vidéo](/fr/blog/faible-taux-lecture-video-demo-site-web). Un visiteur ne devrait jamais devoir la visionner pour découvrir des conditions essentielles ou trouver l’étape suivante.
 
 ## Choisissez la vidéo selon la prochaine question de l’acheteur
 

@@ -29,7 +29,7 @@ Imaginez un sac à dos compact fictif. Un plan montrant un ordinateur glissé da
 | Comment cela fonctionne-t-il ? | Séquence continue de montage ou d’utilisation | Instructions et prérequis |
 | Que vais-je recevoir ? | Contenu déballé et disposé ensemble | Éléments inclus et optionnels |
 | À quoi ressemble-t-il ? | Gros plans matière et finition | Fidélité des couleurs et éclairage |
-| Comment l’entretenir ? | Démonstration de nettoyage validée | Consignes d’entretien |
+| Comment l’entretenir ? | [Démonstration de nettoyage validée](/fr/blog/videos-post-achat-premiere-commande) | Consignes d’entretien |
 
 ## Filmez des preuves, pas seulement de la décoration
 

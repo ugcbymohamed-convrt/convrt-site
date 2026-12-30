@@ -21,7 +21,7 @@ If your store sells only two products, it can be tempting to split the first fil
 
 Calculate the expected contribution per order before advertising: net selling price less product cost, fulfilment, payment fees and a reasonable allowance for expected returns and other variable costs. Exclude VAT or equivalent taxes that are not revenue. This is a planning estimate, not the same thing as accounting profit.
 
-Shopify's profit reports can help with product costs and gross margins when the relevant costs were entered. Its inventory reports also help you assess stock. Check the actual sellable quantity and lead time separately; units on hand may not all be available for new orders.
+Shopify's profit reports can help with product costs and gross margins when the relevant costs were entered. Its inventory reports also help you assess stock. Check the actual sellable quantity and lead time separately; [units on hand may not all be available for new orders](/blog/sold-out-product-video-ads-reuse).
 
 | Illustrative figure | Product A | Product B |
 | --- | --- | --- |

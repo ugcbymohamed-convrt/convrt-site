@@ -58,7 +58,7 @@ Uniquement si vous avez un plan de réutilisation clair et les autorisations né
 
 C'est un choix pratique dans de nombreux processus, mais confirmez les exigences d'encodage, de taille et de téléversement pour chaque placement. Un projet modifiable et un MP4 finalisé répondent à des besoins différents.
 
-Avant votre prochaine commande de créations, demandez à CONVRT Studio de faire correspondre les livrables convenus à vos placements, langues et plan de tests.
+Avant [votre prochaine commande de créations](/fr/ugc-video-agency), demandez à CONVRT Studio de faire correspondre les livrables convenus à vos placements, langues et plan de tests.
 
 ## Sources
 

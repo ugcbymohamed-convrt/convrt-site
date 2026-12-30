@@ -23,7 +23,7 @@ El motion design o motion graphics consiste en animar gráficos, ilustraciones o
 
 La animación es útil cuando el propio proceso es invisible: datos que se transfieren entre sistemas, una orden de trabajo que pasa por departamentos o una relación compleja entre equipos. Una secuencia animada puede simplificar la representación sin obligar al espectador a estudiar una interfaz real. Mantén la secuencia fiel al flujo de trabajo y distingue las ilustraciones conceptuales de las pantallas reales del producto.
 
-El rodaje es útil cuando el comprador necesita ver algo que existe en el mundo físico: un ingeniero inspeccionando una máquina, el estado de unas instalaciones o la forma en que un equipo atiende a un cliente. Una grabación real no constituye automáticamente una prueba. La escena debe ser representativa y las cualificaciones o resultados que se afirmen deben verificarse aparte.
+El rodaje es útil cuando el comprador necesita ver algo que existe en el mundo físico: [un ingeniero inspeccionando una máquina](/es/blog/videos-b2b-fabricantes-que-grabar), el estado de unas instalaciones o la forma en que un equipo atiende a un cliente. Una grabación real no constituye automáticamente una prueba. La escena debe ser representativa y las cualificaciones o resultados que se afirmen deben verificarse aparte.
 
 ### Dos referencias de formato publicadas en Francia
 

@@ -43,7 +43,7 @@ Reserve clean footage without temporary sale messaging where it makes sense, and
 
 ## Work backwards from the release date
 
-Start with the date when approved videos must reach the media or publishing team. Allow time for product samples, casting, script review, filming, editing, localisations, technical checks and final approval. Agree on a fallback if the final product is unavailable for capture. Do not imply that a prototype is the product a customer will receive unless that distinction is made clear.
+Start with the date when approved videos must reach the media or publishing team. Allow time for product samples, casting, script review, filming, editing, localisations, technical checks and final approval. Agree on a fallback if the final product is unavailable for capture. Do not imply that [a prototype is the product a customer will receive](/blog/kickstarter-video-prototype-proof) unless that distinction is made clear.
 
 Decide who owns changes to availability, offers and landing pages. If the release date moves, update the affected assets and keep an accurate version record. Otherwise a well-made advertisement can send a buyer towards a product that cannot yet be ordered.
 

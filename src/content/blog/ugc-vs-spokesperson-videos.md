@@ -30,7 +30,7 @@ Neither label automatically means an independent testimonial. If the person is a
 | Typical task | Show use in a recognisable setting | Explain a product, service or offer |
 | Delivery | Conversational, with visual action | Clear, consistent verbal presentation |
 | Casting | Product fit and believable execution | Communication skill and subject familiarity |
-| Visual material | Product handling and lifestyle shots | Presenter, diagrams, screen or supporting footage |
+| Visual material | [Product handling and lifestyle shots](/blog/faceless-ugc-ads) | Presenter, diagrams, screen or supporting footage |
 | Review priority | Authenticity and accurate demonstration | Precision, pacing and claim accuracy |
 
 These are typical uses, not rigid categories. A founder can present in a casual style, and a creator can deliver a technically accurate demonstration. Select talent by auditioning the relevant task, not by assuming a production style guarantees results.

@@ -26,9 +26,9 @@ Un vídeo para una landing page debe responder a la pregunta que se hace el comp
 
 La [guía de páginas de destino de Google Ads](https://support.google.com/google-ads/answer/6238826?hl=en) recomienda alinear el destino y la llamada a la acción con el anuncio. Tómalo como un principio de coherencia del mensaje, no como prueba de que añadir un vídeo aumentará automáticamente las conversiones.
 
-Anota tres cosas: la promesa exacta de tu mejor anuncio, la pregunta que sigue sin respuesta y la siguiente acción que facilita la página. Si el anuncio propone una comparación de productos, el vídeo puede ayudar al visitante a interpretarla. Si promete una prueba de software, muestra el primer paso útil y aclara las condiciones. No digas que el producto es gratuito si solo lo es una prueba limitada.
+Anota tres cosas: la promesa exacta de tu mejor anuncio, la pregunta que sigue sin respuesta y la siguiente acción que facilita la página. Si el anuncio propone una comparación de productos, el vídeo puede ayudar al visitante a interpretarla. Si [promete una prueba de software](/es/blog/anuncios-video-saas-cta-prueba-gratuita-demo), muestra el primer paso útil y aclara las condiciones. No digas que el producto es gratuito si solo lo es una prueba limitada.
 
-El titular y la oferta escritos deben entenderse sin pulsar reproducir. El visitante nunca debería tener que ver un vídeo para descubrir las condiciones esenciales o encontrar el siguiente paso.
+El titular y la oferta escritos deben entenderse [sin pulsar reproducir](/es/blog/pocas-reproducciones-video-demo-web). El visitante nunca debería tener que ver un vídeo para descubrir las condiciones esenciales o encontrar el siguiente paso.
 
 ## Elige el vídeo según la siguiente duda del comprador
 

@@ -38,7 +38,7 @@ La campagne A semble moins chère jusqu'à ce que l'on intègre la qualification
 
 ## Localiser l'origine du décalage
 
-Lisez les demandes et regroupez les motifs de rejet. Si des candidats à l'emploi vous contactent régulièrement, la publicité peut ressembler à un recrutement ou le ciblage être trop large. Si les prospects attendent un service gratuit, comparez l'offre énoncée, l'appel à l'action affiché et le formulaire. Si les demandes sont pertinentes mais restent sans réponse rapide, corrigez le suivi avant d'incriminer la production.
+Lisez les demandes et regroupez les motifs de rejet. Si des candidats à l'emploi vous contactent régulièrement, la publicité peut ressembler à un recrutement ou le ciblage être trop large. Si les prospects attendent un service gratuit, comparez l'offre énoncée, l'appel à l'action affiché et le formulaire. Si les demandes sont pertinentes mais [restent sans réponse rapide](/fr/blog/publicites-messages-dubai-demandes-qualifiees), corrigez le suivi avant d'incriminer la production.
 
 Demandez une réécriture du script uniquement si les éléments indiquent un problème de communication. Une vidéo de service peut nommer l'acheteur, montrer un livrable représentatif et expliquer la suite donnée à une demande. Elle n'a pas à dévoiler des prix confidentiels ni à créer des obstacles inutiles pour les bons prospects.
 

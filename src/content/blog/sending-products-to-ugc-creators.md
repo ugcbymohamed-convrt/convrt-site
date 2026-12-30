@@ -38,7 +38,7 @@ A production partner may coordinate logistics, but the quote should establish wh
 
 ## International samples need their own checks
 
-Sending a sample free of charge does not automatically make it exempt from customs requirements. UK government guidance outlines the steps for exporting goods and the paperwork that can apply to overseas parcels. For a sample, confirm what value and description to declare for the specific route before sending it. These are UK examples, not rules for every destination.
+[Sending a sample free of charge](/blog/product-gifting-vs-paid-ugc-launch) does not automatically make it exempt from customs requirements. UK government guidance outlines the steps for exporting goods and the paperwork that can apply to overseas parcels. For a sample, confirm what value and description to declare for the specific route before sending it. These are UK examples, not rules for every destination.
 
 Ask the carrier or a qualified customs adviser to confirm the applicable declaration, product classification, permitted shipment method, restrictions and who pays import charges. Products containing batteries, liquids or regulated ingredients can require additional checks. Never mark commercial samples as personal gifts simply to avoid a charge.
 

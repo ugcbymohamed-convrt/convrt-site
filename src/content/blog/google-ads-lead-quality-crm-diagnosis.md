@@ -38,7 +38,7 @@ Campaign A looks cheaper until the sales team's qualification is included. This 
 
 ## Locate the source of the mismatch
 
-Read the enquiries and group the reasons for rejection. If job applicants keep contacting you, the ad may resemble a recruitment message or the targeting may be too broad. If prospects expect a free service, compare the spoken offer, on-screen CTA and form copy. If enquiries are relevant but receive no timely follow-up, fix the response process before blaming production.
+Read the enquiries and group the reasons for rejection. If job applicants keep contacting you, the ad may resemble a recruitment message or the targeting may be too broad. If prospects expect a free service, compare the spoken offer, on-screen CTA and form copy. If enquiries are relevant but [receive no timely follow-up](/blog/dubai-message-ads-qualified-inquiries), fix the response process before blaming production.
 
 Ask for a revised script only when the evidence points to a communication problem. A service video can name the buyer, show a representative deliverable and explain what happens after an enquiry. It need not disclose confidential pricing or add friction that excludes good prospects unnecessarily.
 

@@ -46,7 +46,7 @@ Elle privilégie généralement la compréhension globale plutôt que les détai
 
 Une vidéo explicative peut utiliser :
 
-- De l’animation et du motion design.
+- [De l’animation et du motion design](/fr/blog/video-explicative-b2b-motion-design-ou-prise-de-vues).
 - Des présentateurs réels.
 - Des visuels de l’interface du produit.
 - Une narration en voix off.

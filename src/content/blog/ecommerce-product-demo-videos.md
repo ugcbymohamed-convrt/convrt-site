@@ -29,7 +29,7 @@ Imagine a fictional compact backpack. A shot of a laptop sliding into a pocket i
 | How does it work? | Continuous setup or use sequence | Instructions and prerequisites |
 | What arrives? | Contents laid out together | Included vs optional items |
 | What does it look like? | Material and finish close-ups | Colour and lighting accuracy |
-| How do I maintain it? | Approved cleaning demonstration | Care instructions |
+| How do I maintain it? | [Approved cleaning demonstration](/blog/post-purchase-first-order-videos) | Care instructions |
 
 ## Film proof, not just decoration
 

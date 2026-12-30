@@ -38,7 +38,7 @@ Un partenaire de production peut coordonner la logistique, mais le devis doit pr
 
 ## Les échantillons internationaux exigent des vérifications spécifiques
 
-Envoyer gratuitement un échantillon ne l’exonère pas automatiquement des formalités douanières. Les guides du gouvernement britannique décrivent les étapes de l’exportation et les documents qui peuvent être exigés pour les colis envoyés à l’étranger. Avant d’expédier un échantillon, confirmez la valeur et la description à déclarer pour l’itinéraire concerné. Ce sont des exemples britanniques, pas des règles universelles.
+[Envoyer gratuitement un échantillon](/fr/blog/gifting-ou-ugc-remunere-lancement-produit) ne l’exonère pas automatiquement des formalités douanières. Les guides du gouvernement britannique décrivent les étapes de l’exportation et les documents qui peuvent être exigés pour les colis envoyés à l’étranger. Avant d’expédier un échantillon, confirmez la valeur et la description à déclarer pour l’itinéraire concerné. Ce sont des exemples britanniques, pas des règles universelles.
 
 Demandez au transporteur ou à un conseiller en douane qualifié de confirmer la déclaration applicable, le classement du produit, le mode d'expédition autorisé, les restrictions et le responsable des frais d'importation. Les produits contenant des batteries, des liquides ou des ingrédients réglementés peuvent nécessiter des vérifications supplémentaires. Ne déclarez jamais un échantillon commercial comme cadeau personnel simplement pour éviter des frais.
 

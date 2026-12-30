@@ -28,7 +28,7 @@ Un créateur UGC freelance peut proposer un tarif de 200 £ pour une vidéo, tan
 
 Mais les deux approches impliquent souvent des responsabilités différentes. Un créateur peut être chargé du tournage et du montage, tandis qu’une agence peut également gérer la recherche créative, la rédaction des scripts, le casting, la coordination de la production et le contrôle qualité.
 
-La bonne décision dépend des compétences dont votre entreprise dispose déjà en interne.
+La bonne décision dépend des [compétences dont votre entreprise dispose déjà en interne](/fr/blog/equipe-creative-interne-ou-agence-ugc).
 
 ## Que fait un créateur UGC freelance ?
 

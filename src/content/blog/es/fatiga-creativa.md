@@ -138,7 +138,7 @@ Existen diferentes niveles de modificación creativa.
 | Renovación del hook | Los primeros segundos |
 | Renovación de la edición | Ritmo, orden de planos o presentación visual |
 | Variante de creador | La persona que comunica el mensaje |
-| Variante de formato | Demostración, storytelling o estilo de presentación |
+| [Variante de formato](/es/blog/pruebas-anuncios-estaticos-vs-video) | Demostración, storytelling o estilo de presentación |
 | Sustitución del concepto | El mensaje publicitario de fondo |
 
 Si los clientes siguen respondiendo al beneficio principal de un producto, cambiar todo el concepto puede hacer que pierdas información valiosa.

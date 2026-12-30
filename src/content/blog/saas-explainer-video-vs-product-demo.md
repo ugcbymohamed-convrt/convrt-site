@@ -46,7 +46,7 @@ It typically prioritises understanding rather than detailed functionality.
 
 Explainer videos can use:
 
-- Animation and motion graphics.
+- [Animation and motion graphics](/blog/b2b-explainer-motion-design-vs-live-action).
 - Human presenters.
 - Product interface visuals.
 - Voiceover narration.

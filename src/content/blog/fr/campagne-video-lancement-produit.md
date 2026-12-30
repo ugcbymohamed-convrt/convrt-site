@@ -43,7 +43,7 @@ Réservez des images sans message promotionnel temporaire lorsque cela est perti
 
 ## Planifier à rebours depuis la date de sortie
 
-Commencez par la date de remise des vidéos approuvées à l’équipe média ou de publication. Prévoyez du temps pour les échantillons, le casting, la validation des scripts, le tournage, le montage, les localisations, les contrôles techniques et la validation finale. Convenez d’une alternative si le produit final n’est pas disponible pour le tournage. Ne présentez pas un prototype comme le produit que le client recevra sans clarifier cette distinction.
+Commencez par la date de remise des vidéos approuvées à l’équipe média ou de publication. Prévoyez du temps pour les échantillons, le casting, la validation des scripts, le tournage, le montage, les localisations, les contrôles techniques et la validation finale. Convenez d’une alternative si le produit final n’est pas disponible pour le tournage. Ne présentez pas [un prototype comme le produit que le client recevra](/fr/blog/video-kickstarter-demonstration-prototype) sans clarifier cette distinction.
 
 Déterminez qui gère les changements de disponibilité, d’offre et de page de destination. Si la sortie est reportée, actualisez les contenus concernés et gardez un registre précis des versions. Sinon, une publicité réussie peut conduire un acheteur vers un produit qui n’est pas encore commandable.
 

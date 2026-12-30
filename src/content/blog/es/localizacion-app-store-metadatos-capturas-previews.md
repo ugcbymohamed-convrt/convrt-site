@@ -43,7 +43,7 @@ Como ejemplo ilustrativo, una app británica de gestión de presupuestos entra e
 
 Si las imágenes fijas explican la tarea principal, mejóralas primero. Si el movimiento aclara un proceso, como categorizar una transacción o completar una configuración, una vista previa puede ser útil. Las [directrices de revisión de Apple, apartado 2.3.4](https://developer.apple.com/app-store/review/guidelines/) exigen que las vistas previas utilicen capturas en vídeo de la app real y permiten locución o elementos explicativos superpuestos. No reutilices un anuncio con creador como vista previa de la App Store sin comprobar las reglas.
 
-Para una localización al árabe, revisa el diseño de derecha a izquierda en el dispositivo real, los saltos de línea y las etiquetas que combinan caracteres árabes y latinos. Pide a un revisor nativo que confirme el idioma y las capturas, no solo el archivo de subtítulos.
+Para una localización al árabe, revisa [el diseño de derecha a izquierda](/es/blog/grabar-demo-app-arabe-interfaz-derecha-izquierda) en el dispositivo real, los saltos de línea y las etiquetas que combinan caracteres árabes y latinos. Pide a un revisor nativo que confirme el idioma y las capturas, no solo el archivo de subtítulos.
 
 ## Mide el paso que has cambiado
 
