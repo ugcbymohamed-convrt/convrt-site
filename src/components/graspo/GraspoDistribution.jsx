@@ -6,6 +6,7 @@ import { currentLocale } from '../../i18n/locale.js'
 import { localizeStat } from '../../i18n/format.js'
 import { GRASPO_IG_VIEWS as IG_VIEWS, GRASPO_FB_VIEWS as FB_VIEWS, GRASPO_IG_SHORT, GRASPO_FB_SHORT, GRASPO_TOP_CONTENT as TOP_CONTENT } from '../../caseStudies/data.js'
 import { esGraspoOrganicProof } from '../../i18n/es/casestudies.js'
+import { frGraspoOrganicProof } from '../../i18n/fr/casestudies.js'
 import { stat, pct, isEnglish, cx } from '../caseStudies/format.js'
 
 /* ─────────────────────────────────────────────
@@ -167,7 +168,7 @@ export default function GraspoDistribution() {
                 </p>
               ) : (
                 <p className="text-[13px] text-ink-muted leading-relaxed">
-                  <span className="font-semibold text-ink">{tr('100% organic on Instagram.')}</span> {esGraspoOrganicProof(GRASPO_IG_SHORT)}
+                  <span className="font-semibold text-ink">{tr('100% organic on Instagram.')}</span> {locale === 'fr' ? frGraspoOrganicProof(GRASPO_IG_SHORT) : esGraspoOrganicProof(GRASPO_IG_SHORT)}
                 </p>
               )}
             </div>
